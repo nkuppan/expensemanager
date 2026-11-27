@@ -1,5 +1,1 @@
-• Nuevo: Personas y deudas. Registra dinero prestado o pedido, pagos parciales y vencimientos, y envía un recordatorio amable (Ajustes → Personas y deudas)
-• Los presupuestos ya no se muestran en rojo mientras sigues dentro del límite
-• Exportar funciona en todos los teléfonos: si el tuyo no tiene selector de archivos, el archivo se abre para compartir
-• Cancelar en el filtro de fechas ya no cambia el periodo seleccionado
-• Un diseño más limpio y coherente
+• Los importes usan los separadores correctos en cuanto cambias el idioma de la app

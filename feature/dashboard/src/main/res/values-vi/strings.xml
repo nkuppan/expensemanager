@@ -75,6 +75,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Xem thêm (%1$d)</string>
     <string name="notification_see_less">Thu gọn</string>
+    <string-array name="whats_new_1_4_34">
+        <item>Số tiền dùng đúng dấu phân cách ngay khi bạn đổi ngôn ngữ ứng dụng</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Mới: Người và khoản nợ. Ghi lại tiền cho vay hoặc đi vay, trả một phần và hạn trả, rồi gửi lời nhắc (Cài đặt → Người và khoản nợ)</item>
         <item>Ngân sách không còn hiển thị màu đỏ khi bạn vẫn trong hạn mức</item>

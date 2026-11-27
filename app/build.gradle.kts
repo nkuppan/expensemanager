@@ -251,7 +251,7 @@ dependencies {
 
     // Debug-only demo data (app/src/debug) wipes the database with RoomDatabase.clearAllTables(),
     // which needs Room on this module's classpath (core:database keeps it as an implementation detail).
-    debugImplementation(libs.room.runtime)
+    debugImplementation(libs.room3.runtime)
 
     testImplementation(project(":core:testing"))
     androidTestImplementation(project(":core:testing"))

@@ -11,7 +11,7 @@ androidxCore = "1.19.1"
 androidxExifInterface = "1.4.2"
 androidxDataStore = "1.3.0"  # 1.2.1 fixes 16 KB alignment of libdatastore_shared_counter.so (1.2.0 is not 16 KB safe)
 androidxEspresso = "3.7.0"
-androidxLifecycle = "2.11.0"
+androidxLifecycle = "2.11.1"
 androidxMacroBenchmark = "1.5.0"
 benchmark = "1.5.0"
 androidxMetrics = "1.0.0"
@@ -44,22 +44,28 @@ junit4 = "4.13.2"
 kotlin = "2.4.21"
 kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.8.0"
-kotlinxSerializationJson = "1.12.0"
+kotlinxSerializationJson = "1.13.0"
+# Backups on Android and iOS: AES-GCM, PBKDF2 (OpenSpec change make-backup-format-multiplatform).
+cryptography = "0.6.0"
+orgJson = "20260814"
 # KSP is versioned independently of Kotlin since 2.3.0 (2.2.20-x was tied to Kotlin 2.2.20).
 ksp = "2.3.12"
 lint = "32.3.3"  # always AGP + 23.0.0 (AGP 9.3.3)
-robolectric = "4.17"
+robolectric = "4.18.1"
 roborazzi = "1.46.1"  # screenshot tests (core:designsystem); bump to the latest release
-room = "2.8.5"
+# Room 3 (androidx.room3): KMP-first, driver-only (OpenSpec change make-core-database-multiplatform).
+room3 = "3.0.3"
+# AndroidSQLiteDriver / NativeSQLiteDriver. 2.7.1 is what Room 3.0.3 requires (2.6.2 fixed the WAL connection pool, b/444286035).
+androidxSqlite = "2.7.1"
 secrets = "2.0.1"
 turbine = "1.2.1"
 ossLicense = "0.13.0"
 mockito = "6.4.0"
 truth = "1.4.5"
 vico = "3.3.1"
-play-publish = "4.1.1"
+play-publish = "4.1.2"
 google-services = "4.6.0"
-dependency-analysis = "3.20.1"
+dependency-analysis = "3.20.4"
 lottieCompose = "6.7.1"
 opencsv = "5.12.0"
 coil = "2.7.0"
@@ -96,6 +102,8 @@ androidx-compose-runtime-annotation = { group = "androidx.compose.runtime", name
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCore" }
 androidx-dataStore-core = { group = "androidx.datastore", name = "datastore", version.ref = "androidxDataStore" }
 androidx-dataStore-preference = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "androidxDataStore" }
+# Multiplatform (Android + iOS) part of DataStore Preferences: the store classes in core:datastore's commonMain.
+androidx-dataStore-preference-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "androidxDataStore" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "androidxExifInterface" }
 androidx-lifecycle-runtimeCompose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
 androidx-lifecycle-viewModelCompose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidxLifecycle" }
@@ -138,6 +146,10 @@ kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
+cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }
+# Test only (InsightJsonCompatibilityTest): the real org.json, since Android's is a stub in JVM tests.
+org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 lint-api = { group = "com.android.tools.lint", name = "lint-api", version.ref = "lint" }
 lint-tests = { group = "com.android.tools.lint", name = "lint-tests", version.ref = "lint" }
 opencsv = { module = "com.opencsv:opencsv", version.ref = "opencsv" }
@@ -145,10 +157,11 @@ robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "
 robolectric-shadows = { group = "org.robolectric", name = "shadows-framework", version.ref = "robolectric" }
 roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose", version.ref = "roborazzi" }
-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
+room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3" }
+room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3" }
+room3-testing = { group = "androidx.room3", name = "room3-testing", version.ref = "room3" }
+room3-gradlePlugin = { group = "androidx.room3", name = "room3-gradle-plugin", version.ref = "room3" }
+androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "androidxSqlite" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 mockito = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockito" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
@@ -189,6 +202,7 @@ android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
 secrets = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "secrets" }
 oss-license = { id = "com.google.android.gms.oss-licenses-plugin", version.ref = "ossLicense" }
 benchmark = { id = "androidx.benchmark", version.ref = "benchmark" }

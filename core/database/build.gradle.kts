@@ -1,38 +1,82 @@
 plugins {
-    id("naveenapps.plugin.android.library")
-    id("naveenapps.plugin.kotlin.basic")
-    id("naveenapps.plugin.di")
+    // Kotlin Multiplatform: Android + iOS (OpenSpec change make-core-database-multiplatform).
+    id("naveenapps.plugin.kmp.library")
+    // Room 3 + KSP for every target; schemas exported to core/database/schemas.
     id("naveenapps.plugin.room")
 }
 
-android {
-    namespace = "com.naveenapps.expensemanager.core.database"
-
-    defaultConfig {
-        // The schemas directory contains a schema file for each version of the Room database.
-        // This is required to enable Room auto migrations.
-        // See https://developer.android.com/reference/kotlin/androidx/room/AutoMigration.
-        ksp {
-            arg("room.schemaLocation", "$projectDir/schemas")
-        }
-    }
-
-    sourceSets {
-        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+// MigrationSqlTest (commonTest) compares with the golden file on the JVM and on the iOS
+// simulator, which can't read repository files, so the file is compiled in as a constant
+// (design D7).
+val migrationSqlGolden = file("src/commonTest/resources/migration-sql.golden.txt")
+val generateMigrationSqlGolden by tasks.registering {
+    val input = migrationSqlGolden
+    val output = layout.buildDirectory.dir("generated/migrationSqlGolden/kotlin")
+    inputs.file(input)
+    outputs.dir(output)
+    doLast {
+        val text = input.readText()
+        check("\"\"\"" !in text) { "The golden file can't contain triple quotes" }
+        val target = output.get().file("com/naveenapps/expensemanager/core/database/MigrationSqlGolden.kt").asFile
+        target.parentFile.mkdirs()
+        target.writeText(
+            "package com.naveenapps.expensemanager.core.database\n\n" +
+                "// Generated from migration-sql.golden.txt by :core:database:generateMigrationSqlGolden.\n" +
+                "internal const val MIGRATION_SQL_GOLDEN: String = \"\"\"" + text.replace("$", "\${'\$'}") + "\"\"\"\n",
+        )
     }
 }
 
-dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":core:common"))
-    implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.datetime)
+// Lint reads the test sources too, including the generated folder, without depending on the task
+// that writes it (Gradle's implicit-dependency check fails the build otherwise).
+tasks.matching { it.name.startsWith("lint") || it.name.endsWith("LintModel") }.configureEach {
+    dependsOn(generateMigrationSqlGolden)
+}
 
-    // DateConverterTest: plain JVM test pinning the stored date format (KMP groundwork C1).
-    testImplementation(libs.junit4)
+// Entities, DAOs, converters and migrations are commonMain; androidMain keeps the Koin module
+// (AndroidSQLiteDriver, same file as always) and PendingDatabaseRestore (design D4).
+kotlin {
+    compilerOptions {
+        // expect object ExpenseManagerDatabaseConstructor (Room's @ConstructedBy).
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            implementation(project(":core:foundation"))
+            implementation(libs.kotlinx.coroutines.core)
+            // SQLiteDriver types are part of core:database's API (core:data uses them).
+            api(libs.androidx.sqlite.framework)
+        }
+        commonTest {
+            kotlin.srcDir(generateMigrationSqlGolden)
+            dependencies {
+                implementation(libs.kotlinx.coroutines.test)
+            }
+        }
+        getByName("androidMain").dependencies {
+            implementation(libs.kotlinx.coroutines.android)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            implementation(libs.koin.android)
+        }
+        // DateConverterTest: JUnit 4 with java.util.TimeZone (pins the stored date format).
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit4)
+        }
+        // Migration tests on a device: ./gradlew :core:database:connectedAndroidDeviceTest
+        getByName("androidDeviceTest").dependencies {
+            implementation(libs.room3.testing)
+            implementation(libs.androidx.test.runner)
+            implementation(libs.androidx.test.ext)
+            implementation(libs.truth)
+        }
+    }
+}
 
-    androidTestImplementation(libs.room.testing)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.ext)
-    androidTestImplementation(libs.truth)
+// MigrationSqlRecording: the golden file to write and -PrecordMigrationSql=true to re-record it
+// after a deliberate migration change.
+tasks.withType<Test>().configureEach {
+    systemProperty("migrationSqlGolden", migrationSqlGolden.absolutePath)
+    systemProperty("recordMigrationSql", providers.gradleProperty("recordMigrationSql").getOrElse("false"))
 }

@@ -85,6 +85,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">عرض المزيد (%1$d)</string>
     <string name="notification_see_less">عرض أقل</string>
+    <string-array name="whats_new_1_4_34">
+        <item>تعرض المبالغ الفواصل الصحيحة فور تغيير لغة التطبيق</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>جديد: الأشخاص والديون. سجّل المال الذي أقرضته أو اقترضته والسداد الجزئي وتواريخ الاستحقاق، وأرسل تذكيرًا لطيفًا (الإعدادات ← الأشخاص والديون)</item>
         <item>لم تعد الميزانيات تظهر باللون الأحمر وأنت ما زلت ضمنها</item>

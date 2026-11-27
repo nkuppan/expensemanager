@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mehr anzeigen (%1$d)</string>
     <string name="notification_see_less">Weniger anzeigen</string>
+    <string-array name="whats_new_1_4_34">
+        <item>Beträge zeigen direkt nach einem Sprachwechsel in der App die richtigen Trennzeichen</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Neu: Personen &amp; Schulden. Verliehenes und geliehenes Geld, Teilrückzahlungen und Fälligkeiten erfassen und freundlich erinnern (Einstellungen → Personen &amp; Schulden)</item>
         <item>Budgets werden nicht mehr rot angezeigt, solange du noch im Rahmen bist</item>

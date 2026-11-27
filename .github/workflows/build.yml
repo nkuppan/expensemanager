@@ -192,6 +192,10 @@ jobs:
           :core:model:allTests
           :core:repository:allTests
           :core:domain:allTests
+          :core:datastore:allTests
+          :core:database:allTests
+          :core:settings:allTests
+          :core:data:allTests
           :shared:allTests
           :shared:linkDebugFrameworkIosSimulatorArm64
 

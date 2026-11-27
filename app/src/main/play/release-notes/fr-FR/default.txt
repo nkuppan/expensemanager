@@ -1,5 +1,1 @@
-• Nouveau : Personnes et dettes. Notez l'argent prêté ou emprunté, les remboursements partiels et les échéances, et envoyez un rappel aimable (Réglages → Personnes et dettes)
-• Les budgets ne s'affichent plus en rouge tant que vous restez dans la limite
-• L'export fonctionne sur tous les téléphones : sans sélecteur de fichiers, le fichier s'ouvre dans le menu de partage
-• Annuler dans le filtre de dates ne modifie plus la période choisie
-• Un design plus net et cohérent
+• Les montants utilisent les bons séparateurs dès que vous changez la langue de l'app

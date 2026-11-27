@@ -81,6 +81,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Pokaż więcej (%1$d)</string>
     <string name="notification_see_less">Pokaż mniej</string>
+    <string-array name="whats_new_1_4_34">
+        <item>Kwoty od razu używają właściwych separatorów po zmianie języka aplikacji</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Nowość: Osoby i długi. Zapisuj pożyczki, częściowe spłaty i terminy oraz wysyłaj przypomnienia (Ustawienia → Osoby i długi)</item>
         <item>Budżety nie są już czerwone, gdy wciąż mieścisz się w limicie</item>

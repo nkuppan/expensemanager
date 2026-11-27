@@ -79,6 +79,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mostra altro (%1$d)</string>
     <string name="notification_see_less">Mostra meno</string>
+    <string-array name="whats_new_1_4_34">
+        <item>Gli importi usano i separatori corretti appena cambi la lingua dell\'app</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Novità: Persone e debiti. Registra denaro prestato o preso in prestito, rimborsi parziali e scadenze, e invia un promemoria (Impostazioni → Persone e debiti)</item>
         <item>I budget non appaiono più in rosso finché sei entro il limite</item>

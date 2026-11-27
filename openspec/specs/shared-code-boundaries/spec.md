@@ -186,3 +186,76 @@ Android host and on `iosSimulatorArm64`.
 - **THEN** `ReceiptParserTest`, `ReceiptRowsTest`, `ReceiptAccountMatcherTest`,
   `RecurringTransactionsTest`, `DebtLedgerTest` and `BudgetProgressTest` pass under both
   `testAndroidHostTest` and `iosSimulatorArm64Test`
+
+### Requirement: core:datastore is shared code
+core:datastore SHALL be a Kotlin Multiplatform module built with `naveenapps.plugin.kmp.library`.
+Its `commonMain` SHALL depend only on core:model, core:foundation, `datastore-preferences-core`,
+kotlinx-serialization-json and kotlinx-coroutines-core. Android-only code (the `Context`
+delegates and Koin wiring) SHALL be in `androidMain`.
+
+#### Scenario: Compiling core:datastore for iOS
+- **WHEN** `./gradlew :core:datastore:compileKotlinIosArm64 :core:datastore:compileKotlinIosSimulatorArm64` runs on a Mac with Xcode
+- **THEN** both compilations succeed
+
+#### Scenario: No org.json in shared code
+- **WHEN** core:datastore's sources are searched for `org.json`
+- **THEN** there are no matches
+
+### Requirement: Local-as-UTC conversion lives in core:foundation
+`fromLocalToUTCTimeStamp` and `fromUTCToLocalTimeStamp` SHALL be defined once, in core:foundation,
+and SHALL give the same values as before. The database's stored date format SHALL be unchanged.
+
+#### Scenario: Stored dates unchanged
+- **WHEN** `DateConverterTest` runs after the move
+- **THEN** it passes unchanged
+
+#### Scenario: Round trip across DST
+- **WHEN** core:foundation's test converts local times to the stored form and back in UTC, Asia/Kolkata, America/New_York and Australia/Lord_Howe around DST changes
+- **THEN** every value comes back unchanged, on the JVM and on iOS
+
+### Requirement: core:database is shared code
+core:database SHALL be a Kotlin Multiplatform module built with `naveenapps.plugin.kmp.library`
+and `naveenapps.plugin.room`. Its entities, DAOs, converters, migrations and database class SHALL
+be in `commonMain`, which SHALL depend only on core:model, core:foundation, Room 3, `androidx.sqlite`
+and kotlinx-coroutines-core. Android-only code (the Koin module and `PendingDatabaseRestore`) SHALL
+be in `androidMain`.
+
+#### Scenario: Compiling core:database for iOS
+- **WHEN** `./gradlew :core:database:compileKotlinIosArm64 :core:database:compileKotlinIosSimulatorArm64` runs on a Mac with Xcode
+- **THEN** both compilations succeed, with Room's generated code for each target
+
+#### Scenario: No JVM UUIDs in shared code
+- **WHEN** core:database's `commonMain` is searched for `java.util`
+- **THEN** there are no matches
+
+### Requirement: core:settings is shared code
+core:settings SHALL be a Kotlin Multiplatform module built with `naveenapps.plugin.kmp.library`.
+Its model, interfaces, settings store and formatting rules SHALL be in `commonMain`. Only the
+locale number symbols (`LocaleNumberFormats`), the Koin module and the iOS factory SHALL be
+platform code.
+
+#### Scenario: Compiling core:settings for iOS
+- **WHEN** `./gradlew :core:settings:compileKotlinIosArm64 :core:settings:compileKotlinIosSimulatorArm64` runs on a Mac with Xcode
+- **THEN** both compilations succeed
+
+#### Scenario: No java.text in shared code
+- **WHEN** core:settings' `commonMain` is searched for `java.`
+- **THEN** there are no matches
+
+### Requirement: core:data's repositories are shared code
+core:data SHALL be a Kotlin Multiplatform module. The repositories that work only on the
+database, the settings stores and other shared modules, and the mappers and DTOs, SHALL be in
+`commonMain`. Code that needs Android APIs (Firebase, `Context`, resources, assets, files, share,
+images, locale and theme), the Koin modules, backup and export SHALL be in `androidMain`.
+
+#### Scenario: Compiling core:data for iOS
+- **WHEN** `./gradlew :core:data:compileKotlinIosArm64 :core:data:compileKotlinIosSimulatorArm64` runs on a Mac with Xcode
+- **THEN** both compilations succeed
+
+#### Scenario: Repositories round-trip on iOS
+- **WHEN** `RepositoryRoundTripTest` saves accounts, categories, a transaction, a budget and a debt entry through the repositories on an iOS database and reads them back
+- **THEN** every domain model reads back equal, and a filtered transaction query returns the saved transaction with its account and category
+
+#### Scenario: No JVM-only exceptions in shared code
+- **WHEN** core:data's `commonMain` is searched for `java.` and `KotlinNullPointerException`
+- **THEN** there are no matches

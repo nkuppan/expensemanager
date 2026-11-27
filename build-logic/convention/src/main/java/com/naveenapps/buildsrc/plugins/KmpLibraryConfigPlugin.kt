@@ -36,7 +36,24 @@ class KmpLibraryConfigPlugin : Plugin<Project> {
                     namespace = namespaceFromPath()
                     compileSdk = COMPILE_SDK
                     minSdk = MIN_SDK
-                    withHostTest {}
+                    // Android resources and assets (src/androidMain/res, src/androidMain/assets) are off
+                    // by default in AGP's KMP plugin; turn them on, and into the host tests for
+                    // Robolectric, only in modules that have them.
+                    val hasAndroidResources = file("src/androidMain/res").exists() || file("src/androidMain/assets").exists()
+                    if (hasAndroidResources) {
+                        androidResources {
+                            enable = true
+                        }
+                    }
+                    withHostTest {
+                        isIncludeAndroidResources = hasAndroidResources
+                    }
+                    // Instrumented tests (src/androidDeviceTest), only in modules that have them.
+                    if (file("src/androidDeviceTest").exists()) {
+                        withDeviceTest {
+                            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+                        }
+                    }
                     compilerOptions {
                         jvmTarget.set(JvmTarget.JVM_17)
                     }

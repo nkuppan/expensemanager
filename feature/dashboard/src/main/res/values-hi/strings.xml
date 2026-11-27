@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">और देखें (%1$d)</string>
     <string name="notification_see_less">कम देखें</string>
+    <string-array name="whats_new_1_4_34">
+        <item>ऐप की भाषा बदलते ही राशियाँ सही विभाजक दिखाती हैं</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>नया: लोग और उधार। दिए या लिए गए उधार, आंशिक भुगतान और देय तारीख़ें दर्ज करें, और याद दिलाने का संदेश भेजें (सेटिंग्स → लोग और उधार)</item>
         <item>बजट की सीमा में रहते हुए अब बजट लाल नहीं दिखता</item>

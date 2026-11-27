@@ -1,5 +1,1 @@
-• Baru: Orang & utang. Catat uang yang dipinjamkan atau dipinjam, cicilan, dan jatuh tempo, lalu kirim pengingat (Pengaturan → Orang & utang)
-• Anggaran tidak lagi tampil merah selama Anda masih di bawah batas
-• Ekspor berfungsi di semua ponsel: jika tidak ada pemilih file, file dibuka di menu bagikan
-• Batal di filter tanggal tidak lagi mengubah periode yang dipilih
-• Tampilan yang lebih rapi dan konsisten
+• Jumlah langsung memakai pemisah yang benar setelah Anda mengganti bahasa aplikasi

@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Daha fazla göster (%1$d)</string>
     <string name="notification_see_less">Daha az göster</string>
+    <string-array name="whats_new_1_4_34">
+        <item>Uygulama dilini değiştirdiğiniz anda tutarlar doğru ayırıcıları kullanır</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Yeni: Kişiler ve borçlar. Verdiğin ve aldığın borçları, kısmi ödemeleri ve son tarihleri kaydet, hatırlatma gönder (Ayarlar → Kişiler ve borçlar)</item>
         <item>Bütçe sınırının altındayken bütçeler artık kırmızı görünmüyor</item>
