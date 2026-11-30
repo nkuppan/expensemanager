@@ -86,8 +86,7 @@ private fun formatterFor(pattern: String, localized: Boolean): ThreadSafeDateFor
 }
 
 /** The date in the user's date format, e.g. "30/11/2026" or "Nov 30, 2026". */
-fun Instant.toDisplayDate(format: DateFormatType = DateTimeDisplaySettings.current.value.date): String =
-    formatterFor(format.pattern, format.usesMonthName).get().format(Date(toEpochMilliseconds()))
+fun Instant.toDisplayDate(format: DateFormatType = DateTimeDisplaySettings.current.value.date): String = formatterFor(format.pattern, format.usesMonthName).get().format(Date(toEpochMilliseconds()))
 
 /** A calendar day in the user's date format. */
 fun LocalDate.toDisplayDate(
@@ -107,8 +106,7 @@ fun String.dayKeyToDisplayDate(format: DateFormatType = DateTimeDisplaySettings.
 }
 
 /** The time in the user's time format, e.g. "14:05" or "02:05 PM". */
-fun Instant.toDisplayTime(format: TimeFormatType = DateTimeDisplaySettings.current.value.time): String =
-    timeFormatterFor(format).get().format(Date(toEpochMilliseconds()))
+fun Instant.toDisplayTime(format: TimeFormatType = DateTimeDisplaySettings.current.value.time): String = timeFormatterFor(format).get().format(Date(toEpochMilliseconds()))
 
 /** A time of day (hour 0–23) in the user's time format, for settings like the reminder time. */
 fun displayTimeOf(
@@ -129,8 +127,7 @@ private fun timeFormatterFor(format: TimeFormatType): ThreadSafeDateFormat {
 }
 
 /** A [Date] in the user's date format. */
-fun Date.toDisplayDate(format: DateFormatType = DateTimeDisplaySettings.current.value.date): String =
-    formatterFor(format.pattern, format.usesMonthName).get().format(this)
+fun Date.toDisplayDate(format: DateFormatType = DateTimeDisplaySettings.current.value.date): String = formatterFor(format.pattern, format.usesMonthName).get().format(this)
 
 /** Whether times show as 24-hour with the user's choice (for time pickers). */
 fun isDisplay24Hour(): Boolean = DateTimeDisplaySettings.is24Hour(DateTimeDisplaySettings.current.value.time)

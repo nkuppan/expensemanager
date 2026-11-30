@@ -58,8 +58,13 @@ class DateTimeFormatSettingTest {
     fun storedNamesNeverChange() {
         assertEquals(
             listOf(
-                "DAY_MONTH_YEAR_SLASH", "MONTH_DAY_YEAR_SLASH", "YEAR_MONTH_DAY_DASH", "DAY_MONTH_YEAR_DOT",
-                "DAY_SHORT_MONTH_YEAR", "SHORT_MONTH_DAY_YEAR", "LONG_MONTH_DAY_YEAR",
+                "DAY_MONTH_YEAR_SLASH",
+                "MONTH_DAY_YEAR_SLASH",
+                "YEAR_MONTH_DAY_DASH",
+                "DAY_MONTH_YEAR_DOT",
+                "DAY_SHORT_MONTH_YEAR",
+                "SHORT_MONTH_DAY_YEAR",
+                "LONG_MONTH_DAY_YEAR",
             ),
             DateFormatType.entries.map { it.name },
         )
