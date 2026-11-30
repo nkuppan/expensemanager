@@ -143,6 +143,10 @@ Every release that changes something users notice gets "What's new" notes, writt
 - Keep it to 3–5 short, user-facing highlights (features and visible fixes, not refactors). Update the list as more big changes land before the release.
 - `./gradlew checkReleaseNotes` (also run by `bumpVersion` in CI) warns when the version has no notes or the Play notes don't match.
 
+## GitHub releases — the APK comes from Play
+
+Every release tag gets an APK on its GitHub release, for people who don't use Play. "Play Store - Release to Beta" calls `.github/workflows/github_release_attach_apk.yml` after creating the tag: `.github/scripts/download_universal_apk.py` downloads the universal APK that Play generated from the uploaded bundle (Play Developer API `generatedapks`, service account `GOOGLE_PLAY_SERVICE_ACCOUNT_BASE64`) and attaches it as `expense-manager-<version>.apk` with a `.sha256`. Don't build that APK in CI with the upload key instead: Play signs installs with the app signing key, so a CI-signed APK couldn't update a Play install or be updated by one. Run the workflow by hand (version input) to attach or replace the APK of an existing release. The app must never download or install updates itself (Play policy); GitHub installs get no in-app update prompt, which `MainActivity` handles quietly.
+
 ## Design system — features never use Material directly
 
 Plan and rationale: the "Expense Manager — Design System Plan" doc (Claude project). All 5 phases are done: every feature module and `:app` use only `Em*` components (exceptions: `ExperimentalMaterial3Api` opt-ins and the Glance widget, which suppresses the design-system lint checks). The four lint checks are **errors**, and CI's `design-system` job runs `:lint-rules:test`, `lintDebug` and the screenshot verify.
