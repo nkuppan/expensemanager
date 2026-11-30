@@ -30,6 +30,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
+import com.naveenapps.expensemanager.feature.transaction.search.amountSearchFields
 import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
@@ -106,12 +107,22 @@ class TransactionListViewModel(
             debts,
         ) { currency, transactions, query, displayName, debtActivity ->
 
-            val matching = transactions.orEmpty().filter { it.matches(query, displayName) }
+            // Formatted once here: the search matches the amount as shown, and the rows reuse it.
+            val matchingWithAmount = transactions.orEmpty()
+                .map { it to getFormattedAmountUseCase.invoke(it.amount.amount, currency) }
+                .filter { (transaction, amount) -> transaction.matches(query, displayName, amount.amountString) }
+            val matching = matchingWithAmount.map { it.first }
             visibleTransactions = matching.associateBy { it.id }
-            val matchingDebts = debtActivity.filter { activity ->
-                matchesSearch(query, listOf(activity.personName, activity.entry.note, activity.account.name))
-            }
-            visibleDebtIds = matchingDebts.map { it.entry.id }.toSet()
+            val matchingDebts = debtActivity
+                .map { it to getFormattedAmountUseCase.invoke(it.entry.amountMilli.milliToDouble(), currency) }
+                .filter { (activity, amount) ->
+                    matchesSearch(
+                        query,
+                        listOf(activity.personName, activity.entry.note, activity.account.name) +
+                            amountSearchFields(activity.entry.amountMilli.milliToDouble(), amount.amountString),
+                    )
+                }
+            visibleDebtIds = matchingDebts.map { it.first.entry.id }.toSet()
 
             val summary = if (query.isBlank()) {
                 null
@@ -130,21 +141,17 @@ class TransactionListViewModel(
             }
 
             // Only what has actually happened: a recurring rule logs each occurrence on its day.
-            val rows = matching.map { transaction ->
+            val rows = matchingWithAmount.map { (transaction, amount) ->
                 ListRow(
                     date = transaction.createdOn,
                     transaction = transaction,
-                    item = transaction.toTransactionUIModel(
-                        getFormattedAmountUseCase.invoke(transaction.amount.amount, currency),
-                    ),
+                    item = transaction.toTransactionUIModel(amount),
                 )
-            } + matchingDebts.map { activity ->
+            } + matchingDebts.map { (activity, amount) ->
                 ListRow(
                     date = activity.entry.date,
                     transaction = null,
-                    item = activity.toTransactionUiItem(
-                        getFormattedAmountUseCase.invoke(activity.entry.amountMilli.milliToDouble(), currency),
-                    ),
+                    item = activity.toTransactionUiItem(amount),
                 )
             }
             val groupedItem = rows.sortedByDescending { it.date }.groupBy {
@@ -276,11 +283,7 @@ class TransactionListViewModel(
     }
 }
 
-/**
- * Case-insensitive match on the free-text parts of a transaction: notes, category name and
- * account names. A built-in category matches both by the name shown (displayName, e.g. its
- * Hindi label) and by its stored English name.
- * One row of the list: a transaction, or a debt entry shown beside them (transaction = null). */
+/** One row of the list: a transaction, or a debt entry shown beside them (transaction = null). */
 private data class ListRow(val date: Instant, val transaction: Transaction?, val item: TransactionUiItem)
 
 /**
@@ -313,7 +316,20 @@ internal fun resultsBucket(count: Int): String = when {
     else -> "21+"
 }
 
-internal fun Transaction.matches(query: String, displayName: (Category) -> String = { it.name }): Boolean = matchesSearch(query, listOf(notes, category.name, displayName(category), fromAccount.name, toAccount?.name))
+/**
+ * Notes, category name, account names and the amount ([formattedAmount] as shown, e.g.
+ * "₹1,200.00", or the plain number, e.g. "1200"). A built-in category matches both by the name
+ * shown ([displayName], e.g. its Hindi label) and by its stored English name.
+ */
+internal fun Transaction.matches(
+    query: String,
+    displayName: (Category) -> String = { it.name },
+    formattedAmount: String? = null,
+): Boolean = matchesSearch(
+    query,
+    listOf(notes, category.name, displayName(category), fromAccount.name, toAccount?.name) +
+        amountSearchFields(amount.amount, formattedAmount),
+)
 
 fun List<Transaction>.toTransactionSum() = this.sumOf {
     when (it.type) {
