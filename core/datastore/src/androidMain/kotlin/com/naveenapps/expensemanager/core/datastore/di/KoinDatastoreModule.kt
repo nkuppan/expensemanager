@@ -9,6 +9,7 @@ import com.naveenapps.expensemanager.core.datastore.LocaleDataStore
 import com.naveenapps.expensemanager.core.datastore.ReminderTimeDataStore
 import com.naveenapps.expensemanager.core.datastore.SettingsDataStore
 import com.naveenapps.expensemanager.core.datastore.ThemeDataStore
+import com.naveenapps.expensemanager.core.datastore.TransactionListFilterDataStore
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -28,6 +29,7 @@ val DatastoreModule = module {
     single { SettingsDataStore(get()) }
     single { DateRangeDataStore(get()) }
     single { FeedbackDataStore(get()) }
+    single { TransactionListFilterDataStore(get()) }
     // Built directly (not via get()) so it can never pick up the backed-up DataStore by type.
     single { DeviceLocalDataStore(androidContext().deviceLocalDataStore) }
     // Device-local for the same reason: folder access doesn't carry over to another phone.

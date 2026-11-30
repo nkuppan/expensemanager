@@ -5,22 +5,29 @@ import com.google.common.truth.Truth.assertThat
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionWithFilterUseCase
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountRange
 import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
+import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
 import com.naveenapps.expensemanager.core.testing.FAKE_ACCOUNT
 import com.naveenapps.expensemanager.core.testing.FAKE_CATEGORY
 import com.naveenapps.expensemanager.core.testing.FAKE_EXPENSE_TRANSACTION
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -42,16 +49,36 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
     private val imageStorageRepository: ImageStorageRepository = mock()
     private val navigator: AppComposeNavigator = mock()
 
+    // The saved amount range, in memory.
+    private val amountFilterRepository = object : TransactionListFilterRepository {
+        val saved = MutableStateFlow(AmountRange.NONE)
+        override fun getAmountRange(): Flow<AmountRange> = saved
+        override suspend fun setAmountRange(range: AmountRange): Resource<Boolean> {
+            saved.value = range
+            return Resource.Success(true)
+        }
+    }
+
+    // Plain-number input, as in an English locale.
+    private val numberFormatRepository = object : NumberFormatRepository {
+        override fun formatForDisplay(value: Double): String = value.toString()
+        override fun formatForEditing(localizedValue: String): String = localizedValue
+        override fun formatForEditing(value: Double): String = value.toBigDecimal().stripTrailingZeros().toPlainString()
+        override fun parseToDouble(localizedValue: String): Double? = localizedValue.toDoubleOrNull()
+    }
+
     private val groceries = FAKE_EXPENSE_TRANSACTION.copy(
         id = "groceries",
         notes = "Weekly groceries",
         attachments = listOf("receipt.jpg"),
+        amount = Amount(45.0),
         category = FAKE_CATEGORY,
         fromAccount = FAKE_ACCOUNT,
     )
     private val rent = FAKE_EXPENSE_TRANSACTION.copy(
         id = "rent",
         notes = "Rent",
+        amount = Amount(1200.0),
         category = FAKE_CATEGORY,
         fromAccount = FAKE_ACCOUNT,
     )
@@ -81,6 +108,9 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
             getDebtActivityUseCase = mock<GetDebtActivityUseCase>().also {
                 whenever(it.invoke(any())).thenReturn(flowOf(emptyList()))
             },
+            getTransactionListAmountRangeUseCase = GetTransactionListAmountRangeUseCase(amountFilterRepository),
+            updateTransactionListAmountRangeUseCase = UpdateTransactionListAmountRangeUseCase(amountFilterRepository),
+            numberFormatRepository = numberFormatRepository,
         )
     }
 
@@ -204,5 +234,106 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
 
         verify(imageStorageRepository).deleteTransactionAttachment("receipt.jpg")
         verify(addTransactionUseCase, never()).invoke(any())
+    }
+
+    private fun TransactionListViewModel.applyAmountRange(min: String, max: String) {
+        processAction(TransactionListAction.ShowAmountFilter)
+        processAction(TransactionListAction.ChangeAmountFilterMin(min))
+        processAction(TransactionListAction.ChangeAmountFilterMax(max))
+        processAction(TransactionListAction.ApplyAmountFilter)
+    }
+
+    @Test
+    fun `a minimum shows that amount and more`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.applyAmountRange(min = "100", max = "")
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.ids()).containsExactly("rent")
+        assertThat(amountFilterRepository.saved.value).isEqualTo(AmountRange(minMilli = 100_000L))
+        assertThat(viewModel.state.value.amountFilter).isEqualTo(AmountFilterLabel(min = "$0", max = null))
+        assertThat(viewModel.state.value.amountFilterSheet).isNull()
+    }
+
+    @Test
+    fun `a maximum shows that amount and less`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.applyAmountRange(min = "", max = "45")
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.ids()).containsExactly("groceries")
+    }
+
+    @Test
+    fun `both bounds show only amounts inside the range`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.applyAmountRange(min = "50", max = "1000")
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.ids()).isEmpty()
+
+        viewModel.applyAmountRange(min = "40", max = "1200")
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.ids()).containsExactly("groceries", "rent")
+    }
+
+    @Test
+    fun `the range also narrows search results`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.applyAmountRange(min = "100", max = "")
+        viewModel.processAction(TransactionListAction.Search("e")) // matches both notes
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.ids()).containsExactly("rent")
+        assertThat(viewModel.state.value.searchSummary?.count).isEqualTo(1)
+    }
+
+    @Test
+    fun `a minimum above the maximum shows an error and is not saved`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.applyAmountRange(min = "500", max = "100")
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.amountFilterSheet?.showRangeError).isTrue()
+        assertThat(amountFilterRepository.saved.value).isEqualTo(AmountRange.NONE)
+        assertThat(viewModel.state.value.ids()).containsExactly("groceries", "rent")
+    }
+
+    @Test
+    fun `clearing the range shows everything again`() = runTest {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.applyAmountRange(min = "100", max = "")
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionListAction.ClearAmountFilter)
+        advanceUntilIdle()
+
+        assertThat(amountFilterRepository.saved.value).isEqualTo(AmountRange.NONE)
+        assertThat(viewModel.state.value.amountFilter).isNull()
+        assertThat(viewModel.state.value.ids()).containsExactly("groceries", "rent")
+    }
+
+    @Test
+    fun `the sheet opens with the saved range`() = runTest {
+        amountFilterRepository.saved.value = AmountRange(minMilli = 100_000L, maxMilli = 250_500L)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionListAction.ShowAmountFilter)
+
+        assertThat(viewModel.state.value.amountFilterSheet)
+            .isEqualTo(AmountFilterSheet(min = "100", max = "250.5", canClear = true))
     }
 }

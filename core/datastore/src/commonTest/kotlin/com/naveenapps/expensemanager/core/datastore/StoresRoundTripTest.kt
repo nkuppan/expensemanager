@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.core.datastore
 
+import com.naveenapps.expensemanager.core.model.AmountRange
 import com.naveenapps.expensemanager.core.model.AutoBackupError
 import com.naveenapps.expensemanager.core.model.AutoBackupFrequency
 import com.naveenapps.expensemanager.core.model.Currency
@@ -249,5 +250,22 @@ class StoresRoundTripTest {
         assertEquals(MAX_INSIGHTS, insights.size)
         assertEquals(StoredInsight("weekly_summary", "title ${MAX_INSIGHTS + 5}", "message ${MAX_INSIGHTS + 5}", (MAX_INSIGHTS + 5).toLong()), insights.first())
         assertEquals("title 6", insights.last().title)
+    }
+
+    @Test
+    fun transactionListAmountRange() = runTest {
+        val filter = TransactionListFilterDataStore(testDataStore())
+
+        assertEquals(AmountRange.NONE, filter.getAmountRange().first())
+
+        filter.setAmountRange(AmountRange(minMilli = 100_000L, maxMilli = 500_500L))
+        assertEquals(AmountRange(minMilli = 100_000L, maxMilli = 500_500L), filter.getAmountRange().first())
+
+        // Dropping one bound removes only that key.
+        filter.setAmountRange(AmountRange(maxMilli = 500_500L))
+        assertEquals(AmountRange(maxMilli = 500_500L), filter.getAmountRange().first())
+
+        filter.setAmountRange(AmountRange.NONE)
+        assertEquals(AmountRange.NONE, filter.getAmountRange().first())
     }
 }

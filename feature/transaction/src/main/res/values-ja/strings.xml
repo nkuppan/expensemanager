@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">繰り返しはまだありません</string>
     <string name="recurring_empty_message">取引を追加するときに「繰り返し」で毎日・毎週・毎月・毎年を選ぶと自動で記録されます。</string>
     <string name="edit">編集</string>
-    <string name="search_transactions_hint">メモ、カテゴリ、アカウントを検索</string>
+    <string name="search_transactions_hint">メモ、カテゴリ、アカウント、金額を検索</string>
     <string name="search_spent">支出 %1$s</string>
     <string name="search_earned">収入 %1$s</string>
     <string name="search_all_time">全期間</string>
@@ -117,4 +117,14 @@
     <string name="debt_row_borrowed">%1$sさんから借りた</string>
     <string name="debt_row_received">%1$sさんから返してもらった</string>
     <string name="debt_row_paid">%1$sさんに返した</string>
+    <string name="amount_filter_active">金額フィルタ: %1$s</string>
+    <string name="amount_filter_title">金額で絞り込む</string>
+    <string name="amount_filter_min">最小</string>
+    <string name="amount_filter_max">最大</string>
+    <string name="amount_filter_help">上限・下限を設けない場合は空欄のままにしてください。</string>
+    <string name="amount_filter_range_error">最小は最大より大きくできません</string>
+    <string name="amount_filter_apply">適用</string>
+    <string name="amount_filter_at_least">%1$s 以上</string>
+    <string name="amount_filter_up_to">%1$s 以下</string>
+    <string name="no_transactions_in_amount_range">この金額範囲の取引はありません</string>
 </resources>

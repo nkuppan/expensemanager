@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">अभी कुछ नहीं दोहराया जा रहा</string>
     <string name="recurring_empty_message">लेन-देन जोड़ते समय दोहराएँ में रोज़, हर हफ़्ते, हर महीने या हर साल चुनें, यह अपने आप दर्ज होगा।</string>
     <string name="edit">एडिट करें</string>
-    <string name="search_transactions_hint">नोट, श्रेणियां, खाते खोजें</string>
+    <string name="search_transactions_hint">नोट, श्रेणियां, खाते, राशि खोजें</string>
     <string name="search_spent">खर्च %1$s</string>
     <string name="search_earned">आय %1$s</string>
     <string name="search_all_time">पूरा समय</string>
@@ -118,4 +118,14 @@
     <string name="debt_row_borrowed">%1$s से उधार लिया</string>
     <string name="debt_row_received">%1$s से वापस मिला</string>
     <string name="debt_row_paid">%1$s को वापस किया</string>
+    <string name="amount_filter_active">राशि फ़िल्टर: %1$s</string>
+    <string name="amount_filter_title">राशि के अनुसार फ़िल्टर करें</string>
+    <string name="amount_filter_min">न्यूनतम</string>
+    <string name="amount_filter_max">अधिकतम</string>
+    <string name="amount_filter_help">कोई सीमा न रखने के लिए बॉक्स खाली छोड़ें।</string>
+    <string name="amount_filter_range_error">न्यूनतम राशि अधिकतम से ज़्यादा नहीं हो सकती</string>
+    <string name="amount_filter_apply">लागू करें</string>
+    <string name="amount_filter_at_least">%1$s या अधिक</string>
+    <string name="amount_filter_up_to">%1$s तक</string>
+    <string name="no_transactions_in_amount_range">इस राशि सीमा में कोई लेन-देन नहीं है</string>
 </resources>

@@ -8,12 +8,15 @@ import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionWithFilterUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.toTransactionUIModel
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountRange
 import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.Resource
@@ -23,15 +26,18 @@ import com.naveenapps.expensemanager.core.model.TransactionGroup
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.core.model.milliToDouble
+import com.naveenapps.expensemanager.core.model.toMilli
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
 import com.naveenapps.expensemanager.feature.transaction.search.amountSearchFields
 import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
+import kotlin.math.absoluteValue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -64,6 +70,9 @@ class TransactionListViewModel(
     private val imageStorageRepository: ImageStorageRepository,
     private val analyticsRepository: AnalyticsRepository,
     getDebtActivityUseCase: GetDebtActivityUseCase,
+    getTransactionListAmountRangeUseCase: GetTransactionListAmountRangeUseCase,
+    private val updateTransactionListAmountRangeUseCase: UpdateTransactionListAmountRangeUseCase,
+    private val numberFormatRepository: NumberFormatRepository,
     categoryDisplayNames: CategoryDisplayNames = CategoryDisplayNames.Stored,
 ) : ViewModel() {
 
@@ -82,6 +91,9 @@ class TransactionListViewModel(
     // Debt entries listed among the transactions; tapping one opens the debt entry instead.
     private var visibleDebtIds: Set<String> = emptySet()
 
+    // The saved amount range, to fill the sheet when it opens.
+    private var amountRange: AmountRange = AmountRange.NONE
+
     // Deleted but still undoable. Its attachment files are only removed once the undo window
     // has passed; otherwise "Undo" would bring back a transaction pointing at missing photos.
     private var pendingUndo: Transaction? = null
@@ -98,29 +110,39 @@ class TransactionListViewModel(
         // Lent / borrowed / repaid entries that moved money in an account, so a balance change
         // always has a row explaining it. Never counted in the day totals or search totals.
         val debts = allTime.flatMapLatest { all -> getDebtActivityUseCase(allTime = all) }
+        // The amount range is this list's own filter: Home, Analysis, budgets and the widget
+        // don't see it. It narrows search results too.
+        val debtsAndRange = combine(debts, getTransactionListAmountRangeUseCase()) { debtActivity, range ->
+            debtActivity to range
+        }
 
         combine(
             getCurrencyUseCase.invoke(),
             source,
             searchQuery,
             categoryDisplayNames.lookup(),
-            debts,
-        ) { currency, transactions, query, displayName, debtActivity ->
+            debtsAndRange,
+        ) { currency, transactions, query, displayName, (debtActivity, range) ->
+            amountRange = range
 
             // Formatted once here: the search matches the amount as shown, and the rows reuse it.
             val matchingWithAmount = transactions.orEmpty()
                 .map { it to getFormattedAmountUseCase.invoke(it.amount.amount, currency) }
-                .filter { (transaction, amount) -> transaction.matches(query, displayName, amount.amountString) }
+                .filter { (transaction, amount) ->
+                    transaction.amount.amount.toMilli() in range &&
+                        transaction.matches(query, displayName, amount.amountString)
+                }
             val matching = matchingWithAmount.map { it.first }
             visibleTransactions = matching.associateBy { it.id }
             val matchingDebts = debtActivity
                 .map { it to getFormattedAmountUseCase.invoke(it.entry.amountMilli.milliToDouble(), currency) }
                 .filter { (activity, amount) ->
-                    matchesSearch(
-                        query,
-                        listOf(activity.personName, activity.entry.note, activity.account.name) +
-                            amountSearchFields(activity.entry.amountMilli.milliToDouble(), amount.amountString),
-                    )
+                    activity.entry.amountMilli in range &&
+                        matchesSearch(
+                            query,
+                            listOf(activity.personName, activity.entry.note, activity.account.name) +
+                                amountSearchFields(activity.entry.amountMilli.milliToDouble(), amount.amountString),
+                        )
                 }
             visibleDebtIds = matchingDebts.map { it.first.entry.id }.toSet()
 
@@ -172,6 +194,12 @@ class TransactionListViewModel(
                     transactionListItem = groupedItem.convertGroupToTransactionListItems(),
                     isLoading = false,
                     searchSummary = summary,
+                    amountFilter = range.takeIf { range.isActive }?.let {
+                        fun format(milli: Long?) = milli?.let {
+                            getFormattedAmountUseCase.invoke(it.milliToDouble(), currency).amountString
+                        }
+                        AmountFilterLabel(min = format(it.minMilli), max = format(it.maxMilli))
+                    },
                 )
             }
         }.flowOn(appCoroutineDispatchers.computation).launchIn(viewModelScope)
@@ -217,6 +245,60 @@ class TransactionListViewModel(
     private fun setSearchScope(scope: SearchScope) {
         searchScope.value = scope
         _transactions.update { it.copy(searchScope = scope) }
+    }
+
+    private fun showAmountFilter() {
+        fun text(milli: Long?) = milli?.let { numberFormatRepository.formatForEditing(it.milliToDouble()) }.orEmpty()
+        _transactions.update {
+            it.copy(
+                amountFilterSheet = AmountFilterSheet(
+                    min = text(amountRange.minMilli),
+                    max = text(amountRange.maxMilli),
+                    canClear = amountRange.isActive,
+                ),
+            )
+        }
+    }
+
+    private fun dismissAmountFilter() {
+        _transactions.update { it.copy(amountFilterSheet = null) }
+    }
+
+    private fun changeAmountFilter(min: String? = null, max: String? = null) {
+        _transactions.update { state ->
+            val sheet = state.amountFilterSheet ?: return@update state
+            val edited = sheet.copy(min = min ?: sheet.min, max = max ?: sheet.max)
+            state.copy(amountFilterSheet = edited.copy(showRangeError = !edited.toAmountRange().isValid))
+        }
+    }
+
+    private fun applyAmountFilter() {
+        val range = _transactions.value.amountFilterSheet?.toAmountRange() ?: return
+        if (!range.isValid) return
+        saveAmountRange(range)
+    }
+
+    private fun clearAmountFilter() {
+        saveAmountRange(AmountRange.NONE)
+    }
+
+    private fun saveAmountRange(range: AmountRange) {
+        viewModelScope.launch {
+            if (updateTransactionListAmountRangeUseCase(range) is Resource.Success) {
+                dismissAmountFilter()
+            } else {
+                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+            }
+        }
+    }
+
+    /** The typed bounds; an empty or unreadable box is no limit. Negative amounts count as positive. */
+    private fun AmountFilterSheet.toAmountRange(): AmountRange {
+        fun parse(text: String): Long? = text.takeIf { it.isNotBlank() }
+            ?.let(numberFormatRepository::parseToDouble)
+            ?.absoluteValue
+            ?.toMilli()
+        return AmountRange(minMilli = parse(min), maxMilli = parse(max))
     }
 
     private fun deleteTransaction(transactionId: String) {
@@ -279,6 +361,18 @@ class TransactionListViewModel(
             TransactionListAction.UndoDelete -> undoDelete()
 
             TransactionListAction.UndoExpired -> finalizePendingDelete()
+
+            TransactionListAction.ShowAmountFilter -> showAmountFilter()
+
+            TransactionListAction.DismissAmountFilter -> dismissAmountFilter()
+
+            is TransactionListAction.ChangeAmountFilterMin -> changeAmountFilter(min = action.value)
+
+            is TransactionListAction.ChangeAmountFilterMax -> changeAmountFilter(max = action.value)
+
+            TransactionListAction.ApplyAmountFilter -> applyAmountFilter()
+
+            TransactionListAction.ClearAmountFilter -> clearAmountFilter()
         }
     }
 }

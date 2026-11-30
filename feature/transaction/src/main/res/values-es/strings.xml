@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Aún no hay nada recurrente</string>
     <string name="recurring_empty_message">Al añadir una transacción, elige Diario, Semanal, Mensual o Anual en Repetir y se registrará por ti.</string>
     <string name="edit">Editar</string>
-    <string name="search_transactions_hint">Buscar notas, categorías, cuentas</string>
+    <string name="search_transactions_hint">Buscar notas, categorías, cuentas, importes</string>
     <string name="search_spent">Gastado %1$s</string>
     <string name="search_earned">Ingresado %1$s</string>
     <string name="search_all_time">Todo el tiempo</string>
@@ -119,4 +119,14 @@
     <string name="debt_row_borrowed">Pedido a %1$s</string>
     <string name="debt_row_received">Devuelto por %1$s</string>
     <string name="debt_row_paid">Devuelto a %1$s</string>
+    <string name="amount_filter_active">Filtro de importe: %1$s</string>
+    <string name="amount_filter_title">Filtrar por importe</string>
+    <string name="amount_filter_min">Mínimo</string>
+    <string name="amount_filter_max">Máximo</string>
+    <string name="amount_filter_help">Deja un campo vacío para no poner límite.</string>
+    <string name="amount_filter_range_error">El mínimo no puede ser mayor que el máximo</string>
+    <string name="amount_filter_apply">Aplicar</string>
+    <string name="amount_filter_at_least">%1$s o más</string>
+    <string name="amount_filter_up_to">Hasta %1$s</string>
+    <string name="no_transactions_in_amount_range">No hay transacciones en este rango de importes</string>
 </resources>

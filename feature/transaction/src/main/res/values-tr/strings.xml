@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Henüz tekrarlayan işlem yok</string>
     <string name="recurring_empty_message">İşlem eklerken Tekrarla altında Günlük, Haftalık, Aylık veya Yıllık seçin; sizin için kaydedilir.</string>
     <string name="edit">Düzenle</string>
-    <string name="search_transactions_hint">Notlarda, kategorilerde, hesaplarda ara</string>
+    <string name="search_transactions_hint">Notlarda, kategorilerde, hesaplarda, tutarlarda ara</string>
     <string name="search_spent">Harcanan %1$s</string>
     <string name="search_earned">Kazanılan %1$s</string>
     <string name="search_all_time">Tüm zamanlar</string>
@@ -118,4 +118,14 @@
     <string name="debt_row_borrowed">%1$s kişisinden borç alındı</string>
     <string name="debt_row_received">%1$s geri ödedi</string>
     <string name="debt_row_paid">%1$s kişisine geri ödendi</string>
+    <string name="amount_filter_active">Tutar filtresi: %1$s</string>
+    <string name="amount_filter_title">Tutara göre filtrele</string>
+    <string name="amount_filter_min">En az</string>
+    <string name="amount_filter_max">En fazla</string>
+    <string name="amount_filter_help">Sınır koymamak için alanı boş bırakın.</string>
+    <string name="amount_filter_range_error">En az tutar, en fazla tutardan büyük olamaz</string>
+    <string name="amount_filter_apply">Uygula</string>
+    <string name="amount_filter_at_least">%1$s veya daha fazla</string>
+    <string name="amount_filter_up_to">En fazla %1$s</string>
+    <string name="no_transactions_in_amount_range">Bu tutar aralığında işlem yok</string>
 </resources>

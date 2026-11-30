@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Belum ada yang berulang</string>
     <string name="recurring_empty_message">Saat menambahkan transaksi, pilih Harian, Mingguan, Bulanan, atau Tahunan di Ulangi dan transaksi akan dicatat otomatis.</string>
     <string name="edit">Edit</string>
-    <string name="search_transactions_hint">Cari catatan, kategori, akun</string>
+    <string name="search_transactions_hint">Cari catatan, kategori, akun, jumlah</string>
     <string name="search_spent">Keluar %1$s</string>
     <string name="search_earned">Masuk %1$s</string>
     <string name="search_all_time">Sepanjang waktu</string>
@@ -117,4 +117,14 @@
     <string name="debt_row_borrowed">Dipinjam dari %1$s</string>
     <string name="debt_row_received">Diterima kembali dari %1$s</string>
     <string name="debt_row_paid">Dibayar kembali ke %1$s</string>
+    <string name="amount_filter_active">Filter jumlah: %1$s</string>
+    <string name="amount_filter_title">Filter menurut jumlah</string>
+    <string name="amount_filter_min">Minimum</string>
+    <string name="amount_filter_max">Maksimum</string>
+    <string name="amount_filter_help">Kosongkan kolom jika tanpa batas.</string>
+    <string name="amount_filter_range_error">Minimum tidak boleh lebih besar dari maksimum</string>
+    <string name="amount_filter_apply">Terapkan</string>
+    <string name="amount_filter_at_least">%1$s atau lebih</string>
+    <string name="amount_filter_up_to">Hingga %1$s</string>
+    <string name="no_transactions_in_amount_range">Tidak ada transaksi dalam rentang jumlah ini</string>
 </resources>

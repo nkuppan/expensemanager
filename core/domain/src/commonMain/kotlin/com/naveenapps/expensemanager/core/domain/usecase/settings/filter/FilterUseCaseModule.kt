@@ -2,6 +2,8 @@ package com.naveenapps.expensemanager.core.domain.usecase.settings.filter
 
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account.GetSelectedAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account.UpdateSelectedAccountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.category.GetSelectedCategoriesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.category.UpdateSelectedCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetAllDateRangeUseCase
@@ -58,4 +60,8 @@ val FilterUseCaseModule = module {
     // Transaction type use cases
     single { GetSelectedTransactionTypesUseCase(get()) }
     single { UpdateSelectedTransactionTypesUseCase(get()) }
+
+    // Transaction list amount range (the transaction list only)
+    single { GetTransactionListAmountRangeUseCase(get()) }
+    single { UpdateTransactionListAmountRangeUseCase(get()) }
 }
