@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.core.data.repository
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.google.android.play.core.ktx.launchReview
 import com.google.android.play.core.ktx.requestReview
 import com.google.android.play.core.review.ReviewManagerFactory
@@ -15,6 +16,7 @@ import com.naveenapps.expensemanager.core.common.utils.openWebPage
 import com.naveenapps.expensemanager.core.repository.FirebaseSettingsRepository
 import com.naveenapps.expensemanager.core.repository.ShareRepository
 import java.io.File
+import kotlin.coroutines.cancellation.CancellationException
 
 class ShareRepositoryImpl(
     val context: Context,
@@ -51,10 +53,16 @@ class ShareRepositoryImpl(
         // ever resolves from the app-scoped registration instead, and never let a failure here
         // (no network, Play throttling it, etc.) surface to the user.
         val activity = context as? Activity ?: return
-        runCatching {
+        try {
             val reviewManager = ReviewManagerFactory.create(context)
             val reviewInfo = reviewManager.requestReview()
             reviewManager.launchReview(activity, reviewInfo)
+        } catch (e: CancellationException) {
+            // The screen went away: let the coroutine stop instead of carrying on.
+            throw e
+        } catch (e: Exception) {
+            // Not installed from Play, no Play Store, offline or throttled: no review this time.
+            Log.i(TAG, "In-app review unavailable: ${e.message}")
         }
     }
 
@@ -84,5 +92,9 @@ class ShareRepositoryImpl(
 
     override fun openAppSettings() {
         context.openAppSettings()
+    }
+
+    private companion object {
+        const val TAG = "Share"
     }
 }
