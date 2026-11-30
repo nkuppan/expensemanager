@@ -393,12 +393,6 @@ private fun TransactionGroupCard(
  * Shown while searching: how many transactions matched and what they add up to, which answers
  * "how much did I spend on X?". The chip switches between all time (the default) and the period
  * selected in the filter above.
- */
-// ─────────────────────────────────────────────────────────────────────
-//  Amount range filter (this list only)
-// ─────────────────────────────────────────────────────────────────────
-
-/**
  * Opens the amount range sheet. While a range is saved the icon is highlighted with a dot, and
  * reads the range for screen readers; the sheet shows it and has Clear.
  */
