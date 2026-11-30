@@ -121,4 +121,8 @@
     <string name="preferences_message">Yeni kayıt varsayılanları, Ana sayfa ve daha fazlası</string>
     <string name="debts_setting">Kişiler ve borçlar</string>
     <string name="debts_setting_message">Verdiğin veya aldığın borçlar</string>
+    <string name="date_format">Tarih biçimi</string>
+    <string name="time_format">Saat biçimi</string>
+    <string name="time_format_12_hour">12 saat</string>
+    <string name="time_format_24_hour">24 saat</string>
 </resources>

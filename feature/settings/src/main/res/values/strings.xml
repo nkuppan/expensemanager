@@ -132,4 +132,8 @@
     <string name="preferences_message">Defaults for new entries, Home and more</string>
     <string name="debts_setting">People &amp; debts</string>
     <string name="debts_setting_message">Money you lent or borrowed</string>
+    <string name="date_format">Date format</string>
+    <string name="time_format">Time format</string>
+    <string name="time_format_12_hour">12-hour</string>
+    <string name="time_format_24_hour">24-hour</string>
 </resources>

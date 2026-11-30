@@ -3,8 +3,8 @@ package com.naveenapps.expensemanager.core.data.repository.export
 import android.content.Context
 import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
 import com.naveenapps.expensemanager.core.common.utils.toCapitalize
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDate
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutes
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.data.R
 import com.naveenapps.expensemanager.core.model.Category
 import kotlin.time.Instant
@@ -32,9 +32,10 @@ internal class AndroidExportText(private val context: Context) : ExportText {
         },
     )
 
-    override fun date(instant: Instant): String = instant.toCompleteDate()
+    // The user's formats (Settings → Date format / Time format), as on screen.
+    override fun date(instant: Instant): String = instant.toDisplayDate()
 
-    override fun time(instant: Instant): String = instant.toTimeAndMinutes()
+    override fun time(instant: Instant): String = instant.toDisplayTime()
 
     override fun amount(value: Double): String = value.toTrimAmount()
 

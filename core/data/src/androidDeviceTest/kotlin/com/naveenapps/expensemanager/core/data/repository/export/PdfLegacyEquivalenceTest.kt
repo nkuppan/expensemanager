@@ -7,14 +7,20 @@ import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.data.repository.export.legacy.LegacyPdfExportStrategy
 import com.naveenapps.expensemanager.core.model.ExportData
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.Transaction
+import com.naveenapps.expensemanager.core.settings.domain.model.DateFormatType
+import com.naveenapps.expensemanager.core.settings.domain.model.DateTimeFormat
+import com.naveenapps.expensemanager.core.settings.domain.model.TimeFormatType
 import java.io.File
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -25,6 +31,18 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class PdfLegacyEquivalenceTest {
+
+    // The legacy exporter's formats ("November 30, 2026", 24-hour): with these chosen in Settings
+    // the PDF must stay pixel-identical. Other choices change only the date and time text.
+    @Before
+    fun useTheOriginalFormats() {
+        DateTimeDisplaySettings.set(DateTimeFormat(DateFormatType.LONG_MONTH_DAY_YEAR, TimeFormatType.TWENTY_FOUR_HOUR))
+    }
+
+    @After
+    fun restoreFormats() {
+        DateTimeDisplaySettings.set(DateTimeFormat())
+    }
 
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
 

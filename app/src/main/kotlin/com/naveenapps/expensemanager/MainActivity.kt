@@ -35,6 +35,7 @@ import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
 import com.naveenapps.expensemanager.core.designsystem.utils.shouldUseDarkTheme
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
@@ -104,8 +105,10 @@ internal class MainActivity :
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.onboardingStatus.collectLatest {
+                    // Also until the date/time formats are read, so the first screen shows the
+                    // user's format straight away.
                     splashScreen.setKeepOnScreenCondition {
-                        it == null
+                        it == null || !DateTimeDisplaySettings.isLoaded
                     }
                 }
             }

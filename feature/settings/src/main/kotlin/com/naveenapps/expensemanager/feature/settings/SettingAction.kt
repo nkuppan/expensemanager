@@ -1,5 +1,8 @@
 package com.naveenapps.expensemanager.feature.settings
 
+import com.naveenapps.expensemanager.core.settings.domain.model.DateFormatType
+import com.naveenapps.expensemanager.core.settings.domain.model.TimeFormatType
+
 sealed class SettingAction {
 
     data object ClosePage : SettingAction()
@@ -45,4 +48,8 @@ sealed class SettingAction {
     data object ConfirmDemoData : SettingAction()
 
     data object DismissDemoData : SettingAction()
+
+    data class SelectDateFormat(val format: DateFormatType) : SettingAction()
+
+    data class SelectTimeFormat(val format: TimeFormatType) : SettingAction()
 }

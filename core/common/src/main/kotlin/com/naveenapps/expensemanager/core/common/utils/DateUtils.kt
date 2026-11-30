@@ -43,7 +43,7 @@ import kotlinx.datetime.toLocalDateTime
  * updates) kept formatting and parsing budget keys in the old zone, while the period bounds
  * (kotlinx-datetime) used the new one, and a budget could pick up the wrong month.
  */
-private class ThreadSafeDateFormat(
+internal class ThreadSafeDateFormat(
     private val pattern: String,
     private val fixedLocale: Locale? = null,
 ) {

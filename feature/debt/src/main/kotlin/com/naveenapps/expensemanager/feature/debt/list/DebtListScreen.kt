@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
@@ -177,9 +177,9 @@ private fun PersonRow(row: DebtPersonRow, onClick: () -> Unit) {
                 row.status == DebtStatus.SETTLED -> stringResource(R.string.debt_settled)
 
                 row.dueDate != null && row.isOverdue ->
-                    stringResource(R.string.debt_overdue_since, row.dueDate.toCompleteDateWithDate())
+                    stringResource(R.string.debt_overdue_since, row.dueDate.toDisplayDate())
 
-                row.dueDate != null -> stringResource(R.string.debt_due_on, row.dueDate.toCompleteDateWithDate())
+                row.dueDate != null -> stringResource(R.string.debt_due_on, row.dueDate.toDisplayDate())
 
                 row.status == DebtStatus.OWES_YOU -> stringResource(R.string.debt_owes_you)
 

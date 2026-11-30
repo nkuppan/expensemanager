@@ -35,8 +35,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutes
+import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
@@ -215,7 +216,7 @@ private fun RecurringEditDialogs(
         state.showTimeSelection -> {
             val time = state.nextDueDate.toTime()
             AppTimePickerDialog(
-                reminderTimeState = Triple(time.hour, time.minute, time.is24Hour),
+                reminderTimeState = Triple(time.hour, time.minute, isDisplay24Hour()),
                 onTimeSelected = { onAction(RecurringTransactionEditAction.SelectTime(it.first, it.second)) },
                 onDismiss = { onAction(RecurringTransactionEditAction.DismissDateSelection) },
             )
@@ -296,7 +297,7 @@ private fun RecurringEditForm(
                     ) {
                         EmPickerField(
                             label = stringResource(id = R.string.recurring_next_date),
-                            value = state.nextDueDate.toCompleteDateWithDate(),
+                            value = state.nextDueDate.toDisplayDate(),
                             onClick = {
                                 focusManager.clearFocus(force = true)
                                 onAction(RecurringTransactionEditAction.ShowDateSelection)
@@ -306,7 +307,7 @@ private fun RecurringEditForm(
                         )
                         EmPickerField(
                             label = stringResource(id = R.string.select_time),
-                            value = state.nextDueDate.toTimeAndMinutes(),
+                            value = state.nextDueDate.toDisplayTime(),
                             onClick = {
                                 focusManager.clearFocus(force = true)
                                 onAction(RecurringTransactionEditAction.ShowTimeSelection)
@@ -319,7 +320,7 @@ private fun RecurringEditForm(
                         EmText(
                             text = stringResource(
                                 R.string.recurring_schedule_change_hint,
-                                state.nextDueDate.toCompleteDateWithDate(),
+                                state.nextDueDate.toDisplayDate(),
                             ),
                             role = EmTextRole.Supporting,
                             color = EmTextColor.Primary,

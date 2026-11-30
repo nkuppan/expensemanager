@@ -32,7 +32,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
@@ -181,7 +181,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
 
         EmPickerField(
             label = stringResource(id = R.string.debt_date),
-            value = state.date.toCompleteDateWithDate(),
+            value = state.date.toDisplayDate(),
             onClick = {
                 focusManager.clearFocus(force = true)
                 onAction(DebtEntryAction.ShowDateSelection)
@@ -194,7 +194,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             Row(verticalAlignment = Alignment.CenterVertically) {
                 EmPickerField(
                     label = stringResource(id = R.string.debt_due_date),
-                    value = state.dueDate?.toCompleteDateWithDate().orEmpty(),
+                    value = state.dueDate?.toDisplayDate().orEmpty(),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowDueDateSelection)

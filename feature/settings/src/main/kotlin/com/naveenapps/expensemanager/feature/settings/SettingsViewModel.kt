@@ -15,6 +15,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.DemoDataRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.logSettingChanged
+import com.naveenapps.expensemanager.core.settings.domain.repository.DateTimeFormatSettingRepository
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,6 +31,7 @@ class SettingsViewModel(
     getCurrentThemeUseCase: GetCurrentThemeUseCase,
     getCurrentLocaleUseCase: GetCurrentLocaleUseCase,
     private val settingsRepository: SettingsRepository,
+    private val dateTimeFormatSettingRepository: DateTimeFormatSettingRepository,
     private val appComposeNavigator: AppComposeNavigator,
     private val analyticsRepository: AnalyticsRepository,
     /** Null in release builds, which hides the debug-only "Load demo data" option. */
@@ -60,6 +62,10 @@ class SettingsViewModel(
 
         getCurrentLocaleUseCase.invoke().onEach { locale ->
             _state.update { it.copy(locale = locale) }
+        }.launchIn(viewModelScope)
+
+        dateTimeFormatSettingRepository.getDateTimeFormat().onEach { format ->
+            _state.update { it.copy(dateFormat = format.date, timeFormat = format.time) }
         }.launchIn(viewModelScope)
 
         // Security section
@@ -177,6 +183,16 @@ class SettingsViewModel(
                     _state.update { it.copy(isAppLockEnabled = newValue) }
                     analyticsRepository.logSettingChanged("app_lock", newValue.toString())
                 }
+            }
+
+            is SettingAction.SelectDateFormat -> viewModelScope.launch {
+                dateTimeFormatSettingRepository.saveDateFormat(action.format)
+                analyticsRepository.logSettingChanged("date_format", action.format.name.lowercase())
+            }
+
+            is SettingAction.SelectTimeFormat -> viewModelScope.launch {
+                dateTimeFormatSettingRepository.saveTimeFormat(action.format)
+                analyticsRepository.logSettingChanged("time_format", action.format.name.lowercase())
             }
 
             SettingAction.ToggleScreenshotBlock -> {

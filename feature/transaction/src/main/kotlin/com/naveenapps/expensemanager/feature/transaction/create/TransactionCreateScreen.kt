@@ -41,8 +41,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutes
+import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentPickerScreen
@@ -362,7 +363,7 @@ private fun TransactionCreateScreen(
     if (state.showTimeSelection) {
         val reminder = state.dateTime.toTime()
         AppTimePickerDialog(
-            reminderTimeState = Triple(reminder.hour, reminder.minute, reminder.is24Hour),
+            reminderTimeState = Triple(reminder.hour, reminder.minute, isDisplay24Hour()),
             onTimeSelected = {
                 val reminderTimeState = ReminderTimeState(it.first, it.second, it.third)
                 onAction.invoke(
@@ -468,7 +469,7 @@ private fun TransactionCreateContent(
                     ) {
                         EmPickerField(
                             label = stringResource(id = R.string.select_date),
-                            value = state.dateTime.toCompleteDateWithDate(),
+                            value = state.dateTime.toDisplayDate(),
                             onClick = {
                                 focusManager.clearFocus(force = true)
                                 onAction.invoke(TransactionCreateAction.ShowDateSelection)
@@ -478,7 +479,7 @@ private fun TransactionCreateContent(
                         )
                         EmPickerField(
                             label = stringResource(id = R.string.select_time),
-                            value = state.dateTime.toTimeAndMinutes(),
+                            value = state.dateTime.toDisplayTime(),
                             onClick = {
                                 onAction.invoke(TransactionCreateAction.ShowTimeSelection)
                             },
@@ -685,9 +686,9 @@ private fun RepeatSelector(
                 val next = remember(selected, startDate) { occurrenceDate(startDate, selected, 1) }
                 EmText(
                     text = if (planned) {
-                        stringResource(id = R.string.repeat_planned, startDate.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_planned, startDate.toDisplayDate())
                     } else {
-                        stringResource(id = R.string.repeat_next, next.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_next, next.toDisplayDate())
                     },
                     modifier = Modifier.padding(top = EmTheme.spacing.xs),
                     role = EmTextRole.Supporting,

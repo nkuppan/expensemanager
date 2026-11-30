@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.naveenapps.expensemanager.core.common.utils.dayKeyToDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.R
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -291,7 +292,8 @@ fun TransactionItem(
                         Spacer(Modifier.width(EmTheme.spacing.xs))
                     }
                     EmText(
-                        text = date,
+                        // A day key ("30/11/2026") in the user's date format; other text as it is.
+                        text = date.dayKeyToDisplayDate(),
                         role = EmTextRole.Supporting,
                         color = EmTextColor.Supporting,
                     )

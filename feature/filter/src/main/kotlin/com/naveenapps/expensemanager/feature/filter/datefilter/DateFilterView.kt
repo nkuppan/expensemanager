@@ -47,7 +47,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.toCapitalize
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
@@ -249,13 +249,13 @@ private fun FilterTypesAndViewContent(
                 ) {
                     DatePickerField(
                         label = stringResource(R.string.from_date),
-                        value = state.fromDate.value.toCompleteDateWithDate(),
+                        value = state.fromDate.value.toDisplayDate(),
                         onClick = { onAction.invoke(DateFilterAction.ShowFromDateSelection) },
                         modifier = Modifier.weight(1f),
                     )
                     DatePickerField(
                         label = stringResource(R.string.to_date),
-                        value = state.toDate.value.toCompleteDateWithDate(),
+                        value = state.toDate.value.toDisplayDate(),
                         onClick = { onAction.invoke(DateFilterAction.ShowToDateSelection) },
                         modifier = Modifier.weight(1f),
                     )
