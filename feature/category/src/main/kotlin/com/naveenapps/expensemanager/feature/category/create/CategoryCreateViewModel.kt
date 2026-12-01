@@ -168,7 +168,9 @@ class CategoryCreateViewModel(
                 backgroundColor = color,
                 customImagePath = customImagePath,
             ),
-            createdOn = Clock.System.now(),
+            // Lists are ordered by creation date (newest first), so an edit keeps the original
+            // one; otherwise changing just the icon or colour moved the category to the top.
+            createdOn = this.category?.createdOn ?: Clock.System.now(),
             updatedOn = Clock.System.now(),
             // Preserve the default-category marker across edits. Without this, saving any
             // change (even just icon/color) to a built-in category would silently strip its
