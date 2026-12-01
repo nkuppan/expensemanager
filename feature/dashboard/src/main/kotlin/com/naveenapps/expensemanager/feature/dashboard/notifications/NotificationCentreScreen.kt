@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -314,10 +315,10 @@ private val InsightKind.icon: ImageVector
 @Composable
 private fun formatDateTime(millis: Long): String {
     val locale = LocalConfiguration.current.locales[0]
-    val format = DateTimeDisplaySettings.current.value
+    val format by DateTimeDisplaySettings.current.collectAsState()
     return remember(millis, locale, format) {
         val instant = Instant.fromEpochMilliseconds(millis)
-        "${instant.toDisplayDate()}, ${instant.toDisplayTime()}"
+        "${instant.toDisplayDate(format.date)}, ${instant.toDisplayTime(format.time)}"
     }
 }
 
@@ -325,8 +326,8 @@ private fun formatDateTime(millis: Long): String {
 @Composable
 private fun formatDate(millis: Long): String {
     val locale = LocalConfiguration.current.locales[0]
-    val format = DateTimeDisplaySettings.current.value
-    return remember(millis, locale, format) { Instant.fromEpochMilliseconds(millis).toDisplayDate() }
+    val format by DateTimeDisplaySettings.current.collectAsState()
+    return remember(millis, locale, format) { Instant.fromEpochMilliseconds(millis).toDisplayDate(format.date) }
 }
 
 @EmPreviews

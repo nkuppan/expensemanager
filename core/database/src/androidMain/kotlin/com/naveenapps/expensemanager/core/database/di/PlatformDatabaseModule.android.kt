@@ -11,6 +11,7 @@ import com.naveenapps.expensemanager.core.database.PendingDatabaseRestore
 import com.naveenapps.expensemanager.core.database.configure
 import kotlinx.coroutines.runBlocking
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.Module
 import org.koin.dsl.module
 
 // Room on the SQLiteDriver APIs with the framework SQLite (AndroidSQLiteDriver): the same engine
@@ -30,7 +31,7 @@ private fun openNow(database: ExpenseManagerDatabase) = runBlocking {
     database.useWriterConnection { transactor -> transactor.usePrepared("PRAGMA user_version") { it.step() } }
 }
 
-val DatabaseModule = module {
+internal actual val platformDatabaseModule: Module = module {
     single {
         val context = androidContext()
         // A restore is staged and then applied here, before Room opens the file.
@@ -51,10 +52,4 @@ val DatabaseModule = module {
             buildDatabase(context)
         }
     }
-    single { get<ExpenseManagerDatabase>().categoryDao() }
-    single { get<ExpenseManagerDatabase>().accountDao() }
-    single { get<ExpenseManagerDatabase>().transactionDao() }
-    single { get<ExpenseManagerDatabase>().budgetDao() }
-    single { get<ExpenseManagerDatabase>().recurringTransactionDao() }
-    single { get<ExpenseManagerDatabase>().debtDao() }
 }

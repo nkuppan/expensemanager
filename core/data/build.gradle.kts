@@ -76,6 +76,9 @@ kotlin {
             // Backup encryption on every platform (design D2).
             implementation(libs.cryptography.core)
             implementation(libs.cryptography.provider.optimal)
+            // The shared Koin module (OpenSpec change wire-koin-for-ios).
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
         }
         // runTest for the iOS round-trip test (the JVM tests get it through core:testing too).
         commonTest {
@@ -103,7 +106,6 @@ kotlin {
             implementation(libs.androidx.exifinterface)
 
             implementation(project.dependencies.platform(libs.koin.bom))
-            implementation(libs.koin.core)
             implementation(libs.koin.android)
         }
         // Robolectric and JVM tests. core:testing's Compose test libraries take their versions

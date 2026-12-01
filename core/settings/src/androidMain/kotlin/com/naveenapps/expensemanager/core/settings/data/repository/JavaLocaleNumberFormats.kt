@@ -36,7 +36,7 @@ private val formatsByLocale = ConcurrentHashMap<Locale, JavaLocaleNumberFormats>
  * recreates the activity, so amounts follow the new language straight away; reading the locale
  * once at app start kept the old separators until a restart.
  */
-internal fun currentLocaleNumberFormats(): LocaleNumberFormats = Locale.getDefault().let { locale ->
+internal actual fun currentLocaleNumberFormats(): LocaleNumberFormats = Locale.getDefault().let { locale ->
     formatsByLocale.computeIfAbsent(locale) { JavaLocaleNumberFormats(it) }
 }
 

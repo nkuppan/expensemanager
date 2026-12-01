@@ -47,6 +47,9 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             // SQLiteDriver types are part of core:database's API (core:data uses them).
             api(libs.androidx.sqlite.framework)
+            // The shared Koin module (OpenSpec change wire-koin-for-ios).
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
         }
         commonTest {
             kotlin.srcDir(generateMigrationSqlGolden)
@@ -57,7 +60,6 @@ kotlin {
         getByName("androidMain").dependencies {
             implementation(libs.kotlinx.coroutines.android)
             implementation(project.dependencies.platform(libs.koin.bom))
-            implementation(libs.koin.core)
             implementation(libs.koin.android)
         }
         // DateConverterTest: JUnit 4 with java.util.TimeZone (pins the stored date format).

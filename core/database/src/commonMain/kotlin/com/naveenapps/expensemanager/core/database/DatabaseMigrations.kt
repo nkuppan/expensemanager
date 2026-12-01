@@ -39,7 +39,7 @@ internal val MIGRATION_3_4 = object : Migration(3, 4) {
  * built-in seeded categories (as opposed to user-created ones), so their display name can be
  * localized via string resources instead of the raw stored `name`.
  *
- * For existing installs, the 11 categories seeded by `PreloadDatabaseInitializer.BASE_CATEGORY_LIST`
+ * For existing installs, the 11 categories seeded by `BASE_CATEGORY_LIST` (core:domain)
  * always got the deterministic ids "1".."11" on first launch (that list is only ever inserted into
  * an empty table). We backfill the key for those ids, but only when `name` still matches the
  * original seeded English name — if a user has since renamed one of these categories, we leave

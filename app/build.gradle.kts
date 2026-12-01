@@ -192,6 +192,10 @@ android {
                 }
             }
         }
+        // One JVM per test class: Context.preferencesDataStore delegates are process-wide, so the
+        // first Robolectric test to resolve the stores would pin them to its own files folder and
+        // StoreFilesTest would look in the wrong place (OpenSpec change wire-koin-for-ios).
+        unitTests.all { it.forkEvery = 1L }
     }
 }
 
@@ -254,6 +258,12 @@ dependencies {
     debugImplementation(libs.room3.runtime)
 
     testImplementation(project(":core:testing"))
+    // StoreFilesTest / AndroidKoinGraphTest (OpenSpec change wire-koin-for-ios): the app's real
+    // Koin modules under Robolectric, writing through the DataStore files.
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.dataStore.preference)
+    // AndroidKoinGraphTest replaces the Firebase singletons with mocks (no FirebaseApp in unit tests).
+    testImplementation(libs.firebase.config)
     androidTestImplementation(project(":core:testing"))
 }
 

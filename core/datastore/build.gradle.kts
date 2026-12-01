@@ -15,6 +15,9 @@ kotlin {
             implementation(project(":core:foundation"))
             implementation(libs.androidx.dataStore.preference.core)
             implementation(libs.kotlinx.serialization.json)
+            // The shared Koin module (OpenSpec change wire-koin-for-ios).
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
@@ -23,7 +26,6 @@ kotlin {
             // Context.preferencesDataStore and Koin's androidContext().
             implementation(libs.androidx.dataStore.preference)
             implementation(project.dependencies.platform(libs.koin.bom))
-            implementation(libs.koin.core)
             implementation(libs.koin.android)
         }
         // JVM-only tests: the real org.json for InsightJsonCompatibilityTest (Android's built-in

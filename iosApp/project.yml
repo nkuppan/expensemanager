@@ -24,7 +24,9 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         # Shared.framework is written here by :shared:embedAndSignAppleFrameworkForXcode.
         FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
-        OTHER_LDFLAGS: ["$(inherited)", "-framework", "Shared"]
+        # A static framework doesn't carry its linker options: the app links the system SQLite that
+        # the shared data layer uses (NativeSQLiteDriver, OpenSpec change wire-koin-for-ios).
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "Shared", "-lsqlite3"]
         # Kotlin targets are Apple Silicon only (iosSimulatorArm64): no Intel simulator slice.
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
         # The Gradle step writes to shared/build, outside the sandbox.

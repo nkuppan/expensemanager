@@ -34,7 +34,8 @@ struct ContentView: View {
     }
 }
 
-private enum Formats {
+/// Shared by both tabs: Kotlin returns plain values and Swift formats them.
+enum Formats {
     private static let amountFormatter: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal

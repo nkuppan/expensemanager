@@ -1,8 +1,5 @@
 package com.naveenapps.expensemanager.core.settings.data.repository
 
-import com.naveenapps.expensemanager.core.datastore.createDataStore
-import com.naveenapps.expensemanager.core.settings.data.datastore.NumberFormatSettingsDatastore
-import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNumber
 import platform.Foundation.NSNumberFormatter
@@ -37,17 +34,4 @@ internal class NSLocaleNumberFormats(private val nsLocale: NSLocale) : LocaleNum
 }
 
 /** The formats of the locale that is current now (design D2); iOS restarts the app when its language changes. */
-internal fun currentLocaleNumberFormats(): LocaleNumberFormats = NSLocaleNumberFormats(NSLocale.currentLocale)
-
-/**
- * The iOS number formatting: the setting from `<Application Support>/datastore/
- * expense_manager_settings.preferences_pb` (the same file name as Android, design D6) and the
- * current locale's symbols. DataStore needs one instance per file, so call this once and keep
- * the result (Koin, later in Phase 2).
- */
-fun createNumberFormatRepository(): NumberFormatRepository = NumberFormatRepositoryImpl(
-    numberFormatSettingRepository = NumberFormatSettingRepositoryImpl(
-        numberFormatSettingsDatastore = NumberFormatSettingsDatastore(createDataStore("expense_manager_settings")),
-    ),
-    formats = ::currentLocaleNumberFormats,
-)
+internal actual fun currentLocaleNumberFormats(): LocaleNumberFormats = NSLocaleNumberFormats(NSLocale.currentLocale)

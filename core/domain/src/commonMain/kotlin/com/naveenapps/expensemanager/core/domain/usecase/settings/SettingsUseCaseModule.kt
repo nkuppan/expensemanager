@@ -12,6 +12,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.locale.GetLoca
 import com.naveenapps.expensemanager.core.domain.usecase.settings.locale.SaveLocaleUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetPreloadStatusUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.PreloadDefaultDataUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.SetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.SetPreloadStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.reminder.GetReminderStatusUseCase
@@ -52,6 +53,14 @@ val SettingsUseCaseModule = module {
     single { GetPreloadStatusUseCase(get()) }
     single { SetOnboardingStatusUseCase(get()) }
     single { SetPreloadStatusUseCase(get()) }
+    single {
+        PreloadDefaultDataUseCase(
+            getPreloadStatusUseCase = get(),
+            setPreloadStatusUseCase = get(),
+            addCategoryUseCase = get(),
+            addAccountUseCase = get(),
+        )
+    }
 
     // Reminder
     single { GetReminderStatusUseCase(get()) }

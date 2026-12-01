@@ -23,7 +23,7 @@ import kotlinx.datetime.toLocalDateTime
  *
  * Pure Kotlin (no Android, no database) so it can be unit tested. Amounts are in US dollars;
  * [DemoCurrency] converts them to "nice" amounts in the currency being shown.
- * Category ids match BASE_CATEGORY_LIST in PreloadDatabaseInitializer.
+ * Category ids match BASE_CATEGORY_LIST (core:domain, DefaultData.kt).
  */
 object DemoCategory {
     const val CLOTHING = "1"
