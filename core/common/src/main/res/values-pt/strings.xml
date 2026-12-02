@@ -14,4 +14,10 @@
     <string name="category_salary">Salário</string>
     <string name="category_gift">Presente</string>
     <string name="category_coupons">Cupões</string>
+    <string name="today">Hoje</string>
+    <string name="this_week">Esta semana</string>
+    <string name="this_month">Este mês</string>
+    <string name="this_year">Este ano</string>
+    <string name="all_time">Todo o período</string>
+    <string name="custom">Personalizado</string>
 </resources>

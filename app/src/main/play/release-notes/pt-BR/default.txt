@@ -1,1 +1,1 @@
-• Os valores usam os separadores corretos assim que você muda o idioma do app
+• Aos domingos, “Esta semana” agora mostra a semana atual, incluindo hoje

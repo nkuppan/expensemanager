@@ -116,6 +116,8 @@ kotlin {
             // device tests. opencsv is only needed by the legacy CSV exporter.
             kotlin.srcDir("src/legacyBackup/kotlin")
             kotlin.srcDir("src/legacyExport/kotlin")
+            // The previous date-range repository (make-date-range-filter-multiplatform, design D1).
+            kotlin.srcDir("src/legacyDateRange/kotlin")
             dependencies {
                 implementation(libs.opencsv)
                 implementation(project(":core:testing"))

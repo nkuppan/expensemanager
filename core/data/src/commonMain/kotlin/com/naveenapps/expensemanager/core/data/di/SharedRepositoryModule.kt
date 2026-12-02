@@ -4,6 +4,7 @@ import com.naveenapps.expensemanager.core.data.repository.AccountRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BudgetRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CategoryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CurrencyRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.DateRangeFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DebtRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.RecurringTransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ReminderTimeRepositoryImpl
@@ -14,6 +15,7 @@ import com.naveenapps.expensemanager.core.repository.AccountRepository
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
+import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
@@ -27,6 +29,12 @@ import org.koin.dsl.module
  * RepositoryModule includes this module, and so does the iOS graph in :shared.
  */
 val SharedRepositoryModule = module {
+    single<DateRangeFilterRepository> {
+        DateRangeFilterRepositoryImpl(
+            dataStore = get(),
+            dispatcher = get(),
+        )
+    }
     single<DebtRepository> { DebtRepositoryImpl(dao = get(), dispatchers = get()) }
     single<RecurringTransactionRepository> {
         RecurringTransactionRepositoryImpl(

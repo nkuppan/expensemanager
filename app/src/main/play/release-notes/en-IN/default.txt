@@ -1,1 +1,1 @@
-• Amounts use the right separators as soon as you change the app language
+• On Sundays, “This Week” now shows the current week, including today

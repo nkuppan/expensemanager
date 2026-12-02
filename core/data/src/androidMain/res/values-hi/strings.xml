@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">आज</string>
-    <string name="this_week">इस हफ्ते</string>
-    <string name="this_month">इस महीने</string>
-    <string name="this_year">इस साल</string>
-    <string name="all_time">सभी समय</string>
-    <string name="custom">कस्टम</string>
-
     <string name="amount">राशि</string>
     <string name="category">श्रेणी</string>
     <string name="date">तारीख</string>

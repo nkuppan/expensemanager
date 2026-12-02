@@ -17,9 +17,8 @@ interface DateRangeFilterRepository {
 
     suspend fun setDateRangeFilterType(dateRangeType: DateRangeType): Resource<Boolean>
 
-    suspend fun getDateRangeFilterRangeName(dateRangeType: DateRangeType): String
-
-    suspend fun getDateRangeFilterTypeString(dateRangeType: DateRangeType): DateRangeModel
+    /** The range [dateRangeType] shows now (the moved range after navigating forward or back). */
+    suspend fun getDateRangeModel(dateRangeType: DateRangeType): DateRangeModel
 
     /** Stores a custom range: [start, end] as instants (persisted as epoch milliseconds). */
     suspend fun setDateRanges(dateRanges: List<Instant>): Resource<Boolean>

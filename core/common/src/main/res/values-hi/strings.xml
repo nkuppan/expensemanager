@@ -14,4 +14,10 @@
     <string name="category_salary">वेतन</string>
     <string name="category_gift">उपहार</string>
     <string name="category_coupons">कूपन</string>
+    <string name="today">आज</string>
+    <string name="this_week">इस हफ्ते</string>
+    <string name="this_month">इस महीने</string>
+    <string name="this_year">इस साल</string>
+    <string name="all_time">सभी समय</string>
+    <string name="custom">कस्टम</string>
 </resources>

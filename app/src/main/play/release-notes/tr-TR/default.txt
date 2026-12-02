@@ -1,1 +1,1 @@
-• Uygulama dilini değiştirdiğiniz anda tutarlar doğru ayırıcıları kullanır
+• Pazar günleri “Bu Hafta” artık bugün dahil içinde bulunulan haftayı gösterir

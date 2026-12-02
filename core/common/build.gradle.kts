@@ -13,6 +13,8 @@ dependencies {
     api(project(":core:foundation"))
     // The date/time format setting (DateTimeDisplay.kt); its types appear in this module's API.
     api(project(":core:settings"))
+    // DateRangeText labels DateRangeModel (make-date-range-filter-multiplatform).
+    implementation(project(":core:model"))
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.datetime)

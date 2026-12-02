@@ -14,4 +14,10 @@
     <string name="category_salary">工资</string>
     <string name="category_gift">礼物</string>
     <string name="category_coupons">优惠券</string>
+    <string name="today">今天</string>
+    <string name="this_week">本周</string>
+    <string name="this_month">本月</string>
+    <string name="this_year">本年</string>
+    <string name="all_time">所有时间</string>
+    <string name="custom">自定义</string>
 </resources>

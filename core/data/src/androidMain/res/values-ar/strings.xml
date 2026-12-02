@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">اليوم</string>
-    <string name="this_week">هذا الأسبوع</string>
-    <string name="this_month">هذا الشهر</string>
-    <string name="this_year">هذا العام</string>
-    <string name="all_time">كل الوقت</string>
-    <string name="custom">مخصص</string>
-
     <string name="amount">المبلغ</string>
     <string name="category">الفئة</string>
     <string name="date">التاريخ</string>

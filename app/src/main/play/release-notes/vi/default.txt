@@ -1,1 +1,1 @@
-• Số tiền dùng đúng dấu phân cách ngay khi bạn đổi ngôn ngữ ứng dụng
+• Vào Chủ nhật, “Tuần này” giờ hiển thị tuần hiện tại, bao gồm cả hôm nay

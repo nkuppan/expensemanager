@@ -7,6 +7,7 @@ import com.naveenapps.expensemanager.core.model.AutoBackupError
 import com.naveenapps.expensemanager.core.model.CategoryTransactionState
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.DashboardSection
+import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.RecurringTransaction
 import com.naveenapps.expensemanager.core.model.ReminderTimeState
@@ -14,7 +15,8 @@ import com.naveenapps.expensemanager.core.model.TransactionUiItem
 
 @Stable
 data class DashboardState(
-    val transactionPeriod: String,
+    /** The selected period; the screen builds its label (DateRangeText). */
+    val transactionPeriod: DateRangeModel?,
     val expenseFlowState: ExpenseFlowState,
     val transactions: List<TransactionUiItem>,
     val homeBudgets: HomeBudgets = HomeBudgets(),

@@ -79,6 +79,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Ver mais (%1$d)</string>
     <string name="notification_see_less">Ver menos</string>
+    <string-array name="whats_new_1_4_35">
+        <item>Aos domingos, “Esta semana” agora mostra a semana atual, incluindo hoje</item>
+    </string-array>
     <string-array name="whats_new_1_4_34">
         <item>Os valores usam os separadores corretos assim que você muda o idioma do app</item>
     </string-array>

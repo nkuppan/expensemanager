@@ -14,4 +14,10 @@
     <string name="category_salary">급여</string>
     <string name="category_gift">선물</string>
     <string name="category_coupons">쿠폰</string>
+    <string name="today">오늘</string>
+    <string name="this_week">이번 주</string>
+    <string name="this_month">이번 달</string>
+    <string name="this_year">올해</string>
+    <string name="all_time">전체 기간</string>
+    <string name="custom">사용자 지정</string>
 </resources>

@@ -91,7 +91,7 @@ class DashboardViewModel(
                 categoryTransactions = emptyList(),
                 categoryType = CategoryType.EXPENSE,
             ),
-            transactionPeriod = "",
+            transactionPeriod = null,
         ),
     )
     val state = _state.asStateFlow()
@@ -249,11 +249,7 @@ class DashboardViewModel(
                     ),
                     transactions = filteredTransactions,
                     accounts = accountsConverted,
-                    transactionPeriod = if (dateRange.description.isNotEmpty()) {
-                        "${dateRange.name} (${dateRange.description})"
-                    } else {
-                        dateRange.name
-                    },
+                    transactionPeriod = dateRange,
                 )
             }
         }.flowOn(appCoroutineDispatchers.computation)

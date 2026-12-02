@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mehr anzeigen (%1$d)</string>
     <string name="notification_see_less">Weniger anzeigen</string>
+    <string-array name="whats_new_1_4_35">
+        <item>Sonntags zeigt „Diese Woche“ jetzt die aktuelle Woche, einschließlich heute</item>
+    </string-array>
     <string-array name="whats_new_1_4_34">
         <item>Beträge zeigen direkt nach einem Sprachwechsel in der App die richtigen Trennzeichen</item>
     </string-array>

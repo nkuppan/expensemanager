@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">Сегодня</string>
-    <string name="this_week">Эта неделя</string>
-    <string name="this_month">Этот месяц</string>
-    <string name="this_year">Этот год</string>
-    <string name="all_time">Всё время</string>
-    <string name="custom">Произвольный</string>
-
     <string name="amount">Сумма</string>
     <string name="category">Категория</string>
     <string name="date">Дата</string>

@@ -17,6 +17,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.toTransacti
 import com.naveenapps.expensemanager.core.foundation.toDayKey
 import com.naveenapps.expensemanager.core.foundation.toYearKey
 import com.naveenapps.expensemanager.core.model.AverageData
+import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.GroupType
 import com.naveenapps.expensemanager.core.model.Theme
@@ -67,7 +68,8 @@ class AnalysisScreenViewModel(
     private val _expenseFlowState = MutableStateFlow(ExpenseFlowState())
     val amountUiState = _expenseFlowState.asStateFlow()
 
-    private val _transactionPeriod = MutableStateFlow("")
+    // The selected period; the screen builds its label (DateRangeText).
+    private val _transactionPeriod = MutableStateFlow<DateRangeModel?>(null)
     val transactionPeriod = _transactionPeriod.asStateFlow()
 
     private val _isCompactSummary = MutableStateFlow(false)
@@ -159,11 +161,7 @@ class AnalysisScreenViewModel(
         }.launchIn(viewModelScope)
 
         getDateRangeUseCase.invoke().onEach {
-            _transactionPeriod.value = if (it.description.isNotEmpty()) {
-                "${it.name} (${it.description})"
-            } else {
-                it.name
-            }
+            _transactionPeriod.value = it
         }.launchIn(viewModelScope)
 
         settingsRepository.getHomeSummaryCompact().onEach {

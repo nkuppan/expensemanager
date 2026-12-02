@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">今日</string>
-    <string name="this_week">今週</string>
-    <string name="this_month">今月</string>
-    <string name="this_year">今年</string>
-    <string name="all_time">全期間</string>
-    <string name="custom">カスタム</string>
-
     <string name="amount">金額</string>
     <string name="category">カテゴリ</string>
     <string name="date">日付</string>

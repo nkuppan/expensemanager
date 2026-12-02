@@ -28,11 +28,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.toCapitalize
 import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmBadge
@@ -135,7 +137,11 @@ private fun FilterContentView(
                 )
                 Spacer(modifier = Modifier.width(EmTheme.spacing.sm))
                 EmText(
-                    text = filterState.date,
+                    text = if (filterState.dateRangeType == DateRangeType.ALL) {
+                        DateRangeText.name(LocalContext.current, DateRangeType.ALL)
+                    } else {
+                        filterState.date
+                    },
                     role = EmTextRole.SectionTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

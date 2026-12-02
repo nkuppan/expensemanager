@@ -14,4 +14,10 @@
     <string name="category_salary">Maaş</string>
     <string name="category_gift">Hediye</string>
     <string name="category_coupons">Kuponlar</string>
+    <string name="today">Bugün</string>
+    <string name="this_week">Bu Hafta</string>
+    <string name="this_month">Bu Ay</string>
+    <string name="this_year">Bu Yıl</string>
+    <string name="all_time">Tüm zamanlar</string>
+    <string name="custom">Özel</string>
 </resources>

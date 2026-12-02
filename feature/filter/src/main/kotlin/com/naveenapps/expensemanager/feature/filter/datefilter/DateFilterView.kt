@@ -40,13 +40,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCapitalize
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
@@ -172,7 +173,7 @@ private fun FilterTypesAndViewContent(
 
                         Column(modifier = Modifier.weight(1f)) {
                             EmText(
-                                text = filter.name,
+                                text = DateRangeText.name(LocalContext.current, filter.type),
                                 role = EmTextRole.ItemTitle,
                                 color = if (isSelected) {
                                     EmTheme.colors.scheme.onPrimaryContainer
@@ -180,10 +181,11 @@ private fun FilterTypesAndViewContent(
                                     EmTheme.colors.scheme.onSurface
                                 },
                             )
-                            if (filter.description.isNotBlank()) {
+                            val description = DateRangeText.description(filter)
+                            if (description.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(EmTheme.spacing.xxs))
                                 EmText(
-                                    text = filter.description,
+                                    text = description,
                                     role = EmTextRole.Supporting,
                                     color = if (isSelected) {
                                         EmTheme.colors.scheme.onPrimaryContainer
@@ -354,10 +356,8 @@ private fun FilterNormalViewPreview() {
                 showDateFilter = false,
                 dateRangeTypeList = DateRangeType.entries.map {
                     DateRangeModel(
-                        name = it.toCapitalize(),
-                        description = "Sample",
                         type = it,
-                        listOf(Clock.System.now().toEpochMilliseconds(), Clock.System.now().toEpochMilliseconds()),
+                        dateRanges = listOf(Clock.System.now().toEpochMilliseconds(), Clock.System.now().toEpochMilliseconds()),
                     )
                 },
                 dateRangeType = dateRange,

@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.AppShareLink
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.shareAppMessage
 import com.naveenapps.expensemanager.core.designsystem.components.AmountInfoWidget
 import com.naveenapps.expensemanager.core.designsystem.components.AmountInfoWidgetCompact
@@ -78,6 +79,8 @@ import com.naveenapps.expensemanager.core.model.CategoryTransaction
 import com.naveenapps.expensemanager.core.model.CategoryTransactionState
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.DashboardSection
+import com.naveenapps.expensemanager.core.model.DateRangeModel
+import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.getDummyPieChartData
@@ -252,8 +255,9 @@ private fun Modifier.sectionTitle(): Modifier = this
 /** Income, expense and balance for the selected period. */
 private fun LazyListScope.summarySection(state: DashboardState) {
     item("summary") {
+        val context = LocalContext.current
         IncomeExpenseBalanceView(
-            transactionPeriod = state.transactionPeriod,
+            transactionPeriod = state.transactionPeriod?.let { DateRangeText.nameWithDates(context, it) }.orEmpty(),
             expenseFlowState = state.expenseFlowState,
             isCompact = state.isCompactSummary,
             modifier = Modifier
@@ -553,7 +557,7 @@ fun DashboardScaffoldContentPreview() {
                     getTransactionItem("2"),
                     getTransactionItem("3"),
                 ),
-                transactionPeriod = "This month (Feb 2026)",
+                transactionPeriod = DateRangeModel(DateRangeType.ALL, listOf(0L, Long.MAX_VALUE)),
             ),
             onAction = {},
         )

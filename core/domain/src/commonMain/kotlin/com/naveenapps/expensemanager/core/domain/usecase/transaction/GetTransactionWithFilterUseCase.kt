@@ -54,7 +54,7 @@ class GetTransactionWithFilterUseCase(
         )
 
     /** Transactions in the selected period that match the current filters. Shared; see above. */
-    fun invoke(): Flow<List<Transaction>?> = selectedPeriod
+    operator fun invoke(): Flow<List<Transaction>?> = selectedPeriod
 
     /**
      * Same account / category / type filters as [invoke], but over all dates. Used by search, so

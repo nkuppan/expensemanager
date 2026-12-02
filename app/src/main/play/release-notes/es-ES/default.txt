@@ -1,1 +1,1 @@
-• Los importes usan los separadores correctos en cuanto cambias el idioma de la app
+• Los domingos, «Esta semana» ahora muestra la semana actual, incluido hoy

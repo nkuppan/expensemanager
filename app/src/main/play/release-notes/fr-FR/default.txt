@@ -1,1 +1,1 @@
-• Les montants utilisent les bons séparateurs dès que vous changez la langue de l'app
+• Le dimanche, « Cette semaine » affiche désormais la semaine en cours, aujourd’hui compris

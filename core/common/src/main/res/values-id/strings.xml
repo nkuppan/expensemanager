@@ -14,4 +14,10 @@
     <string name="category_salary">Gaji</string>
     <string name="category_gift">Hadiah</string>
     <string name="category_coupons">Kupon</string>
+    <string name="today">Hari Ini</string>
+    <string name="this_week">Minggu Ini</string>
+    <string name="this_month">Bulan Ini</string>
+    <string name="this_year">Tahun Ini</string>
+    <string name="all_time">Sepanjang waktu</string>
+    <string name="custom">Kustom</string>
 </resources>

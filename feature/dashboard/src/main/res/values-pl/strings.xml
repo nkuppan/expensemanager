@@ -81,6 +81,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Pokaż więcej (%1$d)</string>
     <string name="notification_see_less">Pokaż mniej</string>
+    <string-array name="whats_new_1_4_35">
+        <item>W niedziele „Ten tydzień” pokazuje teraz bieżący tydzień, łącznie z dzisiejszym dniem</item>
+    </string-array>
     <string-array name="whats_new_1_4_34">
         <item>Kwoty od razu używają właściwych separatorów po zmianie języka aplikacji</item>
     </string-array>

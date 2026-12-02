@@ -1,1 +1,1 @@
-• Kwoty od razu używają właściwych separatorów po zmianie języka aplikacji
+• W niedziele „Ten tydzień” pokazuje teraz bieżący tydzień, łącznie z dzisiejszym dniem

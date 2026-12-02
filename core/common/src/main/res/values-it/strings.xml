@@ -14,4 +14,10 @@
     <string name="category_salary">Stipendio</string>
     <string name="category_gift">Regalo</string>
     <string name="category_coupons">Coupon</string>
+    <string name="today">Oggi</string>
+    <string name="this_week">Questa settimana</string>
+    <string name="this_month">Questo mese</string>
+    <string name="this_year">Quest\'anno</string>
+    <string name="all_time">Sempre</string>
+    <string name="custom">Personalizzato</string>
 </resources>

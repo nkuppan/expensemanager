@@ -14,4 +14,11 @@
     <string name="category_salary">Salary</string>
     <string name="category_gift">Gift</string>
     <string name="category_coupons">Coupons</string>
+    <!-- Date-range filter periods (moved from core:data, OpenSpec change make-date-range-filter-multiplatform). -->
+    <string name="today">Today</string>
+    <string name="this_week">This Week</string>
+    <string name="this_month">This Month</string>
+    <string name="this_year">This Year</string>
+    <string name="all_time">All time</string>
+    <string name="custom">Custom</string>
 </resources>

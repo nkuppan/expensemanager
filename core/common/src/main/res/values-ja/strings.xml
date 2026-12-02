@@ -14,4 +14,10 @@
     <string name="category_salary">給料</string>
     <string name="category_gift">贈り物</string>
     <string name="category_coupons">クーポン</string>
+    <string name="today">今日</string>
+    <string name="this_week">今週</string>
+    <string name="this_month">今月</string>
+    <string name="this_year">今年</string>
+    <string name="all_time">全期間</string>
+    <string name="custom">カスタム</string>
 </resources>

@@ -16,7 +16,7 @@ class MoveDateRangeForwardUseCase(
 
     @OptIn(ExperimentalTime::class)
     suspend operator fun invoke(type: DateRangeType): Resource<Boolean> {
-        val dateRangeModel = dateRangeFilterRepository.getDateRangeFilterTypeString(type)
+        val dateRangeModel = dateRangeFilterRepository.getDateRangeModel(type)
         var startTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[0])
         var endTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[1])
         startTime = startTime.addRespectiveFrame(type)

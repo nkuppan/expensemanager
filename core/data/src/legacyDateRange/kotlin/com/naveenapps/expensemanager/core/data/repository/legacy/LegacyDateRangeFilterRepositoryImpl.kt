@@ -1,38 +1,54 @@
-package com.naveenapps.expensemanager.core.data.repository
+package com.naveenapps.expensemanager.core.data.repository.legacy
 
 import android.content.Context
-import com.naveenapps.expensemanager.core.common.utils.getThisMonthRange
-import com.naveenapps.expensemanager.core.common.utils.getThisWeekRange
-import com.naveenapps.expensemanager.core.common.utils.getThisYearRange
-import com.naveenapps.expensemanager.core.common.utils.getTodayRange
+import com.naveenapps.expensemanager.core.common.R
 import com.naveenapps.expensemanager.core.common.utils.toCompleteDate
 import com.naveenapps.expensemanager.core.common.utils.toDate
 import com.naveenapps.expensemanager.core.common.utils.toDateAndMonth
 import com.naveenapps.expensemanager.core.common.utils.toMonthAndYear
 import com.naveenapps.expensemanager.core.common.utils.toYear
-import com.naveenapps.expensemanager.core.data.R
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
-import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.GroupType
 import com.naveenapps.expensemanager.core.model.Resource
-import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
-import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
 import kotlinx.datetime.number
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 
-class DateRangeFilterRepositoryImpl(
+/**
+ * PINNED REFERENCE (OpenSpec change make-date-range-filter-multiplatform, design D1): the Android
+ * DateRangeFilterRepositoryImpl as it was before the date-range filter moved to shared code, kept
+ * verbatim except for the package, the Legacy name and an injected [now] and [timeZone] (with
+ * core:common's range functions copied below, reading them). Since the shared model and interface
+ * dropped the labels, it returns its own [LegacyDateRangeModel] and no longer implements
+ * DateRangeFilterRepository. Test-only; don't change it.
+ * DateRangeModel as it was, with the labels.
+ **/
+internal data class LegacyDateRangeModel(
+    val name: String,
+    val description: String,
+    val type: DateRangeType,
+    val dateRanges: List<Long>,
+)
+
+internal class LegacyDateRangeFilterRepositoryImpl(
     private val context: Context,
     private val dataStore: DateRangeDataStore,
     private val dispatcher: AppCoroutineDispatchers,
-) : DateRangeFilterRepository {
+    private val now: () -> Instant,
+    private val timeZone: () -> TimeZone,
+) {
 
     // In-memory flag: resets to false on every app launch so dynamic filters always
     // start fresh. Set to true only while the user navigates forward/backward.
@@ -46,12 +62,12 @@ class DateRangeFilterRepositoryImpl(
     @Volatile
     private var isNavigated = false
 
-    override suspend fun getAllDateRanges(): Resource<List<DateRangeModel>> = Resource.Success(
+    suspend fun getAllDateRanges(): Resource<List<LegacyDateRangeModel>> = Resource.Success(
         buildList {
             DateRangeType.entries.forEach {
                 val dateRanges = getCurrentDateRanges(it)
                 add(
-                    DateRangeModel(
+                    LegacyDateRangeModel(
                         name = getDateRangeFilterRangeName(it),
                         description = getDateRangeName(dateRanges, it),
                         type = it,
@@ -62,11 +78,11 @@ class DateRangeFilterRepositoryImpl(
         },
     )
 
-    override fun getDateRangeFilterType(): Flow<DateRangeType> = dataStore.getFilterType()
+    fun getDateRangeFilterType(): Flow<DateRangeType> = dataStore.getFilterType()
 
-    override fun getDateRangeTimeFrame(): Flow<List<Long>?> = dataStore.getDateRanges()
+    fun getDateRangeTimeFrame(): Flow<List<Long>?> = dataStore.getDateRanges()
 
-    override suspend fun getDateRangeFilterRangeName(dateRangeType: DateRangeType): String = when (dateRangeType) {
+    suspend fun getDateRangeFilterRangeName(dateRangeType: DateRangeType): String = when (dateRangeType) {
         DateRangeType.TODAY -> context.getString(R.string.today)
         DateRangeType.THIS_WEEK -> context.getString(R.string.this_week)
         DateRangeType.THIS_MONTH -> context.getString(R.string.this_month)
@@ -75,14 +91,14 @@ class DateRangeFilterRepositoryImpl(
         DateRangeType.ALL -> context.getString(R.string.all_time)
     }
 
-    override suspend fun getDateRangeFilterTypeString(dateRangeType: DateRangeType): DateRangeModel = DateRangeModel(
+    suspend fun getDateRangeFilterTypeString(dateRangeType: DateRangeType): LegacyDateRangeModel = LegacyDateRangeModel(
         name = getDateRangeFilterRangeName(dateRangeType),
         description = getFilterDateValue(dateRangeType),
         type = dateRangeType,
         dateRanges = getOriginalDateRangeValues(dateRangeType),
     )
 
-    override suspend fun setDateRangeFilterType(dateRangeType: DateRangeType): Resource<Boolean> = withContext(dispatcher.io) {
+    suspend fun setDateRangeFilterType(dateRangeType: DateRangeType): Resource<Boolean> = withContext(dispatcher.io) {
         // Flip the flag *before* writing, since the write is what triggers the reactive
         // date-range flow to re-read this repository's state. If the flag flipped after,
         // a concurrent re-read could still observe the old value and use a stale range.
@@ -91,7 +107,7 @@ class DateRangeFilterRepositoryImpl(
         return@withContext Resource.Success(true)
     }
 
-    override suspend fun setDateRanges(dateRanges: List<Instant>): Resource<Boolean> = withContext(dispatcher.io) {
+    suspend fun setDateRanges(dateRanges: List<Instant>): Resource<Boolean> = withContext(dispatcher.io) {
         // Same ordering fix as setDateRangeFilterType(): flip the flag *before* persisting,
         // so that once the reactive flow observes this write, isNavigated is already true
         // and it reads back the range we just stored instead of recomputing "current period"
@@ -111,12 +127,12 @@ class DateRangeFilterRepositoryImpl(
     }
 
     private fun getCurrentDateRanges(dateRangeType: DateRangeType): List<Long> = when (dateRangeType) {
-        DateRangeType.TODAY -> getTodayRange()
-        DateRangeType.THIS_WEEK -> getThisWeekRange()
-        DateRangeType.THIS_MONTH -> getThisMonthRange()
-        DateRangeType.THIS_YEAR -> getThisYearRange()
+        DateRangeType.TODAY -> getTodayRange(timeZone(), now())
+        DateRangeType.THIS_WEEK -> getThisWeekRange(timeZone(), now())
+        DateRangeType.THIS_MONTH -> getThisMonthRange(timeZone(), now())
+        DateRangeType.THIS_YEAR -> getThisYearRange(timeZone(), now())
         DateRangeType.ALL -> listOf(0, Long.MAX_VALUE)
-        DateRangeType.CUSTOM -> Clock.System.now().toEpochMilliseconds().let { listOf(it, it) }
+        DateRangeType.CUSTOM -> now().toEpochMilliseconds().let { listOf(it, it) }
     }
 
     private suspend fun getDateRange(): List<Long>? = dataStore.getDateRanges().firstOrNull()
@@ -165,7 +181,7 @@ class DateRangeFilterRepositoryImpl(
     }
 
     @OptIn(ExperimentalTime::class)
-    override suspend fun getTransactionGroupType(
+    suspend fun getTransactionGroupType(
         dateRangeType: DateRangeType,
     ): GroupType = withContext(dispatcher.computation) {
         val dateRanges = getOriginalDateRangeValues(dateRangeType)
@@ -209,4 +225,46 @@ class DateRangeFilterRepositoryImpl(
             }
         }
     }
+}
+
+// core:common's range functions as they were (DateUtils.kt), reading the injected clock and zone.
+
+private fun getTodayRange(timeZone: TimeZone, now: Instant): List<Long> {
+    val todayStartTime = now.toLocalDateTime(timeZone).date
+    val nextDateStartTime = todayStartTime.plus(1, DateTimeUnit.DAY)
+    return listOf(
+        todayStartTime.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+        nextDateStartTime.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+    )
+}
+
+private fun getThisWeekRange(timeZone: TimeZone, now: Instant): List<Long> {
+    val todayDateTime = now.toLocalDateTime(timeZone)
+    val startOfTheWeekDay =
+        todayDateTime.date.minus(todayDateTime.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
+    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.WEEK)
+    return listOf(
+        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+    )
+}
+
+private fun getThisMonthRange(timeZone: TimeZone, now: Instant): List<Long> {
+    val todayDateTime = now.toLocalDateTime(timeZone)
+    val startOfTheWeekDay = todayDateTime.date.minus(todayDateTime.dayOfMonth - 1, DateTimeUnit.DAY)
+    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.MONTH)
+    return listOf(
+        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+    )
+}
+
+private fun getThisYearRange(timeZone: TimeZone, now: Instant): List<Long> {
+    val todayDateTime = now.toLocalDateTime(timeZone)
+    val startOfTheWeekDay = todayDateTime.date.minus(todayDateTime.dayOfYear - 1, DateTimeUnit.DAY)
+    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.YEAR)
+    return listOf(
+        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
+    )
 }

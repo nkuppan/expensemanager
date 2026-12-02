@@ -1,1 +1,1 @@
-• Gli importi usano i separatori corretti appena cambi la lingua dell'app
+• La domenica, “Questa settimana” ora mostra la settimana in corso, oggi compreso

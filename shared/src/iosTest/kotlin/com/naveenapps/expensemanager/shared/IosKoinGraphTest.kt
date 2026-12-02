@@ -11,7 +11,9 @@ import com.naveenapps.expensemanager.core.domain.usecase.account.UpdateAllAccoun
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.DeleteBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.FindBudgetByIdUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.budget.GetBudgetDetailUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.GetBudgetTransactionsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.budget.GetBudgetsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.UpdateBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.AddCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.DeleteCategoryUseCase
@@ -20,10 +22,19 @@ import com.naveenapps.expensemanager.core.domain.usecase.category.FindCategoryBy
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetCategoryByNameUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.UpdateCategoryUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SaveCurrencyUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetAllDateRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeByTypeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetTransactionGroupTypeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeBackwardUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeForwardUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SaveDateRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SetDateRangesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetPreloadStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.PreloadDefaultDataUseCase
@@ -32,14 +43,25 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.Set
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetAmountStateUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetChartDataUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetExpenseAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetExportTransactionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetFrequentTransactionsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetIncomeAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetPayeeSuggestionsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetPeriodComparisonUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetSpendingInsightsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionGroupByCategoryUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionWithFilterUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.UpdateTransactionUseCase
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.repository.AccountRepository
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
+import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
@@ -56,7 +78,9 @@ import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.koin.core.annotation.KoinInternalApi
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSFileManager
@@ -147,6 +171,25 @@ class IosKoinGraphTest {
         assertEquals(4, summary.accounts.size)
     }
 
+    @Test
+    fun theSelectedPeriodFiltersTransactions() = runBlocking {
+        SharedApp.startIn(directory)
+        val koin = KoinPlatform.getKoin()
+        koin.get<DateRangeFilterRepository>().setDateRangeFilterType(DateRangeType.THIS_MONTH)
+        val data = SmokeData()
+        val accountId = data.addAccount("Wallet", 100.0)
+        data.addExpense(accountId, 25.0, "This month")
+        val transactions = koin.get<GetTransactionWithFilterUseCase>()
+
+        // The query is shared and replays its last list, so wait for the expected one.
+        val thisMonth = withTimeout(10_000) { transactions().first { !it.isNullOrEmpty() } }
+        assertEquals(listOf("This month"), thisMonth.orEmpty().map { it.notes })
+
+        koin.get<MoveDateRangeBackwardUseCase>().invoke(DateRangeType.THIS_MONTH)
+        val lastMonth = withTimeout(10_000) { transactions().first { it != null && it.isEmpty() } }
+        assertEquals(emptyList(), lastMonth.orEmpty())
+    }
+
     private companion object {
         val MUST_RESOLVE: List<KClass<*>> = listOf(
             AppCoroutineDispatchers::class,
@@ -196,6 +239,28 @@ class IosKoinGraphTest {
             GetDefaultCurrencyUseCase::class,
             GetFormattedAmountUseCase::class,
             SaveCurrencyUseCase::class,
+            // The date-range filter and what's built on it (make-date-range-filter-multiplatform).
+            DateRangeFilterRepository::class,
+            GetAllDateRangeUseCase::class,
+            GetDateRangeByTypeUseCase::class,
+            GetDateRangeUseCase::class,
+            GetTransactionGroupTypeUseCase::class,
+            MoveDateRangeBackwardUseCase::class,
+            MoveDateRangeForwardUseCase::class,
+            SaveDateRangeUseCase::class,
+            SetDateRangesUseCase::class,
+            GetTransactionWithFilterUseCase::class,
+            GetExpenseAmountUseCase::class,
+            GetIncomeAmountUseCase::class,
+            GetAmountStateUseCase::class,
+            GetChartDataUseCase::class,
+            GetTransactionGroupByCategoryUseCase::class,
+            GetPeriodComparisonUseCase::class,
+            GetSpendingInsightsUseCase::class,
+            GetExportTransactionsUseCase::class,
+            GetBudgetsUseCase::class,
+            GetBudgetDetailUseCase::class,
+            GetDebtActivityUseCase::class,
         )
     }
 }

@@ -9,8 +9,6 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.isoDayNumber
-import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 
@@ -91,50 +89,6 @@ private val ElabratedMonthDataFormat = ThreadSafeDateFormat("MMMM dd, yyyy")
 private val DayFormat = ThreadSafeDateFormat("EEEE")
 
 private val ShortMontAndYearFormat = ThreadSafeDateFormat("MM-yyyy", Locale.US)
-
-fun getTodayRange(timeZone: TimeZone = TimeZone.currentSystemDefault()): List<Long> {
-    val clock = kotlin.time.Clock.System.now()
-    val todayStartTime = clock.toLocalDateTime(timeZone).date
-    val nextDateStartTime = todayStartTime.plus(1, DateTimeUnit.DAY)
-    return listOf(
-        todayStartTime.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-        nextDateStartTime.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-    )
-}
-
-fun getThisWeekRange(timeZone: TimeZone = TimeZone.currentSystemDefault()): List<Long> {
-    val clock = kotlin.time.Clock.System.now()
-    val todayDateTime = clock.toLocalDateTime(timeZone)
-    val startOfTheWeekDay =
-        todayDateTime.date.minus(todayDateTime.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
-    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.WEEK)
-    return listOf(
-        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-    )
-}
-
-fun getThisMonthRange(timeZone: TimeZone = TimeZone.currentSystemDefault()): List<Long> {
-    val clock = kotlin.time.Clock.System.now()
-    val todayDateTime = clock.toLocalDateTime(timeZone)
-    val startOfTheWeekDay = todayDateTime.date.minus(todayDateTime.dayOfMonth - 1, DateTimeUnit.DAY)
-    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.MONTH)
-    return listOf(
-        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-    )
-}
-
-fun getThisYearRange(timeZone: TimeZone = TimeZone.currentSystemDefault()): List<Long> {
-    val clock = kotlin.time.Clock.System.now()
-    val todayDateTime = clock.toLocalDateTime(timeZone)
-    val startOfTheWeekDay = todayDateTime.date.minus(todayDateTime.dayOfYear - 1, DateTimeUnit.DAY)
-    val endTimeOfTheWeek = startOfTheWeekDay.plus(1, DateTimeUnit.YEAR)
-    return listOf(
-        startOfTheWeekDay.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-        endTimeOfTheWeek.atStartOfDayIn(timeZone).toEpochMilliseconds(),
-    )
-}
 
 fun Long.fromUTCToLocalDate(): Date = Date(this.fromUTCToLocalTimeStamp())
 

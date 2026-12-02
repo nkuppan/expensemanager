@@ -14,4 +14,10 @@
     <string name="category_salary">Lương</string>
     <string name="category_gift">Quà tặng</string>
     <string name="category_coupons">Phiếu giảm giá</string>
+    <string name="today">Hôm nay</string>
+    <string name="this_week">Tuần này</string>
+    <string name="this_month">Tháng này</string>
+    <string name="this_year">Năm này</string>
+    <string name="all_time">Toàn bộ thời gian</string>
+    <string name="custom">Tùy chỉnh</string>
 </resources>

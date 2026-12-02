@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">Hôm nay</string>
-    <string name="this_week">Tuần này</string>
-    <string name="this_month">Tháng này</string>
-    <string name="this_year">Năm này</string>
-    <string name="all_time">Toàn bộ thời gian</string>
-    <string name="custom">Tùy chỉnh</string>
-
     <string name="amount">Số tiền</string>
     <string name="category">Danh mục</string>
     <string name="date">Ngày</string>

@@ -75,6 +75,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">もっと見る (%1$d)</string>
     <string name="notification_see_less">閉じる</string>
+    <string-array name="whats_new_1_4_35">
+        <item>日曜日でも「今週」に今日を含む今週分が表示されるようになりました</item>
+    </string-array>
     <string-array name="whats_new_1_4_34">
         <item>アプリの言語を変更すると、金額の区切り記号がすぐに正しく表示されます</item>
     </string-array>

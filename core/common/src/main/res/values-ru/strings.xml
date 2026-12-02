@@ -14,4 +14,10 @@
     <string name="category_salary">Зарплата</string>
     <string name="category_gift">Подарок</string>
     <string name="category_coupons">Купоны</string>
+    <string name="today">Сегодня</string>
+    <string name="this_week">Эта неделя</string>
+    <string name="this_month">Этот месяц</string>
+    <string name="this_year">Этот год</string>
+    <string name="all_time">Всё время</string>
+    <string name="custom">Произвольный</string>
 </resources>

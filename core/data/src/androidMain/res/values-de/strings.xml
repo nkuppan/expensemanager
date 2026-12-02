@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">Heute</string>
-    <string name="this_week">Diese Woche</string>
-    <string name="this_month">Dieser Monat</string>
-    <string name="this_year">Dieses Jahr</string>
-    <string name="all_time">Gesamter Zeitraum</string>
-    <string name="custom">Benutzerdefiniert</string>
-
     <string name="amount">Betrag</string>
     <string name="category">Kategorie</string>
     <string name="date">Datum</string>

@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="today">Hari Ini</string>
-    <string name="this_week">Minggu Ini</string>
-    <string name="this_month">Bulan Ini</string>
-    <string name="this_year">Tahun Ini</string>
-    <string name="all_time">Sepanjang waktu</string>
-    <string name="custom">Kustom</string>
-
     <string name="amount">Jumlah</string>
     <string name="category">Kategori</string>
     <string name="date">Tanggal</string>

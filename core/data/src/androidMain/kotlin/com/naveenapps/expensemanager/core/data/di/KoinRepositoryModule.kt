@@ -5,7 +5,6 @@ import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryIm
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
-import com.naveenapps.expensemanager.core.data.repository.DateRangeFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DevicePropertyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ExportRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.FeedbackRepositoryImpl
@@ -23,7 +22,6 @@ import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.BackupRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
-import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
 import com.naveenapps.expensemanager.core.repository.ExportRepository
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
@@ -95,13 +93,6 @@ val RepositoryModule = module {
     single<SharedReceiptRepository> { SharedReceiptRepositoryImpl() }
     single<VersionCheckerRepository> { VersionCheckerRepositoryImpl() }
 
-    single<DateRangeFilterRepository> {
-        DateRangeFilterRepositoryImpl(
-            context = androidContext(),
-            dataStore = get(),
-            dispatcher = get(),
-        )
-    }
     single<ExportRepository> {
         ExportRepositoryImpl(
             dispatchers = get(),

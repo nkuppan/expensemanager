@@ -42,7 +42,7 @@ class GetTransactionWithFilterUseCaseTest {
         whenever(settingsRepository.getAccounts()).thenReturn(flowOf(listOf("1")))
         whenever(settingsRepository.getCategories()).thenReturn(flowOf(listOf("1")))
         whenever(getDateRangeUseCase.invoke()).thenReturn(
-            flowOf(DateRangeModel("This month", "", DateRangeType.THIS_MONTH, listOf(0L, 100L))),
+            flowOf(DateRangeModel(DateRangeType.THIS_MONTH, listOf(0L, 100L))),
         )
         whenever(
             transactionRepository.getFilteredTransaction(any(), any(), any(), any(), any()),
