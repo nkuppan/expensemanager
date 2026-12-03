@@ -33,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -53,6 +52,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
@@ -66,6 +67,7 @@ import com.naveenapps.expensemanager.feature.debt.labelRes
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
 import kotlin.time.Clock
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -168,7 +170,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             trailing = {
                 EmIconButton(
                     icon = Icons.Outlined.Calculate,
-                    contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                    contentDescription = stringResource(Res.string.a11y_open_calculator),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowNumberPad)

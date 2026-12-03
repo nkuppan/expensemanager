@@ -75,6 +75,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Lihat lainnya (%1$d)</string>
     <string name="notification_see_less">Lihat lebih sedikit</string>
+    <string-array name="whats_new_1_4_36">
+        <item>Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet</item>
+    </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Pada hari Minggu, “Minggu Ini” kini menampilkan minggu berjalan, termasuk hari ini</item>
     </string-array>

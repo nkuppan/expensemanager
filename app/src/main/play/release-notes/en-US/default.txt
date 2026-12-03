@@ -1,1 +1,1 @@
-• On Sundays, “This Week” now shows the current week, including today
+• The home screen widget now shows each category’s own icon instead of a wallet

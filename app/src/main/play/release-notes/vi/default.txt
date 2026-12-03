@@ -1,1 +1,1 @@
-• Vào Chủ nhật, “Tuần này” giờ hiển thị tuần hiện tại, bao gồm cả hôm nay
+• Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví

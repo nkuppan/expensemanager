@@ -3,7 +3,7 @@ package com.naveenapps.expensemanager.feature.budget.create
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.domain.usecase.account.FindAccountByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.DeleteBudgetUseCase
@@ -182,7 +182,7 @@ class BudgetCreateViewModel(
                     is Resource.Error -> {
                         analyticsRepository.logFailure(FAILED_DELETE, result.exception)
                         _state.update { it.copy(showDeleteDialog = false) }
-                        _errorMessage.send(DesignSystemR.string.error_delete_failed)
+                        _errorMessage.send(CommonR.string.error_delete_failed)
                     }
 
                     is Resource.Success -> {
@@ -246,7 +246,7 @@ class BudgetCreateViewModel(
             when (response) {
                 is Resource.Error -> {
                     analyticsRepository.logFailure(FAILED_SAVE, response.exception)
-                    _errorMessage.send(DesignSystemR.string.error_save_failed)
+                    _errorMessage.send(CommonR.string.error_save_failed)
                 }
 
                 is Resource.Success -> {

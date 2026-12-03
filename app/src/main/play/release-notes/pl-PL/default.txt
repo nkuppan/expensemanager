@@ -1,1 +1,1 @@
-• W niedziele „Ten tydzień” pokazuje teraz bieżący tydzień, łącznie z dzisiejszym dniem
+• Widżet na ekranie głównym pokazuje teraz ikonę każdej kategorii zamiast portfela

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ok">OK</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="choose_web_browser">ब्राउज़र चुनें</string>
+    <string name="select">चुनें</string>
+    <string name="page_name" translatable="false">Page Name</string>
+    <string name="choose_icon">आइकॉन चुनें</string>
+    <string name="choose_color">रंग चुनें</string>
+    <string name="view_all">सभी देखें</string>
+    <string name="income">आय</string>
+    <string name="expense">खर्च</string>
+    <string name="balance">शेष राशि</string>
+    <string name="transaction_summary">सारांश</string>
+    <string name="total">कुल</string>
+
+    <string name="delete">हटाएं</string>
+    <string name="edit">एडिट करें</string>
+    <string name="delete_item_message">क्या आप वाकई इस आइटम को हटाना चाहते हैं? हटाए गए आइटम को वापस नहीं लाया जा सकता।</string>
+    <string name="yes_delete">हां, हटाएं</string>
+    <string name="no_keep">नहीं, रहने दें</string>
+
+    <string name="color">रंग</string>
+    <string name="icon">आइकॉन</string>
+    <string name="change">बदलें</string>
+    <string name="add_new">नया जोड़ें</string>
+    <string name="no_account_available">कोई खाता उपलब्ध नहीं है\\nअपना पहला खाता बनाने के लिए + बटन दबाएं</string>
+
+    <string name="photo">फ़ोटो</string>
+    <string name="choose_photo">फ़ोटो चुनें</string>
+    <string name="take_photo">फ़ोटो लें</string>
+    <string name="choose_from_gallery">गैलरी से चुनें</string>
+    <string name="pick_an_icon">आइकन चुनें</string>
+    <string name="remove_photo">फ़ोटो हटाएं</string>
+    <string name="add_attachment">अनुलग्नक जोड़ें</string>
+
+    <!-- Accessibility labels for icon-only controls -->
+    <string name="a11y_back">वापस</string>
+    <string name="a11y_close">बंद करें</string>
+    <string name="a11y_previous_period">पिछली अवधि</string>
+    <string name="a11y_next_period">अगली अवधि</string>
+    <string name="a11y_open_calculator">कैलकुलेटर खोलें</string>
+    <string name="a11y_settings">सेटिंग</string>
+    <string name="a11y_select_icon">आइकन चुनें</string>
+    <string name="a11y_clear_search">खोज साफ़ करें</string>
+    <string name="no_search_results">कोई मिलान नहीं</string>
+    <string name="selection_select_all">सभी चुनें</string>
+    <string name="selection_done">हो गया</string>
+    <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
+    <string name="recurring_badge">आवर्ती</string>
+    <string name="a11y_remove">%1$s हटाएं</string>
+</resources>

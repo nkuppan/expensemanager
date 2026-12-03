@@ -28,6 +28,7 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
     compileOnly(libs.room3.gradlePlugin)
+    compileOnly(libs.compose.multiplatform.gradlePlugin)
 }
 
 gradlePlugin {
@@ -71,6 +72,11 @@ gradlePlugin {
             id = "naveenapps.plugin.kmp.library"
             implementationClass =
                 "com.naveenapps.buildsrc.plugins.KmpLibraryConfigPlugin"
+        }
+        create("KmpComposeConfigPlugin") {
+            id = "naveenapps.plugin.kmp.compose"
+            implementationClass =
+                "com.naveenapps.buildsrc.plugins.KmpComposeConfigPlugin"
         }
         create("ReleaseConfigPlugin") {
             id = "naveenapps.plugin.release"

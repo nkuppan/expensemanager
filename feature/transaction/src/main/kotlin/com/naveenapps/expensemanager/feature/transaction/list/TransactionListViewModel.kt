@@ -2,8 +2,8 @@ package com.naveenapps.expensemanager.feature.transaction.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
@@ -287,7 +287,7 @@ class TransactionListViewModel(
             if (updateTransactionListAmountRangeUseCase(range) is Resource.Success) {
                 dismissAmountFilter()
             } else {
-                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_save_failed))
             }
         }
     }
@@ -310,7 +310,7 @@ class TransactionListViewModel(
                 pendingUndo = transaction
                 _event.send(TransactionListEvent.ShowUndoDelete)
             } else {
-                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_delete_failed))
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_delete_failed))
             }
         }
     }
@@ -322,7 +322,7 @@ class TransactionListViewModel(
             // Re-adding goes through the normal path, so account balances are re-applied.
             if (addTransactionUseCase(transaction) !is Resource.Success) {
                 transaction.attachments.forEach { imageStorageRepository.deleteTransactionAttachment(it) }
-                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_save_failed))
             }
         }
     }

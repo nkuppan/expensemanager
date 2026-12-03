@@ -1,1 +1,1 @@
-• Le dimanche, « Cette semaine » affiche désormais la semaine en cours, aujourd’hui compris
+• Le widget de l’écran d’accueil affiche désormais l’icône de chaque catégorie au lieu d’un portefeuille

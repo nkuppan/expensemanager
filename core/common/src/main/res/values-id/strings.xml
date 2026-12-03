@@ -20,4 +20,7 @@
     <string name="this_year">Tahun Ini</string>
     <string name="all_time">Sepanjang waktu</string>
     <string name="custom">Kustom</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
+    <string name="error_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
 </resources>

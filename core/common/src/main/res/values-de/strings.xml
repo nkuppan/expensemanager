@@ -20,4 +20,7 @@
     <string name="this_year">Dieses Jahr</string>
     <string name="all_time">Gesamter Zeitraum</string>
     <string name="custom">Benutzerdefiniert</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Speichern fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="error_delete_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
 </resources>

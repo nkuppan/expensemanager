@@ -3,8 +3,8 @@ package com.naveenapps.expensemanager.feature.category.create
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.common.utils.defaultCategoryTitleRes
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.domain.usecase.category.AddCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.DeleteCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.FindCategoryByIdUseCase
@@ -128,7 +128,7 @@ class CategoryCreateViewModel(
                     is Resource.Error -> {
                         analyticsRepository.logFailure(FAILED_DELETE, result.exception)
                         _state.update { it.copy(showDeleteDialog = false) }
-                        _errorMessage.send(DesignSystemR.string.error_delete_failed)
+                        _errorMessage.send(CommonR.string.error_delete_failed)
                     }
 
                     is Resource.Success -> {
@@ -189,7 +189,7 @@ class CategoryCreateViewModel(
             when (response) {
                 is Resource.Error -> {
                     analyticsRepository.logFailure(FAILED_SAVE, response.exception)
-                    _errorMessage.send(DesignSystemR.string.error_save_failed)
+                    _errorMessage.send(CommonR.string.error_save_failed)
                 }
 
                 is Resource.Success -> {

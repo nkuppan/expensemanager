@@ -45,6 +45,10 @@ class AndroidFeatureModuleConfigPlugin : Plugin<Project> {
                     add("implementation", it)
                 }
 
+                // Android Studio's preview renderer, debug builds only. It used to come through
+                // core:designsystem's debugApi, which a multiplatform module can't declare.
+                add("debugImplementation", libs.findLibrary("androidx-compose-ui-tooling").get())
+
                 // Design system checks: RawMaterialUsage, HardcodedTextStyle, HardcodedColor, HardcodedShape.
                 add("lintChecks", project(":lint-rules"))
 

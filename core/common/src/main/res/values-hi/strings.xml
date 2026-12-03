@@ -20,4 +20,7 @@
     <string name="this_year">इस साल</string>
     <string name="all_time">सभी समय</string>
     <string name="custom">कस्टम</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">सेव नहीं हो सका। कृपया फिर से कोशिश करें।</string>
+    <string name="error_delete_failed">हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
 </resources>

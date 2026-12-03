@@ -15,8 +15,10 @@ import com.naveenapps.expensemanager.core.data.repository.ShareRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.SharedReceiptRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ThemeRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.VersionCheckerRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.androidWeekRules
 import com.naveenapps.expensemanager.core.data.repository.export.CsvExportStrategy
 import com.naveenapps.expensemanager.core.data.repository.export.PdfExportStrategy
+import com.naveenapps.expensemanager.core.data.utils.convertFileToString
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.BackupRepository
@@ -39,7 +41,7 @@ val RepositoryModule = module {
     // The repositories shared with iOS (OpenSpec change wire-koin-for-ios); the rest are Android.
     includes(SharedRepositoryModule)
 
-    single<CalendarWeeksRepository> { CalendarWeeksRepositoryImpl() }
+    single<CalendarWeeksRepository> { CalendarWeeksRepositoryImpl(rules = { androidWeekRules() }) }
     single<BackupRepository> {
         BackupRepositoryImpl(
             context = androidContext(),
@@ -74,10 +76,11 @@ val RepositoryModule = module {
         )
     }
     single<CountryRepository> {
+        val context = androidContext()
         CountryRepositoryImpl(
-            context = androidContext(),
             json = get(),
             dispatchers = get(),
+            readJson = { context.convertFileToString(fileName = "countries.json") },
         )
     }
     single<DevicePropertyRepository> { DevicePropertyRepositoryImpl(androidContext()) }

@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Daha fazla göster (%1$d)</string>
     <string name="notification_see_less">Daha az göster</string>
+    <string-array name="whats_new_1_4_36">
+        <item>Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor</item>
+    </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Pazar günleri “Bu Hafta” artık bugün dahil içinde bulunulan haftayı gösterir</item>
     </string-array>

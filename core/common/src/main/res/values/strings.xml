@@ -21,4 +21,7 @@
     <string name="this_year">This Year</string>
     <string name="all_time">All time</string>
     <string name="custom">Custom</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Couldn\'t save. Please try again.</string>
+    <string name="error_delete_failed">Couldn\'t delete. Please try again.</string>
 </resources>

@@ -77,6 +77,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">See more (%1$d)</string>
     <string name="notification_see_less">See less</string>
+    <string-array name="whats_new_1_4_36">
+        <item>The home screen widget now shows each category’s own icon instead of a wallet</item>
+    </string-array>
     <string-array name="whats_new_1_4_35">
         <item>On Sundays, “This Week” now shows the current week, including today</item>
     </string-array>

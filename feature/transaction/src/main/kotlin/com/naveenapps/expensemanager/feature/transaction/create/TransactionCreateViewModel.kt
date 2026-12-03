@@ -3,7 +3,7 @@ package com.naveenapps.expensemanager.feature.transaction.create
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptAccountMatcher
@@ -596,7 +596,7 @@ class TransactionCreateViewModel(
                 }
                 .onFailure { error ->
                     analyticsRepository.logFailure(FAILED_PLAN, error)
-                    _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                    _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_save_failed))
                 }
         }
     }
@@ -639,7 +639,7 @@ class TransactionCreateViewModel(
                 closePage()
             } else {
                 analyticsRepository.logFailure(FAILED_SAVE, (response as? Resource.Error)?.exception)
-                _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_save_failed))
             }
         }
     }
@@ -748,7 +748,7 @@ class TransactionCreateViewModel(
             } else {
                 analyticsRepository.logFailure(FAILED_DELETE, (result as? Resource.Error)?.exception)
                 _state.update { it.copy(showDeleteDialog = false) }
-                _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_delete_failed))
+                _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_delete_failed))
             }
         }
     }

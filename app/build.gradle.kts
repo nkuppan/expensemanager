@@ -211,6 +211,9 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:datastore"))
     implementation(project(":core:navigation"))
+    // Both came through com.naveenapps:designsystem until 1.4.36.
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.compose.runtime.tracing)
     implementation(project(":core:notification"))
     implementation(project(":core:repository"))
     implementation(project(":core:settings"))
@@ -256,6 +259,8 @@ dependencies {
     // Debug-only demo data (app/src/debug) wipes the database with RoomDatabase.clearAllTables(),
     // which needs Room on this module's classpath (core:database keeps it as an implementation detail).
     debugImplementation(libs.room3.runtime)
+    // Android Studio's preview renderer (came through core:designsystem's debugApi before it became multiplatform).
+    debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(project(":core:testing"))
     // StoreFilesTest / AndroidKoinGraphTest (OpenSpec change wire-koin-for-ios): the app's real
@@ -272,5 +277,38 @@ fun String.toCapital(): String {
         if (it.isLowerCase()) it.titlecase(
             Locale.getDefault()
         ) else it.toString()
+    }
+}
+
+// The home-screen widget (Glance) needs Android drawable IDs for category icons, which Compose
+// resources don't give. Copy core:designsystem's icons into a generated res folder so the widget
+// draws the same files (OpenSpec change make-designsystem-resources-multiplatform, design D6).
+// One name collides on purpose: core:notification's account_balance_wallet is the same file.
+abstract class GenerateWidgetIcons : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val icons: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = output.get().asFile
+        out.deleteRecursively()
+        val drawable = File(out, "drawable").apply { mkdirs() }
+        icons.get().asFile.listFiles { file -> file.extension == "xml" }.orEmpty().forEach { icon ->
+            icon.copyTo(File(drawable, icon.name))
+        }
+    }
+}
+
+val generateWidgetIcons = tasks.register<GenerateWidgetIcons>("generateWidgetIcons") {
+    icons.set(rootProject.layout.projectDirectory.dir("core/designsystem/src/commonMain/composeResources/drawable"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(generateWidgetIcons, GenerateWidgetIcons::output)
     }
 }

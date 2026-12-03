@@ -40,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,6 +68,9 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.emColorOf
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_accounts
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_transaction
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
@@ -92,6 +94,7 @@ import com.naveenapps.expensemanager.feature.debt.list.DebtTotalsCard
 import com.naveenapps.expensemanager.feature.filter.FilterView
 import com.naveenapps.expensemanager.feature.transaction.list.getTransactionItem
 import kotlin.random.Random
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -308,7 +311,7 @@ private fun LazyListScope.accountsSection(
                 }
             } else {
                 EmEmptyState(
-                    illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_accounts),
+                    illustration = painterResource(Res.drawable.ic_no_accounts),
                     title = stringResource(id = com.naveenapps.expensemanager.feature.account.R.string.no_account_available_short),
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                     compact = true,
@@ -457,7 +460,7 @@ private fun LazyListScope.transactionsSection(
     } else {
         item {
             EmEmptyState(
-                illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_transaction),
+                illustration = painterResource(Res.drawable.ic_no_transaction),
                 title = stringResource(id = R.string.no_transactions_available),
                 modifier = Modifier
                     .fillMaxSize()

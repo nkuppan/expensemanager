@@ -68,7 +68,7 @@ jobs:
         run: ./gradlew lintDebug
 
       - name: Verify component screenshots
-        run: ./gradlew :core:designsystem:testDebugUnitTest -Proborazzi.test.verify=true
+        run: ./gradlew :core:designsystem:testAndroidHostTest -Proborazzi.test.verify=true
 
       - name: Upload lint and screenshot reports
         if: failure()

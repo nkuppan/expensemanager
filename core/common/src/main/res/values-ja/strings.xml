@@ -20,4 +20,7 @@
     <string name="this_year">今年</string>
     <string name="all_time">全期間</string>
     <string name="custom">カスタム</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">保存できませんでした。もう一度お試しください。</string>
+    <string name="error_delete_failed">削除できませんでした。もう一度お試しください。</string>
 </resources>

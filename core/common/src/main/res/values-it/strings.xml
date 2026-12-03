@@ -20,4 +20,7 @@
     <string name="this_year">Quest\'anno</string>
     <string name="all_time">Sempre</string>
     <string name="custom">Personalizzato</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Impossibile salvare. Riprova.</string>
+    <string name="error_delete_failed">Impossibile eliminare. Riprova.</string>
 </resources>

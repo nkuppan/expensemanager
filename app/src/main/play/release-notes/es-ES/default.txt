@@ -1,1 +1,1 @@
-• Los domingos, «Esta semana» ahora muestra la semana actual, incluido hoy
+• El widget de la pantalla de inicio ahora muestra el icono de cada categoría en lugar de una cartera

@@ -1,1 +1,1 @@
-• Sonntags zeigt „Diese Woche“ jetzt die aktuelle Woche, einschließlich heute
+• Das Startbildschirm-Widget zeigt jetzt das Symbol jeder Kategorie statt einer Geldbörse

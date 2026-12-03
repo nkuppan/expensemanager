@@ -44,7 +44,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
 import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentPickerScreen
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThumbnail
@@ -68,6 +67,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
@@ -106,6 +107,7 @@ import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDial
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -436,7 +438,7 @@ private fun TransactionCreateContent(
                         trailing = {
                             EmIconButton(
                                 icon = Icons.Outlined.Calculate,
-                                contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                                contentDescription = stringResource(Res.string.a11y_open_calculator),
                                 onClick = { onAction.invoke(TransactionCreateAction.ShowNumberPad) },
                             )
                         },

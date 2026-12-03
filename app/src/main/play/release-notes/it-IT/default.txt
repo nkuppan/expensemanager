@@ -1,1 +1,1 @@
-• La domenica, “Questa settimana” ora mostra la settimana in corso, oggi compreso
+• Il widget della schermata Home ora mostra l’icona di ogni categoria invece di un portafoglio

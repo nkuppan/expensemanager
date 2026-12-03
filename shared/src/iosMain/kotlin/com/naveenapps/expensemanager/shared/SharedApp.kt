@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.shared
 
 import com.naveenapps.expensemanager.core.data.di.DispatcherModule
+import com.naveenapps.expensemanager.core.data.di.IosRepositoryModule
 import com.naveenapps.expensemanager.core.data.di.SharedRepositoryModule
 import com.naveenapps.expensemanager.core.database.di.DATABASE_DIRECTORY_PROPERTY
 import com.naveenapps.expensemanager.core.database.di.DatabaseModule
@@ -21,8 +22,8 @@ import org.koin.mp.KoinPlatform
 
 /**
  * The iOS Koin graph: the shared definitions of every data layer (OpenSpec change
- * wire-koin-for-ios, design D2/D7). Use cases that need a repository iOS doesn't have yet
- * (date range, locale, theme, country, ...) are registered but don't resolve; IosKoinGraphTest
+ * wire-koin-for-ios, design D2/D7) and the repositories iOS implements itself. Use cases that
+ * need a repository iOS doesn't have yet (locale, theme, export) are registered but don't resolve; IosKoinGraphTest
  * lists the ones that must.
  */
 internal val iosDataModules: List<Module> = listOf(
@@ -31,6 +32,7 @@ internal val iosDataModules: List<Module> = listOf(
     CoreSettingsModule,
     DatabaseModule,
     SharedRepositoryModule,
+    IosRepositoryModule,
     UseCaseModule,
 )
 

@@ -38,8 +38,11 @@ class KmpLibraryConfigPlugin : Plugin<Project> {
                     minSdk = MIN_SDK
                     // Android resources and assets (src/androidMain/res, src/androidMain/assets) are off
                     // by default in AGP's KMP plugin; turn them on, and into the host tests for
-                    // Robolectric, only in modules that have them.
-                    val hasAndroidResources = file("src/androidMain/res").exists() || file("src/androidMain/assets").exists()
+                    // Robolectric, only in modules that have them. Compose Multiplatform resources
+                    // (src/commonMain/composeResources) are packaged as Android assets, so they count too.
+                    val hasAndroidResources = file("src/androidMain/res").exists() ||
+                        file("src/androidMain/assets").exists() ||
+                        file("src/commonMain/composeResources").exists()
                     if (hasAndroidResources) {
                         androidResources {
                             enable = true

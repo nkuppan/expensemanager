@@ -20,4 +20,7 @@
     <string name="this_year">Bu Yıl</string>
     <string name="all_time">Tüm zamanlar</string>
     <string name="custom">Özel</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
 </resources>

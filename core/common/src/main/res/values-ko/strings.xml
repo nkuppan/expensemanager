@@ -20,4 +20,7 @@
     <string name="this_year">올해</string>
     <string name="all_time">전체 기간</string>
     <string name="custom">사용자 지정</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="error_delete_failed">삭제하지 못했습니다. 다시 시도해 주세요.</string>
 </resources>

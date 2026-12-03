@@ -38,9 +38,56 @@ val generateBackupFixtures by tasks.registering {
     }
 }
 
-// Lint reads the test sources, including the generated folder, so it waits for the task.
+// countries.json as a Kotlin constant for iOS, which has no Android assets (OpenSpec change
+// add-ios-platform-repositories, design D1). Android keeps reading the asset; R8 drops the unused
+// constant from the release build. Chunks stay far below the JVM's 64 KB constant limit and never
+// split a surrogate pair.
+val countriesJsonFile = file("src/androidMain/assets/countries.json")
+val generateCountriesJson by tasks.registering {
+    val input = countriesJsonFile
+    val output = layout.buildDirectory.dir("generated/countriesJson/kotlin")
+    inputs.file(input)
+    outputs.dir(output)
+    doLast {
+        val text = input.readText()
+        val chunks = mutableListOf<String>()
+        var start = 0
+        while (start < text.length) {
+            var end = minOf(start + 8_000, text.length)
+            if (end < text.length && text[end - 1].isHighSurrogate()) end--
+            chunks += text.substring(start, end)
+            start = end
+        }
+        fun literal(chunk: String): String = buildString {
+            append('"')
+            chunk.forEach { char ->
+                when (char) {
+                    '\\' -> append("\\\\")
+                    '"' -> append("\\\"")
+                    '$' -> append("\\$")
+                    '\n' -> append("\\n")
+                    '\r' -> append("\\r")
+                    '\t' -> append("\\t")
+                    else -> append(char)
+                }
+            }
+            append('"')
+        }
+        val target = output.get().file("com/naveenapps/expensemanager/core/data/repository/CountriesJson.kt").asFile
+        target.parentFile.mkdirs()
+        target.writeText(
+            "package com.naveenapps.expensemanager.core.data.repository\n\n" +
+                "// Generated from src/androidMain/assets/countries.json by :core:data:generateCountriesJson.\n" +
+                "internal val COUNTRIES_JSON: String by lazy {\n" +
+                "    listOf(\n" + chunks.joinToString("") { "        ${literal(it)},\n" } + "    ).joinToString(\"\")\n" +
+                "}\n",
+        )
+    }
+}
+
+// Lint reads the sources, including the generated folders, so it waits for the tasks.
 tasks.matching { it.name.startsWith("lint") || it.name.endsWith("LintModel") }.configureEach {
-    dependsOn(generateBackupFixtures)
+    dependsOn(generateBackupFixtures, generateCountriesJson)
 }
 
 // BackupFixtureRecording: where to write and -PrecordBackupFixtures=true to (re-)record.
@@ -62,6 +109,9 @@ kotlin {
         }
     }
     sourceSets {
+        commonMain {
+            kotlin.srcDir(generateCountriesJson)
+        }
         commonMain.dependencies {
             implementation(project(":core:model"))
             implementation(project(":core:repository"))

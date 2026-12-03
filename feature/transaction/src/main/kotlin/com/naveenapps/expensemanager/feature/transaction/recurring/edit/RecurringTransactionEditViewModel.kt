@@ -3,7 +3,7 @@ package com.naveenapps.expensemanager.feature.transaction.recurring.edit
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.DeleteRecurringTransactionUseCase
@@ -291,7 +291,7 @@ class RecurringTransactionEditViewModel(
                     if (result.exception is IllegalArgumentException) {
                         R.string.recurring_next_date_in_past
                     } else {
-                        DesignSystemR.string.error_save_failed
+                        CommonR.string.error_save_failed
                     },
                 )
             }

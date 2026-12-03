@@ -1,1 +1,1 @@
-• Pazar günleri “Bu Hafta” artık bugün dahil içinde bulunulan haftayı gösterir
+• Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor

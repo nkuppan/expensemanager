@@ -1,1 +1,1 @@
-• Pada hari Minggu, “Minggu Ini” kini menampilkan minggu berjalan, termasuk hari ini
+• Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet

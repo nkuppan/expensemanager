@@ -20,4 +20,7 @@
     <string name="this_year">Năm này</string>
     <string name="all_time">Toàn bộ thời gian</string>
     <string name="custom">Tùy chỉnh</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Không thể lưu. Vui lòng thử lại.</string>
+    <string name="error_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
 </resources>

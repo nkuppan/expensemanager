@@ -15,7 +15,7 @@ androidxLifecycle = "2.11.1"
 androidxMacroBenchmark = "1.5.0"
 benchmark = "1.5.0"
 androidxMetrics = "1.0.0"
-androidxNavigation = "2.10.2"
+androidxNavigation = "2.9.7"  # what com.naveenapps:designsystem 1.0.7 resolved it to; upgrade on purpose
 androidxProfileinstaller = "1.4.1"
 androidxSplashScreen = "1.2.0"
 androidxStartup = "1.2.0"
@@ -68,10 +68,12 @@ google-services = "4.6.0"
 dependency-analysis = "3.20.4"
 lottieCompose = "6.7.1"
 opencsv = "5.12.0"
-coil = "2.7.0"
+coil = "3.6.3"
+# Compose Multiplatform (UI shared with iOS): resources and runtime for KMP modules, through the
+# naveenapps.plugin.kmp.compose convention (OpenSpec change make-designsystem-resources-multiplatform).
+composeMultiplatform = "1.12.2"  # built on Jetpack Compose 1.12.1 = androidxComposeBom 2026.09.00; move both together
 koin-bom = "4.2.2"
 androidxGlance = "1.2.0"
-naveenapps-designsystem = "1.0.7"
 naveenapps-settings = "1.0.4"
 runtimeAnnotation = "1.12.1"
 
@@ -87,7 +89,7 @@ androidx-compose-activity = { group = "androidx.activity", name = "activity-comp
 androidx-compose-animation = { group = "androidx.compose.animation", name = "animation" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
-androidx-compose-material-iconsExtended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-compose-material-iconsExtended = { group = "androidx.compose.material", name = "material-icons-extended", version = "1.7.8" }  # last release; no longer in the Compose BOM
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-compose-material3-windowSizeClass = { group = "androidx.compose.material3", name = "material3-window-size-class", version.ref = "material3"  }
 androidx-compose-material3-android = { group = "androidx.compose.material3", name = "material3-android", version.ref = "material3"  }
@@ -145,6 +147,8 @@ kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+compose-mp-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "composeMultiplatform" }
+compose-mp-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
 cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }
@@ -167,7 +171,7 @@ mockito = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref =
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 vico-compose = { group = "com.patrykandpatrick.vico", name = "compose", version.ref = "vico" }
 vico-compose-m3 = { group = "com.patrykandpatrick.vico", name = "compose-m3", version.ref = "vico" }
-coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
 koin-core = { module = "io.insert-koin:koin-core" }
@@ -177,7 +181,6 @@ koin-android-compose = { module = "io.insert-koin:koin-androidx-compose" }
 
 androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "androidxGlance" }
 androidx-glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "androidxGlance" }
-naveenapps-designsystem = { module = "com.naveenapps:designsystem", version.ref = "naveenapps-designsystem" }
 naveenapps-settings = { module = "com.naveenapps:settings", version.ref = "naveenapps-settings" }
 
 # Dependencies of the included build-logic
@@ -186,6 +189,7 @@ firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "fir
 firebase-performance-gradlePlugin = { group = "com.google.firebase", name = "perf-plugin", version.ref = "firebasePerfPlugin" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "compose-gradle-plugin", version.ref = "composeMultiplatform" }
 app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version = "2.1.0" }
 
 [plugins]
@@ -201,6 +205,7 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room3 = { id = "androidx.room3", version.ref = "room3" }
 secrets = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "secrets" }

@@ -20,4 +20,7 @@
     <string name="this_year">Este ano</string>
     <string name="all_time">Todo o período</string>
     <string name="custom">Personalizado</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Não foi possível guardar. Tente novamente.</string>
+    <string name="error_delete_failed">Não foi possível eliminar. Tente novamente.</string>
 </resources>

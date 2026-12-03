@@ -22,10 +22,12 @@ import com.naveenapps.expensemanager.core.domain.usecase.category.FindCategoryBy
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetCategoryByNameUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.UpdateCategoryUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.country.GetCountriesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.PreselectCountryCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SaveCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetAllDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeByTypeUseCase
@@ -44,6 +46,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransact
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetAmountStateUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetAverageDataUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetChartDataUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetExpenseAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetExportTransactionsUseCase
@@ -59,11 +62,15 @@ import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.repository.AccountRepository
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
+import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
+import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
+import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
+import com.naveenapps.expensemanager.core.repository.RegionGuess
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
@@ -75,13 +82,14 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.koin.core.annotation.KoinInternalApi
+import org.koin.core.context.loadKoinModules
+import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSTemporaryDirectory
@@ -91,7 +99,6 @@ import platform.Foundation.NSTemporaryDirectory
  * resolve today, the default data, and a real round trip through the database and the stores.
  * Each test gets a fresh folder; Koin is stopped after each (one DataStore per file).
  */
-@OptIn(ExperimentalUuidApi::class)
 class IosKoinGraphTest {
 
     private lateinit var directory: String
@@ -182,12 +189,46 @@ class IosKoinGraphTest {
         val transactions = koin.get<GetTransactionWithFilterUseCase>()
 
         // The query is shared and replays its last list, so wait for the expected one.
-        val thisMonth = withTimeout(10_000) { transactions().first { !it.isNullOrEmpty() } }
+        val thisMonth = withTimeout(timeMillis = 10_000) { transactions().first { !it.isNullOrEmpty() } }
         assertEquals(listOf("This month"), thisMonth.orEmpty().map { it.notes })
 
         koin.get<MoveDateRangeBackwardUseCase>().invoke(DateRangeType.THIS_MONTH)
-        val lastMonth = withTimeout(10_000) { transactions().first { it != null && it.isEmpty() } }
+        val lastMonth = withTimeout(timeMillis = 10_000) { transactions().first { it != null && it.isEmpty() } }
         assertEquals(emptyList(), lastMonth.orEmpty())
+    }
+
+    @Test
+    fun countriesLoadAndTheRegionPreselectsItsCurrency() = runBlocking {
+        SharedApp.startIn(directory)
+        val koin = KoinPlatform.getKoin()
+
+        // countries.json has 246 entries; Gambia has no currency and is skipped, as on Android.
+        assertEquals(245, koin.get<GetCountriesUseCase>().invoke().size)
+
+        // The simulator's region could be anywhere: pretend the device is in India.
+        loadKoinModules(
+            module {
+                single<DevicePropertyRepository> { IndiaDevice() }
+            },
+        )
+        val preselected = koin.get<PreselectCountryCurrencyUseCase>().invoke()
+
+        assertEquals("INR", preselected?.country?.currencyCode)
+        assertEquals("locale", preselected?.source)
+    }
+
+    private class IndiaDevice : DevicePropertyRepository {
+        override fun getDeviceName(): String = "test"
+
+        override fun getDeviceBrandName(): String = "test"
+
+        override fun getDeviceOsVersion(): String = "0"
+
+        override fun getDeviceOsVersionNumber(): String = "0"
+
+        override fun getAppVersion(): String = "0"
+
+        override fun getRegionCountryCodes(): List<RegionGuess> = listOf(RegionGuess("IN", "locale"))
     }
 
     private companion object {
@@ -261,6 +302,13 @@ class IosKoinGraphTest {
             GetBudgetsUseCase::class,
             GetBudgetDetailUseCase::class,
             GetDebtActivityUseCase::class,
+            // The repositories iOS implements itself (add-ios-platform-repositories).
+            CountryRepository::class,
+            CalendarWeeksRepository::class,
+            DevicePropertyRepository::class,
+            GetCountriesUseCase::class,
+            PreselectCountryCurrencyUseCase::class,
+            GetAverageDataUseCase::class,
         )
     }
 }

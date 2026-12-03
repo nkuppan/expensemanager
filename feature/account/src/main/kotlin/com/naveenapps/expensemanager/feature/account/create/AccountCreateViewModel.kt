@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.naveenapps.expensemanager.core.common.R
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.DeleteAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.FindAccountByIdUseCase
@@ -194,7 +193,7 @@ class AccountCreateViewModel(
                     is Resource.Error -> {
                         analyticsRepository.logFailure(FAILED_DELETE, result.exception)
                         dismissDeleteDialog()
-                        _errorMessage.send(DesignSystemR.string.error_delete_failed)
+                        _errorMessage.send(R.string.error_delete_failed)
                     }
 
                     is Resource.Success -> {
@@ -280,7 +279,7 @@ class AccountCreateViewModel(
             when (response) {
                 is Resource.Error -> {
                     analyticsRepository.logFailure(FAILED_SAVE, response.exception)
-                    _errorMessage.send(DesignSystemR.string.error_save_failed)
+                    _errorMessage.send(R.string.error_save_failed)
                 }
 
                 is Resource.Success -> {
