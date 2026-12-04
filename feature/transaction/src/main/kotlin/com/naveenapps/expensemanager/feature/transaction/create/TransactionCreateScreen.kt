@@ -42,9 +42,9 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutes
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentPickerScreen
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThumbnail
@@ -69,17 +69,23 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppTimePickerDialog
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.rememberImagePickerActions
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.isOnLaterDay
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.occurrenceDate
+import com.naveenapps.expensemanager.core.foundation.hourAndMinute
+import com.naveenapps.expensemanager.core.foundation.withTime
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Currency
@@ -100,9 +106,10 @@ import com.naveenapps.expensemanager.feature.transaction.create.receipt.ScanRece
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.SuggestedCategoryRow
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.rememberReceiptScanner
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
-import java.util.Calendar
-import java.util.Date
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -360,7 +367,7 @@ private fun TransactionCreateScreen(
     if (state.showTimeSelection) {
         val reminder = state.dateTime.toTime()
         AppTimePickerDialog(
-            reminderTimeState = Triple(reminder.hour, reminder.minute, reminder.is24Hour),
+            reminderTimeState = Triple(reminder.hour, reminder.minute, isDisplay24Hour()),
             onTimeSelected = {
                 val reminderTimeState = ReminderTimeState(it.first, it.second, it.third)
                 onAction.invoke(
@@ -433,7 +440,7 @@ private fun TransactionCreateContent(
                         trailing = {
                             EmIconButton(
                                 icon = Icons.Outlined.Calculate,
-                                contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                                contentDescription = stringResource(Res.string.a11y_open_calculator),
                                 onClick = { onAction.invoke(TransactionCreateAction.ShowNumberPad) },
                             )
                         },
@@ -466,7 +473,7 @@ private fun TransactionCreateContent(
                     ) {
                         EmPickerField(
                             label = stringResource(id = R.string.select_date),
-                            value = state.dateTime.toCompleteDateWithDate(),
+                            value = state.dateTime.toDisplayDate(),
                             onClick = {
                                 focusManager.clearFocus(force = true)
                                 onAction.invoke(TransactionCreateAction.ShowDateSelection)
@@ -476,7 +483,7 @@ private fun TransactionCreateContent(
                         )
                         EmPickerField(
                             label = stringResource(id = R.string.select_time),
-                            value = state.dateTime.toTimeAndMinutes(),
+                            value = state.dateTime.toDisplayTime(),
                             onClick = {
                                 onAction.invoke(TransactionCreateAction.ShowTimeSelection)
                             },
@@ -538,8 +545,7 @@ private fun TransactionCreateContent(
             EmSection(title = stringResource(R.string.select_category)) {
                 Column(verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.md)) {
                     CategoryItem(
-                        name = state.selectedCategory.titleResId?.let { stringResource(it) }
-                            ?: state.selectedCategory.name,
+                        name = state.selectedCategory.displayName(),
                         icon = state.selectedCategory.storedIcon.name,
                         iconBackgroundColor = state.selectedCategory.storedIcon.backgroundColor,
                         customImagePath = state.selectedCategory.storedIcon.customImagePath,
@@ -577,7 +583,7 @@ private fun TransactionCreateContent(
                 icon = state.selectedFromAccount.storedIcon.name,
                 iconBackgroundColor = state.selectedFromAccount.storedIcon.backgroundColor,
                 amount = state.selectedFromAccount.amount.amountString,
-                amountTextColor = state.selectedFromAccount.amountTextColor,
+                amountTone = state.selectedFromAccount.amountTone,
                 customImagePath = state.selectedFromAccount.storedIcon.customImagePath,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
@@ -604,7 +610,7 @@ private fun TransactionCreateContent(
                     icon = state.selectedToAccount.storedIcon.name,
                     iconBackgroundColor = state.selectedToAccount.storedIcon.backgroundColor,
                     amount = state.selectedToAccount.amount.amountString,
-                    amountTextColor = state.selectedToAccount.amountTextColor,
+                    amountTone = state.selectedToAccount.amountTone,
                     customImagePath = state.selectedToAccount.storedIcon.customImagePath,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
@@ -709,7 +715,7 @@ private fun TransactionCreateContent(
 @Composable
 private fun RepeatSelector(
     selected: RecurringFrequency?,
-    startDate: Date,
+    startDate: Instant,
     onSelect: (RecurringFrequency?) -> Unit,
 ) {
     val options = listOf<Pair<RecurringFrequency?, Int>>(
@@ -737,9 +743,9 @@ private fun RepeatSelector(
                 val next = remember(selected, startDate) { occurrenceDate(startDate, selected, 1) }
                 EmText(
                     text = if (planned) {
-                        stringResource(id = R.string.repeat_planned, startDate.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_planned, startDate.toDisplayDate())
                     } else {
-                        stringResource(id = R.string.repeat_next, next.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_next, next.toDisplayDate())
                     },
                     modifier = Modifier.padding(top = EmTheme.spacing.xs),
                     role = EmTextRole.Supporting,
@@ -750,11 +756,8 @@ private fun RepeatSelector(
     }
 }
 
-fun Date.toTime(): ReminderTimeState {
-    val cal = Calendar.getInstance()
-    cal.time = this
-    val hours = cal.get(Calendar.HOUR_OF_DAY)
-    val minutes = cal.get(Calendar.MINUTE)
+fun Instant.toTime(): ReminderTimeState {
+    val (hours, minutes) = hourAndMinute()
     return ReminderTimeState(
         hour = hours,
         minute = minutes,
@@ -762,13 +765,8 @@ fun Date.toTime(): ReminderTimeState {
     )
 }
 
-fun Date.toTime(reminderTimeState: ReminderTimeState): Date {
-    val calendar = Calendar.getInstance()
-    calendar.time = this
-    calendar.set(Calendar.HOUR_OF_DAY, reminderTimeState.hour)
-    calendar.set(Calendar.MINUTE, reminderTimeState.minute)
-    return calendar.time
-}
+/** Same day at the picked hour and minute; seconds are kept, as before. */
+fun Instant.toTime(reminderTimeState: ReminderTimeState): Instant = withTime(reminderTimeState.hour, reminderTimeState.minute, resetSeconds = false)
 
 @EmPreviews
 @Composable
@@ -800,7 +798,7 @@ private fun getTransactionState(
 ): TransactionCreateState = TransactionCreateState(
     amount = amountField,
     currency = Currency(symbol = "$", name = ""),
-    dateTime = Date(),
+    dateTime = Clock.System.now(),
     notes = amountField,
     selectedCategory = Category(
         id = "1",
@@ -810,8 +808,8 @@ private fun getTransactionState(
             name = "account_balance_wallet",
             backgroundColor = "#000000",
         ),
-        createdOn = Date(),
-        updatedOn = Date(),
+        createdOn = Clock.System.now(),
+        updatedOn = Clock.System.now(),
     ),
     selectedFromAccount = AccountUiModel(
         id = "1",
@@ -821,7 +819,7 @@ private fun getTransactionState(
             name = "account_balance_wallet",
             backgroundColor = "#000000",
         ),
-        amountTextColor = com.naveenapps.expensemanager.core.common.R.color.red_500,
+        amountTone = AmountTone.NEGATIVE,
         amount = Amount(0.0, "$ 0.00"),
     ),
     selectedToAccount = AccountUiModel(
@@ -832,7 +830,7 @@ private fun getTransactionState(
             name = "account_balance_wallet",
             backgroundColor = "#000000",
         ),
-        amountTextColor = com.naveenapps.expensemanager.core.common.R.color.green_500,
+        amountTone = AmountTone.POSITIVE,
         amount = Amount(0.0, "$ 0.00"),
     ),
     accounts = emptyList(),

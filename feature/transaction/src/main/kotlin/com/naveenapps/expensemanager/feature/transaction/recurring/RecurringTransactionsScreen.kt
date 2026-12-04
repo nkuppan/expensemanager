@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
@@ -46,6 +46,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.IconAndBackgroundView
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.feature.transaction.R
 import org.koin.compose.viewmodel.koinViewModel
@@ -159,7 +160,7 @@ private fun RecurringTransactionsContent(
 @Composable
 private fun RecurringRow(item: RecurringItemUi, onClick: () -> Unit, onStop: () -> Unit) {
     val rule = item.rule
-    val categoryName = rule.category?.let { category -> category.titleResId?.let { stringResource(it) } ?: category.name }.orEmpty()
+    val categoryName = rule.category?.let { category -> category.displayName() }.orEmpty()
     val title = rule.notes.ifBlank { categoryName }
     val account = listOfNotNull(rule.fromAccount?.name, rule.toAccount?.name).joinToString(" → ")
     val amountColor = when (rule.type) {
@@ -199,7 +200,7 @@ private fun RecurringRow(item: RecurringItemUi, onClick: () -> Unit, onStop: () 
                 text = stringResource(
                     R.string.recurring_schedule,
                     stringResource(rule.frequency.labelResId),
-                    rule.nextDueDate.toCompleteDateWithDate(),
+                    rule.nextDueDate.toDisplayDate(),
                 ),
                 role = EmTextRole.Supporting,
                 color = EmTextColor.Supporting,

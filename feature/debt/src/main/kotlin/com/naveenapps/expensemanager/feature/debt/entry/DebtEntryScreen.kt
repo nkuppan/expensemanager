@@ -32,8 +32,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -53,6 +52,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
@@ -64,8 +65,9 @@ import com.naveenapps.expensemanager.feature.debt.R
 import com.naveenapps.expensemanager.feature.debt.accountLabelRes
 import com.naveenapps.expensemanager.feature.debt.labelRes
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
-import java.util.Date
+import kotlin.time.Clock
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -168,7 +170,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             trailing = {
                 EmIconButton(
                     icon = Icons.Outlined.Calculate,
-                    contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                    contentDescription = stringResource(Res.string.a11y_open_calculator),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowNumberPad)
@@ -181,7 +183,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
 
         EmPickerField(
             label = stringResource(id = R.string.debt_date),
-            value = state.date.toCompleteDateWithDate(),
+            value = state.date.toDisplayDate(),
             onClick = {
                 focusManager.clearFocus(force = true)
                 onAction(DebtEntryAction.ShowDateSelection)
@@ -194,7 +196,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             Row(verticalAlignment = Alignment.CenterVertically) {
                 EmPickerField(
                     label = stringResource(id = R.string.debt_due_date),
-                    value = state.dueDate?.toCompleteDateWithDate().orEmpty(),
+                    value = state.dueDate?.toDisplayDate().orEmpty(),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowDueDateSelection)
@@ -311,7 +313,7 @@ private fun AccountSection(state: DebtEntryState, onAction: (DebtEntryAction) ->
                 icon = account.storedIcon.name,
                 iconBackgroundColor = account.storedIcon.backgroundColor,
                 amount = account.amount.amountString,
-                amountTextColor = account.amountTextColor,
+                amountTone = account.amountTone,
                 customImagePath = account.storedIcon.customImagePath,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onAction(DebtEntryAction.ShowAccountSelection) },
@@ -347,7 +349,7 @@ private fun EntryDialogs(state: DebtEntryState, onAction: (DebtEntryAction) -> U
         )
 
         state.showDueDateSelection -> AppDatePickerDialog(
-            selectedDate = state.dueDate ?: Date(),
+            selectedDate = state.dueDate ?: Clock.System.now(),
             onDateSelected = { onAction(DebtEntryAction.SelectDueDate(it)) },
             onDismiss = { onAction(DebtEntryAction.DismissDateSelection) },
         )

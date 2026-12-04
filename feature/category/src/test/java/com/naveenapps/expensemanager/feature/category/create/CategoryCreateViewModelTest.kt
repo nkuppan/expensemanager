@@ -17,6 +17,7 @@ import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
 import com.naveenapps.expensemanager.core.testing.FAKE_CATEGORY
+import kotlin.time.Instant
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -168,5 +169,37 @@ class CategoryCreateViewModelTest : BaseCoroutineTest() {
             .isEqualTo(FAKE_CATEGORY.storedIcon.backgroundColor)
         Truth.assertThat(categoryCapture.value.storedIcon.name)
             .isEqualTo(FAKE_CATEGORY.storedIcon.name)
+    }
+
+    @Test
+    fun `editing a built-in category's icon and colour keeps its name key and place in the list`() = runTest {
+        val createdOn = Instant.fromEpochMilliseconds(1_700_000_000_000)
+        val food = FAKE_CATEGORY.copy(
+            id = "food-id",
+            name = "Food",
+            defaultKey = "food",
+            createdOn = createdOn,
+            updatedOn = createdOn,
+        )
+        whenever(categoryRepository.findCategory(food.id)).thenReturn(Resource.Success(food))
+        whenever(categoryRepository.updateCategory(any())).thenReturn(Resource.Success(true))
+        createCategoryViewModel(mapOf(ExpenseManagerArgsNames.ID to food.id))
+        advanceUntilIdle()
+
+        // Built-in: the name shows translated and can't be changed.
+        Truth.assertThat(categoryCreateViewModel.state.value.isDefaultCategory).isTrue()
+
+        categoryCreateViewModel.state.value.icon.onValueChange?.invoke("restaurant")
+        categoryCreateViewModel.state.value.color.onValueChange?.invoke("#FF5722")
+        categoryCreateViewModel.processAction(CategoryCreateAction.Save)
+        advanceUntilIdle()
+
+        verify(categoryRepository, times(1)).updateCategory(capture(categoryCapture))
+        val saved = categoryCapture.value
+        Truth.assertThat(saved.storedIcon.name).isEqualTo("restaurant")
+        Truth.assertThat(saved.storedIcon.backgroundColor).isEqualTo("#FF5722")
+        Truth.assertThat(saved.name).isEqualTo("Food")
+        Truth.assertThat(saved.defaultKey).isEqualTo("food")
+        Truth.assertThat(saved.createdOn).isEqualTo(createdOn)
     }
 }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1024px; height:500px; overflow:hidden; }
+  body { font-family:'Inter Display','Inter',sans-serif; -webkit-font-smoothing:antialiased; }
+  .canvas { position:relative; width:1024px; height:500px; overflow:hidden; }
+
+  /* ---------- DARK ---------- */
+  .dark { background:#0A0E0C; color:#F2F5F3; }
+  .dark .glow1 { position:absolute; width:760px; height:760px; right:-220px; top:-150px; border-radius:50%;
+     background:radial-gradient(circle, rgba(31,191,110,.42) 0%, rgba(31,191,110,.12) 40%, rgba(31,191,110,0) 68%); }
+  .dark .glow2 { position:absolute; width:520px; height:520px; left:-200px; bottom:-300px; border-radius:50%;
+     background:radial-gradient(circle, rgba(31,191,110,.18) 0%, rgba(31,191,110,0) 65%); }
+  .dark .grid { position:absolute; inset:0;
+     background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+     background-size:40px 40px; mask-image:linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.2)); }
+  .dark .chip { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); color:#DDE6E1; }
+  .dark .accent { color:#2FD583; }
+  .dark .sub { color:#A7B3AD; }
+
+  /* ---------- LIGHT ---------- */
+  .light { background:linear-gradient(135deg,#1FBF6E 0%, #0F9D5B 55%, #0B7A46 100%); color:#fff; }
+  .light .glow1 { position:absolute; width:720px; height:720px; right:-200px; top:-160px; border-radius:50%;
+     background:radial-gradient(circle, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 65%); }
+  .light .glow2 { position:absolute; width:420px; height:420px; left:-160px; bottom:-240px; border-radius:50%;
+     background:radial-gradient(circle, rgba(0,0,0,.18) 0%, rgba(0,0,0,0) 65%); }
+  .light .grid { position:absolute; inset:0;
+     background-image:radial-gradient(rgba(255,255,255,.14) 1.2px, transparent 1.3px); background-size:22px 22px;
+     mask-image:linear-gradient(90deg, rgba(0,0,0,.7), rgba(0,0,0,0) 60%); }
+  .light .chip { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); color:#fff; }
+  .light .accent { color:#0A2E1C; }
+  .light .sub { color:rgba(255,255,255,.86); }
+  .light .brand .name { color:#fff; }
+  .light .brand img { box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 6px 18px rgba(0,0,0,.25); }
+
+  /* ---------- shared layout ---------- */
+  .left { position:absolute; left:64px; top:0; bottom:0; width:470px; display:flex; flex-direction:column; justify-content:center; z-index:5; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom:30px; }
+  .brand img { width:52px; height:52px; border-radius:13px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+  .brand .name { font-size:24px; font-weight:700; letter-spacing:-.2px; }
+  h1 { font-size:58px; line-height:1.02; font-weight:800; letter-spacing:-1.8px; }
+  .sub { font-size:20px; font-weight:500; margin-top:18px; line-height:1.35; }
+  .chips { display:flex; gap:10px; margin-top:28px; flex-wrap:wrap; }
+  .chip { display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:600; padding:9px 14px; border-radius:999px; }
+  .chip svg { width:17px; height:17px; flex:none; }
+
+  .phones { position:absolute; right:0; top:0; width:500px; height:500px; z-index:3; }
+  .ph { position:absolute; filter:drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
+  .ph.back  { width:236px; left:236px; top:70px;  transform:rotate(9deg); opacity:.97; }
+  .ph.front { width:262px; left:48px;  top:38px;  transform:rotate(-4deg); }
+
+  /* floating cards */
+  .card { position:absolute; z-index:6; background:#fff; color:#121814; border-radius:16px;
+          box-shadow:0 14px 34px rgba(0,0,0,.35); display:flex; align-items:center; gap:12px; padding:12px 16px 12px 12px; }
+  .card .ic { width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; }
+  .card .t { font-size:14px; font-weight:700; line-height:1.15; }
+  .card .s { font-size:12.5px; font-weight:500; color:#5D6B64; margin-top:2px; }
+  .bar { width:112px; height:7px; border-radius:6px; background:#E6ECE9; margin-top:6px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:78%; background:linear-gradient(90deg,#1FBF6E,#F4A81D); border-radius:6px; }
+  .c1 { left:548px; top:328px; }
+  .c2 { right:28px; top:46px; }
+</style></head>
+<body>
+<div class="canvas THEME">
+  <div class="glow1"></div><div class="glow2"></div><div class="grid"></div>
+
+  <div class="left">
+    <div class="brand"><img src="icon-512.png"><div class="name">Expense Manager</div></div>
+    <h1>Know where<br>your money <span class="accent">goes.</span></h1>
+    <div class="sub">Track spending, set budgets, stay in control.</div>
+    <div class="chips">
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>Works offline</div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M17 4l4 4M21 4l-4 4"/></svg>No sign-up</div>
+    </div>
+  </div>
+
+  <div class="phones">
+    <img class="ph back" src="analysis.webp">
+    <img class="ph front" src="home.webp">
+  </div>
+
+  <div class="card c1">
+    <div class="ic" style="background:#FFF3DC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D98A00" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
+    <div><div class="t">Food budget</div><div class="bar"><i></i></div><div class="s">78% used · 9 days left</div></div>
+  </div>
+  <div class="card c2">
+    <div class="ic" style="background:#E2F7EC"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B7A46" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <div><div class="t">Saved in 3 taps</div><div class="s">Coffee · Food</div></div>
+  </div>
+</div>
+</body></html>

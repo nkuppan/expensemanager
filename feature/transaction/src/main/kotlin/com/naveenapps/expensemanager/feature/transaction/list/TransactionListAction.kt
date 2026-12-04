@@ -22,4 +22,19 @@ sealed class TransactionListAction {
 
     /** The undo snackbar went away without "Undo": the delete is final. */
     data object UndoExpired : TransactionListAction()
+
+    /** Opens the amount range sheet, filled with the saved range. */
+    data object ShowAmountFilter : TransactionListAction()
+
+    data object DismissAmountFilter : TransactionListAction()
+
+    data class ChangeAmountFilterMin(val value: String) : TransactionListAction()
+
+    data class ChangeAmountFilterMax(val value: String) : TransactionListAction()
+
+    /** Saves the typed range and closes the sheet. */
+    data object ApplyAmountFilter : TransactionListAction()
+
+    /** Removes the saved range (the chip's close icon, or Clear in the sheet). */
+    data object ClearAmountFilter : TransactionListAction()
 }

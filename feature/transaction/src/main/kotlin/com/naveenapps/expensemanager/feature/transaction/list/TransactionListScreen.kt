@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.feature.transaction.list
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,16 +17,18 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.outlined.EventRepeat
+import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -34,7 +37,11 @@ import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
 import com.naveenapps.expensemanager.core.common.utils.toDate
 import com.naveenapps.expensemanager.core.common.utils.toDay
 import com.naveenapps.expensemanager.core.common.utils.toMonthYear
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
+import com.naveenapps.expensemanager.core.designsystem.em.EmBadge
+import com.naveenapps.expensemanager.core.designsystem.em.EmBottomSheet
+import com.naveenapps.expensemanager.core.designsystem.em.EmButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmChip
 import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
@@ -52,11 +59,16 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.emColorOf
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_back
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_transaction
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.categoryDisplayName
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TransactionGroup
@@ -64,8 +76,10 @@ import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.feature.filter.FilterView
 import com.naveenapps.expensemanager.feature.transaction.R
-import java.util.Date
+import kotlin.time.Clock
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -148,7 +162,7 @@ private fun TransactionListScreenContent(
                 if (showBackNavigationIcon) {
                     EmIconButton(
                         icon = Icons.AutoMirrored.Default.ArrowBack,
-                        contentDescription = stringResource(DesignSystemR.string.a11y_back),
+                        contentDescription = stringResource(Res.string.a11y_back),
                         onClick = { onAction(TransactionListAction.ClosePage) },
                     )
                 }
@@ -157,8 +171,12 @@ private fun TransactionListScreenContent(
                     onQueryChange = { onAction(TransactionListAction.Search(it)) },
                     placeholder = stringResource(R.string.search_transactions_hint),
                     modifier = Modifier.weight(1f),
-                    // Recurring transactions sit at the end of the search box.
+                    // The amount range filter and recurring transactions sit at the end of the search box.
                     trailingAction = {
+                        AmountFilterButton(
+                            filter = state.amountFilter,
+                            onClick = { onAction(TransactionListAction.ShowAmountFilter) },
+                        )
                         EmIconButton(
                             icon = Icons.Outlined.EventRepeat,
                             contentDescription = stringResource(R.string.recurring_transactions),
@@ -188,6 +206,10 @@ private fun TransactionListScreenContent(
         ) { transaction ->
             onAction(TransactionListAction.OpenEdiTransaction(transaction.id))
         }
+    }
+
+    state.amountFilterSheet?.let { sheet ->
+        AmountFilterBottomSheet(sheet = sheet, onAction = onAction)
     }
 }
 
@@ -239,11 +261,11 @@ private fun TransactionListScreen(
         } else if (state.transactionListItem.isEmpty()) {
             item {
                 EmEmptyState(
-                    illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_transaction),
-                    title = if (state.searchQuery.isNotBlank()) {
-                        stringResource(id = R.string.no_matching_transactions)
-                    } else {
-                        stringResource(id = R.string.no_transactions_available)
+                    illustration = painterResource(Res.drawable.ic_no_transaction),
+                    title = when {
+                        state.searchQuery.isNotBlank() -> stringResource(id = R.string.no_matching_transactions)
+                        state.amountFilter != null -> stringResource(id = R.string.no_transactions_in_amount_range)
+                        else -> stringResource(id = R.string.no_transactions_available)
                     },
                     modifier = Modifier
                         .fillMaxSize()
@@ -259,7 +281,7 @@ private fun TransactionListScreen(
                         item(key = "header_${section.item.date}") {
                             TransactionHeaderItem(
                                 date = section.item.date,
-                                textColor = section.item.amountTextColor,
+                                tone = section.item.amountTone,
                                 totalAmount = section.item.totalAmount,
                             )
                         }
@@ -337,7 +359,7 @@ private fun TransactionGroupCard(
                     categoryName = if (debtKind != null) {
                         stringResource(debtKind.rowTitleRes(), item.categoryName)
                     } else {
-                        item.categoryTitleResId?.let { stringResource(it) } ?: item.categoryName
+                        item.categoryDisplayName()
                     },
                     categoryColor = item.categoryIcon.backgroundColor,
                     categoryIcon = item.categoryIcon.name,
@@ -375,7 +397,86 @@ private fun TransactionGroupCard(
  * Shown while searching: how many transactions matched and what they add up to, which answers
  * "how much did I spend on X?". The chip switches between all time (the default) and the period
  * selected in the filter above.
+ * Opens the amount range sheet. While a range is saved the icon is highlighted with a dot, and
+ * reads the range for screen readers; the sheet shows it and has Clear.
  */
+@Composable
+private fun AmountFilterButton(
+    filter: AmountFilterLabel?,
+    onClick: () -> Unit,
+) {
+    EmIconButton(
+        icon = Icons.Outlined.Payments,
+        contentDescription = if (filter == null) {
+            stringResource(R.string.amount_filter_title)
+        } else {
+            stringResource(R.string.amount_filter_active, filter.text())
+        },
+        onClick = onClick,
+        badge = if (filter != null) EmBadge.Dot else null,
+        tint = if (filter != null) EmTheme.colors.scheme.primary else Color.Unspecified,
+    )
+}
+
+@Composable
+private fun AmountFilterLabel.text(): String = when {
+    min != null && max != null -> stringResource(R.string.amount_filter_between, min, max)
+    min != null -> stringResource(R.string.amount_filter_at_least, min)
+    else -> stringResource(R.string.amount_filter_up_to, max.orEmpty())
+}
+
+@Composable
+private fun AmountFilterBottomSheet(
+    sheet: AmountFilterSheet,
+    onAction: (TransactionListAction) -> Unit,
+) {
+    EmBottomSheet(
+        onDismissRequest = { onAction(TransactionListAction.DismissAmountFilter) },
+        title = stringResource(R.string.amount_filter_title),
+        actions = {
+            EmButton(
+                text = stringResource(R.string.clear),
+                onClick = { onAction(TransactionListAction.ClearAmountFilter) },
+                variant = EmButtonVariant.Secondary,
+                enabled = sheet.canClear || sheet.min.isNotBlank() || sheet.max.isNotBlank(),
+                modifier = Modifier.weight(1f),
+            )
+            EmButton(
+                text = stringResource(R.string.amount_filter_apply),
+                onClick = { onAction(TransactionListAction.ApplyAmountFilter) },
+                enabled = !sheet.showRangeError,
+                modifier = Modifier.weight(1f),
+            )
+        },
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.md)) {
+            EmAmountField(
+                value = sheet.min,
+                onValueChange = { onAction(TransactionListAction.ChangeAmountFilterMin(it)) },
+                label = stringResource(R.string.amount_filter_min),
+                isError = sheet.showRangeError,
+                modifier = Modifier.weight(1f),
+            )
+            EmAmountField(
+                value = sheet.max,
+                onValueChange = { onAction(TransactionListAction.ChangeAmountFilterMax(it)) },
+                label = stringResource(R.string.amount_filter_max),
+                isError = sheet.showRangeError,
+                imeAction = ImeAction.Done,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        EmText(
+            text = stringResource(
+                if (sheet.showRangeError) R.string.amount_filter_range_error else R.string.amount_filter_help,
+            ),
+            role = EmTextRole.Supporting,
+            color = if (sheet.showRangeError) EmTextColor.Error else EmTextColor.Supporting,
+            modifier = Modifier.padding(top = EmTheme.spacing.sm),
+        )
+    }
+}
+
 @Composable
 private fun SearchSummaryRow(
     summary: SearchSummary,
@@ -430,7 +531,7 @@ private fun SearchSummaryRow(
 @Composable
 fun TransactionHeaderItem(
     date: String,
-    textColor: Int,
+    tone: AmountTone,
     totalAmount: String,
 ) {
     Column(
@@ -461,7 +562,7 @@ fun TransactionHeaderItem(
                 )
             }
 
-            EmText(text = totalAmount, role = EmTextRole.SectionTitle, color = emColorOf(textColor))
+            EmText(text = totalAmount, role = EmTextRole.SectionTitle, color = emColorOf(tone))
         }
     }
 }
@@ -498,12 +599,12 @@ fun getTransactionItem(id: String) = TransactionUiItem(
         name = "account_balance",
         backgroundColor = "#000000",
     ),
-    date = Date().toCompleteDateWithDate(),
+    date = Clock.System.now().toCompleteDateWithDate(),
 )
 
 private fun getTransactionUiState(date: String) = TransactionGroup(
     date = date,
-    amountTextColor = com.naveenapps.expensemanager.core.common.R.color.red_500,
+    amountTone = AmountTone.NEGATIVE,
     totalAmount = Amount(amount = 300.0, amountString = "300.00 ₹"),
     transactions = buildList {
         repeat(3) {
@@ -518,6 +619,21 @@ fun TransactionListItemSuccessStatePreview() {
     ExpenseManagerPreviewTheme(padding = 0.dp) {
         TransactionListScreenContent(
             state = TransactionListState(DUMMY_DATA.convertGroupToTransactionListItems()),
+            showBackNavigationIcon = true,
+            onAction = {},
+        )
+    }
+}
+
+@EmPreviews
+@Composable
+fun TransactionListAmountFilterPreview() {
+    ExpenseManagerPreviewTheme(padding = 0.dp) {
+        TransactionListScreenContent(
+            state = TransactionListState(
+                transactionListItem = DUMMY_DATA.convertGroupToTransactionListItems(),
+                amountFilter = AmountFilterLabel(min = "₹100.00", max = "₹500.00"),
+            ),
             showBackNavigationIcon = true,
             onAction = {},
         )

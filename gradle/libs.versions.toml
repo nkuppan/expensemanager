@@ -11,11 +11,11 @@ androidxCore = "1.19.1"
 androidxExifInterface = "1.4.2"
 androidxDataStore = "1.3.0"  # 1.2.1 fixes 16 KB alignment of libdatastore_shared_counter.so (1.2.0 is not 16 KB safe)
 androidxEspresso = "3.7.0"
-androidxLifecycle = "2.11.0"
+androidxLifecycle = "2.11.1"
 androidxMacroBenchmark = "1.5.0"
 benchmark = "1.5.0"
 androidxMetrics = "1.0.0"
-androidxNavigation = "2.10.2"
+androidxNavigation = "2.9.7"  # what com.naveenapps:designsystem 1.0.7 resolved it to; upgrade on purpose
 androidxProfileinstaller = "1.4.1"
 androidxSplashScreen = "1.2.0"
 androidxStartup = "1.2.0"
@@ -44,33 +44,36 @@ junit4 = "4.13.2"
 kotlin = "2.4.21"
 kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.8.0"
-kotlinxSerializationJson = "1.12.0"
+kotlinxSerializationJson = "1.13.0"
+# Backups on Android and iOS: AES-GCM, PBKDF2 (OpenSpec change make-backup-format-multiplatform).
+cryptography = "0.6.0"
+orgJson = "20260814"
 # KSP is versioned independently of Kotlin since 2.3.0 (2.2.20-x was tied to Kotlin 2.2.20).
 ksp = "2.3.12"
 lint = "32.3.3"  # always AGP + 23.0.0 (AGP 9.3.3)
-okhttp = "5.5.1"
-retrofit = "3.0.0"
-retrofitKotlinxSerializationJson = "1.0.0"
-robolectric = "4.17"
+robolectric = "4.18.1"
 roborazzi = "1.46.1"  # screenshot tests (core:designsystem); bump to the latest release
-room = "2.8.5"
+# Room 3 (androidx.room3): KMP-first, driver-only (OpenSpec change make-core-database-multiplatform).
+room3 = "3.0.3"
+# AndroidSQLiteDriver / NativeSQLiteDriver. 2.7.1 is what Room 3.0.3 requires (2.6.2 fixed the WAL connection pool, b/444286035).
+androidxSqlite = "2.7.1"
 secrets = "2.0.1"
 turbine = "1.2.1"
 ossLicense = "0.13.0"
 mockito = "6.4.0"
-jxl = "2.6.12"
 truth = "1.4.5"
 vico = "3.3.1"
-play-publish = "4.1.1"
+play-publish = "4.1.2"
 google-services = "4.6.0"
-gson = "2.15.0"
-dependency-analysis = "3.20.1"
+dependency-analysis = "3.20.4"
 lottieCompose = "6.7.1"
 opencsv = "5.12.0"
-coil = "2.7.0"
+coil = "3.6.3"
+# Compose Multiplatform (UI shared with iOS): resources and runtime for KMP modules, through the
+# naveenapps.plugin.kmp.compose convention (OpenSpec change make-designsystem-resources-multiplatform).
+composeMultiplatform = "1.12.2"  # built on Jetpack Compose 1.12.1 = androidxComposeBom 2026.09.00; move both together
 koin-bom = "4.2.2"
 androidxGlance = "1.2.0"
-naveenapps-designsystem = "1.0.7"
 naveenapps-settings = "1.0.4"
 runtimeAnnotation = "1.12.1"
 
@@ -86,13 +89,11 @@ androidx-compose-activity = { group = "androidx.activity", name = "activity-comp
 androidx-compose-animation = { group = "androidx.compose.animation", name = "animation" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 androidx-compose-foundation-layout = { group = "androidx.compose.foundation", name = "foundation-layout" }
-androidx-compose-material-iconsExtended = { group = "androidx.compose.material", name = "material-icons-extended" }
-androidx-compose-material = { group = "androidx.compose.material", name = "material" }
+androidx-compose-material-iconsExtended = { group = "androidx.compose.material", name = "material-icons-extended", version = "1.7.8" }  # last release; no longer in the Compose BOM
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-compose-material3-windowSizeClass = { group = "androidx.compose.material3", name = "material3-window-size-class", version.ref = "material3"  }
 androidx-compose-material3-android = { group = "androidx.compose.material3", name = "material3-android", version.ref = "material3"  }
 androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime" }
-androidx-compose-runtime-livedata = { group = "androidx.compose.runtime", name = "runtime-livedata" }
 androidx-compose-runtime-tracing = { group = "androidx.compose.runtime", name = "runtime-tracing", version.ref = "androidxComposeRuntimeTracing" }
 androidx-compose-ui-test = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-ui-testManifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
@@ -103,8 +104,9 @@ androidx-compose-runtime-annotation = { group = "androidx.compose.runtime", name
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCore" }
 androidx-dataStore-core = { group = "androidx.datastore", name = "datastore", version.ref = "androidxDataStore" }
 androidx-dataStore-preference = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "androidxDataStore" }
+# Multiplatform (Android + iOS) part of DataStore Preferences: the store classes in core:datastore's commonMain.
+androidx-dataStore-preference-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "androidxDataStore" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "androidxExifInterface" }
-androidx-lifecycle-livedata-ktx = { group = "androidx.lifecycle", name = "lifecycle-livedata-ktx", version.ref = "androidxLifecycle" }
 androidx-lifecycle-runtimeCompose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
 androidx-lifecycle-viewModelCompose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "androidxLifecycle" }
 androidx-metrics = { group = "androidx.metrics", name = "metrics-performance", version.ref = "androidxMetrics" }
@@ -119,8 +121,6 @@ androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 androidx-test-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "androidxUiAutomator" }
 androidx-tracing-ktx = { group = "androidx.tracing", name = "tracing-ktx", version.ref = "androidxTracing" }
-androidx-navigation = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "androidxNavigation" }
-androidx-navigation-ui = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "androidxNavigation" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "androidxNavigation" }
 androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "androidxNavigation" }
 androidx-window-manager = { module = "androidx.window:window", version.ref = "androidxWindowManager" }
@@ -143,32 +143,35 @@ spotless = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", v
 junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
-kotlinx-coroutines-guava = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-guava", version.ref = "kotlinxCoroutines" }
+# Multiplatform (also iOS); shared KMP modules use this instead of -android.
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+compose-mp-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "composeMultiplatform" }
+compose-mp-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
+cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }
+# Test only (InsightJsonCompatibilityTest): the real org.json, since Android's is a stub in JVM tests.
+org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 lint-api = { group = "com.android.tools.lint", name = "lint-api", version.ref = "lint" }
 lint-tests = { group = "com.android.tools.lint", name = "lint-tests", version.ref = "lint" }
-okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 opencsv = { module = "com.opencsv:opencsv", version.ref = "opencsv" }
-retrofit-core = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
-retrofit-kotlin-serialization = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version.ref = "retrofitKotlinxSerializationJson" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 robolectric-shadows = { group = "org.robolectric", name = "shadows-framework", version.ref = "robolectric" }
 roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose", version.ref = "roborazzi" }
-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
+room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3" }
+room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3" }
+room3-testing = { group = "androidx.room3", name = "room3-testing", version.ref = "room3" }
+room3-gradlePlugin = { group = "androidx.room3", name = "room3-gradle-plugin", version.ref = "room3" }
+androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framework", version.ref = "androidxSqlite" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 mockito = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockito" }
-jxl = { group = "net.sourceforge.jexcelapi", name = "jxl", version.ref = "jxl" }
 truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 vico-compose = { group = "com.patrykandpatrick.vico", name = "compose", version.ref = "vico" }
 vico-compose-m3 = { group = "com.patrykandpatrick.vico", name = "compose-m3", version.ref = "vico" }
-gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
-coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
 koin-core = { module = "io.insert-koin:koin-core" }
@@ -178,7 +181,6 @@ koin-android-compose = { module = "io.insert-koin:koin-androidx-compose" }
 
 androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "androidxGlance" }
 androidx-glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "androidxGlance" }
-naveenapps-designsystem = { module = "com.naveenapps:designsystem", version.ref = "naveenapps-designsystem" }
 naveenapps-settings = { module = "com.naveenapps:settings", version.ref = "naveenapps-settings" }
 
 # Dependencies of the included build-logic
@@ -187,6 +189,7 @@ firebase-crashlytics-gradlePlugin = { group = "com.google.firebase", name = "fir
 firebase-performance-gradlePlugin = { group = "com.google.firebase", name = "perf-plugin", version.ref = "firebasePerfPlugin" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "ksp" }
+compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "compose-gradle-plugin", version.ref = "composeMultiplatform" }
 app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version = "2.1.0" }
 
 [plugins]
@@ -197,9 +200,14 @@ firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "
 firebase-perf = { id = "com.google.firebase.firebase-perf", version.ref = "firebasePerfPlugin" }
 firebase-distribution = { id = "com.google.firebase.appdistribution", version.ref = "firebaseDistribution" }
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+# AGP 9's Android target for KMP modules (com.android.library can't be combined with KMP).
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
 secrets = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "secrets" }
 oss-license = { id = "com.google.android.gms.oss-licenses-plugin", version.ref = "ossLicense" }
 benchmark = { id = "androidx.benchmark", version.ref = "benchmark" }

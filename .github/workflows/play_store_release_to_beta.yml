@@ -95,12 +95,43 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # The released commit, so the notes are the ones that shipped.
+          ref: ${{ needs.publish-play-store.outputs.sha }}
+
+      # The English Play "What's new" notes, plus where to get the app.
+      - name: Release notes
+        env:
+          VERSION: ${{ needs.publish-play-store.outputs.version }}
+        run: |
+          notes=app/src/main/play/release-notes/en-US/default.txt
+          {
+            echo "## What's new"
+            echo
+            if [ -s "$notes" ]; then cat "$notes"; else echo "• Fixes and improvements"; fi
+            echo
+            echo "## Download"
+            echo
+            echo "- **Google Play:** https://play.google.com/store/apps/details?id=com.naveenapps.expensemanager"
+            echo "- **APK:** \`expense-manager-$VERSION.apk\` below (added a few minutes after the release). Google Play signs it, so it installs over the Play version and Play can update it later. Check it with the \`.sha256\` file."
+          } > "$RUNNER_TEMP/release-notes.md"
+          cat "$RUNNER_TEMP/release-notes.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create Release Tag
         run: |
           gh release create ${{ needs.publish-play-store.outputs.version }} \
             --latest \
             --title "${{ needs.publish-play-store.outputs.version }}" \
-            --target ${{ needs.publish-play-store.outputs.sha }}
+            --target ${{ needs.publish-play-store.outputs.sha }} \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
         env:
           GH_TOKEN: ${{ secrets.TOKEN }}
+
+  # Separate from the release above: if Play is slow to build the APK, the version is already
+  # committed and tagged, and this job can be re-run on its own.
+  attach-apk:
+    needs: [publish-play-store, create-tag]
+    uses: ./.github/workflows/github_release_attach_apk.yml
+    with:
+      version: ${{ needs.publish-play-store.outputs.version }}
+    secrets: inherit

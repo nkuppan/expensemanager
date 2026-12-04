@@ -3,19 +3,22 @@ package com.naveenapps.expensemanager.core.notification
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.GetRecurringTransactionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.rulesAddedOn
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.RecurringTransaction
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
-import java.time.LocalDate
-import java.time.ZoneId
+import kotlin.time.Clock
 import kotlinx.coroutines.flow.first
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.plus
 
 /**
  * Runs at [UPCOMING_ALERT_HOUR] each evening: if any weekly, monthly or yearly recurring entry is added
@@ -37,13 +40,13 @@ class UpcomingRecurringWorker(
     override suspend fun doWork(): Result {
         if (!reminderTimeRepository.isUpcomingAlertOn().first()) return Result.success()
         try {
-            val zone = ZoneId.systemDefault()
-            val today = LocalDate.now(zone)
-            if (reminderTimeRepository.getLastUpcomingAlertDay().first() != today.toEpochDay()) {
-                val tomorrow = rulesAddedOn(getRecurringTransactionsUseCase().first(), today.plusDays(1), zone)
+            val today = Clock.System.now().toLocalDateIn()
+            val todayEpochDay = today.toEpochDays().toLong()
+            if (reminderTimeRepository.getLastUpcomingAlertDay().first() != todayEpochDay) {
+                val tomorrow = rulesAddedOn(getRecurringTransactionsUseCase().first(), today.plus(1, DateTimeUnit.DAY))
                 if (tomorrow.isNotEmpty()) {
                     notifyAbout(tomorrow)
-                    reminderTimeRepository.setLastUpcomingAlertDay(today.toEpochDay())
+                    reminderTimeRepository.setLastUpcomingAlertDay(todayEpochDay)
                     analyticsRepository.logEvent(
                         AnalyticsEvents.UPCOMING_ALERT_SHOWN,
                         mapOf(AnalyticsParams.COUNT to tomorrow.size.toString()),
@@ -87,7 +90,7 @@ class UpcomingRecurringWorker(
     /** The notes ("Rent") when there are any, otherwise the category's (translated) name. */
     private fun nameOf(rule: RecurringTransaction): String = rule.notes.ifBlank {
         rule.category?.let { category ->
-            category.titleResId?.let { context.getString(it) } ?: category.name
+            context.localizedCategoryName(category.defaultKey, category.name)
         }.orEmpty()
     }
 }

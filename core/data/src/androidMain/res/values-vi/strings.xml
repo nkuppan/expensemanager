@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amount">Số tiền</string>
+    <string name="category">Danh mục</string>
+    <string name="date">Ngày</string>
+    <string name="notes">Ghi chú</string>
+    <string name="average">Trung bình</string>
+    <string name="day">Ngày</string>
+    <string name="week">Tuần</string>
+    <string name="time">Thời gian</string>
+    <string name="month">Tháng</string>
+    <string name="from_account">Từ tài khoản</string>
+    <string name="to_account">Đến tài khoản</string>
+    <string name="transaction_type">Loại giao dịch</string>
+    <string name="category_type">Loại danh mục</string>
+    <string name="account_type">Loại tài khoản</string>
+    <string name="exported_on">Xuất vào</string>
+    <string name="total_transactions">Tổng số giao dịch</string>
+    <string name="total_income">Tổng thu nhập</string>
+    <string name="total_expense">Tổng chi tiêu</string>
+    <string name="net_balance">Số dư ròng</string>
+
+    <string name="light">Sáng</string>
+    <string name="dark">Tối</string>
+    <string name="set_by_battery_saver">Đặt theo chế độ tiết kiệm pin</string>
+    <string name="system_default">Mặc định hệ thống</string>
+
+</resources>

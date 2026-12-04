@@ -1,5 +1,1 @@
-• Yeni: Kişiler ve borçlar. Verdiğin ve aldığın borçları, kısmi ödemeleri ve son tarihleri kaydet, hatırlatma gönder (Ayarlar → Kişiler ve borçlar)
-• Bütçe sınırının altındayken bütçeler artık kırmızı görünmüyor
-• Dışa aktarma her telefonda çalışır: dosya seçici yoksa dosya paylaşım menüsünde açılır
-• Tarih filtresinde İptal artık seçili dönemi değiştirmiyor
-• Daha sade ve tutarlı bir görünüm
+• Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor

@@ -1,5 +1,1 @@
-• Novo: Pessoas e dívidas. Registre dinheiro emprestado, pagamentos parciais e vencimentos, e envie um lembrete gentil (Configurações → Pessoas e dívidas)
-• Os orçamentos não aparecem mais em vermelho enquanto você está dentro do limite
-• Exportar funciona em todos os celulares: sem seletor de arquivos, o arquivo abre para compartilhar
-• Cancelar no filtro de datas não altera mais o período selecionado
-• Um visual mais limpo e consistente
+• O widget da tela inicial agora mostra o ícone de cada categoria em vez de uma carteira

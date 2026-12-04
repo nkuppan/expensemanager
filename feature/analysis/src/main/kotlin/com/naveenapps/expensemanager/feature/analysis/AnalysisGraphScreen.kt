@@ -12,8 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.getCompactNumber
 import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
@@ -50,7 +52,9 @@ fun AnalysisGraphScreen(
     val graphData by viewModel.graphItems.collectAsStateWithLifecycle()
     val averageData by viewModel.averageData.collectAsStateWithLifecycle()
     val amountUiState by viewModel.amountUiState.collectAsStateWithLifecycle()
-    val transactionPeriod by viewModel.transactionPeriod.collectAsStateWithLifecycle()
+    val period by viewModel.transactionPeriod.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val transactionPeriod = period?.let { DateRangeText.nameWithDates(context, it) }.orEmpty()
     val insights by viewModel.insights.collectAsStateWithLifecycle()
     val comparison by viewModel.comparison.collectAsStateWithLifecycle()
 

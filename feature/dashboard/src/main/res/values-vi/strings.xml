@@ -75,6 +75,15 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Xem thêm (%1$d)</string>
     <string name="notification_see_less">Thu gọn</string>
+    <string-array name="whats_new_1_4_36">
+        <item>Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>Vào Chủ nhật, “Tuần này” giờ hiển thị tuần hiện tại, bao gồm cả hôm nay</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Số tiền dùng đúng dấu phân cách ngay khi bạn đổi ngôn ngữ ứng dụng</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Mới: Người và khoản nợ. Ghi lại tiền cho vay hoặc đi vay, trả một phần và hạn trả, rồi gửi lời nhắc (Cài đặt → Người và khoản nợ)</item>
         <item>Ngân sách không còn hiển thị màu đỏ khi bạn vẫn trong hạn mức</item>

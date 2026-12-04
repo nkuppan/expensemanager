@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">브라우저 선택</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">의류</string>
+    <string name="category_entertainment">엔터테인먼트</string>
+    <string name="category_food">식비</string>
+    <string name="category_health">건강</string>
+    <string name="category_leisure">여가</string>
+    <string name="category_shopping">쇼핑</string>
+    <string name="category_transportation">교통</string>
+    <string name="category_utilities">공과금</string>
+    <string name="category_salary">급여</string>
+    <string name="category_gift">선물</string>
+    <string name="category_coupons">쿠폰</string>
+    <string name="today">오늘</string>
+    <string name="this_week">이번 주</string>
+    <string name="this_month">이번 달</string>
+    <string name="this_year">올해</string>
+    <string name="all_time">전체 기간</string>
+    <string name="custom">사용자 지정</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="error_delete_failed">삭제하지 못했습니다. 다시 시도해 주세요.</string>
 </resources>

@@ -29,7 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomSheet
@@ -164,9 +164,9 @@ private fun BalanceHeader(state: DebtPersonState, onAction: (DebtPersonAction) -
                     state.dueDate?.let { due ->
                         EmText(
                             text = if (state.isOverdue) {
-                                stringResource(R.string.debt_overdue_since, due.toCompleteDateWithDate())
+                                stringResource(R.string.debt_overdue_since, due.toDisplayDate())
                             } else {
-                                stringResource(R.string.debt_due_on, due.toCompleteDateWithDate())
+                                stringResource(R.string.debt_due_on, due.toDisplayDate())
                             },
                             role = EmTextRole.Supporting,
                             color = if (state.isOverdue) {
@@ -208,9 +208,9 @@ private fun BalanceHeader(state: DebtPersonState, onAction: (DebtPersonAction) -
 @Composable
 private fun EntryRow(row: DebtEntryRow, onClick: () -> Unit) {
     val details = listOfNotNull(
-        row.date.toCompleteDateWithDate(),
+        row.date.toDisplayDate(),
         row.accountName,
-        row.dueDate?.let { stringResource(R.string.debt_due_on, it.toCompleteDateWithDate()) },
+        row.dueDate?.let { stringResource(R.string.debt_due_on, it.toDisplayDate()) },
     ).joinToString(" · ")
     Row(
         modifier = Modifier
@@ -296,7 +296,7 @@ private fun PersonDialogs(state: DebtPersonState, onAction: (DebtPersonAction) -
 /** "Hi Ravi, just a gentle reminder about the ₹1,500 from 1 Nov. Thanks!" via the share sheet. */
 private fun Context.shareReminder(state: DebtPersonState) {
     val message = state.openSince?.let {
-        getString(R.string.debt_reminder_message, state.name, state.balance, it.toCompleteDateWithDate())
+        getString(R.string.debt_reminder_message, state.name, state.balance, it.toDisplayDate())
     } ?: getString(R.string.debt_reminder_message_no_date, state.name, state.balance)
     val send = Intent(Intent.ACTION_SEND)
         .setType("text/plain")

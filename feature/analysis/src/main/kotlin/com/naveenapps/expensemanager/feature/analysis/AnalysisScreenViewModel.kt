@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.feature.analysis
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.core.common.utils.toMonthAndYear
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
@@ -12,12 +13,16 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetAverageD
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetChartDataUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetPeriodComparisonUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetSpendingInsightsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.toTransactionUIModel
+import com.naveenapps.expensemanager.core.foundation.toDayKey
+import com.naveenapps.expensemanager.core.foundation.toYearKey
 import com.naveenapps.expensemanager.core.model.AverageData
+import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
+import com.naveenapps.expensemanager.core.model.GroupType
 import com.naveenapps.expensemanager.core.model.Theme
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.core.model.WholeAverageData
-import com.naveenapps.expensemanager.core.model.toTransactionUIModel
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
@@ -29,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.datetime.LocalDate
 
 class AnalysisScreenViewModel(
     getCurrentThemeUseCase: GetCurrentThemeUseCase,
@@ -62,7 +68,8 @@ class AnalysisScreenViewModel(
     private val _expenseFlowState = MutableStateFlow(ExpenseFlowState())
     val amountUiState = _expenseFlowState.asStateFlow()
 
-    private val _transactionPeriod = MutableStateFlow("")
+    // The selected period; the screen builds its label (DateRangeText).
+    private val _transactionPeriod = MutableStateFlow<DateRangeModel?>(null)
     val transactionPeriod = _transactionPeriod.asStateFlow()
 
     private val _isCompactSummary = MutableStateFlow(false)
@@ -135,7 +142,7 @@ class AnalysisScreenViewModel(
                     AnalysisUiChartData(
                         expenses = chart.chartData.getOrNull(0).orEmpty().map { it.total },
                         incomes = chart.chartData.getOrNull(1).orEmpty().map { it.total },
-                        dates = chart.dates,
+                        dates = chart.dates.map { chartLabel(chart.groupType, it) },
                     ).takeIf { it.expenses.isNotEmpty() }
                 },
             )
@@ -154,11 +161,7 @@ class AnalysisScreenViewModel(
         }.launchIn(viewModelScope)
 
         getDateRangeUseCase.invoke().onEach {
-            _transactionPeriod.value = if (it.description.isNotEmpty()) {
-                "${it.name} (${it.description})"
-            } else {
-                it.name
-            }
+            _transactionPeriod.value = it
         }.launchIn(viewModelScope)
 
         settingsRepository.getHomeSummaryCompact().onEach {
@@ -205,3 +208,10 @@ data class AnalysisUiChartData(
     val dates: List<String>,
     val title: String? = null,
 )
+
+/** The label of a chart bucket starting on [date]: the year, the month in the app's language, or the day. */
+internal fun chartLabel(groupType: GroupType, date: LocalDate): String = when (groupType) {
+    GroupType.YEAR -> date.toYearKey()
+    GroupType.MONTH -> date.toMonthAndYear()
+    GroupType.DATE -> date.toDayKey()
+}

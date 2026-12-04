@@ -1,5 +1,1 @@
-• Nowość: Osoby i długi. Zapisuj pożyczki, częściowe spłaty i terminy oraz wysyłaj przypomnienia (Ustawienia → Osoby i długi)
-• Budżety nie są już czerwone, gdy wciąż mieścisz się w limicie
-• Eksport działa na każdym telefonie: bez wyboru plików plik otwiera się w menu udostępniania
-• Anuluj w filtrze dat nie zmienia już wybranego okresu
-• Czystszy, spójniejszy wygląd
+• Widżet na ekranie głównym pokazuje teraz ikonę każdej kategorii zamiast portfela

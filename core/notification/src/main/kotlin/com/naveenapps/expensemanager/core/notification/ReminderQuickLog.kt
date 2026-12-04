@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.core.notification
 
 import android.content.Context
 import android.content.Intent
+import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
 import com.naveenapps.expensemanager.core.domain.usecase.account.FindAccountByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.FindCategoryByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
@@ -20,8 +21,8 @@ import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import java.time.LocalTime
-import java.util.Date
 import java.util.UUID
+import kotlin.time.Clock
 import kotlinx.coroutines.flow.first
 
 /**
@@ -94,7 +95,7 @@ class ReminderQuickLog(
         if (findAccountByIdUseCase(entry.fromAccountId) !is Resource.Success) return null
 
         val name = entry.notes.ifBlank {
-            category.titleResId?.let { context.getString(it) } ?: category.name
+            context.localizedCategoryName(category.defaultKey, category.name)
         }
         val currency = getCurrencyUseCase.invoke().first()
         val amountText = getFormattedAmountUseCase.invoke(entry.amount, currency).amountString.orEmpty()
@@ -113,7 +114,7 @@ class ReminderQuickLog(
         if (findCategoryByIdUseCase(pick.categoryId) !is Resource.Success) return null
         if (findAccountByIdUseCase(pick.accountId) !is Resource.Success) return null
 
-        val now = Date()
+        val now = Clock.System.now()
         val transaction = Transaction(
             id = UUID.randomUUID().toString(),
             notes = pick.notes,

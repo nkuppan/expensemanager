@@ -2,8 +2,7 @@ package com.naveenapps.expensemanager.feature.reminder
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.fromTimeAndHour
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutesWithAMPM
+import com.naveenapps.expensemanager.core.common.utils.displayTimeOf
 import com.naveenapps.expensemanager.core.domain.usecase.settings.reminder.GetReminderStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.reminder.GetReminderTimeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.reminder.SaveReminderTimeUseCase
@@ -61,8 +60,8 @@ class ReminderViewModel(
             _state.update {
                 it.copy(
                     reminderTimeState = time,
-                    reminderTime = "${time.hour}:${time.minute}".fromTimeAndHour()
-                        .toTimeAndMinutesWithAMPM(),
+                    // In the user's time format (Settings → Time format).
+                    reminderTime = displayTimeOf(time.hour, time.minute),
                 )
             }
         }.launchIn(viewModelScope)

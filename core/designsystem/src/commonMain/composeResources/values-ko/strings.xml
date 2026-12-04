@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ok">확인</string>
+    <string name="cancel">취소</string>
+    <string name="choose_web_browser">브라우저 선택</string>
+    <string name="select">선택</string>
+    <string name="page_name" translatable="false">Page Name</string>
+    <string name="choose_icon">아이콘 선택</string>
+    <string name="choose_color">색상 선택</string>
+    <string name="view_all">전체 보기</string>
+    <string name="income">수입</string>
+    <string name="expense">지출</string>
+    <string name="balance">잔액</string>
+    <string name="transaction_summary">요약</string>
+    <string name="total">합계</string>
+
+    <string name="delete">삭제</string>
+    <string name="edit">수정</string>
+    <string name="delete_item_message">이 항목을 삭제하시겠습니까? 삭제된 항목은 복구할 수 없습니다.</string>
+    <string name="yes_delete">예, 삭제</string>
+    <string name="no_keep">아니요, 유지</string>
+
+    <string name="color">색상</string>
+    <string name="icon">아이콘</string>
+    <string name="change">변경</string>
+    <string name="add_new">새로 추가</string>
+    <string name="no_account_available">사용 가능한 계좌가 없습니다\\n+ 버튼을 눌러 첫 계좌를 만드세요</string>
+
+    <string name="photo">사진</string>
+    <string name="choose_photo">사진 선택</string>
+    <string name="take_photo">사진 촬영</string>
+    <string name="choose_from_gallery">갤러리에서 선택</string>
+    <string name="pick_an_icon">아이콘 선택</string>
+    <string name="remove_photo">사진 삭제</string>
+    <string name="add_attachment">첨부 파일 추가</string>
+
+    <!-- Accessibility labels for icon-only controls -->
+    <string name="a11y_back">뒤로</string>
+    <string name="a11y_close">닫기</string>
+    <string name="a11y_previous_period">이전 기간</string>
+    <string name="a11y_next_period">다음 기간</string>
+    <string name="a11y_open_calculator">계산기 열기</string>
+    <string name="a11y_settings">설정</string>
+    <string name="a11y_select_icon">아이콘 선택</string>
+    <string name="a11y_clear_search">검색어 지우기</string>
+    <string name="no_search_results">일치하는 항목 없음</string>
+    <string name="selection_select_all">모두 선택</string>
+    <string name="selection_done">완료</string>
+    <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
+    <string name="recurring_badge">반복</string>
+    <string name="a11y_remove">%1$s 삭제</string>
+</resources>

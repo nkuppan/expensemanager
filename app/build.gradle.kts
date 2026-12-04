@@ -1,5 +1,4 @@
 import com.github.triplet.gradle.androidpublisher.ReleaseStatus
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import java.io.FileInputStream
 import java.util.Locale
 import java.util.Properties
@@ -11,9 +10,6 @@ plugins {
     id("naveenapps.plugin.compose")
     id("naveenapps.plugin.di")
     id("com.github.triplet.play")
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
-    id("com.google.firebase.appdistribution")
     alias(libs.plugins.compose.compiler)
 }
 
@@ -93,57 +89,12 @@ if (playStorePublisher.exists()) {
     println("----- Publisher not available -----")
 }
 
-val firebasePublisher = getFirebasePublisherFile()
-if (firebasePublisher.exists()) {
-    println("----- Firebase Distribution Publisher available -----")
-    println("----- ${firebasePublisher.absolutePath} -----")
-    var firebaseDistGroups = System.getenv()["FIREBASE_DISTRIBUTION_GROUPS"]
-    if (firebaseDistGroups.isNullOrBlank()) {
-        firebaseDistGroups = "testers"
-    }
-
-    android {
-        buildTypes {
-            debug {
-                firebaseAppDistribution {
-                    serviceCredentialsFile = firebasePublisher.absolutePath
-                    // Same "What's new" text as the Play release (English).
-                    releaseNotesFile = file("src/main/play/release-notes/en-US/default.txt").absolutePath
-                    groups = firebaseDistGroups
-                }
-            }
-            release {
-                firebaseAppDistribution {
-                    serviceCredentialsFile = firebasePublisher.absolutePath
-                    // Same "What's new" text as the Play release (English).
-                    releaseNotesFile = file("src/main/play/release-notes/en-US/default.txt").absolutePath
-                    groups = firebaseDistGroups
-                }
-            }
-        }
-    }
-
-    /**
-     * Our APK path leads to our universal APK file - to guarantee that it's present, make each
-     * distribution upload task depend on the matching assemble task.
-     * (AGP 9 removed applicationVariants, so the upload tasks are matched by name instead.)
-     */
-    tasks.matching { it.name.startsWith("appDistributionUpload") }.configureEach {
-        val variantName = name.removePrefix("appDistributionUpload")
-        if (variantName.isNotEmpty()) {
-            dependsOn("assemble$variantName")
-        }
-    }
-} else {
-    println("----- Firebase Distribution Publisher not available -----")
-}
-
 android {
 
     namespace = "com.naveenapps.expensemanager"
 
     defaultConfig {
-        applicationId = "com.naveenapps.expensemanager"
+        applicationId = "com.venkat.expensemerit"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -192,6 +143,10 @@ android {
                 }
             }
         }
+        // One JVM per test class: Context.preferencesDataStore delegates are process-wide, so the
+        // first Robolectric test to resolve the stores would pin them to its own files folder and
+        // StoreFilesTest would look in the wrong place (OpenSpec change wire-koin-for-ios).
+        unitTests.all { it.forkEvery = 1L }
     }
 }
 
@@ -207,6 +162,9 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:datastore"))
     implementation(project(":core:navigation"))
+    // Both came through com.naveenapps:designsystem until 1.4.36.
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.compose.runtime.tracing)
     implementation(project(":core:notification"))
     implementation(project(":core:repository"))
     implementation(project(":core:settings"))
@@ -251,9 +209,17 @@ dependencies {
 
     // Debug-only demo data (app/src/debug) wipes the database with RoomDatabase.clearAllTables(),
     // which needs Room on this module's classpath (core:database keeps it as an implementation detail).
-    debugImplementation(libs.room.runtime)
+    debugImplementation(libs.room3.runtime)
+    // Android Studio's preview renderer (came through core:designsystem's debugApi before it became multiplatform).
+    debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(project(":core:testing"))
+    // StoreFilesTest / AndroidKoinGraphTest (OpenSpec change wire-koin-for-ios): the app's real
+    // Koin modules under Robolectric, writing through the DataStore files.
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.dataStore.preference)
+    // AndroidKoinGraphTest replaces the Firebase singletons with mocks (no FirebaseApp in unit tests).
+    testImplementation(libs.firebase.config)
     androidTestImplementation(project(":core:testing"))
 }
 
@@ -262,5 +228,38 @@ fun String.toCapital(): String {
         if (it.isLowerCase()) it.titlecase(
             Locale.getDefault()
         ) else it.toString()
+    }
+}
+
+// The home-screen widget (Glance) needs Android drawable IDs for category icons, which Compose
+// resources don't give. Copy core:designsystem's icons into a generated res folder so the widget
+// draws the same files (OpenSpec change make-designsystem-resources-multiplatform, design D6).
+// One name collides on purpose: core:notification's account_balance_wallet is the same file.
+abstract class GenerateWidgetIcons : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val icons: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = output.get().asFile
+        out.deleteRecursively()
+        val drawable = File(out, "drawable").apply { mkdirs() }
+        icons.get().asFile.listFiles { file -> file.extension == "xml" }.orEmpty().forEach { icon ->
+            icon.copyTo(File(drawable, icon.name))
+        }
+    }
+}
+
+val generateWidgetIcons = tasks.register<GenerateWidgetIcons>("generateWidgetIcons") {
+    icons.set(rootProject.layout.projectDirectory.dir("core/designsystem/src/commonMain/composeResources/drawable"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(generateWidgetIcons, GenerateWidgetIcons::output)
     }
 }

@@ -40,14 +40,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCapitalize
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
@@ -65,7 +66,7 @@ import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.feature.filter.R
-import java.util.Date
+import kotlin.time.Clock
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -172,7 +173,7 @@ private fun FilterTypesAndViewContent(
 
                         Column(modifier = Modifier.weight(1f)) {
                             EmText(
-                                text = filter.name,
+                                text = DateRangeText.name(LocalContext.current, filter.type),
                                 role = EmTextRole.ItemTitle,
                                 color = if (isSelected) {
                                     EmTheme.colors.scheme.onPrimaryContainer
@@ -180,10 +181,11 @@ private fun FilterTypesAndViewContent(
                                     EmTheme.colors.scheme.onSurface
                                 },
                             )
-                            if (filter.description.isNotBlank()) {
+                            val description = DateRangeText.description(filter)
+                            if (description.isNotBlank()) {
                                 Spacer(modifier = Modifier.height(EmTheme.spacing.xxs))
                                 EmText(
-                                    text = filter.description,
+                                    text = description,
                                     role = EmTextRole.Supporting,
                                     color = if (isSelected) {
                                         EmTheme.colors.scheme.onPrimaryContainer
@@ -249,13 +251,13 @@ private fun FilterTypesAndViewContent(
                 ) {
                     DatePickerField(
                         label = stringResource(R.string.from_date),
-                        value = state.fromDate.value.toCompleteDateWithDate(),
+                        value = state.fromDate.value.toDisplayDate(),
                         onClick = { onAction.invoke(DateFilterAction.ShowFromDateSelection) },
                         modifier = Modifier.weight(1f),
                     )
                     DatePickerField(
                         label = stringResource(R.string.to_date),
-                        value = state.toDate.value.toCompleteDateWithDate(),
+                        value = state.toDate.value.toDisplayDate(),
                         onClick = { onAction.invoke(DateFilterAction.ShowToDateSelection) },
                         modifier = Modifier.weight(1f),
                     )
@@ -346,7 +348,7 @@ private fun DateRangeType.toIcon(): ImageVector = when (this) {
 private fun FilterNormalViewPreview() {
     ExpenseManagerPreviewTheme(padding = 0.dp) {
         val dateRange = TextFieldValue(DateRangeType.THIS_MONTH, false, {})
-        val dateFilter = TextFieldValue(Date(), false, {})
+        val dateFilter = TextFieldValue(Clock.System.now(), false, {})
         FilterTypesAndViewContent(
             state = DateFilterState(
                 dateFilterType = DateFilterType.FROM_DATE,
@@ -354,10 +356,8 @@ private fun FilterNormalViewPreview() {
                 showDateFilter = false,
                 dateRangeTypeList = DateRangeType.entries.map {
                     DateRangeModel(
-                        name = it.toCapitalize(),
-                        description = "Sample",
                         type = it,
-                        listOf(Date().time, Date().time),
+                        dateRanges = listOf(Clock.System.now().toEpochMilliseconds(), Clock.System.now().toEpochMilliseconds()),
                     )
                 },
                 dateRangeType = dateRange,

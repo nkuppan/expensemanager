@@ -2,19 +2,23 @@ package com.naveenapps.expensemanager.feature.transaction.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.AppCoroutineDispatchers
-import com.naveenapps.expensemanager.core.common.utils.getAmountTextColor
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionWithFilterUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.toTransactionUIModel
+import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountRange
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.StoredIcon
@@ -24,17 +28,20 @@ import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.core.model.isIncome
 import com.naveenapps.expensemanager.core.model.milliToDouble
-import com.naveenapps.expensemanager.core.model.toTransactionUIModel
+import com.naveenapps.expensemanager.core.model.toMilli
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
+import com.naveenapps.expensemanager.feature.transaction.search.amountSearchFields
 import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
-import java.util.Date
+import kotlin.math.absoluteValue
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.Channel
@@ -66,6 +73,9 @@ class TransactionListViewModel(
     private val imageStorageRepository: ImageStorageRepository,
     private val analyticsRepository: AnalyticsRepository,
     getDebtActivityUseCase: GetDebtActivityUseCase,
+    getTransactionListAmountRangeUseCase: GetTransactionListAmountRangeUseCase,
+    private val updateTransactionListAmountRangeUseCase: UpdateTransactionListAmountRangeUseCase,
+    private val numberFormatRepository: NumberFormatRepository,
     categoryDisplayNames: CategoryDisplayNames = CategoryDisplayNames.Stored,
     getAllAccountsUseCase: GetAllAccountsUseCase? = null,
 ) : ViewModel() {
@@ -85,6 +95,9 @@ class TransactionListViewModel(
     // Debt entries listed among the transactions; tapping one opens the debt entry instead.
     private var visibleDebtIds: Set<String> = emptySet()
 
+    // The saved amount range, to fill the sheet when it opens.
+    private var amountRange: AmountRange = AmountRange.NONE
+
     // Deleted but still undoable. Its attachment files are only removed once the undo window
     // has passed; otherwise "Undo" would bring back a transaction pointing at missing photos.
     private var pendingUndo: Transaction? = null
@@ -101,6 +114,11 @@ class TransactionListViewModel(
         // Lent / borrowed / repaid entries that moved money in an account, so a balance change
         // always has a row explaining it. Never counted in the day totals or search totals.
         val debts = allTime.flatMapLatest { all -> getDebtActivityUseCase(allTime = all) }
+        // The amount range is this list's own filter: Home, Analysis, budgets and the widget
+        // don't see it. It narrows search results too.
+        val debtsAndRange = combine(debts, getTransactionListAmountRangeUseCase()) { debtActivity, range ->
+            debtActivity to range
+        }
 
         val accountsFlow = getAllAccountsUseCase?.invoke() ?: flowOf(emptyList())
 
@@ -109,15 +127,30 @@ class TransactionListViewModel(
             source,
             searchQuery,
             categoryDisplayNames.lookup(),
-            debts,
-        ) { (currency, accounts), transactions, query, displayName, debtActivity ->
+            debtsAndRange,
+        ) { (currency, accounts), transactions, query, displayName, (debtActivity, range) ->
+            amountRange = range
 
-            val matching = transactions.orEmpty().filter { it.matches(query, displayName) }
+            // Formatted once here: the search matches the amount as shown, and the rows reuse it.
+            val matchingWithAmount = transactions.orEmpty()
+                .map { it to getFormattedAmountUseCase.invoke(it.amount.amount, currency) }
+                .filter { (transaction, amount) ->
+                    transaction.amount.amount.toMilli() in range &&
+                        transaction.matches(query, displayName, amount.amountString)
+                }
+            val matching = matchingWithAmount.map { it.first }
             visibleTransactions = matching.associateBy { it.id }
-            val matchingDebts = debtActivity.filter { activity ->
-                matchesSearch(query, listOf(activity.personName, activity.entry.note, activity.account.name))
-            }
-            visibleDebtIds = matchingDebts.map { it.entry.id }.toSet()
+            val matchingDebts = debtActivity
+                .map { it to getFormattedAmountUseCase.invoke(it.entry.amountMilli.milliToDouble(), currency) }
+                .filter { (activity, amount) ->
+                    activity.entry.amountMilli in range &&
+                        matchesSearch(
+                            query,
+                            listOf(activity.personName, activity.entry.note, activity.account.name) +
+                                amountSearchFields(activity.entry.amountMilli.milliToDouble(), amount.amountString),
+                        )
+                }
+            visibleDebtIds = matchingDebts.map { it.first.entry.id }.toSet()
 
             val summary = if (query.isBlank()) {
                 null
@@ -141,7 +174,7 @@ class TransactionListViewModel(
             // Compute running balance per account backwards from current account balance
             val accountsMap = accounts.associateBy { it.id }
             for ((accountId, account) in accountsMap) {
-                data class AccountEvent(val id: String, val date: Date, val delta: Double)
+                data class AccountEvent(val id: String, val date: Instant, val delta: Double)
 
                 val events = mutableListOf<AccountEvent>()
                 for (t in allRawTransactions) {
@@ -168,27 +201,23 @@ class TransactionListViewModel(
             }
 
             // Only what has actually happened: a recurring rule logs each occurrence on its day.
-            val rows = matching.map { transaction ->
+            val rows = matchingWithAmount.map { (transaction, amount) ->
                 val closingBal = closingBalances[transaction.id]?.let {
                     getFormattedAmountUseCase.invoke(it, currency)
                 }
                 ListRow(
                     date = transaction.createdOn,
                     transaction = transaction,
-                    item = transaction.toTransactionUIModel(
-                        getFormattedAmountUseCase.invoke(transaction.amount.amount, currency),
-                    ).copy(closingBalance = closingBal),
+                    item = transaction.toTransactionUIModel(amount).copy(closingBalance = closingBal),
                 )
-            } + matchingDebts.map { activity ->
+            } + matchingDebts.map { (activity, amount) ->
                 val closingBal = closingBalances[activity.entry.id]?.let {
                     getFormattedAmountUseCase.invoke(it, currency)
                 }
                 ListRow(
                     date = activity.entry.date,
                     transaction = null,
-                    item = activity.toTransactionUiItem(
-                        getFormattedAmountUseCase.invoke(activity.entry.amountMilli.milliToDouble(), currency),
-                    ).copy(closingBalance = closingBal),
+                    item = activity.toTransactionUiItem(amount).copy(closingBalance = closingBal),
                 )
             }
             val groupedItem = rows.sortedByDescending { it.date }.groupBy {
@@ -198,7 +227,7 @@ class TransactionListViewModel(
                 val totalAmount = it.value.mapNotNull { row -> row.transaction }.toTransactionSum()
                 TransactionGroup(
                     date = it.key,
-                    amountTextColor = totalAmount.getAmountTextColor(),
+                    amountTone = AmountTone.of(totalAmount),
                     totalAmount = getFormattedAmountUseCase.invoke(totalAmount, currency),
                     transactions = it.value.map { row -> row.item },
                 )
@@ -209,6 +238,12 @@ class TransactionListViewModel(
                     transactionListItem = groupedItem.convertGroupToTransactionListItems(),
                     isLoading = false,
                     searchSummary = summary,
+                    amountFilter = range.takeIf { range.isActive }?.let {
+                        fun format(milli: Long?) = milli?.let {
+                            getFormattedAmountUseCase.invoke(it.milliToDouble(), currency).amountString
+                        }
+                        AmountFilterLabel(min = format(it.minMilli), max = format(it.maxMilli))
+                    },
                 )
             }
         }.flowOn(appCoroutineDispatchers.computation).launchIn(viewModelScope)
@@ -256,6 +291,60 @@ class TransactionListViewModel(
         _transactions.update { it.copy(searchScope = scope) }
     }
 
+    private fun showAmountFilter() {
+        fun text(milli: Long?) = milli?.let { numberFormatRepository.formatForEditing(it.milliToDouble()) }.orEmpty()
+        _transactions.update {
+            it.copy(
+                amountFilterSheet = AmountFilterSheet(
+                    min = text(amountRange.minMilli),
+                    max = text(amountRange.maxMilli),
+                    canClear = amountRange.isActive,
+                ),
+            )
+        }
+    }
+
+    private fun dismissAmountFilter() {
+        _transactions.update { it.copy(amountFilterSheet = null) }
+    }
+
+    private fun changeAmountFilter(min: String? = null, max: String? = null) {
+        _transactions.update { state ->
+            val sheet = state.amountFilterSheet ?: return@update state
+            val edited = sheet.copy(min = min ?: sheet.min, max = max ?: sheet.max)
+            state.copy(amountFilterSheet = edited.copy(showRangeError = !edited.toAmountRange().isValid))
+        }
+    }
+
+    private fun applyAmountFilter() {
+        val range = _transactions.value.amountFilterSheet?.toAmountRange() ?: return
+        if (!range.isValid) return
+        saveAmountRange(range)
+    }
+
+    private fun clearAmountFilter() {
+        saveAmountRange(AmountRange.NONE)
+    }
+
+    private fun saveAmountRange(range: AmountRange) {
+        viewModelScope.launch {
+            if (updateTransactionListAmountRangeUseCase(range) is Resource.Success) {
+                dismissAmountFilter()
+            } else {
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_save_failed))
+            }
+        }
+    }
+
+    /** The typed bounds; an empty or unreadable box is no limit. Negative amounts count as positive. */
+    private fun AmountFilterSheet.toAmountRange(): AmountRange {
+        fun parse(text: String): Long? = text.takeIf { it.isNotBlank() }
+            ?.let(numberFormatRepository::parseToDouble)
+            ?.absoluteValue
+            ?.toMilli()
+        return AmountRange(minMilli = parse(min), maxMilli = parse(max))
+    }
+
     private fun deleteTransaction(transactionId: String) {
         val transaction = visibleTransactions[transactionId] ?: return
         viewModelScope.launch {
@@ -265,7 +354,7 @@ class TransactionListViewModel(
                 pendingUndo = transaction
                 _event.send(TransactionListEvent.ShowUndoDelete)
             } else {
-                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_delete_failed))
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_delete_failed))
             }
         }
     }
@@ -277,7 +366,7 @@ class TransactionListViewModel(
             // Re-adding goes through the normal path, so account balances are re-applied.
             if (addTransactionUseCase(transaction) !is Resource.Success) {
                 transaction.attachments.forEach { imageStorageRepository.deleteTransactionAttachment(it) }
-                _event.send(TransactionListEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                _event.send(TransactionListEvent.ShowMessage(CommonR.string.error_save_failed))
             }
         }
     }
@@ -316,16 +405,24 @@ class TransactionListViewModel(
             TransactionListAction.UndoDelete -> undoDelete()
 
             TransactionListAction.UndoExpired -> finalizePendingDelete()
+
+            TransactionListAction.ShowAmountFilter -> showAmountFilter()
+
+            TransactionListAction.DismissAmountFilter -> dismissAmountFilter()
+
+            is TransactionListAction.ChangeAmountFilterMin -> changeAmountFilter(min = action.value)
+
+            is TransactionListAction.ChangeAmountFilterMax -> changeAmountFilter(max = action.value)
+
+            TransactionListAction.ApplyAmountFilter -> applyAmountFilter()
+
+            TransactionListAction.ClearAmountFilter -> clearAmountFilter()
         }
     }
 }
 
-/**
- * Case-insensitive match on the free-text parts of a transaction: notes, category name and
- * account names. A built-in category matches both by the name shown (displayName, e.g. its
- * Hindi label) and by its stored English name.
- * One row of the list: a transaction, or a debt entry shown beside them (transaction = null). */
-private data class ListRow(val date: Date, val transaction: Transaction?, val item: TransactionUiItem)
+/** One row of the list: a transaction, or a debt entry shown beside them (transaction = null). */
+private data class ListRow(val date: Instant, val transaction: Transaction?, val item: TransactionUiItem)
 
 /**
  * A debt entry as a list row. Money leaving the account (lent, paid back) shows like an expense,
@@ -357,7 +454,20 @@ internal fun resultsBucket(count: Int): String = when {
     else -> "21+"
 }
 
-internal fun Transaction.matches(query: String, displayName: (Category) -> String = { it.name }): Boolean = matchesSearch(query, listOf(notes, category.name, displayName(category), fromAccount.name, toAccount?.name))
+/**
+ * Notes, category name, account names and the amount ([formattedAmount] as shown, e.g.
+ * "₹1,200.00", or the plain number, e.g. "1200"). A built-in category matches both by the name
+ * shown ([displayName], e.g. its Hindi label) and by its stored English name.
+ */
+internal fun Transaction.matches(
+    query: String,
+    displayName: (Category) -> String = { it.name },
+    formattedAmount: String? = null,
+): Boolean = matchesSearch(
+    query,
+    listOf(notes, category.name, displayName(category), fromAccount.name, toAccount?.name) +
+        amountSearchFields(amount.amount, formattedAmount),
+)
 
 fun List<Transaction>.toTransactionSum() = this.sumOf {
     when (it.type) {
@@ -380,7 +490,7 @@ fun List<TransactionGroup>.convertGroupToTransactionListItems(): List<Transactio
         add(
             TransactionListItem.HeaderItem(
                 date = it.date,
-                amountTextColor = it.amountTextColor,
+                amountTone = it.amountTone,
                 totalAmount = it.totalAmount.amountString ?: "",
             ),
         )
@@ -397,7 +507,7 @@ sealed class TransactionListItem {
 
     data class HeaderItem(
         val date: String,
-        val amountTextColor: Int,
+        val amountTone: AmountTone,
         val totalAmount: String,
     ) : TransactionListItem()
 

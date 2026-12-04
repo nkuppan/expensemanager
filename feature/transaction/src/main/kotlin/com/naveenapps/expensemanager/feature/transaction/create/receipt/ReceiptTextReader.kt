@@ -8,12 +8,16 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptRows
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.RecognisedLine
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 
-/** Reads the text in a receipt screenshot. Null when the image can't be read. */
+/**
+ * Reads the text in a receipt screenshot. Null when the image can't be read. [imageUri] is the
+ * image's Uri as a string (`uri.toString()`).
+ */
 fun interface ReceiptTextReader {
-    suspend fun read(imageUri: Uri): String?
+    suspend fun read(imageUri: String): String?
 }
 
 /**
@@ -28,17 +32,26 @@ class MlKitReceiptTextReader(
     private val context: Context,
 ) : ReceiptTextReader {
 
-    override suspend fun read(imageUri: Uri): String? {
-        val image = runCatching { InputImage.fromFilePath(context, imageUri) }.getOrNull() ?: return null
-        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    override suspend fun read(imageUri: String): String? {
+        val image = runCatching { InputImage.fromFilePath(context, Uri.parse(imageUri)) }.getOrNull() ?: return null
+        // Without Play services (or before its model is ready) creating the client or starting
+        // the work can throw instead of failing the task; either way the user types the amount.
+        val recognizer = runCatching { TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS) }
+            .getOrNull() ?: return null
         return try {
             suspendCancellableCoroutine { continuation ->
                 recognizer.process(image)
-                    .addOnSuccessListener { result -> continuation.resume(result.toRows()) }
+                    .addOnSuccessListener { result ->
+                        continuation.resume(runCatching { result.toRows() }.getOrNull())
+                    }
                     .addOnFailureListener { continuation.resume(null) }
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
         } finally {
-            recognizer.close()
+            runCatching { recognizer.close() }
         }
     }
 }

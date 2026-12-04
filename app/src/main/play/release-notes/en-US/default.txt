@@ -1,5 +1,1 @@
-• New: People & debts. Record money you lent or borrowed, partial repayments and due dates, and send a friendly reminder (Settings → People & debts)
-• Budgets no longer show red while you're still under budget
-• Export works on every phone: if yours has no file picker, the file opens in the share sheet
-• Cancel in the date filter no longer changes the selected period
-• A cleaner, more consistent look
+• The home screen widget now shows each category’s own icon instead of a wallet

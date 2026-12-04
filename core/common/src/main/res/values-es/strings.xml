@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">Elegir navegador</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">Ropa</string>
+    <string name="category_entertainment">Entretenimiento</string>
+    <string name="category_food">Alimentación</string>
+    <string name="category_health">Salud</string>
+    <string name="category_leisure">Ocio</string>
+    <string name="category_shopping">Compras</string>
+    <string name="category_transportation">Transporte</string>
+    <string name="category_utilities">Servicios públicos</string>
+    <string name="category_salary">Salario</string>
+    <string name="category_gift">Regalo</string>
+    <string name="category_coupons">Cupones</string>
+    <string name="today">Hoy</string>
+    <string name="this_week">Esta semana</string>
+    <string name="this_month">Este mes</string>
+    <string name="this_year">Este año</string>
+    <string name="all_time">Todo el tiempo</string>
+    <string name="custom">Personalizado</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">No se pudo guardar. Inténtalo de nuevo.</string>
+    <string name="error_delete_failed">No se pudo eliminar. Inténtalo de nuevo.</string>
 </resources>

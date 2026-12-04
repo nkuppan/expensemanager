@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="choose_web_browser">Browser auswählen</string>
+    <string name="select">Auswählen</string>
+    <string name="page_name" translatable="false">Page Name</string>
+    <string name="choose_icon">Symbol auswählen</string>
+    <string name="choose_color">Farbe auswählen</string>
+    <string name="view_all">Alle anzeigen</string>
+    <string name="income">Einnahme</string>
+    <string name="expense">Ausgabe</string>
+    <string name="balance">Saldo</string>
+    <string name="transaction_summary">Zusammenfassung</string>
+    <string name="total">Gesamt</string>
+
+    <string name="delete">Löschen</string>
+    <string name="edit">Bearbeiten</string>
+    <string name="delete_item_message">Möchtest du diesen Eintrag wirklich löschen? Gelöschte Einträge können nicht wiederhergestellt werden.</string>
+    <string name="yes_delete">Ja, löschen</string>
+    <string name="no_keep">Nein, behalten</string>
+
+    <string name="color">Farbe</string>
+    <string name="icon">Symbol</string>
+    <string name="change">Ändern</string>
+    <string name="add_new">Neu hinzufügen</string>
+    <string name="no_account_available">Keine Konten vorhanden\\nTippe auf die Schaltfläche +, um dein erstes Konto zu erstellen</string>
+
+    <string name="photo">Foto</string>
+    <string name="choose_photo">Foto auswählen</string>
+    <string name="take_photo">Foto aufnehmen</string>
+    <string name="choose_from_gallery">Aus Galerie wählen</string>
+    <string name="pick_an_icon">Symbol auswählen</string>
+    <string name="remove_photo">Foto entfernen</string>
+    <string name="add_attachment">Anhang hinzufügen</string>
+
+    <!-- Accessibility labels for icon-only controls -->
+    <string name="a11y_back">Zurück</string>
+    <string name="a11y_close">Schließen</string>
+    <string name="a11y_previous_period">Vorheriger Zeitraum</string>
+    <string name="a11y_next_period">Nächster Zeitraum</string>
+    <string name="a11y_open_calculator">Rechner öffnen</string>
+    <string name="a11y_settings">Einstellungen</string>
+    <string name="a11y_select_icon">Symbol auswählen</string>
+    <string name="a11y_clear_search">Suche löschen</string>
+    <string name="no_search_results">Keine Treffer</string>
+    <string name="selection_select_all">Alle auswählen</string>
+    <string name="selection_done">Fertig</string>
+    <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
+    <string name="recurring_badge">Wiederkehrend</string>
+    <string name="a11y_remove">%1$s entfernen</string>
+</resources>

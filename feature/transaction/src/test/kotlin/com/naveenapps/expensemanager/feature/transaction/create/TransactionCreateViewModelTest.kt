@@ -1,6 +1,5 @@
 package com.naveenapps.expensemanager.feature.transaction.create
 
-import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
@@ -23,6 +22,7 @@ import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Currency
@@ -49,7 +49,8 @@ import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
 import com.naveenapps.expensemanager.core.testing.FAKE_EXPENSE_TRANSACTION
 import com.naveenapps.expensemanager.feature.transaction.R
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
-import java.util.Date
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -102,7 +103,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         name = "Checking",
         storedIcon = StoredIcon(name = "ic_wallet", backgroundColor = "#000000"),
         amount = Amount(1000.0),
-        amountTextColor = 0,
+        amountTone = AmountTone.POSITIVE,
     )
 
     private val fakeToAccount = AccountUiModel(
@@ -110,7 +111,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         name = "Savings",
         storedIcon = StoredIcon(name = "ic_wallet", backgroundColor = "#000000"),
         amount = Amount(500.0),
-        amountTextColor = 0,
+        amountTone = AmountTone.POSITIVE,
     )
 
     private val fakeCategory = Category(
@@ -118,8 +119,8 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         name = "Food",
         type = CategoryType.EXPENSE,
         storedIcon = StoredIcon(name = "ic_food", backgroundColor = "#FF0000"),
-        createdOn = Date(),
-        updatedOn = Date(),
+        createdOn = Clock.System.now(),
+        updatedOn = Clock.System.now(),
     )
 
     override fun onCreate() {
@@ -176,7 +177,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     private fun buildState(
         notes: String = "Test notes",
-        dateTime: Date = Date(),
+        dateTime: Instant = Clock.System.now(),
         transactionType: TransactionType = TransactionType.EXPENSE,
         selectedCategory: Category = fakeCategory,
         selectedFromAccount: AccountUiModel = fakeFromAccount,
@@ -328,7 +329,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     @Test
     fun `maps state dateTime as createdOn`() {
-        val fixedDate = Date(1_000_000_000L)
+        val fixedDate = Instant.fromEpochMilliseconds(1_000_000_000L)
 
         val result = viewModel.buildTransactionFromState(
             buildState(dateTime = fixedDate),
@@ -340,12 +341,12 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     @Test
     fun `sets updatedOn to the current time`() {
-        val before = Date()
+        val before = System.currentTimeMillis()
         val result = viewModel.buildTransactionFromState(buildState(), amountValue = 100.0)
-        val after = Date()
+        val after = System.currentTimeMillis()
 
-        assertThat(result.updatedOn.time).isAtLeast(before.time)
-        assertThat(result.updatedOn.time).isAtMost(after.time)
+        assertThat(result.updatedOn.toEpochMilliseconds()).isAtLeast(before)
+        assertThat(result.updatedOn.toEpochMilliseconds()).isAtMost(after)
     }
 
     @Test
@@ -432,8 +433,8 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         name = id,
         type = AccountType.REGULAR,
         storedIcon = StoredIcon(name = "ic_wallet", backgroundColor = "#000000"),
-        createdOn = Date(),
-        updatedOn = Date(),
+        createdOn = Clock.System.now(),
+        updatedOn = Clock.System.now(),
     )
 
     private fun category(id: String) = fakeCategory.copy(id = id, name = id)
@@ -657,7 +658,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     // region planned recurring
 
-    private fun daysFromNow(days: Int) = Date(System.currentTimeMillis() + days * 86_400_000L)
+    private fun daysFromNow(days: Int) = Instant.fromEpochMilliseconds(System.currentTimeMillis() + days * 86_400_000L)
 
     @Test
     fun `a repeating entry dated on a later day is planned, not logged`() = runTest {
@@ -735,7 +736,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     @Test
     fun `a scanned bill picks the account named on it over the payee's last account`() = runTest {
-        val uri: Uri = mock()
+        val uri = "content://media/receipt/1"
         whenever(getAllAccountsUseCase.invoke()).thenReturn(
             flowOf(listOf(account("cash"), account("ICICI 4821"))),
         )
@@ -769,7 +770,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
 
     @Test
     fun `a screenshot without a readable amount opens the keypad and says so`() = runTest {
-        val uri: Uri = mock()
+        val uri = "content://media/receipt/1"
         whenever(sharedReceiptRepository.take()).thenReturn(SharedReceipt(text = null, imageUri = uri))
         whenever(receiptTextReader.read(uri)).thenReturn("Thank you for shopping")
 
@@ -850,8 +851,8 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
             name = fakeFromAccount.name,
             type = AccountType.REGULAR,
             storedIcon = fakeFromAccount.storedIcon,
-            createdOn = Date(),
-            updatedOn = Date(),
+            createdOn = Clock.System.now(),
+            updatedOn = Clock.System.now(),
             amount = 1000.0,
         )
         whenever(getAllAccountsUseCase.invoke()).thenReturn(flowOf(listOf(rawAccount)))

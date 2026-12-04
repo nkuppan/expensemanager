@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="choose_web_browser">Выбрать браузер</string>
+    <string name="select">Выбрать</string>
+    <string name="page_name" translatable="false">Page Name</string>
+    <string name="choose_icon">Выбрать значок</string>
+    <string name="choose_color">Выбрать цвет</string>
+    <string name="view_all">Смотреть все</string>
+    <string name="income">Доход</string>
+    <string name="expense">Расход</string>
+    <string name="balance">Баланс</string>
+    <string name="transaction_summary">Сводка</string>
+    <string name="total">Итого</string>
+
+    <string name="delete">Удалить</string>
+    <string name="edit">Изменить</string>
+    <string name="delete_item_message">Вы уверены, что хотите удалить этот элемент? Удалённый элемент нельзя восстановить.</string>
+    <string name="yes_delete">Да, удалить</string>
+    <string name="no_keep">Нет, оставить</string>
+
+    <string name="color">Цвет</string>
+    <string name="icon">Значок</string>
+    <string name="change">Изменить</string>
+    <string name="add_new">Добавить</string>
+    <string name="no_account_available">Нет доступных счетов\\nНажмите кнопку +, чтобы создать первый счёт</string>
+
+    <string name="photo">Фото</string>
+    <string name="choose_photo">Выбрать фото</string>
+    <string name="take_photo">Сделать фото</string>
+    <string name="choose_from_gallery">Выбрать из галереи</string>
+    <string name="pick_an_icon">Выбрать значок</string>
+    <string name="remove_photo">Удалить фото</string>
+    <string name="add_attachment">Добавить вложение</string>
+
+    <!-- Accessibility labels for icon-only controls -->
+    <string name="a11y_back">Назад</string>
+    <string name="a11y_close">Закрыть</string>
+    <string name="a11y_previous_period">Предыдущий период</string>
+    <string name="a11y_next_period">Следующий период</string>
+    <string name="a11y_open_calculator">Открыть калькулятор</string>
+    <string name="a11y_settings">Настройки</string>
+    <string name="a11y_select_icon">Выбрать значок</string>
+    <string name="a11y_clear_search">Очистить поиск</string>
+    <string name="no_search_results">Ничего не найдено</string>
+    <string name="selection_select_all">Выбрать все</string>
+    <string name="selection_done">Готово</string>
+    <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
+    <string name="recurring_badge">Повторяющаяся</string>
+    <string name="a11y_remove">Убрать %1$s</string>
+</resources>

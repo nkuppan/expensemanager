@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">选择浏览器</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">服装</string>
+    <string name="category_entertainment">娱乐</string>
+    <string name="category_food">餐饮</string>
+    <string name="category_health">健康</string>
+    <string name="category_leisure">休闲</string>
+    <string name="category_shopping">购物</string>
+    <string name="category_transportation">交通</string>
+    <string name="category_utilities">水电煤气</string>
+    <string name="category_salary">工资</string>
+    <string name="category_gift">礼物</string>
+    <string name="category_coupons">优惠券</string>
+    <string name="today">今天</string>
+    <string name="this_week">本周</string>
+    <string name="this_month">本月</string>
+    <string name="this_year">本年</string>
+    <string name="all_time">所有时间</string>
+    <string name="custom">自定义</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">无法保存，请重试。</string>
+    <string name="error_delete_failed">无法删除，请重试。</string>
 </resources>

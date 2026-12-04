@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amount">Сумма</string>
+    <string name="category">Категория</string>
+    <string name="date">Дата</string>
+    <string name="notes">Заметки</string>
+    <string name="average">Среднее</string>
+    <string name="day">День</string>
+    <string name="week">Неделя</string>
+    <string name="time">Время</string>
+    <string name="month">Месяц</string>
+    <string name="from_account">Счёт списания</string>
+    <string name="to_account">Счёт зачисления</string>
+    <string name="transaction_type">Тип операции</string>
+    <string name="category_type">Тип категории</string>
+    <string name="account_type">Тип счёта</string>
+    <string name="exported_on">Дата экспорта</string>
+    <string name="total_transactions">Всего операций</string>
+    <string name="total_income">Общий доход</string>
+    <string name="total_expense">Общий расход</string>
+    <string name="net_balance">Чистый баланс</string>
+
+    <string name="light">Светлая</string>
+    <string name="dark">Тёмная</string>
+    <string name="set_by_battery_saver">Определяется режимом энергосбережения</string>
+    <string name="system_default">Системная по умолчанию</string>
+
+</resources>

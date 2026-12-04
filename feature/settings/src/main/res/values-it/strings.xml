@@ -121,4 +121,8 @@
     <string name="preferences_message">Predefiniti per nuove voci, Home e altro</string>
     <string name="debts_setting">Persone e debiti</string>
     <string name="debts_setting_message">Denaro prestato o preso in prestito</string>
+    <string name="date_format">Formato data</string>
+    <string name="time_format">Formato ora</string>
+    <string name="time_format_12_hour">12 ore</string>
+    <string name="time_format_24_hour">24 ore</string>
 </resources>

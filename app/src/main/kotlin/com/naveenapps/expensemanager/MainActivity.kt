@@ -35,6 +35,7 @@ import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
 import com.naveenapps.expensemanager.core.designsystem.utils.shouldUseDarkTheme
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
@@ -80,7 +81,7 @@ internal class MainActivity :
         ActivityResultContracts.StartIntentSenderForResult(),
     ) { result: ActivityResult ->
         if (result.resultCode != RESULT_OK) {
-            Log.i("App", "Update flow failed! Result code: " + result.resultCode)
+            Log.i(TAG, "Update flow failed! Result code: " + result.resultCode)
         }
     }
 
@@ -104,8 +105,10 @@ internal class MainActivity :
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.onboardingStatus.collectLatest {
+                    // Also until the date/time formats are read, so the first screen shows the
+                    // user's format straight away.
                     splashScreen.setKeepOnScreenCondition {
-                        it == null
+                        it == null || !DateTimeDisplaySettings.isLoaded
                     }
                 }
             }
@@ -213,7 +216,7 @@ internal class MainActivity :
         if (intent?.action != Intent.ACTION_SEND) return
         val text = intent.getStringExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }
         val imageUri = if (intent.type?.startsWith("image/") == true) {
-            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)?.toString()
         } else {
             null
         }
@@ -315,6 +318,14 @@ internal class MainActivity :
     }
 
     private fun launchAppUpdateCheck() {
+        // Play Core can be missing, disabled or out of date, and an app not installed from Play
+        // (GitHub, Firebase App Distribution, adb) isn't "owned" by Play, so the check fails.
+        // None of that may crash the app: the update prompt is a nice-to-have.
+        runCatching { requestAppUpdate() }
+            .onFailure { Log.w(TAG, "In-app update check failed", it) }
+    }
+
+    private fun requestAppUpdate() {
         val appUpdateManager = AppUpdateManagerFactory.create(this)
         val appUpdateInfoTask = appUpdateManager.appUpdateInfo
         // appUpdateInfo() is async (backed by a Play Core service call), so the result can land
@@ -331,16 +342,20 @@ internal class MainActivity :
                 appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) &&
                 (appUpdateInfo.clientVersionStalenessDays() ?: -1) >= DAYS_FOR_FLEXIBLE_UPDATE
             ) {
-                appUpdateManager.startUpdateFlowForResult(
-                    appUpdateInfo,
-                    activityResultLauncher,
-                    AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build(),
-                )
+                runCatching {
+                    appUpdateManager.startUpdateFlowForResult(
+                        appUpdateInfo,
+                        activityResultLauncher,
+                        AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build(),
+                    )
+                }.onFailure { Log.w(TAG, "In-app update flow could not start", it) }
             }
         }
+        appUpdateInfoTask.addOnFailureListener(this) { Log.i(TAG, "In-app update unavailable: ${it.message}") }
     }
 
     companion object {
         private const val DAYS_FOR_FLEXIBLE_UPDATE: Int = 3
+        private const val TAG = "App"
     }
 }

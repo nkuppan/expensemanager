@@ -81,6 +81,15 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Показать ещё (%1$d)</string>
     <string name="notification_see_less">Свернуть</string>
+    <string-array name="whats_new_1_4_36">
+        <item>Виджет на главном экране теперь показывает значок каждой категории вместо кошелька</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>По воскресеньям «Эта неделя» теперь показывает текущую неделю, включая сегодня</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Суммы сразу отображаются с правильными разделителями после смены языка приложения</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Новое: Люди и долги. Записывайте долги, частичные возвраты и сроки и отправляйте напоминания (Настройки → Люди и долги)</item>
         <item>Бюджеты больше не краснеют, пока вы укладываетесь в лимит</item>

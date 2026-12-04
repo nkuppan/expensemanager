@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">Tarayıcı seç</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">Giyim</string>
+    <string name="category_entertainment">Eğlence</string>
+    <string name="category_food">Yiyecek</string>
+    <string name="category_health">Sağlık</string>
+    <string name="category_leisure">Boş Zaman</string>
+    <string name="category_shopping">Alışveriş</string>
+    <string name="category_transportation">Ulaşım</string>
+    <string name="category_utilities">Faturalar</string>
+    <string name="category_salary">Maaş</string>
+    <string name="category_gift">Hediye</string>
+    <string name="category_coupons">Kuponlar</string>
+    <string name="today">Bugün</string>
+    <string name="this_week">Bu Hafta</string>
+    <string name="this_month">Bu Ay</string>
+    <string name="this_year">Bu Yıl</string>
+    <string name="all_time">Tüm zamanlar</string>
+    <string name="custom">Özel</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
 </resources>

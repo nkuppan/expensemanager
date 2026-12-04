@@ -21,6 +21,9 @@ data class WhatsNewRelease(
  * so nobody gets a dot for nothing.
  */
 val WHATS_NEW_RELEASES: List<WhatsNewRelease> = listOf(
+    WhatsNewRelease(version = "1.4.36", releasedOn = LocalDate.of(2026, 12, 3), items = R.array.whats_new_1_4_36),
+    WhatsNewRelease(version = "1.4.35", releasedOn = LocalDate.of(2026, 12, 2), items = R.array.whats_new_1_4_35),
+    WhatsNewRelease(version = "1.4.34", releasedOn = LocalDate.of(2026, 11, 29), items = R.array.whats_new_1_4_34),
     WhatsNewRelease(version = "1.4.31", releasedOn = LocalDate.of(2026, 11, 20), items = R.array.whats_new_1_4_31),
     WhatsNewRelease(version = "1.4.30", releasedOn = LocalDate.of(2026, 11, 13), items = R.array.whats_new_1_4_30),
     WhatsNewRelease(version = "1.4.29", releasedOn = LocalDate.of(2026, 11, 12), items = R.array.whats_new_1_4_29),

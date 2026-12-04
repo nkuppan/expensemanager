@@ -121,4 +121,8 @@
     <string name="preferences_message">새 항목 기본값, 홈 등</string>
     <string name="debts_setting">사람과 빚</string>
     <string name="debts_setting_message">빌려주거나 빌린 돈</string>
+    <string name="date_format">날짜 형식</string>
+    <string name="time_format">시간 형식</string>
+    <string name="time_format_12_hour">12시간제</string>
+    <string name="time_format_24_hour">24시간제</string>
 </resources>

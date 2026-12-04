@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Пока ничего не повторяется</string>
     <string name="recurring_empty_message">Добавляя операцию, выберите в «Повторять» ежедневно, еженедельно, ежемесячно или ежегодно — и она будет записываться сама.</string>
     <string name="edit">Изменить</string>
-    <string name="search_transactions_hint">Поиск по заметкам, категориям, счетам</string>
+    <string name="search_transactions_hint">Поиск по заметкам, категориям, счетам, суммам</string>
     <string name="search_spent">Потрачено %1$s</string>
     <string name="search_earned">Получено %1$s</string>
     <string name="search_all_time">За всё время</string>
@@ -120,4 +120,14 @@
     <string name="debt_row_borrowed">Взял в долг: %1$s</string>
     <string name="debt_row_received">Вернул(а) мне: %1$s</string>
     <string name="debt_row_paid">Вернул: %1$s</string>
+    <string name="amount_filter_active">Фильтр по сумме: %1$s</string>
+    <string name="amount_filter_title">Фильтр по сумме</string>
+    <string name="amount_filter_min">Минимум</string>
+    <string name="amount_filter_max">Максимум</string>
+    <string name="amount_filter_help">Оставьте поле пустым, чтобы не задавать предел.</string>
+    <string name="amount_filter_range_error">Минимум не может быть больше максимума</string>
+    <string name="amount_filter_apply">Применить</string>
+    <string name="amount_filter_at_least">%1$s и больше</string>
+    <string name="amount_filter_up_to">До %1$s</string>
+    <string name="no_transactions_in_amount_range">Нет операций в этом диапазоне сумм</string>
 </resources>
