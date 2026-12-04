@@ -18,9 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
-import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 
 /**
  * Visual catalogue of the design tokens. Also the subject of the screenshot tests, so a change to
@@ -167,13 +165,5 @@ private fun ShapeSection() {
                 }
             }
         }
-    }
-}
-
-@EmPreviews
-@Composable
-private fun TokenGalleryPreview() {
-    ExpenseManagerPreviewTheme(padding = EmTheme.spacing.xxs) {
-        TokenGallery()
     }
 }

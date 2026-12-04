@@ -46,7 +46,6 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmMenuItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmNavigationBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmNavigationBarItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmOverflowMenu
-import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.em.EmProgress
 import com.naveenapps.expensemanager.core.designsystem.em.EmProgressStatus
 import com.naveenapps.expensemanager.core.designsystem.em.EmRadio
@@ -65,7 +64,6 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.account_balance_wallet
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
-import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import org.jetbrains.compose.resources.painterResource
 
 /**
@@ -295,13 +293,5 @@ private fun NavigationBlock() {
             EmNavigationBarItem(selected = true, onClick = {}, icon = Icons.Default.Palette, label = "Home")
             EmNavigationBarItem(selected = false, onClick = {}, icon = Icons.Default.Search, label = "Transactions")
         }
-    }
-}
-
-@EmPreviews
-@Composable
-private fun ComponentGalleryPreview() {
-    ExpenseManagerPreviewTheme(padding = EmTheme.spacing.xxs) {
-        ComponentGallery()
     }
 }

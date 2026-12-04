@@ -1,22 +1,17 @@
 package com.naveenapps.expensemanager.core.designsystem.theme
 
-import android.app.Activity
-import android.os.Build
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.inter_variable
 import org.jetbrains.compose.resources.Font
@@ -89,21 +84,14 @@ internal fun BaseTheme(
     content: @Composable () -> Unit,
 ) {
     val colorScheme = if (isDarkTheme) BaseDarkColors else BaseLightColors
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as Activity).window
-            @Suppress("DEPRECATION")
-            window.navigationBarColor = colorScheme.surfaceContainer.toArgb()
-            @Suppress("DEPRECATION")
-            window.statusBarColor = colorScheme.surface.toArgb()
-            val insets = WindowCompat.getInsetsController(window, view)
-            insets.isAppearanceLightNavigationBars = !isDarkTheme
-            insets.isAppearanceLightStatusBars = !isDarkTheme
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                window.isNavigationBarContrastEnforced = false
-            }
-        }
-    }
+    SystemBarsEffect(isDarkTheme = isDarkTheme, colorScheme = colorScheme)
     MaterialTheme(colorScheme = colorScheme, typography = baseTypography(), content = content)
 }
+
+/**
+ * Colours the system bars from [colorScheme]: status bar = surface, navigation bar =
+ * surfaceContainer, light or dark icons to match [isDarkTheme]. Android only; iOS does nothing
+ * for now (OpenSpec change move-designsystem-components-to-common, design D2).
+ */
+@Composable
+internal expect fun SystemBarsEffect(isDarkTheme: Boolean, colorScheme: ColorScheme)

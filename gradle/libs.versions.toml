@@ -72,6 +72,10 @@ coil = "3.6.3"
 # Compose Multiplatform (UI shared with iOS): resources and runtime for KMP modules, through the
 # naveenapps.plugin.kmp.compose convention (OpenSpec change make-designsystem-resources-multiplatform).
 composeMultiplatform = "1.12.2"  # built on Jetpack Compose 1.12.1 = androidxComposeBom 2026.09.00; move both together
+# Material 3 for Compose Multiplatform has its own version: the one CMP 1.12.2 lists. Its Android
+# variant asks for androidx material3 1.5.0-alpha22; core:designsystem pins Android to `material3`
+# (1.4.0) with a strict constraint (OpenSpec change move-designsystem-components-to-common, D4).
+composeMultiplatformMaterial3 = "1.12.0-alpha03"
 koin-bom = "4.2.2"
 androidxGlance = "1.2.0"
 naveenapps-settings = "1.0.4"
@@ -149,6 +153,12 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
 compose-mp-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "composeMultiplatform" }
 compose-mp-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
+compose-mp-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "composeMultiplatform" }
+compose-mp-ui = { group = "org.jetbrains.compose.ui", name = "ui", version.ref = "composeMultiplatform" }
+compose-mp-animation = { group = "org.jetbrains.compose.animation", name = "animation", version.ref = "composeMultiplatform" }
+compose-mp-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "composeMultiplatformMaterial3" }
+compose-mp-material-iconsExtended = { group = "org.jetbrains.compose.material", name = "material-icons-extended", version = "1.7.3" }  # last release; resolves to androidx 1.7.x on Android
+compose-mp-ui-test = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "composeMultiplatform" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
 cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }

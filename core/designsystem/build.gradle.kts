@@ -25,10 +25,26 @@ tasks.withType<Test>().configureEach {
 
 kotlin {
     sourceSets {
+        // The theme and Em* components are shared code (OpenSpec change
+        // move-designsystem-components-to-common, design D3). On Android these resolve to the
+        // androidx artifacts below; api because features use them through this module.
+        commonMain.dependencies {
+            // emColorOf takes AmountTone and BudgetStatus; TransactionItem takes Amount and TransactionType.
+            implementation(project(":core:model"))
+            api(libs.compose.mp.foundation)
+            api(libs.compose.mp.ui)
+            api(libs.compose.mp.animation)
+            // On Android it would ask for androidx material3 1.5.0-alpha22; settings.gradle.kts
+            // (PinAndroidMaterial3Rule) removes that, so Android keeps 1.4.0 (design D4).
+            api(libs.compose.mp.material3)
+            api(libs.compose.mp.material.iconsExtended)
+        }
+        // DesignSystemGalleryRenderTest renders the galleries on the iOS simulator (design D6).
+        iosTest.dependencies {
+            implementation(libs.compose.mp.ui.test)
+        }
         getByName("androidMain").dependencies {
             implementation(project(":core:common"))
-            // TransactionItem (shared transaction row) takes Amount and TransactionType.
-            implementation(project(":core:model"))
             api(libs.accompanist.permissions)
             // Category donut (PieChartView); Vico replaced MPAndroidChart.
             implementation(libs.vico.compose)
@@ -63,6 +79,21 @@ kotlin {
             implementation(libs.robolectric)
             implementation(libs.roborazzi)
             implementation(libs.roborazzi.compose)
+        }
+    }
+}
+
+// Android stays on the stable Material 3 (design D4): CMP's material3 1.12.0-alpha03 asks for
+// androidx material3 1.5.0-alpha22 on Android. PinAndroidMaterial3Rule (settings.gradle.kts)
+// removes that edge; this strict constraint guards it: it reaches every module that uses this one (features, :app), and if
+// anything else pulls a newer material3 the build fails instead of silently shipping it. Shared
+// code compiled for Android can only use 1.4 APIs. Lift both when CMP's material3 maps to a
+// stable androidx release.
+dependencies {
+    constraints {
+        add("androidMainApi", "androidx.compose.material3:material3") {
+            version { strictly(libs.versions.material3.get()) }
+            because("The Play app ships the BOM's stable Material 3, not CMP's alpha")
         }
     }
 }

@@ -7,7 +7,29 @@ pluginManagement {
     }
 }
 
+/**
+ * Keeps the Play app on the stable Material 3 (OpenSpec change
+ * move-designsystem-components-to-common, design D4). Compose Multiplatform's material3
+ * (1.12.0-alpha03) reaches Android through `material3-android`, which only depends on androidx
+ * material3 1.5.0-alpha22. This removes that dependency; core:designsystem declares androidx
+ * material3 itself (the catalog's `material3`, 1.4.0) and guards it with a strict constraint.
+ * An `exclude` can't do this: it doesn't follow the module's redirect to `material3-android`.
+ * Remove when CMP's material3 maps to a stable androidx release.
+ */
+abstract class PinAndroidMaterial3Rule : ComponentMetadataRule {
+    override fun execute(context: ComponentMetadataContext) {
+        context.details.allVariants {
+            withDependencies {
+                removeAll { it.group == "androidx.compose.material3" && it.name == "material3" }
+            }
+        }
+    }
+}
+
 dependencyResolutionManagement {
+    components {
+        withModule("org.jetbrains.compose.material3:material3-android", PinAndroidMaterial3Rule::class.java)
+    }
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
