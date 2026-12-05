@@ -61,6 +61,7 @@ val TransactionViewModelModule = module {
             updateTransactionListAmountRangeUseCase = get(),
             numberFormatRepository = get(),
             categoryDisplayNames = get(),
+            getAllAccountsUseCase = get(),
         )
     }
     viewModel { NumberPadViewModel() }
