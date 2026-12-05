@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.feature.onboarding.flow
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +20,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
+import com.naveenapps.expensemanager.core.designsystem.em.EmCardVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconTile
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
@@ -51,7 +53,6 @@ internal fun NotificationStream(samples: SampleAmounts, modifier: Modifier = Mod
         content = {
             ExampleNotification(
                 icon = Icons.Outlined.Savings,
-                kind = stringResource(R.string.flow_notify_budget_title),
                 title = stringResource(R.string.flow_notify_budget_sample_title),
                 body = stringResource(
                     R.string.flow_notify_budget_sample_body,
@@ -61,19 +62,16 @@ internal fun NotificationStream(samples: SampleAmounts, modifier: Modifier = Mod
             )
             ExampleNotification(
                 icon = Icons.Outlined.EventRepeat,
-                kind = stringResource(R.string.flow_notify_upcoming_title),
                 title = stringResource(R.string.flow_notify_upcoming_sample_title),
                 body = stringResource(R.string.flow_notify_upcoming_sample_body),
             )
             ExampleNotification(
                 icon = Icons.Outlined.BarChart,
-                kind = stringResource(R.string.flow_notify_weekly_title),
                 title = stringResource(R.string.flow_notify_weekly_sample_title),
                 body = stringResource(R.string.flow_notify_weekly_sample_body, samples.week),
             )
             ExampleNotification(
                 icon = Icons.Outlined.NotificationsActive,
-                kind = stringResource(R.string.flow_notify_daily_title),
                 title = stringResource(R.string.flow_notify_daily_sample_title),
                 body = stringResource(R.string.flow_notify_daily_sample_body),
             )
@@ -109,8 +107,8 @@ private fun arrived(time: Float, index: Int): Float {
 }
 
 @Composable
-private fun ExampleNotification(icon: ImageVector, kind: String, title: String, body: String) {
-    EmCard(modifier = Modifier.fillMaxWidth()) {
+private fun ExampleNotification(icon: ImageVector, title: String, body: String) {
+    EmCard(modifier = Modifier.fillMaxWidth(), variant = EmCardVariant.Filled) {
         Row(
             modifier = Modifier.padding(
                 horizontal = EmTheme.spacing.lg,
@@ -120,12 +118,7 @@ private fun ExampleNotification(icon: ImageVector, kind: String, title: String, 
         ) {
             EmIconTile(icon = icon)
             Spacer(modifier = Modifier.width(EmTheme.spacing.md))
-            Column {
-                EmText(
-                    text = stringResource(R.string.flow_notify_now, kind),
-                    role = EmTextRole.Supporting,
-                    color = EmTextColor.Supporting,
-                )
+            Column(verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.xxs)) {
                 EmText(text = title, role = EmTextRole.ItemTitle)
                 EmText(text = body, role = EmTextRole.Supporting, color = EmTextColor.Supporting)
             }

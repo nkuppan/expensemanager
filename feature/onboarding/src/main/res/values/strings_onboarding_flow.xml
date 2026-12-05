@@ -68,20 +68,15 @@
 
     <string name="flow_notify_title">Don\'t let a day slip</string>
     <string name="flow_notify_body">Allow notifications for the things worth knowing. You can switch them off later.</string>
-    <string name="flow_notify_examples">Examples</string>
-    <string name="flow_notify_now">%1$s · now</string>
-    <string name="flow_notify_daily_title">Daily reminder</string>
     <string name="flow_notify_daily_sample_title">Logged today\'s spending?</string>
     <string name="flow_notify_daily_sample_body">It only takes a few seconds.</string>
-    <string name="flow_notify_weekly_title">Weekly summary</string>
     <string name="flow_notify_weekly_sample_title">Your week in money</string>
     <string name="flow_notify_weekly_sample_body">You spent %1$s this week, 12%% less than last week.</string>
-    <string name="flow_notify_budget_title">Budget alert</string>
     <string name="flow_notify_budget_sample_title">Monthly budget is at 80%</string>
     <string name="flow_notify_budget_sample_body">You have spent %1$s of %2$s.</string>
-    <string name="flow_notify_upcoming_title">Upcoming payment</string>
     <string name="flow_notify_upcoming_sample_title">Tomorrow: Rent</string>
     <string name="flow_notify_upcoming_sample_body">Rent will be added automatically.</string>
     <string name="flow_notify_time">Daily reminder at</string>
+    <string name="flow_notify_change">Change</string>
     <string name="flow_notify_allow">Allow notifications</string>
 </resources>

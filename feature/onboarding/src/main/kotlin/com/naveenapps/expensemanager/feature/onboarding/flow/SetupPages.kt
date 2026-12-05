@@ -1,26 +1,36 @@
 package com.naveenapps.expensemanager.feature.onboarding.flow
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.EventRepeat
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.PieChart
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.naveenapps.expensemanager.core.common.utils.displayTimeOf
+import com.naveenapps.expensemanager.core.designsystem.em.EmButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
+import com.naveenapps.expensemanager.core.designsystem.em.EmCardVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCheckbox
+import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconTile
 import com.naveenapps.expensemanager.core.designsystem.em.EmListItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmSettingItem
@@ -124,22 +134,57 @@ internal fun NotificationsPage(
     state: OnboardingFlowState,
     onAction: (OnboardingFlowAction) -> Unit,
 ) {
-    PageHeading(R.string.flow_notify_title, R.string.flow_notify_body)
-    Spacer(modifier = Modifier.height(EmTheme.spacing.xl))
-    EmText(
-        text = stringResource(R.string.flow_notify_examples),
-        role = EmTextRole.Overline,
-        color = EmTextColor.Supporting,
-    )
-    Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
-    NotificationStream(samples = state.samples)
-    Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
-    EmCard(modifier = Modifier.fillMaxWidth()) {
-        EmSettingItem(
-            icon = Icons.Outlined.Schedule,
-            title = stringResource(R.string.flow_notify_time),
-            trailing = EmSettingTrailing.Value(displayTimeOf(state.reminderHour, state.reminderMinute)),
-            onClick = { onAction(OnboardingFlowAction.ShowTimePicker) },
+    Box(
+        modifier = Modifier
+            .size(EmTheme.icons.hero)
+            .background(EmTheme.colors.scheme.primaryContainer, EmTheme.shapes.xl),
+        contentAlignment = Alignment.Center,
+    ) {
+        EmIcon(
+            icon = Icons.Outlined.Notifications,
+            contentDescription = null,
+            size = EmTheme.icons.tile,
+            tint = EmTheme.colors.scheme.primary,
         )
+    }
+    Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
+    PageHeading(R.string.flow_notify_title, R.string.flow_notify_body)
+    Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
+    NotificationStream(samples = state.samples)
+    Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
+    ReminderTimeCard(
+        time = displayTimeOf(state.reminderHour, state.reminderMinute),
+        onChange = { onAction(OnboardingFlowAction.ShowTimePicker) },
+    )
+}
+
+@Composable
+private fun ReminderTimeCard(time: String, onChange: () -> Unit) {
+    EmCard(modifier = Modifier.fillMaxWidth(), variant = EmCardVariant.Filled) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = EmTheme.spacing.lg, end = EmTheme.spacing.sm)
+                .padding(vertical = EmTheme.spacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.xs),
+            ) {
+                EmText(
+                    text = stringResource(R.string.flow_notify_time),
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .alignByBaseline(),
+                )
+                EmText(text = time, role = EmTextRole.ItemTitle, modifier = Modifier.alignByBaseline())
+            }
+            EmButton(
+                text = stringResource(R.string.flow_notify_change),
+                onClick = onChange,
+                variant = EmButtonVariant.Tertiary,
+            )
+        }
     }
 }
