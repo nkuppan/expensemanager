@@ -1,3 +1,4 @@
 • Das Startbildschirm-Widget zeigt jetzt das Symbol jeder Kategorie statt einer Geldbörse
 • Neue Nutzer erhalten eine kurze Einführung und die Liste „Los geht’s“ auf der Startseite
 • Überschriften, Schaltflächen und Beschriftungen sind jetzt klarer und kräftiger
+• Lege auf dem Kategorien-Bildschirm deine Standardkategorien fest

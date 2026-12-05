@@ -9,4 +9,6 @@ data class CategoryListState(
     val filteredCategories: List<Category>,
     val selectedTab: CategoryTabItems,
     val tabs: List<CategoryTabItems>,
+    /** What a new transaction of the selected tab's type starts with. */
+    val defaultCategory: Category? = null,
 )

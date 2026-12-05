@@ -38,7 +38,8 @@ enum class EmTopBarSize {
 /**
  * The one top bar: background-coloured, title in the screenTitle role, back/close navigation with
  * its content description built in, and [actions] made of EmIconButtons. [titleContent] replaces
- * the title text for a search field in the bar.
+ * the title text for a search field in the bar. [onCardSurface] paints the bar in the card colour
+ * (white in light theme) instead, for a bar that carries on into EmTabs.
  */
 @Composable
 fun EmTopBar(
@@ -49,6 +50,7 @@ fun EmTopBar(
     size: EmTopBarSize = EmTopBarSize.Small,
     onTitleClick: (() -> Unit)? = null,
     titleContent: (@Composable () -> Unit)? = null,
+    onCardSurface: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val (icon, description) = when (navigation) {
@@ -66,6 +68,7 @@ fun EmTopBar(
         onTitleClick = onTitleClick,
         actions = actions,
         titleContent = titleContent,
+        onCardSurface = onCardSurface,
     )
 }
 
@@ -82,8 +85,10 @@ internal fun EmTopBarImpl(
     onTitleClick: (() -> Unit)?,
     actions: @Composable RowScope.() -> Unit,
     titleContent: (@Composable () -> Unit)? = null,
+    onCardSurface: Boolean = false,
 ) {
-    val background = EmTheme.colors.scheme.background
+    val scheme = EmTheme.colors.scheme
+    val background = if (onCardSurface) scheme.surfaceContainerLowest else scheme.background
     val colors = TopAppBarDefaults.topAppBarColors(
         containerColor = background,
         scrolledContainerColor = background,

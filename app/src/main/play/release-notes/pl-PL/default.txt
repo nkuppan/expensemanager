@@ -1,3 +1,4 @@
 • Widżet na ekranie głównym pokazuje teraz ikonę każdej kategorii zamiast portfela
 • Nowi użytkownicy zobaczą krótkie wprowadzenie i listę „Pierwsze kroki” na ekranie głównym
 • Nagłówki, przyciski i etykiety są teraz wyraźniejsze i grubsze
+• Ustaw domyślne kategorie na ekranie Kategorie

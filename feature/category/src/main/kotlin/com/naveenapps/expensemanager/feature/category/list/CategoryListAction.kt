@@ -10,5 +10,7 @@ sealed class CategoryListAction {
 
     data class Edit(val item: Category) : CategoryListAction()
 
+    data class SelectDefault(val item: Category) : CategoryListAction()
+
     data class ChangeCategory(val type: CategoryTabItems) : CategoryListAction()
 }

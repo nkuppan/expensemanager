@@ -1,3 +1,4 @@
 • Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví
 • Người dùng mới có phần giới thiệu ngắn và danh sách “Bắt đầu” trên Trang chủ
 • Tiêu đề, nút và nhãn giờ hiển thị rõ và đậm hơn
+• Chọn danh mục mặc định ngay trên màn hình Danh mục

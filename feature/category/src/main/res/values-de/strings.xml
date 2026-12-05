@@ -51,4 +51,10 @@
         <item quantity="other">%d ausgewählt</item>
     </plurals>
     <string name="search_categories">Kategorien suchen</string>
+
+    <string name="category_default_expense">Standardkategorie für Ausgaben</string>
+    <string name="category_default_income">Standardkategorie für Einnahmen</string>
+    <string name="category_default_badge">Standard</string>
+    <string name="category_default_expense_help">Tippe auf einen Kreis, um den Standard für neue Ausgaben festzulegen</string>
+    <string name="category_default_income_help">Tippe auf einen Kreis, um den Standard für neue Einnahmen festzulegen</string>
 </resources>

@@ -79,6 +79,7 @@
         <item>Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet</item>
         <item>Pengguna baru mendapat perkenalan singkat dan daftar “Mulai” di Beranda</item>
         <item>Judul, tombol, dan label kini tampil lebih jelas dan tebal</item>
+        <item>Pilih kategori default langsung di layar Kategori</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Pada hari Minggu, “Minggu Ini” kini menampilkan minggu berjalan, termasuk hari ini</item>

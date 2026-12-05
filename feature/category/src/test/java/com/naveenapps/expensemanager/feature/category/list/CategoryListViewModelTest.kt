@@ -4,8 +4,11 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.model.Category
+import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
+import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
+import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
 import com.naveenapps.expensemanager.core.testing.FAKE_CATEGORY
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,17 +30,48 @@ class CategoryListViewModelTest : BaseCoroutineTest() {
 
     private val appComposeNavigator: AppComposeNavigator = mock()
 
+    private val settingsRepository: SettingsRepository = mock()
+
+    private val analyticsRepository: AnalyticsRepository = mock()
+
+    private val defaultExpenseId = MutableStateFlow<String?>(null)
+
+    private val defaultIncomeId = MutableStateFlow<String?>(null)
+
     private lateinit var categoryListViewModel: CategoryListViewModel
 
     private val categoryFlow = MutableStateFlow<List<Category>>(emptyList())
 
     override fun onCreate() {
         whenever(categoryRepository.getCategories()).thenReturn(categoryFlow)
+        whenever(settingsRepository.getDefaultExpenseCategory()).thenReturn(defaultExpenseId)
+        whenever(settingsRepository.getDefaultIncomeCategory()).thenReturn(defaultIncomeId)
 
         categoryListViewModel = CategoryListViewModel(
             getAllCategoryUseCase,
             appComposeNavigator,
+            settingsRepository,
+            analyticsRepository,
         )
+    }
+
+    @Test
+    fun defaultCategoryFollowsSavedChoiceAndFallsBackToTheFirst() = runTest {
+        val categories = getRandomCategoryData(6)
+        val expenses = categories.filter { it.type == CategoryType.EXPENSE }
+        categoryFlow.value = categories
+
+        categoryListViewModel.state.test {
+            var state = awaitItem()
+            while (state.defaultCategory == null) state = awaitItem()
+            Truth.assertThat(state.defaultCategory?.id).isEqualTo(expenses.first().id)
+
+            defaultExpenseId.value = expenses.last().id
+            Truth.assertThat(awaitItem().defaultCategory?.id).isEqualTo(expenses.last().id)
+
+            defaultExpenseId.value = "deleted"
+            Truth.assertThat(awaitItem().defaultCategory?.id).isEqualTo(expenses.first().id)
+        }
     }
 
     @Test

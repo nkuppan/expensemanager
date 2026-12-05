@@ -51,4 +51,10 @@
         <item quantity="other">%d seleccionados</item>
     </plurals>
     <string name="search_categories">Buscar categorías</string>
+
+    <string name="category_default_expense">Categoría de gasto predeterminada</string>
+    <string name="category_default_income">Categoría de ingreso predeterminada</string>
+    <string name="category_default_badge">Predeterminada</string>
+    <string name="category_default_expense_help">Toca un círculo para fijar la predeterminada de los nuevos gastos</string>
+    <string name="category_default_income_help">Toca un círculo para fijar la predeterminada de los nuevos ingresos</string>
 </resources>

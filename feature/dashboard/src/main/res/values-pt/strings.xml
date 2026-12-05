@@ -83,6 +83,7 @@
         <item>O widget da tela inicial agora mostra o ícone de cada categoria em vez de uma carteira</item>
         <item>Novos usuários veem uma breve introdução e a lista “Primeiros passos” no Início</item>
         <item>Títulos, botões e rótulos agora aparecem mais nítidos e destacados</item>
+        <item>Escolha as categorias padrão na tela Categorias</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Aos domingos, “Esta semana” agora mostra a semana atual, incluindo hoje</item>

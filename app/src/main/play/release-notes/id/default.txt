@@ -1,3 +1,4 @@
 • Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet
 • Pengguna baru mendapat perkenalan singkat dan daftar “Mulai” di Beranda
 • Judul, tombol, dan label kini tampil lebih jelas dan tebal
+• Pilih kategori default langsung di layar Kategori

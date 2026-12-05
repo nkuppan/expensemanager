@@ -23,19 +23,23 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 
-/** Tabs under a top bar (Expense / Income categories). Labels are upper-case overline style. */
+/**
+ * Tabs under a top bar (Expense / Income categories). Labels are upper-case overline style.
+ * [onCardSurface] matches an EmTopBar that uses it.
+ */
 @Composable
 fun EmTabs(
     tabs: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onCardSurface: Boolean = false,
 ) {
     val scheme = EmTheme.colors.scheme
     PrimaryTabRow(
         selectedTabIndex = selectedIndex,
         modifier = modifier,
-        containerColor = scheme.background,
+        containerColor = if (onCardSurface) scheme.surfaceContainerLowest else scheme.background,
     ) {
         tabs.forEachIndexed { index, label ->
             Tab(

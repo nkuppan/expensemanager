@@ -6,7 +6,9 @@ import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCa
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.AddCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.country.GetCountriesUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.debt.SaveDebtEntryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.CreateRecurringTransactionUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.recurring.PlanRecurringTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SaveCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.BASE_CATEGORY_LIST
@@ -18,8 +20,10 @@ import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Budget
 import com.naveenapps.expensemanager.core.model.Currency
+import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.Transaction
+import com.naveenapps.expensemanager.core.model.toMilli
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import java.util.Locale
@@ -118,7 +122,46 @@ class DemoDataSeeder {
             )
         }
 
-        // 7. Skip first-run prompts that would cover the screenshots.
+        // 7. Lent and borrowed. The first entry for a person creates them.
+        val saveDebtEntry = koin.get<SaveDebtEntryUseCase>()
+        val personIds = mutableMapOf<DemoPerson, String>()
+        plan.debts.forEach { demo ->
+            val result = saveDebtEntry(
+                entryId = null,
+                personId = personIds[demo.person],
+                personName = DemoDebtNames.name(demo.person, lang),
+                kind = demo.kind,
+                amountMilli = money(demo.amountUsd).toMilli(),
+                accountId = demo.accountId,
+                date = demo.date,
+                dueDate = demo.dueDate,
+                note = "",
+            )
+            check(result is Resource.Success) { "Couldn't add a sample debt entry" }
+            personIds[demo.person] = result.data.personId
+        }
+
+        // 8. Planned repeating entries: rules only, logged by the app on their day.
+        val planRecurring = koin.get<PlanRecurringTransactionUseCase>()
+        plan.planned.forEach { demo ->
+            planRecurring(
+                transaction = Transaction(
+                    id = UUID.randomUUID().toString(),
+                    notes = DemoPlannedNotes.note(demo.note, lang),
+                    categoryId = demo.categoryId,
+                    fromAccountId = demo.fromAccountId,
+                    toAccountId = demo.toAccountId,
+                    amount = Amount(money(demo.amountUsd)),
+                    imagePath = "",
+                    type = demo.type,
+                    createdOn = demo.firstDate,
+                    updatedOn = now,
+                ),
+                frequency = demo.frequency,
+            )
+        }
+
+        // 9. Skip first-run prompts that would cover the screenshots.
         koin.get<SetPreloadStatusUseCase>()(true)
         koin.get<SetOnboardingStatusUseCase>()(true)
         koin.get<ReminderTimeRepository>().setNotificationPrimerShown()
@@ -179,4 +222,54 @@ object DemoAccountNames {
             DemoAccountKind.CASH -> names.third
         }
     }
+}
+
+/** Made-up people for lent and borrowed, in each of the app's languages. */
+object DemoDebtNames {
+    // In DemoPerson order.
+    private val NAMES: Map<String, List<String>> = mapOf(
+        "en" to listOf("Alex", "Sam", "Priya", "Jordan", "Maria"),
+        "ar" to listOf("أحمد", "سارة", "ليلى", "عمر", "نور"),
+        "de" to listOf("Lukas", "Anna", "Jonas", "Marie", "Felix"),
+        "es" to listOf("Carlos", "Lucía", "Javier", "Sofía", "Diego"),
+        "fr" to listOf("Lucas", "Emma", "Hugo", "Chloé", "Louis"),
+        "hi" to listOf("राहुल", "प्रिया", "अमित", "नेहा", "विक्रम"),
+        "id" to listOf("Budi", "Siti", "Agus", "Dewi", "Rizki"),
+        "it" to listOf("Marco", "Giulia", "Luca", "Sara", "Matteo"),
+        "ja" to listOf("佐藤", "鈴木", "高橋", "田中", "伊藤"),
+        "ko" to listOf("민준", "서연", "지훈", "수빈", "도윤"),
+        "pl" to listOf("Piotr", "Anna", "Krzysztof", "Kasia", "Marek"),
+        "pt" to listOf("João", "Ana", "Pedro", "Beatriz", "Lucas"),
+        "ru" to listOf("Иван", "Анна", "Сергей", "Мария", "Олег"),
+        "tr" to listOf("Mehmet", "Ayşe", "Emre", "Zeynep", "Can"),
+        "vi" to listOf("Minh", "Lan", "Hùng", "Mai", "Tuấn"),
+        "zh" to listOf("小明", "小红", "王伟", "李娜", "张强"),
+    )
+
+    fun name(person: DemoPerson, language: String): String = (NAMES[language.substringBefore('-')] ?: NAMES.getValue("en"))[person.ordinal]
+}
+
+/** Notes of the planned repeating entries, in each of the app's languages. */
+object DemoPlannedNotes {
+    // In DemoNote order.
+    private val NOTES: Map<String, List<String>> = mapOf(
+        "en" to listOf("Rent", "Bus fare", "Milk delivery", "Cash withdrawal", "Insurance"),
+        "ar" to listOf("الإيجار", "أجرة الحافلة", "توصيل الحليب", "سحب نقدي", "التأمين"),
+        "de" to listOf("Miete", "Busfahrt", "Milchlieferung", "Bargeldabhebung", "Versicherung"),
+        "es" to listOf("Alquiler", "Autobús", "Reparto de leche", "Retiro de efectivo", "Seguro"),
+        "fr" to listOf("Loyer", "Ticket de bus", "Livraison de lait", "Retrait d’espèces", "Assurance"),
+        "hi" to listOf("किराया", "बस का किराया", "दूध", "नकद निकासी", "बीमा"),
+        "id" to listOf("Sewa rumah", "Ongkos bus", "Antar susu", "Tarik tunai", "Asuransi"),
+        "it" to listOf("Affitto", "Biglietto del bus", "Consegna del latte", "Prelievo", "Assicurazione"),
+        "ja" to listOf("家賃", "バス代", "牛乳の宅配", "現金引き出し", "保険"),
+        "ko" to listOf("월세", "버스 요금", "우유 배달", "현금 인출", "보험"),
+        "pl" to listOf("Czynsz", "Bilet autobusowy", "Dostawa mleka", "Wypłata gotówki", "Ubezpieczenie"),
+        "pt" to listOf("Aluguel", "Ônibus", "Entrega de leite", "Saque", "Seguro"),
+        "ru" to listOf("Аренда", "Проезд", "Доставка молока", "Снятие наличных", "Страховка"),
+        "tr" to listOf("Kira", "Otobüs ücreti", "Süt teslimatı", "Para çekme", "Sigorta"),
+        "vi" to listOf("Tiền nhà", "Vé xe buýt", "Giao sữa", "Rút tiền mặt", "Bảo hiểm"),
+        "zh" to listOf("房租", "公交费", "牛奶配送", "取现", "保险"),
+    )
+
+    fun note(note: DemoNote, language: String): String = (NOTES[language.substringBefore('-')] ?: NOTES.getValue("en"))[note.ordinal]
 }

@@ -1,3 +1,4 @@
 • Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor
 • Yeni kullanıcılar kısa bir tanıtım ve Ana Sayfada “Başlarken” listesi görür
 • Başlıklar, düğmeler ve etiketler artık daha net ve kalın görünüyor
+• Varsayılan kategorileri Kategoriler ekranından seçin

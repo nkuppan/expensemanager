@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.demo
 
 import com.naveenapps.expensemanager.core.model.AccountType
+import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.TransactionType
 import kotlin.random.Random
@@ -19,7 +20,7 @@ import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
 /**
- * DEBUG BUILDS ONLY — realistic, repeatable sample data for Play Store screenshots.
+ * DEBUG BUILDS ONLY — realistic, repeatable sample data for Play Store screenshots and testing.
  *
  * Pure Kotlin (no Android, no database) so it can be unit tested. Amounts are in US dollars;
  * [DemoCurrency] converts them to "nice" amounts in the currency being shown.
@@ -75,11 +76,42 @@ data class DemoBudget(
     val categoryIds: List<String>,
 )
 
+/** Who the sample lending and borrowing is with; [DemoDebtNames] gives each a name. */
+enum class DemoPerson { PART_PAID, OVERDUE, I_OWE, DUE_TODAY, SETTLED }
+
+data class DemoDebtEntry(
+    val person: DemoPerson,
+    val kind: DebtEntryKind,
+    val amountUsd: Double,
+    /** Null = money that didn't touch an account. */
+    val accountId: String?,
+    val date: Instant,
+    val dueDate: Instant? = null,
+)
+
+/** What a planned entry is for, shown as its note; see [DemoPlannedNotes]. */
+enum class DemoNote { RENT, BUS, MILK, CASH_WITHDRAWAL, INSURANCE }
+
+/** A repeating entry that starts on a later day: only its rule exists, nothing is logged yet. */
+data class DemoPlanned(
+    val note: DemoNote,
+    val type: TransactionType,
+    val categoryId: String,
+    val fromAccountId: String,
+    val toAccountId: String?,
+    val amountUsd: Double,
+    val frequency: RecurringFrequency,
+    val firstDate: Instant,
+)
+
 data class DemoPlan(
     val accounts: List<DemoAccount>,
     /** Oldest first, so account balances are applied in order. */
     val transactions: List<DemoTransaction>,
     val budgets: List<DemoBudget>,
+    /** Lent, borrowed and paid back, oldest first. */
+    val debts: List<DemoDebtEntry>,
+    val planned: List<DemoPlanned>,
 )
 
 object DemoDataGenerator {
@@ -123,7 +155,103 @@ object DemoDataGenerator {
         }
 
         transactions.sortBy { it.date }
-        return DemoPlan(ACCOUNTS, markLatestRepeats(transactions), budgets)
+        return DemoPlan(
+            accounts = ACCOUNTS,
+            transactions = markLatestRepeats(transactions),
+            budgets = budgets,
+            debts = debts(today, zone),
+            planned = planned(todayDate, zone),
+        )
+    }
+
+    private fun dayAt(today: LocalDate, daysFromToday: Int, hour: Int, zone: TimeZone): Instant = LocalDateTime(today.plus(daysFromToday, DateTimeUnit.DAY), LocalTime(hour, 0)).toInstant(zone)
+
+    /**
+     * One person for each state the People screens can show: part paid and due soon, overdue,
+     * money the user owes (part paid), due today, and settled.
+     *
+     * Entries are dated in the current month, spread from the 1st to today. Due dates are relative
+     * to today. Only the overdue loan can fall in the month before, when today is the 1st.
+     */
+    private fun debts(now: Instant, zone: TimeZone): List<DemoDebtEntry> {
+        val today = now.toLocalDateTime(zone).date
+        val firstOfMonth = LocalDate(today.year, today.month, 1)
+        val daysSoFar = firstOfMonth.daysUntil(today)
+
+        /** [at]: 0 = the 1st, 1 = today. [order] keeps a repayment after its loan on the same day. */
+        fun dateAt(at: Double, order: Int): Instant {
+            val date = firstOfMonth.plus((daysSoFar * at).toInt(), DateTimeUnit.DAY)
+            val hour = if (date == today) 0 else 11
+            return LocalDateTime(date, LocalTime(hour, order)).toInstant(zone)
+        }
+
+        fun entry(
+            person: DemoPerson,
+            kind: DebtEntryKind,
+            usd: Double,
+            account: String?,
+            date: Instant,
+            dueIn: Int? = null,
+        ) = DemoDebtEntry(
+            person = person,
+            kind = kind,
+            amountUsd = usd,
+            accountId = account,
+            date = date,
+            dueDate = dueIn?.let { dayAt(today, it, 9, zone) },
+        )
+
+        val bank = DemoAccountId.BANK
+        val cash = DemoAccountId.CASH
+        val overdueBy = daysSoFar.coerceIn(1, 3)
+        // A loan can't be made after its own due date, which on the 1st is already last month.
+        val overdueLent = if (daysSoFar == 0) dayAt(today, -2, 11, zone) else dateAt(0.0, 2)
+        return listOf(
+            entry(DemoPerson.SETTLED, DebtEntryKind.LENT, 90.0, bank, dateAt(0.0, 0)),
+            entry(DemoPerson.I_OWE, DebtEntryKind.BORROWED, 200.0, bank, dateAt(0.0, 1), dueIn = 12),
+            entry(DemoPerson.OVERDUE, DebtEntryKind.LENT, 60.0, bank, overdueLent, dueIn = -overdueBy),
+            entry(DemoPerson.PART_PAID, DebtEntryKind.LENT, 120.0, bank, dateAt(0.25, 3), dueIn = 5),
+            entry(DemoPerson.DUE_TODAY, DebtEntryKind.BORROWED, 45.0, null, dateAt(0.5, 4), dueIn = 0),
+            entry(DemoPerson.SETTLED, DebtEntryKind.RECEIVED, 90.0, bank, dateAt(0.5, 5)),
+            entry(DemoPerson.I_OWE, DebtEntryKind.PAID, 80.0, bank, dateAt(0.75, 6)),
+            entry(DemoPerson.PART_PAID, DebtEntryKind.RECEIVED, 50.0, cash, dateAt(1.0, 7)),
+        ).sortedBy { it.date }
+    }
+
+    /**
+     * Upcoming entries in every frequency, an expense and a transfer, so Home's Upcoming card,
+     * the recurring list and the evening heads-up all have something to show.
+     */
+    private fun planned(today: LocalDate, zone: TimeZone): List<DemoPlanned> {
+        fun plan(
+            note: DemoNote,
+            category: String,
+            from: String,
+            usd: Double,
+            frequency: RecurringFrequency,
+            inDays: Int,
+            hour: Int = 9,
+            to: String? = null,
+        ) = DemoPlanned(
+            note = note,
+            type = if (to == null) TransactionType.EXPENSE else TransactionType.TRANSFER,
+            categoryId = category,
+            fromAccountId = from,
+            toAccountId = to,
+            amountUsd = usd,
+            frequency = frequency,
+            firstDate = dayAt(today, inDays, hour, zone),
+        )
+
+        val bank = DemoAccountId.BANK
+        val cash = DemoAccountId.CASH
+        return listOf(
+            plan(DemoNote.RENT, DemoCategory.UTILITIES, bank, 750.0, RecurringFrequency.MONTHLY, inDays = 1),
+            plan(DemoNote.BUS, DemoCategory.TRANSPORTATION, cash, 2.5, RecurringFrequency.DAILY, inDays = 1, hour = 18),
+            plan(DemoNote.MILK, DemoCategory.FOOD, cash, 8.0, RecurringFrequency.WEEKLY, inDays = 3),
+            plan(DemoNote.CASH_WITHDRAWAL, DemoCategory.UTILITIES, bank, 100.0, RecurringFrequency.MONTHLY, inDays = 6, to = cash),
+            plan(DemoNote.INSURANCE, DemoCategory.HEALTH, bank, 240.0, RecurringFrequency.YEARLY, inDays = 20),
+        )
     }
 
     private fun month(
@@ -155,10 +283,13 @@ object DemoDataGenerator {
         }
 
         fun range(min: Double, max: Double) = min + random.nextDouble() * (max - min)
-        fun days(count: Int): List<Int> {
-            val max = daysInMonth
-            return (1..max).shuffled(random).take(count).sorted()
-        }
+
+        // Past months spread over the whole month; the current one over the days so far (lastDay),
+        // so it looks lived-in even when loaded on the 1st.
+        fun days(count: Int): List<Int> = (1..lastDay).shuffled(random).take(count).sorted()
+
+        // Small daily things happen on every day so far; bigger buys are thinned out, at least one.
+        fun occasional(count: Int): List<Int> = days((count * lastDay / daysInMonth).coerceAtLeast(1))
 
         val bank = DemoAccountId.BANK
         val card = DemoAccountId.CARD
@@ -178,17 +309,18 @@ object DemoDataGenerator {
 
         // ── Moving money ──
         add(TransactionType.TRANSFER, DemoCategory.UTILITIES, bank, 850.0, day = 12, to = card) // card payment
-        add(TransactionType.TRANSFER, DemoCategory.UTILITIES, bank, 300.0, day = 15, to = cash) // ATM
+        // ATM: mid-month, but first thing on the 1st for the current month so cash is there to spend.
+        add(TransactionType.TRANSFER, DemoCategory.UTILITIES, bank, 300.0, day = if (isCurrentMonth) 1 else 15, to = cash, hour = if (isCurrentMonth) 0 else null)
 
         // ── Everyday spending ──
-        val groceryStart = 2 + random.nextInt(0, 5)
+        val groceryStart = (2 + random.nextInt(0, 5)).coerceAtMost(lastDay)
         for (day in groceryStart..31 step 7) add(TransactionType.EXPENSE, DemoCategory.FOOD, card, range(54.0, 118.0), day)
         days(5).forEach { add(TransactionType.EXPENSE, DemoCategory.FOOD, if (random.nextBoolean()) card else cash, range(18.0, 58.0), it, hour = random.nextInt(12, 22)) }
         days(6).forEach { add(TransactionType.EXPENSE, DemoCategory.FOOD, cash, range(3.5, 8.5), it, hour = random.nextInt(8, 11)) }
         days(8).forEach { add(TransactionType.EXPENSE, DemoCategory.TRANSPORTATION, if (random.nextInt(3) == 0) card else cash, range(6.0, 48.0), it) }
-        days(random.nextInt(2, 4)).forEach { add(TransactionType.EXPENSE, DemoCategory.SHOPPING, card, range(24.0, 140.0), it) }
-        days(random.nextInt(1, 3)).forEach { add(TransactionType.EXPENSE, DemoCategory.CLOTHING, card, range(29.0, 95.0), it) }
-        days(random.nextInt(1, 3)).forEach { add(TransactionType.EXPENSE, DemoCategory.ENTERTAINMENT, card, range(14.0, 32.0), it, hour = random.nextInt(17, 22)) }
+        occasional(random.nextInt(2, 4)).forEach { add(TransactionType.EXPENSE, DemoCategory.SHOPPING, card, range(24.0, 140.0), it) }
+        occasional(random.nextInt(1, 3)).forEach { add(TransactionType.EXPENSE, DemoCategory.CLOTHING, card, range(29.0, 95.0), it) }
+        occasional(random.nextInt(1, 3)).forEach { add(TransactionType.EXPENSE, DemoCategory.ENTERTAINMENT, card, range(14.0, 32.0), it, hour = random.nextInt(17, 22)) }
         days(1).forEach { add(TransactionType.EXPENSE, DemoCategory.HEALTH, cash, range(9.0, 35.0), it) }
         if (monthsAgo == 1) days(1).forEach { add(TransactionType.EXPENSE, DemoCategory.LEISURE, card, range(240.0, 420.0), it) } // weekend trip
 

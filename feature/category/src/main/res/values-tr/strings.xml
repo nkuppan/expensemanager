@@ -51,4 +51,10 @@
         <item quantity="other">%d seçildi</item>
     </plurals>
     <string name="search_categories">Kategori ara</string>
+
+    <string name="category_default_expense">Varsayılan gider kategorisi</string>
+    <string name="category_default_income">Varsayılan gelir kategorisi</string>
+    <string name="category_default_badge">Varsayılan</string>
+    <string name="category_default_expense_help">Yeni giderlerin varsayılanını seçmek için daireye dokunun</string>
+    <string name="category_default_income_help">Yeni gelirlerin varsayılanını seçmek için daireye dokunun</string>
 </resources>

@@ -81,6 +81,7 @@
         <item>The home screen widget now shows each category’s own icon instead of a wallet</item>
         <item>New users get a short introduction and a “Get started” list on Home</item>
         <item>Headings, buttons and labels now show in a clearer, bolder weight</item>
+        <item>Pick your default expense and income category on the Categories screen</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>On Sundays, “This Week” now shows the current week, including today</item>

@@ -1,3 +1,4 @@
 • The home screen widget now shows each category’s own icon instead of a wallet
 • New users get a short introduction and a “Get started” list on Home
 • Headings, buttons and labels now show in a clearer, bolder weight
+• Pick your default expense and income category on the Categories screen

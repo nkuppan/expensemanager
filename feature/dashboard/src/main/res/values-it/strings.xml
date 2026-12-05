@@ -83,6 +83,7 @@
         <item>Il widget della schermata Home ora mostra l’icona di ogni categoria invece di un portafoglio</item>
         <item>I nuovi utenti vedono una breve introduzione e l’elenco «Per iniziare» nella Home</item>
         <item>Titoli, pulsanti ed etichette sono ora più nitidi e marcati</item>
+        <item>Scegli le categorie predefinite nella schermata Categorie</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>La domenica, “Questa settimana” ora mostra la settimana in corso, oggi compreso</item>

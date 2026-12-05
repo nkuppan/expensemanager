@@ -49,4 +49,10 @@
         <item quantity="other">%d 件選択</item>
     </plurals>
     <string name="search_categories">カテゴリを検索</string>
+
+    <string name="category_default_expense">デフォルト支出カテゴリ</string>
+    <string name="category_default_income">デフォルト収入カテゴリ</string>
+    <string name="category_default_badge">デフォルト</string>
+    <string name="category_default_expense_help">丸をタップすると新しい支出のデフォルトになります</string>
+    <string name="category_default_income_help">丸をタップすると新しい収入のデフォルトになります</string>
 </resources>

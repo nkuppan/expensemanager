@@ -49,4 +49,10 @@
         <item quantity="other">%d đã chọn</item>
     </plurals>
     <string name="search_categories">Tìm danh mục</string>
+
+    <string name="category_default_expense">Danh mục chi tiêu mặc định</string>
+    <string name="category_default_income">Danh mục thu nhập mặc định</string>
+    <string name="category_default_badge">Mặc định</string>
+    <string name="category_default_expense_help">Chạm vào vòng tròn để đặt mặc định cho khoản chi mới</string>
+    <string name="category_default_income_help">Chạm vào vòng tròn để đặt mặc định cho khoản thu mới</string>
 </resources>

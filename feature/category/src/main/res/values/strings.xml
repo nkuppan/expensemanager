@@ -51,4 +51,10 @@
         <item quantity="other">%d selected</item>
     </plurals>
     <string name="search_categories">Search categories</string>
+
+    <string name="category_default_expense">Default expense category</string>
+    <string name="category_default_income">Default income category</string>
+    <string name="category_default_badge">Default</string>
+    <string name="category_default_expense_help">Tap a circle to set the default for new expenses</string>
+    <string name="category_default_income_help">Tap a circle to set the default for new income</string>
 </resources>
