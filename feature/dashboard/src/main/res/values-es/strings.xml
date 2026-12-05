@@ -81,6 +81,8 @@
     <string name="notification_see_less">Ver menos</string>
     <string-array name="whats_new_1_4_36">
         <item>El widget de la pantalla de inicio ahora muestra el icono de cada categoría en lugar de una cartera</item>
+        <item>Los usuarios nuevos ven una breve introducción y la lista «Primeros pasos» en Inicio</item>
+        <item>Los títulos, botones y etiquetas se ven ahora más claros y marcados</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Los domingos, «Esta semana» ahora muestra la semana actual, incluido hoy</item>

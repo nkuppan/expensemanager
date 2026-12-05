@@ -1,1 +1,3 @@
 • El widget de la pantalla de inicio ahora muestra el icono de cada categoría en lugar de una cartera
+• Los usuarios nuevos ven una breve introducción y la lista «Primeros pasos» en Inicio
+• Los títulos, botones y etiquetas se ven ahora más claros y marcados

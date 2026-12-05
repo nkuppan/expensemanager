@@ -79,6 +79,8 @@
     <string name="notification_see_less">See less</string>
     <string-array name="whats_new_1_4_36">
         <item>The home screen widget now shows each category’s own icon instead of a wallet</item>
+        <item>New users get a short introduction and a “Get started” list on Home</item>
+        <item>Headings, buttons and labels now show in a clearer, bolder weight</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>On Sundays, “This Week” now shows the current week, including today</item>

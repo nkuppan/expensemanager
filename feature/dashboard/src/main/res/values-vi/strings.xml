@@ -77,6 +77,8 @@
     <string name="notification_see_less">Thu gọn</string>
     <string-array name="whats_new_1_4_36">
         <item>Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví</item>
+        <item>Người dùng mới có phần giới thiệu ngắn và danh sách “Bắt đầu” trên Trang chủ</item>
+        <item>Tiêu đề, nút và nhãn giờ hiển thị rõ và đậm hơn</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Vào Chủ nhật, “Tuần này” giờ hiển thị tuần hiện tại, bao gồm cả hôm nay</item>

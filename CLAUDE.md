@@ -168,6 +168,7 @@ Components (package `core.designsystem.em`): `EmText`/`EmAmountText`, `EmSection
    - Full-screen list rows (transactions, accounts, categories, budgets, debts, recurring): title `ItemTitle` (16 Medium), secondary `Supporting` (12), amount `EmAmountText` (Medium, 16).
    - Compact rows inside Home cards (accounts strip, category legend, upcoming): title `Body` (14), amount `EmAmountText(size = Small)` (14).
    - Card figures: one `EmAmountText(size = Large)` (28) for a card's main number; `Medium` (16) for figures in tiles. Never 22 or 14 for an amount.
+   - Exception: the onboarding flow is wrapped in `EmIntroTypography` (bold page title, 15 sp reading text, 16 sp full-width button, no letter spacing). Don't use it on other screens.
    - Section headers only via `EmSectionHeader` (11 sp caps); its "View all" / "Add new" action uses the same style. Empty states only via `EmEmptyState` (title 16 Medium).
 5. Enforced by `:lint-rules` (`RawMaterialUsage`, `HardcodedTextStyle`, `HardcodedColor`, `HardcodedShape`), all errors. Never add design-system entries to a `lint-baseline.xml`; fix the code instead.
 6. Screenshot tests (Roborazzi, `core:designsystem`): `./gradlew :core:designsystem:testAndroidHostTest -Proborazzi.test.record=true` to record, `-Proborazzi.test.verify=true` to check. Re-record and commit the images when a token or component changes on purpose.

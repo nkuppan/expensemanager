@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home's setup checklist after the guided onboarding. English only for now: translate before
+     release, then drop the tools:ignore. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="checklist_transaction_title">Add your first transaction</string>
+    <string name="checklist_transaction_hint">Type an amount, pick a category, save</string>
+    <string name="checklist_budget_title">Set a monthly budget</string>
+    <string name="checklist_budget_hint">We warn you before it runs out</string>
+    <string name="checklist_bill_title">Add a regular bill</string>
+    <string name="checklist_bill_hint">Rent or EMI, added on the day for you</string>
+    <string name="checklist_debt_title">Record a loan</string>
+    <string name="checklist_debt_hint">See who owes whom</string>
+    <string name="checklist_backup_title">Turn on automatic backup</string>
+    <string name="checklist_backup_hint">A copy is saved for you on a schedule</string>
+    <string name="checklist_reminder_title">Turn on the daily reminder</string>
+    <string name="checklist_reminder_hint">One tap a day keeps records complete</string>
+    <string name="checklist_widget_title">Add the widget</string>
+    <string name="checklist_widget_hint">Log without opening the app</string>
+    <string name="checklist_add">Add</string>
+    <string name="checklist_set">Set</string>
+    <string name="checklist_record">Record</string>
+    <string name="checklist_turn_on">Turn on</string>
+    <string name="checklist_done">Done (%1$d)</string>
+</resources>

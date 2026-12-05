@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -90,7 +91,12 @@ fun EmButton(
     )
     val clickable = enabled && !loading
     val content: @Composable RowScope.() -> Unit = {
-        EmButtonContent(text = text, leadingIcon = leadingIcon, loading = loading)
+        EmButtonContent(
+            text = text,
+            style = if (size == EmButtonSize.Large) EmTheme.type.buttonLarge else EmTheme.type.label,
+            leadingIcon = leadingIcon,
+            loading = loading,
+        )
     }
     when (variant) {
         EmButtonVariant.Primary -> Button(
@@ -149,7 +155,12 @@ fun EmButton(
 }
 
 @Composable
-private fun EmButtonContent(text: String, leadingIcon: ImageVector?, loading: Boolean) {
+private fun EmButtonContent(
+    text: String,
+    style: TextStyle,
+    leadingIcon: ImageVector?,
+    loading: Boolean,
+) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
@@ -169,7 +180,7 @@ private fun EmButtonContent(text: String, leadingIcon: ImageVector?, loading: Bo
         }
         Text(
             text = text,
-            style = EmTheme.type.label,
+            style = style,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

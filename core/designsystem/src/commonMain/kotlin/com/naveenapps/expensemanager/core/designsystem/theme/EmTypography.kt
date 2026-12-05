@@ -33,6 +33,12 @@ data class EmTypography(
     val amountSmall: TextStyle,
     /** Monospace small text (licences, codes). */
     val code: TextStyle,
+    /** Short words in a pill or a badge; unlike [overline], not upper-cased. */
+    val badge: TextStyle,
+    /** The text of a full-width button. */
+    val buttonLarge: TextStyle,
+    /** The title of a card that is a section of its own, such as Home's setup checklist. */
+    val cardTitle: TextStyle,
 )
 
 private const val TABULAR_FIGURES = "tnum"
@@ -85,4 +91,24 @@ internal fun emTypography(material: Typography): EmTypography = EmTypography(
         fontFeatureSettings = TABULAR_FIGURES,
     ),
     code = material.bodySmall.copy(fontFamily = FontFamily.Monospace),
+    badge = material.labelSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.sp),
+    buttonLarge = material.labelLarge,
+    cardTitle = material.titleMedium.copy(letterSpacing = 0.sp),
 )
+
+/**
+ * The introduction pages' scale, as designed for them: a bolder page title, slightly larger
+ * reading text and buttons, and no added letter spacing. Only for [EmIntroTypography].
+ */
+internal fun EmTypography.forIntro(): EmTypography {
+    fun TextStyle.tight() = copy(letterSpacing = 0.sp)
+    return copy(
+        display = display.tight().copy(fontWeight = FontWeight.Bold),
+        sectionTitle = sectionTitle.tight(),
+        itemTitle = itemTitle.tight().copy(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
+        body = body.tight().copy(fontSize = 15.sp, lineHeight = 22.sp),
+        supporting = supporting.tight().copy(lineHeight = 17.sp),
+        label = label.tight().copy(fontWeight = FontWeight.SemiBold),
+        buttonLarge = buttonLarge.tight().copy(fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+    )
+}

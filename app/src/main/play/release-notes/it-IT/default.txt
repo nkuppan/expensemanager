@@ -1,1 +1,3 @@
 • Il widget della schermata Home ora mostra l’icona di ogni categoria invece di un portafoglio
+• I nuovi utenti vedono una breve introduzione e l’elenco «Per iniziare» nella Home
+• Titoli, pulsanti ed etichette sono ora più nitidi e marcati

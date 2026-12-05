@@ -8,6 +8,7 @@ import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
 import com.naveenapps.expensemanager.core.datastore.DeviceLocalDataStore
 import com.naveenapps.expensemanager.core.datastore.FeedbackDataStore
 import com.naveenapps.expensemanager.core.datastore.LocaleDataStore
+import com.naveenapps.expensemanager.core.datastore.OnboardingDataStore
 import com.naveenapps.expensemanager.core.datastore.ReminderTimeDataStore
 import com.naveenapps.expensemanager.core.datastore.SettingsDataStore
 import com.naveenapps.expensemanager.core.datastore.ThemeDataStore
@@ -45,6 +46,7 @@ val DatastoreModule = module {
     single { CurrencyDataStore(get(AppStore)) }
     single { ReminderTimeDataStore(get(AppStore)) }
     single { SettingsDataStore(get(AppStore)) }
+    single { OnboardingDataStore(get(AppStore)) }
     single { DateRangeDataStore(get(AppStore)) }
     single { FeedbackDataStore(get(AppStore)) }
     single { TransactionListFilterDataStore(get(AppStore)) }

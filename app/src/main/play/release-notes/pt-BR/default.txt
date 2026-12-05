@@ -1,1 +1,3 @@
 • O widget da tela inicial agora mostra o ícone de cada categoria em vez de uma carteira
+• Novos usuários veem uma breve introdução e a lista “Primeiros passos” no Início
+• Títulos, botões e rótulos agora aparecem mais nítidos e destacados

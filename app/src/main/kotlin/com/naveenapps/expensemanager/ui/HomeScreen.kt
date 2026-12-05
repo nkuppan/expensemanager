@@ -57,6 +57,7 @@ import com.naveenapps.expensemanager.feature.debt.list.DebtListScreen
 import com.naveenapps.expensemanager.feature.debt.person.DebtPersonScreen
 import com.naveenapps.expensemanager.feature.export.ExportScreen
 import com.naveenapps.expensemanager.feature.onboarding.OnboardingScreen
+import com.naveenapps.expensemanager.feature.onboarding.flow.OnboardingFlowScreen
 import com.naveenapps.expensemanager.feature.reminder.ReminderScreen
 import com.naveenapps.expensemanager.feature.settings.SettingsScreen
 import com.naveenapps.expensemanager.feature.settings.advanced.AdvancedSettingsScreen
@@ -68,6 +69,9 @@ import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScr
 import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditScreen
 import org.koin.compose.viewmodel.koinViewModel
+
+/** New installs get the guided flow; false brings back the single setup screen. */
+private const val USE_GUIDED_ONBOARDING = true
 
 @Composable
 fun HomePageNavHostContainer(
@@ -87,7 +91,11 @@ fun NavGraphBuilder.expenseManagerNavigation(
     componentProvider: ActivityComponentProvider,
 ) {
     composable<ExpenseManagerScreens.Onboarding> {
-        OnboardingScreen(componentProvider.getShareRepository())
+        if (USE_GUIDED_ONBOARDING) {
+            OnboardingFlowScreen(componentProvider.getShareRepository())
+        } else {
+            OnboardingScreen(componentProvider.getShareRepository())
+        }
     }
     composable<ExpenseManagerScreens.Home> {
         HomeScreen()

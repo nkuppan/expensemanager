@@ -29,6 +29,12 @@ enum class EmTextRole {
 
     /** Monospace text: licence texts, codes. */
     Code,
+
+    /** Short words in a pill or a badge. */
+    Badge,
+
+    /** The title of a card that is a section of its own. */
+    CardTitle,
 }
 
 /** Text colours by meaning. Anything else is a new token, not a one-off colour. */
@@ -59,6 +65,8 @@ internal fun EmTextRole.style(): TextStyle {
         EmTextRole.Label -> type.label
         EmTextRole.Overline -> type.overline
         EmTextRole.Code -> type.code
+        EmTextRole.Badge -> type.badge
+        EmTextRole.CardTitle -> type.cardTitle
     }
 }
 

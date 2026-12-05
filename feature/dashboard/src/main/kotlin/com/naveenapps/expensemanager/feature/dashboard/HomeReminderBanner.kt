@@ -197,7 +197,7 @@ private fun HomeReminderBanner(
 }
 
 /** True when the app may post notifications (always below Android 13). */
-private fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+internal fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
     ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
     PackageManager.PERMISSION_GRANTED
 
@@ -205,14 +205,14 @@ private fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Bu
  * Whether the system dialog will still appear: never asked yet, or Android wants a rationale (one
  * denial so far). After a second denial it shows nothing, so the app opens Settings instead.
  */
-private fun Activity?.canAskForNotifications(asksSoFar: Int): Boolean {
+internal fun Activity?.canAskForNotifications(asksSoFar: Int): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
     if (asksSoFar == 0) return true
     return this?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
 }
 
 /** This app's notification settings page (minSdk 26, so always available). */
-private fun Context.openAppNotificationSettings() {
+internal fun Context.openAppNotificationSettings() {
     val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
         .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

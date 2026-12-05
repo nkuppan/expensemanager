@@ -77,6 +77,8 @@
     <string name="notification_see_less">收起</string>
     <string-array name="whats_new_1_4_36">
         <item>主屏幕小部件现在会显示每个类别自己的图标，而不再是钱包图标</item>
+        <item>新用户可看到简短介绍，首页还有“开始使用”清单</item>
+        <item>标题、按钮和标签现在更清晰、更醒目</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>周日时，“本周”现在会显示包含今天在内的本周</item>

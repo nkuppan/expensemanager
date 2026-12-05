@@ -1,1 +1,3 @@
 • Le widget de l’écran d’accueil affiche désormais l’icône de chaque catégorie au lieu d’un portefeuille
+• Les nouveaux utilisateurs ont une courte présentation et la liste « Pour commencer » sur l’accueil
+• Les titres, boutons et libellés sont désormais plus nets et plus marqués

@@ -79,6 +79,8 @@
     <string name="notification_see_less">Daha az göster</string>
     <string-array name="whats_new_1_4_36">
         <item>Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor</item>
+        <item>Yeni kullanıcılar kısa bir tanıtım ve Ana Sayfada “Başlarken” listesi görür</item>
+        <item>Başlıklar, düğmeler ve etiketler artık daha net ve kalın görünüyor</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Pazar günleri “Bu Hafta” artık bugün dahil içinde bulunulan haftayı gösterir</item>

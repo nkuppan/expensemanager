@@ -22,9 +22,17 @@ import org.jetbrains.compose.resources.Font
  * read from the 1.0.7 artifact; the screenshot tests pin that the app looks the same.
  */
 
-/** Inter as one variable font at the normal weight, as the library declared it. */
+/**
+ * Inter, one variable font. Each weight the type scale uses is registered so it is drawn from the
+ * font's weight axis; with only Normal declared, Medium looked regular and bolder text was faked.
+ */
 @Composable
-private fun interVariable(): FontFamily = FontFamily(Font(Res.font.inter_variable, FontWeight.Normal))
+private fun interVariable(): FontFamily = FontFamily(
+    Font(Res.font.inter_variable, FontWeight.Normal),
+    Font(Res.font.inter_variable, FontWeight.Medium),
+    Font(Res.font.inter_variable, FontWeight.SemiBold),
+    Font(Res.font.inter_variable, FontWeight.Bold),
+)
 
 private fun FontFamily.style(
     size: Int,

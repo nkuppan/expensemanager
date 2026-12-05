@@ -1,7 +1,9 @@
 package com.naveenapps.expensemanager.core.designsystem.theme
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 
 internal val LocalEmColors = staticCompositionLocalOf { emColors(isDark = false) }
@@ -51,4 +53,15 @@ object EmTheme {
     val alpha: EmAlpha
         @Composable @ReadOnlyComposable
         get() = LocalEmAlpha.current
+}
+
+/**
+ * Switches the type scale to the one the introduction pages are designed with. Only for the
+ * onboarding flow: every other screen keeps the app's scale.
+ */
+@Composable
+fun EmIntroTypography(content: @Composable () -> Unit) {
+    val type = EmTheme.type
+    val intro = remember(type) { type.forIntro() }
+    CompositionLocalProvider(LocalEmTypography provides intro, content = content)
 }

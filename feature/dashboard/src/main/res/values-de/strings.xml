@@ -79,6 +79,8 @@
     <string name="notification_see_less">Weniger anzeigen</string>
     <string-array name="whats_new_1_4_36">
         <item>Das Startbildschirm-Widget zeigt jetzt das Symbol jeder Kategorie statt einer Geldbörse</item>
+        <item>Neue Nutzer erhalten eine kurze Einführung und die Liste „Los geht’s“ auf der Startseite</item>
+        <item>Überschriften, Schaltflächen und Beschriftungen sind jetzt klarer und kräftiger</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>Sonntags zeigt „Diese Woche“ jetzt die aktuelle Woche, einschließlich heute</item>

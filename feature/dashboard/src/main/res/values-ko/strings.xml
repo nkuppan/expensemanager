@@ -77,6 +77,8 @@
     <string name="notification_see_less">간단히 보기</string>
     <string-array name="whats_new_1_4_36">
         <item>홈 화면 위젯에 지갑 대신 각 카테고리의 아이콘이 표시됩니다</item>
+        <item>새 사용자에게 간단한 소개와 홈의 ‘시작하기’ 목록을 제공합니다</item>
+        <item>제목, 버튼, 라벨이 더 또렷하고 굵게 표시됩니다</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>일요일에도 ‘이번 주’에 오늘을 포함한 이번 주가 표시됩니다</item>

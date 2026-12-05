@@ -100,12 +100,18 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun DashboardScreen(
     viewModel: DashboardViewModel = koinViewModel(),
+    setupChecklistViewModel: SetupChecklistViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val setupChecklistState by setupChecklistViewModel.state.collectAsStateWithLifecycle()
+
+    SetupChecklistPhoneState(onAction = setupChecklistViewModel::processAction)
 
     DashboardScaffoldContent(
         state = state,
         onAction = viewModel::processAction,
+        setupChecklistState = setupChecklistState,
+        onSetupChecklistAction = setupChecklistViewModel::processAction,
     )
 }
 
@@ -113,6 +119,8 @@ fun DashboardScreen(
 private fun DashboardScaffoldContent(
     state: DashboardState,
     onAction: (DashboardAction) -> Unit,
+    setupChecklistState: SetupChecklistState = SetupChecklistState(mode = SetupChecklistMode.LEGACY),
+    onSetupChecklistAction: (SetupChecklistAction) -> Unit = {},
 ) {
     EmScaffold(
         topBar = {
@@ -141,6 +149,8 @@ private fun DashboardScaffoldContent(
                 .padding(top = innerPadding.calculateTopPadding()),
             state = state,
             onAction = onAction,
+            setupChecklistState = setupChecklistState,
+            onSetupChecklistAction = onSetupChecklistAction,
         )
     }
 }
@@ -150,6 +160,8 @@ private fun DashboardScreenContent(
     modifier: Modifier = Modifier,
     state: DashboardState,
     onAction: (DashboardAction) -> Unit,
+    setupChecklistState: SetupChecklistState,
+    onSetupChecklistAction: (SetupChecklistAction) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
@@ -183,7 +195,12 @@ private fun DashboardScreenContent(
             )
         }
         item {
-            GettingStartedSection(state = state, onAction = onAction)
+            SetupChecklistSection(
+                state = setupChecklistState,
+                notificationPermissionAsks = state.notificationPermissionAsks,
+                onAction = onSetupChecklistAction,
+                legacy = { GettingStartedSection(state = state, onAction = onAction) },
+            )
         }
         // The user's order from Customise dashboard (DashboardSection.DEFAULT_ORDER until changed).
         state.sectionOrder.forEach { section ->

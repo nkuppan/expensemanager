@@ -69,6 +69,7 @@ import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
+import com.naveenapps.expensemanager.core.repository.OnboardingRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.RegionGuess
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
@@ -243,6 +244,7 @@ class IosKoinGraphTest {
             RecurringTransactionRepository::class,
             ReminderTimeRepository::class,
             SettingsRepository::class,
+            OnboardingRepository::class,
             TransactionListFilterRepository::class,
             TransactionRepository::class,
             AddAccountUseCase::class,

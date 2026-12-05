@@ -18,6 +18,33 @@ object AnalyticsEvents {
 
     /** The user opened the account list from setup. */
     const val ONBOARDING_ACCOUNTS_OPENED = "onboarding_accounts_opened"
+
+    // Guided onboarding (version 2). `step`: welcome, help, benefits, goals, setup, notifications.
+
+    /** A step was shown (`step`, `version`). */
+    const val ONBOARDING_STEP_VIEWED = "onboarding_step_viewed"
+
+    /** A step was left (`step`, `method`: next / skip / back / allow / not_needed, `seconds`). */
+    const val ONBOARDING_STEP_COMPLETED = "onboarding_step_completed"
+
+    /** The app was reopened part-way through onboarding (`step`). */
+    const val ONBOARDING_RESUMED = "onboarding_resumed"
+    const val ONBOARDING_PRIVACY_OPENED = "onboarding_privacy_opened"
+
+    /** Leaving Goals forwards (`goals`: comma-separated keys or "none", `count`). */
+    const val ONBOARDING_GOALS_SELECTED = "onboarding_goals_selected"
+
+    // Home's setup checklist. `step` is the row: first_transaction, budget, bill, debt, ...
+
+    /** The card was shown (`count`: rows left). */
+    const val SETUP_CHECKLIST_SHOWN = "setup_checklist_shown"
+    const val SETUP_STEP_TAPPED = "setup_step_tapped"
+
+    /** A row was first seen done (`step`, `source`: checklist / elsewhere, `days`). */
+    const val SETUP_STEP_COMPLETED = "setup_step_completed"
+    const val SETUP_CHECKLIST_COMPLETED = "setup_checklist_completed"
+    const val SETUP_CHECKLIST_DISMISSED = "setup_checklist_dismissed"
+
     const val TRANSACTION_CREATED = "transaction_created"
     const val TRANSACTION_UPDATED = "transaction_updated"
     const val TRANSACTION_DELETED = "transaction_deleted"
@@ -197,4 +224,17 @@ object AnalyticsParams {
 
     /** Seconds spent, e.g. on the Add screen before saving or leaving. */
     const val SECONDS = "seconds"
+
+    /** An onboarding screen or checklist row. */
+    const val STEP = "step"
+    const val VERSION = "version"
+
+    /** Comma-separated onboarding goal keys, e.g. "budget,bills". */
+    const val GOALS = "goals"
+}
+
+object AnalyticsUserProperties {
+    const val ONBOARDING_VERSION = "onboarding_version"
+    const val ONBOARDING_GOALS = "onboarding_goals"
+    const val SETUP_STEPS_DONE = "setup_steps_done"
 }

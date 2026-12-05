@@ -77,6 +77,8 @@
     <string name="notification_see_less">閉じる</string>
     <string-array name="whats_new_1_4_36">
         <item>ホーム画面ウィジェットに、財布ではなく各カテゴリのアイコンが表示されるようになりました</item>
+        <item>新規ユーザー向けに、短い紹介とホームの「はじめに」リストを追加しました</item>
+        <item>見出し、ボタン、ラベルがより太く読みやすくなりました</item>
     </string-array>
     <string-array name="whats_new_1_4_35">
         <item>日曜日でも「今週」に今日を含む今週分が表示されるようになりました</item>
