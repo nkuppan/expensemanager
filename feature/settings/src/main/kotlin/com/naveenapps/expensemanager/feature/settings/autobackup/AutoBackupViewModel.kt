@@ -6,6 +6,7 @@ import com.naveenapps.expensemanager.core.model.AutoBackupFrequency
 import com.naveenapps.expensemanager.core.model.AutoBackupResult
 import com.naveenapps.expensemanager.core.model.BackupFile
 import com.naveenapps.expensemanager.core.model.BackupKind
+import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
@@ -13,6 +14,10 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
+import com.naveenapps.expensemanager.core.repository.BackupException
+import com.naveenapps.expensemanager.core.repository.CloudBackup
+import com.naveenapps.expensemanager.core.repository.CloudBackupException
+import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.feature.settings.R
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,6 +37,7 @@ import kotlinx.coroutines.launch
 class AutoBackupViewModel(
     private val autoBackupRepository: AutoBackupRepository,
     private val autoBackupScheduler: AutoBackupScheduler,
+    private val cloudBackupRepository: CloudBackupRepository,
     private val appComposeNavigator: AppComposeNavigator,
     private val analyticsRepository: AnalyticsRepository,
 ) : ViewModel() {
@@ -41,6 +47,18 @@ class AutoBackupViewModel(
 
     private val _event = Channel<AutoBackupEvent>()
     val event = _event.receiveAsFlow()
+
+    /** What to do once Google has given an access token. */
+    private sealed interface DriveOp {
+        /** [silent]: reconnecting when the page opens, so no messages if it does not work. */
+        data class Connect(val silent: Boolean) : DriveOp
+
+        data class Backup(val passphrase: String) : DriveOp
+
+        data class Restore(val backup: CloudBackup, val passphrase: String) : DriveOp
+    }
+
+    private var pendingDriveOp: DriveOp? = null
 
     init {
         val settings = autoBackupRepository.getSettings()
@@ -53,6 +71,8 @@ class AutoBackupViewModel(
             .distinctUntilChanged()
             .onEach { refreshBackups() }
             .launchIn(viewModelScope)
+        // Connected before: show the Drive backups again without asking.
+        if (cloudBackupRepository.isRemembered()) startDriveOp(DriveOp.Connect(silent = true))
     }
 
     fun processAction(action: AutoBackupAction) {
@@ -67,6 +87,13 @@ class AutoBackupViewModel(
             is AutoBackupAction.SubmitSharePassphrase -> share(action.passphrase)
             AutoBackupAction.DismissShare -> _state.update { it.copy(shareCandidate = null) }
             AutoBackupAction.OpenRestore -> appComposeNavigator.navigate(ExpenseManagerScreens.RestoreScreen)
+            AutoBackupAction.ConnectDrive -> startDriveOp(DriveOp.Connect(silent = false))
+            AutoBackupAction.DisconnectDrive -> disconnectDrive()
+            AutoBackupAction.BackupToDrive -> showDriveDialog(DriveDialog.BackupPassphrase)
+            is AutoBackupAction.RestoreFromDrive -> showDriveDialog(DriveDialog.RestorePassphrase(action.backup))
+            is AutoBackupAction.SubmitDrivePassphrase -> submitDrivePassphrase(action.passphrase)
+            AutoBackupAction.DismissDriveDialog -> showDriveDialog(null)
+            is AutoBackupAction.DriveTokenReceived -> driveTokenReceived(action.token)
         }
     }
 
@@ -144,6 +171,118 @@ class AutoBackupViewModel(
             )
         }
     }
+
+    // region Google Drive
+
+    private fun updateDrive(transform: (DriveState) -> DriveState) {
+        _state.update { it.copy(drive = transform(it.drive)) }
+    }
+
+    private fun showDriveDialog(dialog: DriveDialog?) {
+        if (dialog != null && _state.value.drive.isBusy) return
+        updateDrive { it.copy(dialog = dialog) }
+    }
+
+    private fun submitDrivePassphrase(passphrase: String) {
+        // Drive backups are always protected: the built-in key is public.
+        if (passphrase.isEmpty()) return
+        val op = when (val dialog = _state.value.drive.dialog) {
+            DriveDialog.BackupPassphrase -> DriveOp.Backup(passphrase)
+            is DriveDialog.RestorePassphrase -> DriveOp.Restore(dialog.backup, passphrase)
+            null -> return
+        }
+        updateDrive { it.copy(dialog = null) }
+        startDriveOp(op)
+    }
+
+    /** Every Drive call starts with a fresh access token: they last about an hour. */
+    private fun startDriveOp(op: DriveOp) {
+        if (_state.value.drive.isBusy) return
+        pendingDriveOp = op
+        updateDrive { it.copy(isBusy = true) }
+        sendEvent(AutoBackupEvent.RequestDriveToken)
+    }
+
+    private fun driveTokenReceived(token: String?) {
+        val op = pendingDriveOp ?: return
+        pendingDriveOp = null
+        if (token == null) {
+            updateDrive { it.copy(isBusy = false) }
+            if (!(op is DriveOp.Connect && op.silent)) sendEvent(AutoBackupEvent.ShowMessage(R.string.drive_sign_in_failed))
+            return
+        }
+        cloudBackupRepository.setAccessToken(token)
+        viewModelScope.launch {
+            try {
+                runDriveOp(op)
+            } finally {
+                updateDrive { it.copy(isBusy = false) }
+            }
+        }
+    }
+
+    private suspend fun runDriveOp(op: DriveOp) {
+        when (op) {
+            is DriveOp.Connect -> refreshDriveBackups(announceFailure = !op.silent)
+
+            is DriveOp.Backup -> when (val result = cloudBackupRepository.backup(op.passphrase)) {
+                is Resource.Success -> {
+                    _event.send(AutoBackupEvent.ShowMessage(R.string.drive_backup_success))
+                    refreshDriveBackups(announceFailure = false)
+                }
+
+                is Resource.Error -> _event.send(AutoBackupEvent.ShowMessage(result.exception.driveMessage()))
+            }
+
+            is DriveOp.Restore -> when (val result = cloudBackupRepository.restore(op.backup.id, op.passphrase)) {
+                is Resource.Success -> _event.send(AutoBackupEvent.RestartApp)
+                is Resource.Error -> {
+                    // A wrong passphrase: let the user try again with the same backup.
+                    if ((result.exception as? BackupException)?.reason == BackupException.Reason.WRONG_PASSPHRASE) {
+                        updateDrive { it.copy(dialog = DriveDialog.RestorePassphrase(op.backup)) }
+                    }
+                    _event.send(AutoBackupEvent.ShowMessage(result.exception.driveMessage()))
+                }
+            }
+        }
+    }
+
+    private suspend fun refreshDriveBackups(announceFailure: Boolean) {
+        when (val result = cloudBackupRepository.list()) {
+            is Resource.Success -> {
+                cloudBackupRepository.setRemembered(true)
+                updateDrive { it.copy(isConnected = true, backups = result.data) }
+            }
+            is Resource.Error -> if (announceFailure) _event.send(AutoBackupEvent.ShowMessage(result.exception.driveMessage()))
+        }
+    }
+
+    private fun disconnectDrive() {
+        pendingDriveOp = null
+        cloudBackupRepository.setAccessToken(null)
+        cloudBackupRepository.setRemembered(false)
+        updateDrive { DriveState() }
+    }
+
+    private fun Exception.driveMessage(): Int = when (this) {
+        is BackupException -> when (reason) {
+            BackupException.Reason.WRONG_PASSPHRASE, BackupException.Reason.PASSPHRASE_REQUIRED -> R.string.restore_wrong_passphrase
+            BackupException.Reason.INVALID_FILE -> R.string.restore_invalid_file
+            BackupException.Reason.NEWER_VERSION -> R.string.restore_newer_version
+            BackupException.Reason.IO -> R.string.drive_failed
+        }
+
+        is CloudBackupException -> when (reason) {
+            CloudBackupException.Reason.SIGN_IN_REQUIRED -> R.string.drive_sign_in_failed
+            CloudBackupException.Reason.STORAGE_FULL -> R.string.drive_storage_full
+            CloudBackupException.Reason.NETWORK -> R.string.drive_network
+            CloudBackupException.Reason.FAILED -> R.string.drive_failed
+        }
+
+        else -> R.string.drive_failed
+    }
+
+    // endregion
 
     private fun sendEvent(event: AutoBackupEvent) {
         viewModelScope.launch { _event.send(event) }

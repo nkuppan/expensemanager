@@ -4,6 +4,7 @@ import com.naveenapps.expensemanager.core.data.repository.AnalyticsRepositoryImp
 import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.CloudBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DevicePropertyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ExportRepositoryImpl
@@ -23,6 +24,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.BackupRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
+import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
 import com.naveenapps.expensemanager.core.repository.ExportRepository
@@ -46,6 +48,13 @@ val RepositoryModule = module {
         BackupRepositoryImpl(
             context = androidContext(),
             database = get(),
+            dispatchers = get(),
+        )
+    }
+    single<CloudBackupRepository> {
+        CloudBackupRepositoryImpl(
+            context = androidContext(),
+            backupRepository = get(),
             dispatchers = get(),
         )
     }

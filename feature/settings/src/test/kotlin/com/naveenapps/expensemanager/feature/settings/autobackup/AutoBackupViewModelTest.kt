@@ -7,11 +7,14 @@ import com.naveenapps.expensemanager.core.model.AutoBackupResult
 import com.naveenapps.expensemanager.core.model.AutoBackupSettings
 import com.naveenapps.expensemanager.core.model.BackupFile
 import com.naveenapps.expensemanager.core.model.BackupKind
+import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
+import com.naveenapps.expensemanager.core.repository.CloudBackup
+import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
 import com.naveenapps.expensemanager.feature.settings.R
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,6 +26,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
+import org.mockito.kotlin.whenever
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AutoBackupViewModelTest : BaseCoroutineTest() {
@@ -30,6 +34,7 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
     private val scheduler: AutoBackupScheduler = mock()
     private val navigator: AppComposeNavigator = mock()
     private val analytics: AnalyticsRepository = mock()
+    private val cloud: CloudBackupRepository = mock()
 
     /** In-memory stand-in so state changes flow back to the ViewModel like the real store. */
     private class FakeAutoBackupRepository(initial: AutoBackupSettings) : AutoBackupRepository {
@@ -79,6 +84,7 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
     private fun viewModel(repository: AutoBackupRepository) = AutoBackupViewModel(
         autoBackupRepository = repository,
         autoBackupScheduler = scheduler,
+        cloudBackupRepository = cloud,
         appComposeNavigator = navigator,
         analyticsRepository = analytics,
     )
@@ -214,5 +220,85 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
             assertThat(awaitItem()).isEqualTo(AutoBackupEvent.ShowMessage(R.string.share_backup_failed))
         }
         assertThat(repository.sharedWith).isEqualTo(file to "secret")
+    }
+
+    @Test
+    fun `connecting to drive asks Google for a token, then lists the backups`() = runTest {
+        val driveBackup = CloudBackup(id = "1", name = "a.emb", createdAt = 1_000L, sizeBytes = 10L)
+        whenever(cloud.list()).thenReturn(Resource.Success(listOf(driveBackup)))
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.event.test {
+            viewModel.processAction(AutoBackupAction.ConnectDrive)
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.RequestDriveToken)
+            assertThat(viewModel.state.value.drive.isBusy).isTrue()
+
+            viewModel.processAction(AutoBackupAction.DriveTokenReceived("token"))
+            advanceUntilIdle()
+
+            verify(cloud).setAccessToken("token")
+            assertThat(viewModel.state.value.drive.isConnected).isTrue()
+            assertThat(viewModel.state.value.drive.isBusy).isFalse()
+            assertThat(viewModel.state.value.drive.backups).containsExactly(driveBackup)
+        }
+    }
+
+    @Test
+    fun `a declined Google dialog leaves drive off and tells the user`() = runTest {
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.event.test {
+            viewModel.processAction(AutoBackupAction.ConnectDrive)
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.RequestDriveToken)
+
+            viewModel.processAction(AutoBackupAction.DriveTokenReceived(null))
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.ShowMessage(R.string.drive_sign_in_failed))
+            assertThat(viewModel.state.value.drive.isConnected).isFalse()
+            assertThat(viewModel.state.value.drive.isBusy).isFalse()
+        }
+    }
+
+    @Test
+    fun `a drive backup needs a passphrase before anything is requested`() = runTest {
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.processAction(AutoBackupAction.BackupToDrive)
+        assertThat(viewModel.state.value.drive.dialog).isEqualTo(DriveDialog.BackupPassphrase)
+
+        viewModel.processAction(AutoBackupAction.SubmitDrivePassphrase(""))
+        assertThat(viewModel.state.value.drive.dialog).isEqualTo(DriveDialog.BackupPassphrase)
+        assertThat(viewModel.state.value.drive.isBusy).isFalse()
+    }
+
+    @Test
+    fun `a drive connected before reconnects quietly when the page opens`() = runTest {
+        val driveBackup = CloudBackup(id = "1", name = "a.emb", createdAt = 1_000L, sizeBytes = 10L)
+        whenever(cloud.isRemembered()).thenReturn(true)
+        whenever(cloud.list()).thenReturn(Resource.Success(listOf(driveBackup)))
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.event.test {
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.RequestDriveToken)
+            viewModel.processAction(AutoBackupAction.DriveTokenReceived("token"))
+            advanceUntilIdle()
+
+            assertThat(viewModel.state.value.drive.backups).containsExactly(driveBackup)
+            verify(cloud).setRemembered(true)
+        }
+    }
+
+    @Test
+    fun `a quiet reconnect that fails shows no message`() = runTest {
+        whenever(cloud.isRemembered()).thenReturn(true)
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.event.test {
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.RequestDriveToken)
+            viewModel.processAction(AutoBackupAction.DriveTokenReceived(null))
+            advanceUntilIdle()
+
+            expectNoEvents()
+            assertThat(viewModel.state.value.drive.isBusy).isFalse()
+        }
     }
 }

@@ -259,6 +259,8 @@ dependencies {
     // Debug-only demo data (app/src/debug) wipes the database with RoomDatabase.clearAllTables(),
     // which needs Room on this module's classpath (core:database keeps it as an implementation detail).
     debugImplementation(libs.room3.runtime)
+    // Debug-only Google Drive backup spike (app/src/debug/.../drive): the Google authorization dialog.
+    debugImplementation(libs.google.play.services.auth)
     // Android Studio's preview renderer (came through core:designsystem's debugApi before it became multiplatform).
     debugImplementation(libs.androidx.compose.ui.tooling)
 

@@ -5,7 +5,9 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,6 +40,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.gms.auth.api.identity.AuthorizationRequest
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.GoogleApiAvailability
+import com.google.android.gms.common.api.Scope
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
@@ -65,6 +72,7 @@ import com.naveenapps.expensemanager.core.model.AutoBackupFrequency
 import com.naveenapps.expensemanager.core.model.AutoBackupSettings
 import com.naveenapps.expensemanager.core.model.nextAutoBackupAt
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
+import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.feature.settings.R
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
@@ -85,6 +93,39 @@ fun AutoBackupScreen(
         viewModel.processAction(AutoBackupAction.FolderSelected(uri?.toString()))
     }
 
+    // Google's answer to the Drive access dialog (shown only the first time).
+    val driveAuthLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        val token = try {
+            Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(result.data).accessToken
+        } catch (e: Exception) {
+            Log.w(DRIVE_LOG_TAG, "Drive authorization result failed: ${e.javaClass.simpleName}: ${e.message}")
+            null
+        }
+        viewModel.processAction(AutoBackupAction.DriveTokenReceived(token))
+    }
+
+    fun requestDriveToken() {
+        val request = AuthorizationRequest.builder()
+            .setRequestedScopes(listOf(Scope(CloudBackupRepository.DRIVE_APP_DATA_SCOPE)))
+            .build()
+        Identity.getAuthorizationClient(context).authorize(request)
+            .addOnSuccessListener { result ->
+                val pending = result.pendingIntent
+                if (result.hasResolution() && pending != null) {
+                    driveAuthLauncher.launch(IntentSenderRequest.Builder(pending.intentSender).build())
+                } else {
+                    viewModel.processAction(AutoBackupAction.DriveTokenReceived(result.accessToken))
+                }
+            }
+            .addOnFailureListener {
+                // Status 10 = DEVELOPER_ERROR: the OAuth client / SHA-1 / package name doesn't match this build.
+                Log.w(DRIVE_LOG_TAG, "Drive authorize() failed: ${it.javaClass.simpleName}: ${it.message}")
+                viewModel.processAction(AutoBackupAction.DriveTokenReceived(null))
+            }
+    }
+
     fun showMessage(messageResId: Int) {
         coroutineScope.launch { snackbarHostState.showSnackbar(context.getString(messageResId)) }
     }
@@ -100,6 +141,10 @@ fun AutoBackupScreen(
             is AutoBackupEvent.ShareFile -> context.shareBackup(Uri.parse(it.uri))
 
             is AutoBackupEvent.ShowMessage -> showMessage(it.messageResId)
+
+            AutoBackupEvent.RequestDriveToken -> requestDriveToken()
+
+            AutoBackupEvent.RestartApp -> context.restartApp()
         }
     }
 
@@ -109,6 +154,16 @@ fun AutoBackupScreen(
         snackbarHostState = snackbarHostState,
     )
 }
+
+/** Cold restart so the staged restore is swapped in before the database is opened. */
+private fun Context.restartApp() {
+    val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return
+    startActivity(Intent.makeRestartActivityTask(launchIntent.component))
+    Runtime.getRuntime().exit(0)
+}
+
+private fun Context.isGoogleDriveAvailable(): Boolean =
+    GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
 
 private fun Context.shareBackup(uri: Uri) {
     val send = Intent(Intent.ACTION_SEND).apply {
@@ -123,6 +178,8 @@ private fun Context.shareBackup(uri: Uri) {
         // Nothing can receive a file; ignore.
     }
 }
+
+private const val DRIVE_LOG_TAG = "DriveBackup"
 
 private const val BACKUP_MIME_TYPE = "application/octet-stream"
 
@@ -146,6 +203,10 @@ private fun AutoBackupContent(
         )
     }
 
+    val formatTime = rememberBackupTimeFormatter()
+    val isDriveAvailable = LocalContext.current.isGoogleDriveAvailable()
+    DriveDialogs(dialog = state.drive.dialog, formatTime = formatTime, onAction = onAction)
+
     EmScaffold(
         snackbarHostState = snackbarHostState,
         topBar = {
@@ -157,7 +218,6 @@ private fun AutoBackupContent(
         },
     ) { innerPadding ->
         val settings = state.settings ?: return@EmScaffold
-        val formatTime = rememberBackupTimeFormatter()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -200,6 +260,10 @@ private fun AutoBackupContent(
                         )
                     }
                 }
+            }
+
+            if (isDriveAvailable) {
+                DriveBackupSection(state = state.drive, formatTime = formatTime, onAction = onAction)
             }
 
             BackupCard {

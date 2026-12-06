@@ -26,6 +26,7 @@ val SettingsViewModelModule = module {
         AutoBackupViewModel(
             autoBackupRepository = get(),
             autoBackupScheduler = get(),
+            cloudBackupRepository = get(),
             appComposeNavigator = get(),
             analyticsRepository = get(),
         )
