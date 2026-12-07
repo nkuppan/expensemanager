@@ -33,6 +33,28 @@ interface CloudBackupRepository {
 
     fun setRemembered(remembered: Boolean)
 
+    /** The automatic Drive backup setting, as last saved on this phone. */
+    fun autoBackupState(): CloudAutoBackupState
+
+    /**
+     * Turns on automatic Drive backups: every automatic backup (see [AutoBackupRepository]) is also
+     * uploaded. [passphrase] is kept encrypted with an Android Keystore key on this phone, since
+     * nobody can be asked for it while the backup runs.
+     */
+    fun enableAutoBackup(passphrase: String, wifiOnly: Boolean)
+
+    fun setAutoBackupWifiOnly(wifiOnly: Boolean)
+
+    /** Turns it off and forgets the saved passphrase. */
+    fun disableAutoBackup()
+
+    /**
+     * The scheduled upload, called after an automatic backup. Needs no screen: it asks Google for
+     * a token without a dialog, which only works once the user has agreed in the Backup page.
+     * Never throws; the outcome is also saved for [autoBackupState].
+     */
+    suspend fun autoBackup(): CloudAutoBackupResult
+
     /** The backups in Drive, newest first. */
     suspend fun list(): Resource<List<CloudBackup>>
 
@@ -49,6 +71,30 @@ interface CloudBackupRepository {
         /** Google's scope for a hidden, app-only folder in Drive (non-sensitive). */
         const val DRIVE_APP_DATA_SCOPE = "https://www.googleapis.com/auth/drive.appdata"
     }
+}
+
+data class CloudAutoBackupState(
+    val isEnabled: Boolean = false,
+    val wifiOnly: Boolean = true,
+    /** Epoch millis of the last scheduled upload that worked. */
+    val lastBackupAt: Long? = null,
+    /** The last scheduled upload could not start without the user: reconnect Drive. */
+    val needsSignIn: Boolean = false,
+)
+
+enum class CloudAutoBackupResult {
+    UPLOADED,
+
+    /** Not turned on (or no saved passphrase). */
+    NOT_CONFIGURED,
+
+    /** Wi-Fi only is on and the connection is metered: tried again at the next run. */
+    WAITING_FOR_WIFI,
+
+    /** Google wants the user to agree again, which needs the screen. */
+    SIGN_IN_REQUIRED,
+
+    FAILED,
 }
 
 class CloudBackupException(val reason: Reason, cause: Throwable? = null) : Exception(reason.name, cause) {

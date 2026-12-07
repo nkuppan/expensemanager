@@ -153,6 +153,8 @@ kotlin {
 
             implementation(libs.androidx.dataStore.preference)
             implementation(libs.google.android.play.review)
+            // Drive: a token for the scheduled upload (no screen) comes from the same authorization client.
+            implementation(libs.google.play.services.auth)
             implementation(libs.androidx.exifinterface)
 
             implementation(project.dependencies.platform(libs.koin.bom))

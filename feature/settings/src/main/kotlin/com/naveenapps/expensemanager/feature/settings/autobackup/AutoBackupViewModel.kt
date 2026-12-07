@@ -71,6 +71,7 @@ class AutoBackupViewModel(
             .distinctUntilChanged()
             .onEach { refreshBackups() }
             .launchIn(viewModelScope)
+        updateDrive { it.copy(auto = cloudBackupRepository.autoBackupState()) }
         // Connected before: show the Drive backups again without asking.
         if (cloudBackupRepository.isRemembered()) startDriveOp(DriveOp.Connect(silent = true))
     }
@@ -93,6 +94,11 @@ class AutoBackupViewModel(
             is AutoBackupAction.RestoreFromDrive -> showDriveDialog(DriveDialog.RestorePassphrase(action.backup))
             is AutoBackupAction.SubmitDrivePassphrase -> submitDrivePassphrase(action.passphrase)
             AutoBackupAction.DismissDriveDialog -> showDriveDialog(null)
+            AutoBackupAction.ToggleDriveAuto -> toggleDriveAuto()
+            is AutoBackupAction.SetDriveWifiOnly -> {
+                cloudBackupRepository.setAutoBackupWifiOnly(action.wifiOnly)
+                refreshDriveAuto()
+            }
             is AutoBackupAction.DriveTokenReceived -> driveTokenReceived(action.token)
         }
     }
@@ -178,6 +184,19 @@ class AutoBackupViewModel(
         _state.update { it.copy(drive = transform(it.drive)) }
     }
 
+    private fun refreshDriveAuto() {
+        updateDrive { it.copy(auto = cloudBackupRepository.autoBackupState()) }
+    }
+
+    private fun toggleDriveAuto() {
+        if (_state.value.drive.auto.isEnabled) {
+            cloudBackupRepository.disableAutoBackup()
+            refreshDriveAuto()
+        } else {
+            showDriveDialog(DriveDialog.AutoPassphrase)
+        }
+    }
+
     private fun showDriveDialog(dialog: DriveDialog?) {
         if (dialog != null && _state.value.drive.isBusy) return
         updateDrive { it.copy(dialog = dialog) }
@@ -188,6 +207,14 @@ class AutoBackupViewModel(
         if (passphrase.isEmpty()) return
         val op = when (val dialog = _state.value.drive.dialog) {
             DriveDialog.BackupPassphrase -> DriveOp.Backup(passphrase)
+
+            DriveDialog.AutoPassphrase -> {
+                // Save it for the scheduled uploads, and upload once now so a typo or a Google problem shows up today.
+                cloudBackupRepository.enableAutoBackup(passphrase, wifiOnly = _state.value.drive.auto.wifiOnly)
+                refreshDriveAuto()
+                DriveOp.Backup(passphrase)
+            }
+
             is DriveDialog.RestorePassphrase -> DriveOp.Restore(dialog.backup, passphrase)
             null -> return
         }
@@ -208,6 +235,7 @@ class AutoBackupViewModel(
         pendingDriveOp = null
         if (token == null) {
             updateDrive { it.copy(isBusy = false) }
+            refreshDriveAuto()
             if (!(op is DriveOp.Connect && op.silent)) sendEvent(AutoBackupEvent.ShowMessage(R.string.drive_sign_in_failed))
             return
         }
@@ -251,6 +279,7 @@ class AutoBackupViewModel(
         when (val result = cloudBackupRepository.list()) {
             is Resource.Success -> {
                 cloudBackupRepository.setRemembered(true)
+                refreshDriveAuto()
                 updateDrive { it.copy(isConnected = true, backups = result.data) }
             }
             is Resource.Error -> if (announceFailure) _event.send(AutoBackupEvent.ShowMessage(result.exception.driveMessage()))

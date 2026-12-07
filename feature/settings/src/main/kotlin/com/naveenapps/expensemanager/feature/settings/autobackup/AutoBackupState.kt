@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.feature.settings.autobackup
 
 import com.naveenapps.expensemanager.core.model.AutoBackupSettings
 import com.naveenapps.expensemanager.core.model.BackupFile
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupState
 import com.naveenapps.expensemanager.core.repository.CloudBackup
 
 /** State of the Backup page: status, folder, schedule and recent backups. */
@@ -24,11 +25,16 @@ data class DriveState(
     val isBusy: Boolean = false,
     val backups: List<CloudBackup> = emptyList(),
     val dialog: DriveDialog? = null,
+    /** The scheduled upload setting (saved on this phone, so it is known even before connecting). */
+    val auto: CloudAutoBackupState = CloudAutoBackupState(),
 )
 
 /** Which passphrase sheet is open. */
 sealed interface DriveDialog {
     data object BackupPassphrase : DriveDialog
+
+    /** The passphrase the scheduled uploads will use. */
+    data object AutoPassphrase : DriveDialog
 
     data class RestorePassphrase(val backup: CloudBackup) : DriveDialog
 }

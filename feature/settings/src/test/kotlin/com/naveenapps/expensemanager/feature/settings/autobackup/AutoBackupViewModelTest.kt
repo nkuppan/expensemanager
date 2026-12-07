@@ -13,6 +13,7 @@ import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupState
 import com.naveenapps.expensemanager.core.repository.CloudBackup
 import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
@@ -25,6 +26,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.mock
+import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
@@ -34,7 +36,9 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
     private val scheduler: AutoBackupScheduler = mock()
     private val navigator: AppComposeNavigator = mock()
     private val analytics: AnalyticsRepository = mock()
-    private val cloud: CloudBackupRepository = mock()
+    private val cloud: CloudBackupRepository = mock {
+        on { autoBackupState() } doReturn CloudAutoBackupState()
+    }
 
     /** In-memory stand-in so state changes flow back to the ViewModel like the real store. */
     private class FakeAutoBackupRepository(initial: AutoBackupSettings) : AutoBackupRepository {
@@ -300,5 +304,37 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
             expectNoEvents()
             assertThat(viewModel.state.value.drive.isBusy).isFalse()
         }
+    }
+
+    @Test
+    fun `turning on automatic drive backup asks for a passphrase, saves it and uploads once`() = runTest {
+        whenever(cloud.list()).thenReturn(Resource.Success(emptyList()))
+        whenever(cloud.backup("secret")).thenReturn(
+            Resource.Success(CloudBackup(id = "1", name = "a.emb", createdAt = 1L, sizeBytes = 1L)),
+        )
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.event.test {
+            viewModel.processAction(AutoBackupAction.ToggleDriveAuto)
+            assertThat(viewModel.state.value.drive.dialog).isEqualTo(DriveDialog.AutoPassphrase)
+
+            viewModel.processAction(AutoBackupAction.SubmitDrivePassphrase("secret"))
+            verify(cloud).enableAutoBackup("secret", true)
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.RequestDriveToken)
+
+            viewModel.processAction(AutoBackupAction.DriveTokenReceived("token"))
+            advanceUntilIdle()
+            verify(cloud).backup("secret")
+        }
+    }
+
+    @Test
+    fun `turning off automatic drive backup forgets the passphrase`() = runTest {
+        whenever(cloud.autoBackupState()).thenReturn(CloudAutoBackupState(isEnabled = true))
+        val viewModel = viewModel(FakeAutoBackupRepository(AutoBackupSettings()))
+
+        viewModel.processAction(AutoBackupAction.ToggleDriveAuto)
+
+        verify(cloud).disableAutoBackup()
     }
 }

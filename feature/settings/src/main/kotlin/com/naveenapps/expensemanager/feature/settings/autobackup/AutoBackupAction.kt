@@ -45,6 +45,11 @@ sealed class AutoBackupAction {
 
     data object DismissDriveDialog : AutoBackupAction()
 
+    /** Turns scheduled Drive uploads on (asks for the passphrase) or off. */
+    data object ToggleDriveAuto : AutoBackupAction()
+
+    data class SetDriveWifiOnly(val wifiOnly: Boolean) : AutoBackupAction()
+
     /** Google's answer to [AutoBackupEvent.RequestDriveToken]; null if it was declined or failed. */
     data class DriveTokenReceived(val token: String?) : AutoBackupAction()
 }

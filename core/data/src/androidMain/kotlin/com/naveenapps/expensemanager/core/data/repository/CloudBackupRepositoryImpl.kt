@@ -1,6 +1,15 @@
 package com.naveenapps.expensemanager.core.data.repository
 
 import android.content.Context
+import android.net.ConnectivityManager
+import com.google.android.gms.auth.api.identity.AuthorizationRequest
+import com.google.android.gms.auth.api.identity.Identity
+import com.google.android.gms.common.api.Scope
+import com.naveenapps.expensemanager.core.data.repository.drive.KeystorePassphraseStore
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupResult
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupState
+import kotlin.coroutines.resume
+import kotlinx.coroutines.suspendCancellableCoroutine
 import androidx.core.net.toUri
 import com.naveenapps.expensemanager.core.data.repository.drive.DriveAppDataClient
 import com.naveenapps.expensemanager.core.data.repository.drive.DriveBackup
@@ -35,6 +44,8 @@ class CloudBackupRepositoryImpl(
 
     override fun setAccessToken(token: String?) {
         accessToken = token
+        // The user agreed to Drive access in the Backup page, so the next scheduled upload can get a token alone.
+        if (token != null) prefs.edit().putBoolean(KEY_NEEDS_SIGN_IN, false).apply()
     }
 
     private val prefs by lazy { context.getSharedPreferences("cloud_backup", Context.MODE_PRIVATE) }
@@ -43,6 +54,89 @@ class CloudBackupRepositoryImpl(
 
     override fun setRemembered(remembered: Boolean) {
         prefs.edit().putBoolean(KEY_REMEMBERED, remembered).apply()
+    }
+
+    private val passphraseStore by lazy { KeystorePassphraseStore(context) }
+
+    override fun autoBackupState(): CloudAutoBackupState = CloudAutoBackupState(
+        isEnabled = prefs.getBoolean(KEY_AUTO, false) && passphraseStore.read() != null,
+        wifiOnly = prefs.getBoolean(KEY_WIFI_ONLY, true),
+        lastBackupAt = prefs.getLong(KEY_LAST_AT, 0L).takeIf { it > 0L },
+        needsSignIn = prefs.getBoolean(KEY_NEEDS_SIGN_IN, false),
+    )
+
+    override fun enableAutoBackup(passphrase: String, wifiOnly: Boolean) {
+        if (passphrase.isEmpty()) return
+        passphraseStore.save(passphrase)
+        prefs.edit()
+            .putBoolean(KEY_AUTO, true)
+            .putBoolean(KEY_WIFI_ONLY, wifiOnly)
+            .putBoolean(KEY_NEEDS_SIGN_IN, false)
+            .apply()
+    }
+
+    override fun setAutoBackupWifiOnly(wifiOnly: Boolean) {
+        prefs.edit().putBoolean(KEY_WIFI_ONLY, wifiOnly).apply()
+    }
+
+    override fun disableAutoBackup() {
+        passphraseStore.clear()
+        prefs.edit().putBoolean(KEY_AUTO, false).putBoolean(KEY_NEEDS_SIGN_IN, false).apply()
+    }
+
+    override suspend fun autoBackup(): CloudAutoBackupResult {
+        val passphrase = if (prefs.getBoolean(KEY_AUTO, false)) passphraseStore.read() else null
+        if (passphrase == null) return CloudAutoBackupResult.NOT_CONFIGURED
+        if (prefs.getBoolean(KEY_WIFI_ONLY, true) && isMetered()) return CloudAutoBackupResult.WAITING_FOR_WIFI
+
+        val token = silentAccessToken()
+        if (token == null) {
+            prefs.edit().putBoolean(KEY_NEEDS_SIGN_IN, true).apply()
+            return CloudAutoBackupResult.SIGN_IN_REQUIRED
+        }
+        accessToken = token
+        return when (val result = backup(passphrase)) {
+            is Resource.Success -> {
+                prefs.edit()
+                    .putLong(KEY_LAST_AT, System.currentTimeMillis())
+                    .putBoolean(KEY_NEEDS_SIGN_IN, false)
+                    .apply()
+                prune()
+                CloudAutoBackupResult.UPLOADED
+            }
+
+            is Resource.Error -> {
+                val signIn = (result.exception as? CloudBackupException)?.reason == Reason.SIGN_IN_REQUIRED
+                if (signIn) prefs.edit().putBoolean(KEY_NEEDS_SIGN_IN, true).apply()
+                if (signIn) CloudAutoBackupResult.SIGN_IN_REQUIRED else CloudAutoBackupResult.FAILED
+            }
+        }
+    }
+
+    /** Keeps the newest [KEEP_IN_DRIVE] files so a daily schedule can't fill the user's Drive. */
+    private suspend fun prune() {
+        val files = (list() as? Resource.Success)?.data ?: return
+        val drive = runCatching { client() }.getOrNull() ?: return
+        files.sortedByDescending { it.createdAt }.drop(KEEP_IN_DRIVE).forEach { old ->
+            runCatching { drive.delete(old.id) }
+        }
+    }
+
+    private fun isMetered(): Boolean {
+        val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        return manager.isActiveNetworkMetered
+    }
+
+    /** A token without any dialog: null when Google needs the user to agree (again) first. */
+    private suspend fun silentAccessToken(): String? = suspendCancellableCoroutine { continuation ->
+        val request = AuthorizationRequest.builder()
+            .setRequestedScopes(listOf(Scope(CloudBackupRepository.DRIVE_APP_DATA_SCOPE)))
+            .build()
+        Identity.getAuthorizationClient(context).authorize(request)
+            .addOnSuccessListener { result ->
+                continuation.resume(if (result.hasResolution()) null else result.accessToken)
+            }
+            .addOnFailureListener { continuation.resume(null) }
     }
 
     override suspend fun list(): Resource<List<CloudBackup>> = guarded {
@@ -117,3 +211,8 @@ class CloudBackupRepositoryImpl(
 }
 
 private const val KEY_REMEMBERED = "remembered"
+private const val KEY_AUTO = "auto"
+private const val KEY_WIFI_ONLY = "auto_wifi_only"
+private const val KEY_LAST_AT = "auto_last_at"
+private const val KEY_NEEDS_SIGN_IN = "auto_needs_sign_in"
+private const val KEEP_IN_DRIVE = 10

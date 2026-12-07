@@ -22,4 +22,15 @@
     <string name="drive_storage_full">Your Google Drive is full.</string>
     <string name="drive_network">Couldn\'t reach Google Drive. Check your connection.</string>
     <string name="drive_failed">Something went wrong with Google Drive. Please try again.</string>
+    <string name="drive_auto_title">Automatic Drive backup</string>
+    <string name="drive_auto_subtitle">Upload each automatic backup to Drive</string>
+    <string name="drive_auto_needs_local">Turn on Automatic backup above to start uploads</string>
+    <string name="drive_auto_reconnect">Google needs you to connect again. Tap Back up to Drive once.</string>
+    <string name="drive_auto_last">Last automatic upload: %1$s</string>
+    <string name="drive_auto_wifi">Wi-Fi only</string>
+    <string name="drive_auto_passphrase_title">Passphrase for automatic backups</string>
+    <string name="drive_auto_passphrase_message">It is saved encrypted on this phone so backups can run on their own. You\'ll need it to restore on a new phone, and it can\'t be recovered if you forget it.</string>
+    <string name="drive_auto_turn_on">Turn on</string>
+    <string name="passphrase_repeat_label">Repeat passphrase</string>
+    <string name="passphrase_mismatch">The passphrases don\'t match</string>
 </resources>

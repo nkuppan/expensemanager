@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudQueue
 import androidx.compose.material.icons.outlined.CloudUpload
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +23,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmIconTile
 import com.naveenapps.expensemanager.core.designsystem.em.EmListItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmProgress
 import com.naveenapps.expensemanager.core.designsystem.em.EmSettingItem
+import com.naveenapps.expensemanager.core.designsystem.em.EmSettingTrailing
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
@@ -34,6 +37,8 @@ private const val RECENT_DRIVE_BACKUPS = 5
 @Composable
 internal fun DriveBackupSection(
     state: DriveState,
+    /** The local Automatic backup schedule is on: scheduled Drive uploads follow it. */
+    localAutoEnabled: Boolean,
     formatTime: (Long) -> String,
     onAction: (AutoBackupAction) -> Unit,
 ) {
@@ -58,6 +63,34 @@ internal fun DriveBackupSection(
                     { onAction(AutoBackupAction.BackupToDrive) }
                 },
             )
+            EmDivider(modifier = Modifier.padding(start = 74.dp))
+            EmSettingItem(
+                icon = Icons.Outlined.Schedule,
+                title = stringResource(R.string.drive_auto_title),
+                supporting = when {
+                    state.auto.needsSignIn -> stringResource(R.string.drive_auto_reconnect)
+                    state.auto.isEnabled && !localAutoEnabled -> stringResource(R.string.drive_auto_needs_local)
+                    else -> state.auto.lastBackupAt?.takeIf { state.auto.isEnabled }
+                        ?.let { stringResource(R.string.drive_auto_last, formatTime(it)) }
+                        ?: stringResource(R.string.drive_auto_subtitle)
+                },
+                trailing = EmSettingTrailing.Toggle(
+                    checked = state.auto.isEnabled,
+                    onCheckedChange = { onAction(AutoBackupAction.ToggleDriveAuto) },
+                ),
+                enabled = !state.isBusy,
+            )
+            if (state.auto.isEnabled) {
+                EmDivider(modifier = Modifier.padding(start = 74.dp))
+                EmSettingItem(
+                    icon = Icons.Outlined.Wifi,
+                    title = stringResource(R.string.drive_auto_wifi),
+                    trailing = EmSettingTrailing.Toggle(
+                        checked = state.auto.wifiOnly,
+                        onCheckedChange = { onAction(AutoBackupAction.SetDriveWifiOnly(it)) },
+                    ),
+                )
+            }
             if (state.backups.isEmpty()) {
                 EmText(
                     text = stringResource(R.string.drive_no_backups),
@@ -128,6 +161,17 @@ internal fun DriveDialogs(
             isRequired = true,
             onSubmit = { onAction(AutoBackupAction.SubmitDrivePassphrase(it)) },
             onDismiss = { onAction(AutoBackupAction.DismissDriveDialog) },
+            confirm = true,
+        )
+
+        DriveDialog.AutoPassphrase -> PassphraseDialog(
+            title = stringResource(R.string.drive_auto_passphrase_title),
+            message = stringResource(R.string.drive_auto_passphrase_message),
+            confirmLabel = stringResource(R.string.drive_auto_turn_on),
+            isRequired = true,
+            onSubmit = { onAction(AutoBackupAction.SubmitDrivePassphrase(it)) },
+            onDismiss = { onAction(AutoBackupAction.DismissDriveDialog) },
+            confirm = true,
         )
 
         is DriveDialog.RestorePassphrase -> PassphraseDialog(

@@ -47,6 +47,7 @@ val NotificationModule = module {
             autoBackupRepository = get(),
             notificationScheduler = get(),
             analyticsRepository = get(),
+            cloudBackupRepository = get(),
         )
     }
     worker {

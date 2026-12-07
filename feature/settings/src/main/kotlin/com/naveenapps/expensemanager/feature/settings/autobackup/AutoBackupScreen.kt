@@ -263,7 +263,12 @@ private fun AutoBackupContent(
             }
 
             if (isDriveAvailable) {
-                DriveBackupSection(state = state.drive, formatTime = formatTime, onAction = onAction)
+                DriveBackupSection(
+                    state = state.drive,
+                    localAutoEnabled = settings.isEnabled,
+                    formatTime = formatTime,
+                    onAction = onAction,
+                )
             }
 
             BackupCard {
