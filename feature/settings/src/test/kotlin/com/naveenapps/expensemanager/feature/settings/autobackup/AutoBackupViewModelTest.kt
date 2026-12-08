@@ -325,6 +325,7 @@ class AutoBackupViewModelTest : BaseCoroutineTest() {
             viewModel.processAction(AutoBackupAction.DriveTokenReceived("token"))
             advanceUntilIdle()
             verify(cloud).backup("secret")
+            assertThat(awaitItem()).isEqualTo(AutoBackupEvent.ShowMessage(R.string.drive_backup_success))
         }
     }
 
