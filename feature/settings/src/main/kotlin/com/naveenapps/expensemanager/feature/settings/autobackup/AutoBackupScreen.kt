@@ -162,8 +162,7 @@ private fun Context.restartApp() {
     Runtime.getRuntime().exit(0)
 }
 
-private fun Context.isGoogleDriveAvailable(): Boolean =
-    GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
+private fun Context.isGoogleDriveAvailable(): Boolean = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
 
 private fun Context.shareBackup(uri: Uri) {
     val send = Intent(Intent.ACTION_SEND).apply {

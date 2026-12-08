@@ -79,26 +79,44 @@ class AutoBackupViewModel(
     fun processAction(action: AutoBackupAction) {
         when (action) {
             AutoBackupAction.ClosePage -> appComposeNavigator.popBackStack()
+
             AutoBackupAction.BackupNow -> backupNow()
+
             AutoBackupAction.ChooseFolder -> sendEvent(AutoBackupEvent.PickFolder)
+
             is AutoBackupAction.FolderSelected -> folderSelected(action.treeUri)
+
             AutoBackupAction.ToggleEnabled -> toggleEnabled()
+
             is AutoBackupAction.SelectFrequency -> selectFrequency(action.frequency)
+
             is AutoBackupAction.Share -> _state.update { it.copy(shareCandidate = action.backup) }
+
             is AutoBackupAction.SubmitSharePassphrase -> share(action.passphrase)
+
             AutoBackupAction.DismissShare -> _state.update { it.copy(shareCandidate = null) }
+
             AutoBackupAction.OpenRestore -> appComposeNavigator.navigate(ExpenseManagerScreens.RestoreScreen)
+
             AutoBackupAction.ConnectDrive -> startDriveOp(DriveOp.Connect(silent = false))
+
             AutoBackupAction.DisconnectDrive -> disconnectDrive()
+
             AutoBackupAction.BackupToDrive -> showDriveDialog(DriveDialog.BackupPassphrase)
+
             is AutoBackupAction.RestoreFromDrive -> showDriveDialog(DriveDialog.RestorePassphrase(action.backup))
+
             is AutoBackupAction.SubmitDrivePassphrase -> submitDrivePassphrase(action.passphrase)
+
             AutoBackupAction.DismissDriveDialog -> showDriveDialog(null)
+
             AutoBackupAction.ToggleDriveAuto -> toggleDriveAuto()
+
             is AutoBackupAction.SetDriveWifiOnly -> {
                 cloudBackupRepository.setAutoBackupWifiOnly(action.wifiOnly)
                 refreshDriveAuto()
             }
+
             is AutoBackupAction.DriveTokenReceived -> driveTokenReceived(action.token)
         }
     }
@@ -216,6 +234,7 @@ class AutoBackupViewModel(
             }
 
             is DriveDialog.RestorePassphrase -> DriveOp.Restore(dialog.backup, passphrase)
+
             null -> return
         }
         updateDrive { it.copy(dialog = null) }
@@ -264,6 +283,7 @@ class AutoBackupViewModel(
 
             is DriveOp.Restore -> when (val result = cloudBackupRepository.restore(op.backup.id, op.passphrase)) {
                 is Resource.Success -> _event.send(AutoBackupEvent.RestartApp)
+
                 is Resource.Error -> {
                     // A wrong passphrase: let the user try again with the same backup.
                     if ((result.exception as? BackupException)?.reason == BackupException.Reason.WRONG_PASSPHRASE) {
@@ -282,6 +302,7 @@ class AutoBackupViewModel(
                 refreshDriveAuto()
                 updateDrive { it.copy(isConnected = true, backups = result.data) }
             }
+
             is Resource.Error -> if (announceFailure) _event.send(AutoBackupEvent.ShowMessage(result.exception.driveMessage()))
         }
     }

@@ -2,22 +2,20 @@ package com.naveenapps.expensemanager.core.data.repository
 
 import android.content.Context
 import android.net.ConnectivityManager
+import androidx.core.net.toUri
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.Scope
-import com.naveenapps.expensemanager.core.data.repository.drive.KeystorePassphraseStore
-import com.naveenapps.expensemanager.core.repository.CloudAutoBackupResult
-import com.naveenapps.expensemanager.core.repository.CloudAutoBackupState
-import kotlin.coroutines.resume
-import kotlinx.coroutines.suspendCancellableCoroutine
-import androidx.core.net.toUri
 import com.naveenapps.expensemanager.core.data.repository.drive.DriveAppDataClient
 import com.naveenapps.expensemanager.core.data.repository.drive.DriveBackup
 import com.naveenapps.expensemanager.core.data.repository.drive.DriveException
+import com.naveenapps.expensemanager.core.data.repository.drive.KeystorePassphraseStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.repository.BackupException
 import com.naveenapps.expensemanager.core.repository.BackupRepository
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupResult
+import com.naveenapps.expensemanager.core.repository.CloudAutoBackupState
 import com.naveenapps.expensemanager.core.repository.CloudBackup
 import com.naveenapps.expensemanager.core.repository.CloudBackupException
 import com.naveenapps.expensemanager.core.repository.CloudBackupException.Reason
@@ -25,7 +23,9 @@ import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import java.io.File
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.coroutines.resume
 import kotlin.time.Instant
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /**

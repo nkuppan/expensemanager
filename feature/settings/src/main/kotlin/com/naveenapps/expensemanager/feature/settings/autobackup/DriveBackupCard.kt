@@ -2,8 +2,8 @@ package com.naveenapps.expensemanager.feature.settings.autobackup
 
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudQueue
 import androidx.compose.material.icons.outlined.CloudUpload
@@ -50,7 +50,9 @@ internal fun DriveBackupSection(
                 icon = Icons.Outlined.CloudQueue,
                 title = stringResource(R.string.drive_connect),
                 supporting = stringResource(R.string.drive_backup_subtitle),
-                onClick = if (state.isBusy) null else {
+                onClick = if (state.isBusy) {
+                    null
+                } else {
                     { onAction(AutoBackupAction.ConnectDrive) }
                 },
             )
@@ -59,7 +61,9 @@ internal fun DriveBackupSection(
                 icon = Icons.Outlined.CloudUpload,
                 title = stringResource(R.string.drive_backup_now),
                 supporting = stringResource(R.string.drive_backup_now_message),
-                onClick = if (state.isBusy) null else {
+                onClick = if (state.isBusy) {
+                    null
+                } else {
                     { onAction(AutoBackupAction.BackupToDrive) }
                 },
             )
@@ -69,7 +73,9 @@ internal fun DriveBackupSection(
                 title = stringResource(R.string.drive_auto_title),
                 supporting = when {
                     state.auto.needsSignIn -> stringResource(R.string.drive_auto_reconnect)
+
                     state.auto.isEnabled && !localAutoEnabled -> stringResource(R.string.drive_auto_needs_local)
+
                     else -> state.auto.lastBackupAt?.takeIf { state.auto.isEnabled }
                         ?.let { stringResource(R.string.drive_auto_last, formatTime(it)) }
                         ?: stringResource(R.string.drive_auto_subtitle)
