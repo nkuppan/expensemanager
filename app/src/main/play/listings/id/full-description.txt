@@ -1,4 +1,4 @@
-Expense Manager adalah aplikasi pencatat pengeluaran dan anggaran yang gratis dan open source. Tanpa iklan, tanpa pembelian dalam aplikasi, tanpa langganan, dan tanpa daftar akun: semua fitur gratis untuk semua orang, data keuangan Anda tetap di ponsel, dan aplikasi berjalan sepenuhnya offline.
+Expense Manager adalah aplikasi catatan keuangan untuk pengeluaran harian dan anggaran yang gratis dan open source. Tanpa iklan, tanpa pembelian dalam aplikasi, tanpa langganan, dan tanpa daftar akun: semua fitur gratis untuk semua orang, data keuangan Anda tetap di ponsel, dan aplikasi berjalan sepenuhnya offline.
 
 Catat pengeluaran dengan beberapa ketukan, atur anggaran bulanan, pantau uang yang Anda pinjamkan atau pinjam, dan lihat dengan jelas ke mana uang Anda pergi.
 

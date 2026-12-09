@@ -1,6 +1,6 @@
-Expense Manager is a free, open-source expense tracker for everyday spending in India. No ads, no in-app purchases, no subscription and no sign-up: every feature is free for everyone, your financial data stays on your phone, and the app works fully offline.
+Expense Manager is a free, open-source daily expense tracker and budget planner for India: keep your daily hisab in a few taps. No ads, no in-app purchases, no subscription and no sign-up: every feature is free for everyone, your financial data stays on your phone, and the app works fully offline.
 
-Log every UPI payment, cash spend and card bill in ₹ in a few taps, set monthly budgets, keep track of money lent to friends and see exactly where your money goes. Use it in English or Hindi, or any of 14 other languages.
+Log every UPI payment, cash spend and card bill in ₹ in a few taps, set monthly budgets, keep track of udhar given to friends and see exactly where your money goes. Use it in English or Hindi, or any of 14 other languages.
 
 <b>💰 Track every rupee</b>
 • Log UPI, cash and card spends in a few taps: chai, auto, groceries, recharges, rent

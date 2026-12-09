@@ -1,6 +1,6 @@
-Expense Manager is a free, open-source expense tracker and budget planner. No ads, no in-app purchases, no subscription and no sign-up: every feature is free for everyone, your financial data stays on your phone, and the app works fully offline.
+Expense Manager is a free, offline expense tracker and budget planner, and it is open source. No ads, no in-app purchases, no subscription and no sign-up: every feature is free for everyone, your financial data stays on your phone, and the app works fully offline.
 
-Log a spend in a few taps, set monthly budgets, keep track of money you've lent or borrowed, and see exactly where your money goes.
+Log a spend in a few taps, set monthly budgets, track debts: money you've lent or borrowed, and see exactly where your money goes.
 
 <b>💰 Track every transaction</b>
 • Record expenses, income and transfers between accounts
