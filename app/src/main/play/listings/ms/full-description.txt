@@ -1,0 +1,44 @@
+Expense Manager ialah penjejak perbelanjaan dan perancang bajet yang percuma dan bersumber terbuka. Tiada iklan, tiada pembelian dalam aplikasi, tiada langganan dan tiada pendaftaran. Data kewangan anda kekal di telefon anda sahaja, dan aplikasi berfungsi sepenuhnya di luar talian.
+
+Aplikasi tersedia dalam bahasa Inggeris, Bahasa Indonesia dan 14 bahasa lain.
+
+<b>💰 Jejak setiap ringgit</b>
+• Catat bayaran tunai, kad, Touch 'n Go eWallet dan DuitNow dalam beberapa ketikan
+• Perbelanjaan, pendapatan dan pindahan antara akaun
+• Pelbagai akaun: tunai, bank, simpanan, kad kredit
+• Imbas resit kedai atau kongsi tangkapan skrin bayaran ke aplikasi: butiran diisi terus di telefon anda
+• Kategori, nota dan foto resit pada setiap catatan
+
+<b>🔁 Sewa, ansuran dan bil akan datang</b>
+• Sewa, gaji, bil dan langganan ditambah secara automatik pada tarikh matang
+• Peringatan pada petang sebelum bayaran akan datang
+
+<b>🤝 Hutang dan pinjaman</b>
+• Rekod wang yang anda pinjamkan atau pinjam, dengan tarikh matang dan bayaran separa
+• Pemberitahuan pada tarikh matang dan mesej peringatan mesra untuk dihantar
+
+<b>🎯 Bajet</b>
+• Bajet bulanan untuk semua perbelanjaan atau kategori tertentu
+• Amaran apabila hampir atau melebihi bajet
+
+<b>📊 Ke mana wang anda pergi</b>
+• Carta kategori dan trend harian, mingguan, bulanan atau tahunan
+• Bulan ini berbanding bulan lepas
+
+<b>🔒 Peribadi dan selamat</b>
+• Data anda hanya di peranti anda
+• Tiada akaun, tiada penyegerakan awan
+• Tidak sekali-kali membaca SMS atau akaun bank anda
+• Kunci cap jari
+
+<b>💾 Sandaran dan eksport</b>
+• Sandaran dan pemulihan dilindungi frasa laluan
+• Sandaran automatik (harian, mingguan atau bulanan)
+• Eksport ke CSV atau PDF
+
+<b>✨ Percuma dan sumber terbuka</b>
+• 100% percuma: tiada iklan, pembelian atau langganan
+• Sumber terbuka di bawah lesen Apache 2.0: github.com/nkuppan/expensemanager
+• Sebarang mata wang, termasuk ringgit (RM); tema cerah dan gelap
+
+Mula jejak perbelanjaan anda hari ini.

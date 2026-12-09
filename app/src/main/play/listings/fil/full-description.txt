@@ -1,0 +1,44 @@
+Ang Expense Manager ay libre at open-source na expense tracker at budget planner. Walang ads, walang in-app purchase, walang subscription at walang sign-up. Ang iyong financial data ay nasa phone mo lang, at gumagana ang app kahit offline.
+
+Available ang app sa English at 15 pang ibang wika.
+
+<b>💰 I-track ang bawat gastos</b>
+• I-log ang cash, card, GCash at Maya na bayad sa ilang tap lang
+• Gastos, kita at transfer sa pagitan ng mga account
+• Maraming account: cash, bangko, savings, credit card
+• I-scan ang resibo o i-share ang screenshot ng bayad sa app: pinupunan nito ang detalye sa phone mo mismo
+• Category, notes at litrato ng resibo sa bawat entry
+
+<b>🔁 Upa, hulugan at paparating na bills</b>
+• Upa, sahod, bills at subscriptions na kusang naidadagdag sa due date
+• Paalala sa gabi bago ang paparating na bayarin
+
+<b>🤝 Utang at pautang</b>
+• Itala ang perang ipinahiram o hiniram, may due date at partial na bayad
+• Notification sa due date at handang ipadalang friendly na paalala
+
+<b>🎯 Budget</b>
+• Buwanang budget para sa lahat ng gastos o sa piling category
+• Alert kapag malapit na o lampas na sa budget
+
+<b>📊 Saan napupunta ang pera</b>
+• Category charts at trends kada araw, linggo, buwan o taon
+• Ngayong buwan kumpara sa nakaraang buwan
+
+<b>🔒 Private at secure</b>
+• Ang data mo ay nasa device mo lang
+• Walang account, walang cloud sync
+• Hindi kailanman binabasa ang SMS o bank account mo
+• Fingerprint lock
+
+<b>💾 Backup at export</b>
+• Backup at restore na protektado ng passphrase
+• Automatic backup (araw-araw, lingguhan o buwanan)
+• I-export sa CSV o PDF
+
+<b>✨ Libre at open source</b>
+• 100% libre: walang ads, walang bayad na features, walang subscription
+• Open source sa ilalim ng Apache 2.0: github.com/nkuppan/expensemanager
+• Kahit anong currency, kasama ang piso (₱); light at dark theme
+
+Simulan nang i-track ang gastos mo ngayon.
