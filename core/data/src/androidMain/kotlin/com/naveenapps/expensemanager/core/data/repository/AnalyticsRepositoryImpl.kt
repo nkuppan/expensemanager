@@ -7,7 +7,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsPrivacy
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 
 class AnalyticsRepositoryImpl(
-    private val firebaseAnalytics: FirebaseAnalytics,
+    private val firebaseAnalytics: FirebaseAnalytics?,
 ) : AnalyticsRepository {
 
     override fun trackAppOpenEvent() {
@@ -22,7 +22,7 @@ class AnalyticsRepositoryImpl(
             Log.w(TAG, "Dropped money-like params from $eventName: ${params.keys - allowed.keys}")
         }
         safely {
-            firebaseAnalytics.logEvent(
+            firebaseAnalytics?.logEvent(
                 /* name = */ eventName,
                 /* params = */ Bundle().apply {
                     allowed.onEach {
@@ -37,7 +37,7 @@ class AnalyticsRepositoryImpl(
         // Firebase's standard screen_view event, so screens show up in the built-in
         // "Pages and screens" report (single-Activity apps get no automatic per-screen data).
         safely {
-            firebaseAnalytics.logEvent(
+            firebaseAnalytics?.logEvent(
                 /* name = */ FirebaseAnalytics.Event.SCREEN_VIEW,
                 /* params = */ Bundle().apply {
                     putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
@@ -52,7 +52,7 @@ class AnalyticsRepositoryImpl(
         // Brand, OS version), so these copies only used up user-property slots. Cleared once so
         // old values stop being attached; behaviour properties are set by UserPropertiesTracker.
         listOf(DEVICE_NAME, DEVICE_BRAND, DEVICE_OS_NAME, DEVICE_OS_NUMBER).forEach {
-            safely { firebaseAnalytics.setUserProperty(it, null) }
+            safely { firebaseAnalytics?.setUserProperty(it, null) }
         }
     }
 
@@ -61,7 +61,7 @@ class AnalyticsRepositoryImpl(
             Log.w(TAG, "Dropped money-like user property $name")
             return
         }
-        safely { firebaseAnalytics.setUserProperty(name, value?.take(MAX_USER_PROPERTY_VALUE)) }
+        safely { firebaseAnalytics?.setUserProperty(name, value?.take(MAX_USER_PROPERTY_VALUE)) }
     }
 
     /** Analytics is never worth a crash: a Firebase failure only costs the event. */

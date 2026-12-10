@@ -4,7 +4,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.naveenapps.expensemanager.core.repository.FirebaseSettingsRepository
 
 class FirebaseSettingsRepositoryImpl(
-    private val firebaseRemoteConfig: FirebaseRemoteConfig,
+    private val firebaseRemoteConfig: FirebaseRemoteConfig?,
 ) : FirebaseSettingsRepository {
 
     override fun getPrivacyURL(): String = value("privacy_url").ifBlank {
@@ -36,7 +36,7 @@ class FirebaseSettingsRepositoryImpl(
     }
 
     /** A Remote Config value, or blank (so the built-in default is used) if Firebase fails. */
-    private fun value(key: String): String = runCatching { firebaseRemoteConfig.getString(key) }.getOrDefault("")
+    private fun value(key: String): String = runCatching { firebaseRemoteConfig?.getString(key).orEmpty() }.getOrDefault("")
 
     companion object {
         private const val DEFAULT_PRIVACY_URL: String =

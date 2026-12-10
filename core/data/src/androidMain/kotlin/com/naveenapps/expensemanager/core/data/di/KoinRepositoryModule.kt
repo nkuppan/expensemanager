@@ -1,5 +1,8 @@
 package com.naveenapps.expensemanager.core.data.di
 
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.naveenapps.expensemanager.core.data.repository.AnalyticsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
@@ -81,7 +84,7 @@ val RepositoryModule = module {
     }
     single<AnalyticsRepository> {
         AnalyticsRepositoryImpl(
-            firebaseAnalytics = get(),
+            firebaseAnalytics = runCatching { getOrNull<FirebaseAnalytics>() }.getOrNull(),
         )
     }
     single<CountryRepository> {
@@ -97,10 +100,14 @@ val RepositoryModule = module {
         FeedbackRepositoryImpl(
             context = androidContext(),
             feedbackDataStore = get(),
-            firebaseCrashlytics = get(),
+            firebaseCrashlytics = runCatching { getOrNull<FirebaseCrashlytics>() }.getOrNull(),
         )
     }
-    single<FirebaseSettingsRepository> { FirebaseSettingsRepositoryImpl(firebaseRemoteConfig = get()) }
+    single<FirebaseSettingsRepository> {
+        FirebaseSettingsRepositoryImpl(
+            firebaseRemoteConfig = runCatching { getOrNull<FirebaseRemoteConfig>() }.getOrNull(),
+        )
+    }
     single<ImageStorageRepository> { ImageStorageRepositoryImpl(context = androidContext()) }
     single<SharedReceiptRepository> { SharedReceiptRepositoryImpl() }
     single<VersionCheckerRepository> { VersionCheckerRepositoryImpl() }
