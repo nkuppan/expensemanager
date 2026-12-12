@@ -83,6 +83,8 @@
     <string name="notification_see_less">Daha az göster</string>
     <string-array name="whats_new_1_4_39">
         <item>Kullanmadığınız ana ekran bölümlerini gizleyin: Ana ekranı özelleştir’de bir bölümün yanındaki göz simgesine dokunun</item>
+        <item>Bir işlemin ekine dokunarak tam ekran görün</item>
+        <item>Kişiler ve borçlar: ada göre arayın, size borçlu olanlara veya borçlu olduklarınıza göre filtreleyin ve kişiyi rehberden seçin</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor</item>

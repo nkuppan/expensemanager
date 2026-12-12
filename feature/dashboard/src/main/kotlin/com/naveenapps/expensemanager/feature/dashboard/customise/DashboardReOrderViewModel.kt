@@ -91,10 +91,14 @@ class DashboardReOrderViewModel(
     fun processAction(action: DashboardReOrderAction) {
         when (action) {
             DashboardReOrderAction.ClosePage -> appComposeNavigator.popBackStack()
+
             DashboardReOrderAction.Save -> save()
+
             DashboardReOrderAction.Reset -> update(sections = DashboardSection.DEFAULT_ORDER, hidden = emptySet())
+
             is DashboardReOrderAction.Swap ->
                 update(sections = _state.value.sections.swap(action.fromIndex, action.toIndex))
+
             is DashboardReOrderAction.ToggleHidden -> toggleHidden(action.section)
         }
     }

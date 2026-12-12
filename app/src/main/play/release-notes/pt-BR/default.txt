@@ -1,1 +1,3 @@
 • Oculte as seções do início que você não usa: toque no olho ao lado de uma seção em Personalizar início
+• Toque em um anexo de uma transação para vê-lo em tela cheia
+• Pessoas e dívidas: busque pelo nome, filtre por quem te deve ou a quem você deve e escolha a pessoa nos contatos

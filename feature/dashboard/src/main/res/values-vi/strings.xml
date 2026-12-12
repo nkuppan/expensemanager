@@ -81,6 +81,8 @@
     <string name="notification_see_less">Thu gọn</string>
     <string-array name="whats_new_1_4_39">
         <item>Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ</item>
+        <item>Nhấn vào tệp đính kèm của giao dịch để xem toàn màn hình</item>
+        <item>Người &amp; khoản nợ: tìm theo tên, lọc theo người nợ bạn hoặc người bạn nợ, và chọn người từ danh bạ</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví</item>

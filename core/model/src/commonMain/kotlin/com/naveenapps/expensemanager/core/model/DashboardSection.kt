@@ -35,7 +35,6 @@ enum class DashboardSection {
          * The sections the user hid from Home. Unknown names are dropped, and a section added in
          * a later version is never hidden until the user hides it.
          */
-        fun hiddenFromStored(names: List<String>?): Set<DashboardSection> =
-            names.orEmpty().mapNotNull { name -> entries.find { it.name == name } }.toSet()
+        fun hiddenFromStored(names: List<String>?): Set<DashboardSection> = names.orEmpty().mapNotNull { name -> entries.find { it.name == name } }.toSet()
     }
 }

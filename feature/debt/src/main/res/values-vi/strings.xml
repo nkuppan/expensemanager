@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Tắt để chỉ ghi khoản nợ, không thay đổi số dư tài khoản.</string>
     <string name="debt_person">Người</string>
     <string name="debt_person_hint">Tên</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Tất cả</string>
+    <string name="debt_filter_owes_you">Nợ bạn</string>
+    <string name="debt_filter_you_owe">Bạn nợ</string>
+    <string name="debt_search_people">Tìm người</string>
+    <string name="debt_pick_contact">Chọn từ danh bạ</string>
+    <string name="debt_contact_failed">Không đọc được liên hệ này. Hãy nhập tên.</string>
+    <string name="debt_contact_unavailable">Không tìm thấy ứng dụng danh bạ. Hãy nhập tên.</string>
     <string name="debt_person_error">Nhập tên</string>
     <string name="debt_amount">Số tiền</string>
     <string name="debt_amount_error">Nhập số tiền</string>

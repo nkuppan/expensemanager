@@ -81,6 +81,8 @@
     <string name="notification_see_less">Lihat lebih sedikit</string>
     <string-array name="whats_new_1_4_39">
         <item>Sembunyikan bagian beranda yang tidak Anda gunakan: ketuk ikon mata di samping bagian di Sesuaikan dasbor</item>
+        <item>Ketuk lampiran transaksi untuk melihatnya dalam layar penuh</item>
+        <item>Orang &amp; utang: cari berdasarkan nama, filter siapa yang berutang pada Anda atau yang Anda utangi, dan pilih orang dari kontak</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet</item>

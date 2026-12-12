@@ -1,1 +1,3 @@
 • Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ
+• Nhấn vào tệp đính kèm của giao dịch để xem toàn màn hình
+• Người & khoản nợ: tìm theo tên, lọc theo người nợ bạn hoặc người bạn nợ, và chọn người từ danh bạ

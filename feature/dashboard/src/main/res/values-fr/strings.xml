@@ -85,6 +85,8 @@
     <string name="notification_see_less">Voir moins</string>
     <string-array name="whats_new_1_4_39">
         <item>Masquez les sections de l’accueil que vous n’utilisez pas : touchez l’œil à côté d’une section dans Personnaliser l’accueil</item>
+        <item>Touchez une pièce jointe d’une transaction pour l’afficher en plein écran</item>
+        <item>Personnes et dettes : recherchez par nom, filtrez par qui vous doit ou à qui vous devez, et choisissez la personne dans vos contacts</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Le widget de l’écran d’accueil affiche désormais l’icône de chaque catégorie au lieu d’un portefeuille</item>

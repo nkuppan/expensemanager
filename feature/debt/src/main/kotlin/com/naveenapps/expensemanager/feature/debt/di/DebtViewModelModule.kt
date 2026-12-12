@@ -38,6 +38,7 @@ val DebtViewModelModule = module {
             settingsRepository = get(),
             appComposeNavigator = get(),
             analyticsRepository = get(),
+            contactRepository = get(),
         )
     }
 }

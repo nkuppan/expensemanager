@@ -83,6 +83,8 @@
     <string name="notification_see_less">See less</string>
     <string-array name="whats_new_1_4_39">
         <item>Hide the Home sections you don’t use: tap the eye next to a section in Customise dashboard</item>
+        <item>Tap an attachment on a transaction to see it full screen</item>
+        <item>People &amp; debts: search by name, filter by who owes you or who you owe, and pick a person from your contacts</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>The home screen widget now shows each category’s own icon instead of a wallet</item>

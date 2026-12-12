@@ -87,6 +87,8 @@
     <string name="notification_see_less">Pokaż mniej</string>
     <string-array name="whats_new_1_4_39">
         <item>Ukryj nieużywane sekcje ekranu głównego: dotknij oka obok sekcji w Dostosuj ekran główny</item>
+        <item>Dotknij załącznika transakcji, aby zobaczyć go na pełnym ekranie</item>
+        <item>Osoby i długi: szukaj po imieniu, filtruj, kto jest winien tobie lub komu ty, i wybieraj osoby z kontaktów</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Widżet na ekranie głównym pokazuje teraz ikonę każdej kategorii zamiast portfela</item>

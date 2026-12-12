@@ -81,6 +81,8 @@
     <string name="notification_see_less">閉じる</string>
     <string-array name="whats_new_1_4_39">
         <item>使わないホームの項目を非表示にできます：「ホームをカスタマイズ」で項目の横にある目のアイコンをタップ</item>
+        <item>取引の添付ファイルをタップすると全画面で表示できます</item>
+        <item>貸し借り：名前で検索、貸している／借りている相手で絞り込み、連絡先から相手を選べます</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>ホーム画面ウィジェットに、財布ではなく各カテゴリのアイコンが表示されるようになりました</item>

@@ -1,1 +1,3 @@
 • Hide the Home sections you don’t use: tap the eye next to a section in Customise dashboard
+• Tap an attachment on a transaction to see it full screen
+• People & debts: search by name, filter by who owes you or who you owe, and pick a person from your contacts

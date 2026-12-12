@@ -1,5 +1,8 @@
 package com.naveenapps.expensemanager.feature.debt.entry
 
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -17,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Event
@@ -245,6 +249,11 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
+        // The system contact picker: no contacts permission, the app only sees the one contact.
+        val contactPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri ->
+            uri?.let { onAction(DebtEntryAction.ContactPicked(it.toString())) }
+        }
+        val focusManager = LocalFocusManager.current
         EmTextField(
             modifier = Modifier.fillMaxWidth(),
             value = state.personName.value,
@@ -252,6 +261,20 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
             singleLine = true,
             isError = state.personName.valueError,
             leadingIcon = Icons.Outlined.Person,
+            trailing = {
+                EmIconButton(
+                    icon = Icons.Outlined.Contacts,
+                    contentDescription = stringResource(R.string.debt_pick_contact),
+                    onClick = {
+                        focusManager.clearFocus(force = true)
+                        try {
+                            contactPicker.launch(null)
+                        } catch (_: ActivityNotFoundException) {
+                            onAction(DebtEntryAction.ContactPickerUnavailable)
+                        }
+                    },
+                )
+            },
             label = stringResource(R.string.debt_person),
             placeholder = stringResource(R.string.debt_person_hint),
             supportingText = if (state.personName.valueError) stringResource(R.string.debt_person_error) else null,

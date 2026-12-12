@@ -85,6 +85,8 @@
     <string name="notification_see_less">Ver menos</string>
     <string-array name="whats_new_1_4_39">
         <item>Oculta las secciones de inicio que no usas: toca el ojo junto a una sección en Personalizar inicio</item>
+        <item>Toca un archivo adjunto de una transacción para verlo a pantalla completa</item>
+        <item>Personas y deudas: busca por nombre, filtra por quién te debe o a quién debes y elige a la persona de tus contactos</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>El widget de la pantalla de inicio ahora muestra el icono de cada categoría en lugar de una cartera</item>

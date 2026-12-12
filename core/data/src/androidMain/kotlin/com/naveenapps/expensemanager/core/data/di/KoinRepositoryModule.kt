@@ -5,6 +5,7 @@ import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryIm
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CloudBackupRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.ContactRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DevicePropertyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ExportRepositoryImpl
@@ -25,6 +26,7 @@ import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.BackupRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
+import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
 import com.naveenapps.expensemanager.core.repository.ExportRepository
@@ -102,6 +104,7 @@ val RepositoryModule = module {
     }
     single<FirebaseSettingsRepository> { FirebaseSettingsRepositoryImpl(firebaseRemoteConfig = get()) }
     single<ImageStorageRepository> { ImageStorageRepositoryImpl(context = androidContext()) }
+    single<ContactRepository> { ContactRepositoryImpl(context = androidContext()) }
     single<SharedReceiptRepository> { SharedReceiptRepositoryImpl() }
     single<VersionCheckerRepository> { VersionCheckerRepositoryImpl() }
 

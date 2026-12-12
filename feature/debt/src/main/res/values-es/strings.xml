@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Desactívalo para solo registrar la deuda sin cambiar ningún saldo.</string>
     <string name="debt_person">Persona</string>
     <string name="debt_person_hint">Nombre</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Todos</string>
+    <string name="debt_filter_owes_you">Te debe</string>
+    <string name="debt_filter_you_owe">Debes</string>
+    <string name="debt_search_people">Buscar personas</string>
+    <string name="debt_pick_contact">Elegir de los contactos</string>
+    <string name="debt_contact_failed">No se pudo leer ese contacto. Escribe el nombre.</string>
+    <string name="debt_contact_unavailable">No hay ninguna app de contactos. Escribe el nombre.</string>
     <string name="debt_person_error">Escribe un nombre</string>
     <string name="debt_amount">Importe</string>
     <string name="debt_amount_error">Escribe un importe</string>

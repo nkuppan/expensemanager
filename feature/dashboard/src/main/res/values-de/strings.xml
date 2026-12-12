@@ -83,6 +83,8 @@
     <string name="notification_see_less">Weniger anzeigen</string>
     <string-array name="whats_new_1_4_39">
         <item>Blende Bereiche der Startseite aus, die du nicht nutzt: Tippe in „Startseite anpassen“ auf das Auge neben einem Bereich</item>
+        <item>Tippe auf einen Anhang einer Buchung, um ihn im Vollbild zu sehen</item>
+        <item>Personen &amp; Schulden: nach Namen suchen, nach „schuldet dir“ oder „du schuldest“ filtern und Personen aus den Kontakten wählen</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Das Startbildschirm-Widget zeigt jetzt das Symbol jeder Kategorie statt einer Geldbörse</item>

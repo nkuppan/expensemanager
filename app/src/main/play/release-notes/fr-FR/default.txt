@@ -1,1 +1,3 @@
 • Masquez les sections de l’accueil que vous n’utilisez pas : touchez l’œil à côté d’une section dans Personnaliser l’accueil
+• Touchez une pièce jointe d’une transaction pour l’afficher en plein écran
+• Personnes et dettes : recherchez par nom, filtrez par qui vous doit ou à qui vous devez, et choisissez la personne dans vos contacts

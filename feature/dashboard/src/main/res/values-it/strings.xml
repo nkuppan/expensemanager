@@ -85,6 +85,8 @@
     <string name="notification_see_less">Mostra meno</string>
     <string-array name="whats_new_1_4_39">
         <item>Nascondi le sezioni della home che non usi: tocca l’occhio accanto a una sezione in Personalizza la home</item>
+        <item>Tocca un allegato di una transazione per vederlo a schermo intero</item>
+        <item>Persone e debiti: cerca per nome, filtra per chi ti deve o a chi devi e scegli la persona dai contatti</item>
     </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Il widget della schermata Home ora mostra l’icona di ogni categoria invece di un portafoglio</item>
