@@ -175,7 +175,11 @@ class DashboardViewModel(
         }.onEach { debts -> _state.update { it.copy(debtTotals = debts, debtsLoaded = true) } }
             .launchIn(viewModelScope)
 
-        settingsRepository.getDashboardOrder()
+        // Customise dashboard: the user's order, without the sections they hid.
+        combine(
+            settingsRepository.getDashboardOrder(),
+            settingsRepository.getDashboardHiddenSections(),
+        ) { order, hidden -> order.filterNot { it in hidden } }
             .onEach { order -> _state.update { it.copy(sectionOrder = order) } }
             .launchIn(viewModelScope)
 

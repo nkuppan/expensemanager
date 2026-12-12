@@ -33,6 +33,8 @@
     <string name="pick_an_icon">アイコンを選択</string>
     <string name="remove_photo">写真を削除</string>
     <string name="add_attachment">添付ファイルを追加</string>
+    <string name="view_attachment">添付ファイルを表示</string>
+    <string name="attachment_position">添付ファイル %1$d / %2$d</string>
 
     <!-- Accessibility labels for icon-only controls -->
     <string name="a11y_back">戻る</string>

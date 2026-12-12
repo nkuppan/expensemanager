@@ -60,9 +60,13 @@
     <string name="home_share_text">I use Expense Manager to track my spending. It is free and keeps my data on my phone: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Customise dashboard</string>
-    <string name="customise_hint">Hold and drag to reorder the sections on Home</string>
+    <string name="customise_hint">Hold and drag to reorder the sections on Home, or tap the eye to hide one</string>
     <string name="customise_save">Save</string>
     <string name="customise_reset">Reset</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Hidden on Home</string>
+    <string name="customise_hide_section">Hide %1$s</string>
+    <string name="customise_show_section">Show %1$s</string>
     <string name="section_summary">Income &amp; expense summary</string>
     <string name="section_accounts">Accounts</string>
     <string name="section_categories">Categories</string>
@@ -77,6 +81,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">See more (%1$d)</string>
     <string name="notification_see_less">See less</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Hide the Home sections you don’t use: tap the eye next to a section in Customise dashboard</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>The home screen widget now shows each category’s own icon instead of a wallet</item>
         <item>New users get a short introduction and a “Get started” list on Home</item>

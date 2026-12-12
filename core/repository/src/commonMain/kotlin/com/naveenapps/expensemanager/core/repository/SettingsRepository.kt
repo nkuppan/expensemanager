@@ -54,6 +54,11 @@ interface SettingsRepository {
 
     suspend fun setDashboardOrder(order: List<DashboardSection>): Resource<Boolean>
 
+    /** Home's sections the user hid (Customise dashboard); none until the user hides one. */
+    fun getDashboardHiddenSections(): Flow<Set<DashboardSection>>
+
+    suspend fun setDashboardHiddenSections(hidden: Set<DashboardSection>): Resource<Boolean>
+
     fun isAppLockEnabled(): Flow<Boolean>
 
     suspend fun setAppLockEnabled(enabled: Boolean): Resource<Boolean>

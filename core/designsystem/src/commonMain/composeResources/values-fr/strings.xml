@@ -33,6 +33,8 @@
     <string name="pick_an_icon">Choisir une icône</string>
     <string name="remove_photo">Supprimer la photo</string>
     <string name="add_attachment">Ajouter une pièce jointe</string>
+    <string name="view_attachment">Voir la pièce jointe</string>
+    <string name="attachment_position">Pièce jointe %1$d sur %2$d</string>
 
     <!-- Accessibility labels for icon-only controls -->
     <string name="a11y_back">Retour</string>

@@ -64,9 +64,13 @@
     <string name="home_share_text">Śledzę wydatki w Expense Manager. Jest darmowa, a moje dane zostają w telefonie: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Dostosuj ekran główny</string>
-    <string name="customise_hint">Przytrzymaj i przeciągnij, aby zmienić kolejność sekcji</string>
+    <string name="customise_hint">Przytrzymaj i przeciągnij, aby zmienić kolejność sekcji, lub dotknij oka, aby ukryć sekcję</string>
     <string name="customise_save">Zapisz</string>
     <string name="customise_reset">Przywróć</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Ukryta na ekranie głównym</string>
+    <string name="customise_hide_section">Ukryj: %1$s</string>
+    <string name="customise_show_section">Pokaż: %1$s</string>
     <string name="section_summary">Podsumowanie przychodów i wydatków</string>
     <string name="section_accounts">Konta</string>
     <string name="section_categories">Kategorie</string>
@@ -81,6 +85,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Pokaż więcej (%1$d)</string>
     <string name="notification_see_less">Pokaż mniej</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Ukryj nieużywane sekcje ekranu głównego: dotknij oka obok sekcji w Dostosuj ekran główny</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Widżet na ekranie głównym pokazuje teraz ikonę każdej kategorii zamiast portfela</item>
         <item>Nowi użytkownicy zobaczą krótkie wprowadzenie i listę „Pierwsze kroki” na ekranie głównym</item>

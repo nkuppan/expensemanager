@@ -68,9 +68,13 @@
     <string name="home_share_text">أستخدم Expense Manager لتتبّع إنفاقي. إنه مجاني ويحفظ بياناتي على هاتفي: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">تخصيص الشاشة الرئيسية</string>
-    <string name="customise_hint">اضغط مطولًا واسحب لإعادة ترتيب أقسام الشاشة الرئيسية</string>
+    <string name="customise_hint">اضغط مطولًا واسحب لإعادة ترتيب أقسام الشاشة الرئيسية، أو اضغط على رمز العين لإخفاء قسم</string>
     <string name="customise_save">حفظ</string>
     <string name="customise_reset">إعادة تعيين</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">مخفي من الشاشة الرئيسية</string>
+    <string name="customise_hide_section">إخفاء %1$s</string>
+    <string name="customise_show_section">إظهار %1$s</string>
     <string name="section_summary">ملخص الدخل والمصروفات</string>
     <string name="section_accounts">الحسابات</string>
     <string name="section_categories">الفئات</string>
@@ -85,6 +89,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">عرض المزيد (%1$d)</string>
     <string name="notification_see_less">عرض أقل</string>
+    <string-array name="whats_new_1_4_39">
+        <item>أخفِ أقسام الشاشة الرئيسية التي لا تستخدمها: اضغط على رمز العين بجانب القسم في «تخصيص الشاشة الرئيسية»</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>أصبحت أداة الشاشة الرئيسية تعرض أيقونة كل فئة بدلًا من أيقونة المحفظة</item>
         <item>يحصل المستخدمون الجدد على مقدمة قصيرة وقائمة «ابدأ الآن» في الصفحة الرئيسية</item>

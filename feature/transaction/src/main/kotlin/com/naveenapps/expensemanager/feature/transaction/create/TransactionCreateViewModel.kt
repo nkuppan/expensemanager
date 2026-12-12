@@ -1026,6 +1026,14 @@ class TransactionCreateViewModel(
 
             is TransactionCreateAction.RemoveAttachment -> removeAttachment(action.path)
 
+            is TransactionCreateAction.ViewAttachment -> _state.update {
+                it.copy(viewingAttachmentIndex = action.index.takeIf { index -> index in it.attachments.indices })
+            }
+
+            TransactionCreateAction.CloseAttachmentViewer -> _state.update {
+                it.copy(viewingAttachmentIndex = null)
+            }
+
             is TransactionCreateAction.ApplyQuickPick -> applyQuickPick(action.pick)
 
             TransactionCreateAction.ReceiptScanRequested -> onReceiptScanRequested()

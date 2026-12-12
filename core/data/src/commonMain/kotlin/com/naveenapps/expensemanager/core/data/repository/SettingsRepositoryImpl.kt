@@ -92,6 +92,15 @@ class SettingsRepositoryImpl(
         return@withContext Resource.Success(true)
     }
 
+    override fun getDashboardHiddenSections(): Flow<Set<DashboardSection>> =
+        dataStore.getDashboardHidden().map { DashboardSection.hiddenFromStored(it) }
+
+    override suspend fun setDashboardHiddenSections(hidden: Set<DashboardSection>): Resource<Boolean> = withContext(dispatchers.io) {
+        // Stored in declaration order so the value doesn't depend on the set's iteration order.
+        dataStore.setDashboardHidden(DashboardSection.entries.filter { it in hidden }.map { it.name })
+        return@withContext Resource.Success(true)
+    }
+
     override fun isAppLockEnabled(): Flow<Boolean> = dataStore.isAppLockEnabled()
 
     override suspend fun setAppLockEnabled(enabled: Boolean): Resource<Boolean> = withContext(dispatchers.io) {

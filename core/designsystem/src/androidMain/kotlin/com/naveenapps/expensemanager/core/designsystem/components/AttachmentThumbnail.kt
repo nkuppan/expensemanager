@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -24,6 +25,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.add_attachment
 import com.naveenapps.expensemanager.core.designsystem.resources.remove_photo
+import com.naveenapps.expensemanager.core.designsystem.resources.view_attachment
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import org.jetbrains.compose.resources.stringResource
@@ -33,21 +35,31 @@ private val THUMBNAIL_SIZE = 64.dp
 /**
  * A single square photo tile used to show one transaction attachment, with a small remove badge
  * in the corner. Meant to sit in a horizontally scrolling row alongside [AttachmentAddTile].
+ * Tapping the photo calls [onClick] (open it in [AttachmentViewer]).
  */
 @Composable
 fun AttachmentThumbnail(
     imagePath: String,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
 ) {
     Box(modifier = modifier.size(THUMBNAIL_SIZE)) {
+        val viewLabel = stringResource(Res.string.view_attachment)
         AsyncImage(
             model = imagePath,
-            contentDescription = null,
+            contentDescription = if (onClick != null) viewLabel else null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(THUMBNAIL_SIZE)
-                .clip(EmTheme.shapes.md),
+                .clip(EmTheme.shapes.md)
+                .then(
+                    if (onClick != null) {
+                        Modifier.clickable(onClickLabel = viewLabel, role = Role.Button, onClick = onClick)
+                    } else {
+                        Modifier
+                    },
+                ),
         )
         // A plain clickable circle rather than IconButton — IconButton enforces a 48dp minimum
         // touch target regardless of the size() passed in, which made this badge spill outside

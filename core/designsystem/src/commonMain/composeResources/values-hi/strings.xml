@@ -33,6 +33,8 @@
     <string name="pick_an_icon">आइकन चुनें</string>
     <string name="remove_photo">फ़ोटो हटाएं</string>
     <string name="add_attachment">अनुलग्नक जोड़ें</string>
+    <string name="view_attachment">अटैचमेंट देखें</string>
+    <string name="attachment_position">अटैचमेंट %1$d / %2$d</string>
 
     <!-- Accessibility labels for icon-only controls -->
     <string name="a11y_back">वापस</string>

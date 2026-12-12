@@ -33,6 +33,8 @@
     <string name="pick_an_icon">Elegir un icono</string>
     <string name="remove_photo">Quitar foto</string>
     <string name="add_attachment">Agregar adjunto</string>
+    <string name="view_attachment">Ver archivo adjunto</string>
+    <string name="attachment_position">Archivo adjunto %1$d de %2$d</string>
 
     <!-- Accessibility labels for icon-only controls -->
     <string name="a11y_back">Atrás</string>

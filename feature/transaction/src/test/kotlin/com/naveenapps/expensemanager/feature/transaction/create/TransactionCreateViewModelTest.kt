@@ -841,4 +841,34 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
     }
 
     // endregion
+
+    // region Attachment viewer
+
+    @Test
+    fun `tapping an attachment opens it in the viewer and closing clears it`() = runTest {
+        whenever(imageStorageRepository.saveTransactionAttachment(any())).thenReturn("/files/a.jpg", "/files/b.jpg")
+        viewModel = createViewModel()
+        advanceUntilIdle()
+        viewModel.processAction(TransactionCreateAction.AttachmentPicked("content://a"))
+        viewModel.processAction(TransactionCreateAction.AttachmentPicked("content://b"))
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.ViewAttachment(1))
+        assertThat(viewModel.state.value.viewingAttachmentIndex).isEqualTo(1)
+
+        viewModel.processAction(TransactionCreateAction.CloseAttachmentViewer)
+        assertThat(viewModel.state.value.viewingAttachmentIndex).isNull()
+    }
+
+    @Test
+    fun `an index outside the attachments does not open the viewer`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.ViewAttachment(0))
+
+        assertThat(viewModel.state.value.viewingAttachmentIndex).isNull()
+    }
+
+    // endregion
 }

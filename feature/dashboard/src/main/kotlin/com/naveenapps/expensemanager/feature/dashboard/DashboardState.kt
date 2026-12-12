@@ -54,7 +54,7 @@ data class DashboardState(
      * can't flash up before the stored value loads.
      */
     val shareBannerHiddenUntil: Long = Long.MAX_VALUE,
-    /** Order of the reorderable Home sections (Customise dashboard). */
+    /** The Home sections to show, in order (Customise dashboard; hidden sections left out). */
     val sectionOrder: List<DashboardSection> = DashboardSection.DEFAULT_ORDER,
     /** A dot on Home's bell: unread release notes or an insight since the centre was last opened. */
     val hasUnreadNotifications: Boolean = false,

@@ -62,9 +62,13 @@
     <string name="home_share_text">Uso o Expense Manager para controlar meus gastos. É grátis e meus dados ficam no meu celular: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Personalizar início</string>
-    <string name="customise_hint">Toque e arraste para reordenar as seções do início</string>
+    <string name="customise_hint">Toque e arraste para reordenar as seções do início, ou toque no olho para ocultar uma</string>
     <string name="customise_save">Salvar</string>
     <string name="customise_reset">Redefinir</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Oculta no início</string>
+    <string name="customise_hide_section">Ocultar %1$s</string>
+    <string name="customise_show_section">Mostrar %1$s</string>
     <string name="section_summary">Resumo de receitas e despesas</string>
     <string name="section_accounts">Contas</string>
     <string name="section_categories">Categorias</string>
@@ -79,6 +83,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Ver mais (%1$d)</string>
     <string name="notification_see_less">Ver menos</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Oculte as seções do início que você não usa: toque no olho ao lado de uma seção em Personalizar início</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>O widget da tela inicial agora mostra o ícone de cada categoria em vez de uma carteira</item>
         <item>Novos usuários veem uma breve introdução e a lista “Primeiros passos” no Início</item>

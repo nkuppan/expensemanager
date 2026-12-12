@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
@@ -47,6 +47,7 @@ import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentPickerScreen
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThumbnail
+import com.naveenapps.expensemanager.core.designsystem.components.AttachmentViewer
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -223,6 +224,14 @@ private fun TransactionCreateScreenContent(
         AccountSelectionView(state, onAction)
     } else if (state.showAttachmentPicker) {
         AttachmentPickerView(onAction, onCaptureRequested, onGalleryRequested)
+    }
+
+    state.viewingAttachmentIndex?.let { index ->
+        AttachmentViewer(
+            imagePaths = state.attachments,
+            initialIndex = index,
+            onDismiss = { onAction.invoke(TransactionCreateAction.CloseAttachmentViewer) },
+        )
     }
 
     EmScaffold(
@@ -630,11 +639,15 @@ private fun TransactionCreateContent(
                 contentPadding = PaddingValues(vertical = EmTheme.spacing.xs),
                 horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
             ) {
-                items(state.attachments, key = { it }) { path ->
+                itemsIndexed(state.attachments, key = { _, path -> path }) { index, path ->
                     AttachmentThumbnail(
                         imagePath = path,
                         onRemove = {
                             onAction.invoke(TransactionCreateAction.RemoveAttachment(path))
+                        },
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            onAction.invoke(TransactionCreateAction.ViewAttachment(index))
                         },
                     )
                 }

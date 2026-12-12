@@ -33,6 +33,8 @@
     <string name="pick_an_icon">Symbol auswählen</string>
     <string name="remove_photo">Foto entfernen</string>
     <string name="add_attachment">Anhang hinzufügen</string>
+    <string name="view_attachment">Anhang ansehen</string>
+    <string name="attachment_position">Anhang %1$d von %2$d</string>
 
     <!-- Accessibility labels for icon-only controls -->
     <string name="a11y_back">Zurück</string>

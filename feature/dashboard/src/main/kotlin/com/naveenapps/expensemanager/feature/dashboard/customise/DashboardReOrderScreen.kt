@@ -26,6 +26,8 @@ import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.Savings
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.Composable
@@ -35,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -50,6 +53,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
+import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
@@ -65,7 +69,10 @@ import com.naveenapps.expensemanager.feature.dashboard.R
 import kotlinx.coroutines.Job
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Customise dashboard: hold and drag Home's sections, like Accounts → Re-order, then Save. */
+/**
+ * Customise dashboard: hold and drag Home's sections, like Accounts → Re-order, tap the eye to
+ * hide or show one, then Save.
+ */
 @Composable
 fun DashboardReOrderScreen(
     viewModel: DashboardReOrderViewModel = koinViewModel(),
@@ -136,7 +143,9 @@ private fun DashboardReOrderScaffoldView(
 
             ReOrderContent(
                 sections = state.sections,
+                hidden = state.hidden,
                 onMove = { from, to -> onAction(DashboardReOrderAction.Swap(from, to)) },
+                onToggleHidden = { onAction(DashboardReOrderAction.ToggleHidden(it)) },
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -146,7 +155,9 @@ private fun DashboardReOrderScaffoldView(
 @Composable
 private fun ReOrderContent(
     sections: List<DashboardSection>,
+    hidden: Set<DashboardSection>,
     onMove: (Int, Int) -> Unit,
+    onToggleHidden: (DashboardSection) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -181,10 +192,16 @@ private fun ReOrderContent(
                 DashboardSectionItem(
                     section = section,
                     isDragging = isDragging,
-                    position = index + 1,
+                    isHidden = section in hidden,
+                    onToggleHidden = { onToggleHidden(section) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = EmTheme.spacing.lg, vertical = EmTheme.spacing.md),
+                        .padding(
+                            start = EmTheme.spacing.lg,
+                            end = EmTheme.spacing.xs,
+                            top = EmTheme.spacing.sm,
+                            bottom = EmTheme.spacing.sm,
+                        ),
                 )
             }
         }
@@ -195,9 +212,14 @@ private fun ReOrderContent(
 private fun DashboardSectionItem(
     section: DashboardSection,
     isDragging: Boolean,
-    position: Int,
+    isHidden: Boolean,
+    onToggleHidden: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val title = stringResource(section.titleResId)
+    // A hidden section stays in the list (it keeps its place) but is dimmed.
+    val contentAlpha = if (isHidden) EmTheme.alpha.disabled else 1f
+
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
@@ -216,6 +238,7 @@ private fun DashboardSectionItem(
 
         Box(
             modifier = Modifier
+                .alpha(contentAlpha)
                 .size(40.dp)
                 .clip(EmTheme.shapes.md)
                 .background(EmTheme.colors.scheme.primary.tint()),
@@ -228,18 +251,33 @@ private fun DashboardSectionItem(
             )
         }
 
-        EmText(
-            text = stringResource(section.titleResId),
-            modifier = Modifier.weight(1f),
-            role = EmTextRole.ItemTitle,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .alpha(contentAlpha),
+        ) {
+            EmText(
+                text = title,
+                role = EmTextRole.ItemTitle,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (isHidden) {
+                EmText(
+                    text = stringResource(R.string.customise_hidden),
+                    role = EmTextRole.Supporting,
+                    color = EmTextColor.Supporting,
+                )
+            }
+        }
 
-        EmText(
-            text = "#$position",
-            role = EmTextRole.Supporting,
-            color = EmTextColor.Supporting,
+        EmIconButton(
+            icon = if (isHidden) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+            contentDescription = stringResource(
+                if (isHidden) R.string.customise_show_section else R.string.customise_hide_section,
+                title,
+            ),
+            onClick = onToggleHidden,
         )
     }
 }
@@ -271,7 +309,11 @@ private val DashboardSection.icon: ImageVector
 private fun DashboardReOrderPreview() {
     ExpenseManagerPreviewTheme(padding = 0.dp) {
         DashboardReOrderScaffoldView(
-            state = DashboardReOrderState(sections = DashboardSection.DEFAULT_ORDER, showSaveButton = true),
+            state = DashboardReOrderState(
+                sections = DashboardSection.DEFAULT_ORDER,
+                hidden = setOf(DashboardSection.BUDGETS, DashboardSection.DEBTS),
+                showSaveButton = true,
+            ),
             onAction = {},
         )
     }

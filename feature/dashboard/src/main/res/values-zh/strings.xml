@@ -58,9 +58,13 @@
     <string name="home_share_text">我用 Expense Manager 记录支出。免费，而且数据只保存在我的手机上：%1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">自定义首页</string>
-    <string name="customise_hint">长按并拖动以调整首页各部分的顺序</string>
+    <string name="customise_hint">长按并拖动以调整首页各部分的顺序，或点按眼睛图标隐藏某个部分</string>
     <string name="customise_save">保存</string>
     <string name="customise_reset">重置</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">已在首页隐藏</string>
+    <string name="customise_hide_section">隐藏%1$s</string>
+    <string name="customise_show_section">显示%1$s</string>
     <string name="section_summary">收支概览</string>
     <string name="section_accounts">账户</string>
     <string name="section_categories">分类</string>
@@ -75,6 +79,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">查看更多（%1$d）</string>
     <string name="notification_see_less">收起</string>
+    <string-array name="whats_new_1_4_39">
+        <item>可隐藏首页上不用的部分：在“自定义首页”中点按某个部分旁的眼睛图标</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>主屏幕小部件现在会显示每个类别自己的图标，而不再是钱包图标</item>
         <item>新用户可看到简短介绍，首页还有“开始使用”清单</item>

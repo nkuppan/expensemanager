@@ -58,9 +58,13 @@
     <string name="home_share_text">Mình dùng Expense Manager để theo dõi chi tiêu. Miễn phí và dữ liệu nằm trên điện thoại của mình: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Tùy chỉnh trang chủ</string>
-    <string name="customise_hint">Nhấn giữ và kéo để sắp xếp lại các mục trên trang chủ</string>
+    <string name="customise_hint">Nhấn giữ và kéo để sắp xếp lại các mục trên trang chủ, hoặc nhấn vào biểu tượng con mắt để ẩn một mục</string>
     <string name="customise_save">Lưu</string>
     <string name="customise_reset">Đặt lại</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Đã ẩn khỏi trang chủ</string>
+    <string name="customise_hide_section">Ẩn %1$s</string>
+    <string name="customise_show_section">Hiện %1$s</string>
     <string name="section_summary">Tóm tắt thu chi</string>
     <string name="section_accounts">Tài khoản</string>
     <string name="section_categories">Danh mục</string>
@@ -75,6 +79,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Xem thêm (%1$d)</string>
     <string name="notification_see_less">Thu gọn</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví</item>
         <item>Người dùng mới có phần giới thiệu ngắn và danh sách “Bắt đầu” trên Trang chủ</item>

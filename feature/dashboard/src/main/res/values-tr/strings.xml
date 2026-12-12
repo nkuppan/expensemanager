@@ -60,9 +60,13 @@
     <string name="home_share_text">Harcamalarımı Expense Manager ile takip ediyorum. Ücretsiz ve verilerim telefonumda kalıyor: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Ana ekranı özelleştir</string>
-    <string name="customise_hint">Ana ekrandaki bölümleri sıralamak için basılı tutup sürükleyin</string>
+    <string name="customise_hint">Ana ekrandaki bölümleri sıralamak için basılı tutup sürükleyin veya gizlemek için göz simgesine dokunun</string>
     <string name="customise_save">Kaydet</string>
     <string name="customise_reset">Sıfırla</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Ana ekranda gizli</string>
+    <string name="customise_hide_section">%1$s bölümünü gizle</string>
+    <string name="customise_show_section">%1$s bölümünü göster</string>
     <string name="section_summary">Gelir ve gider özeti</string>
     <string name="section_accounts">Hesaplar</string>
     <string name="section_categories">Kategoriler</string>
@@ -77,6 +81,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Daha fazla göster (%1$d)</string>
     <string name="notification_see_less">Daha az göster</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Kullanmadığınız ana ekran bölümlerini gizleyin: Ana ekranı özelleştir’de bir bölümün yanındaki göz simgesine dokunun</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Ana ekran widget’ı artık cüzdan yerine her kategorinin kendi simgesini gösteriyor</item>
         <item>Yeni kullanıcılar kısa bir tanıtım ve Ana Sayfada “Başlarken” listesi görür</item>

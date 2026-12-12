@@ -60,9 +60,13 @@
     <string name="home_share_text">Ich erfasse meine Ausgaben mit Expense Manager. Kostenlos, und meine Daten bleiben auf dem Handy: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Startseite anpassen</string>
-    <string name="customise_hint">Gedrückt halten und ziehen, um die Bereiche der Startseite neu anzuordnen</string>
+    <string name="customise_hint">Gedrückt halten und ziehen, um die Bereiche der Startseite neu anzuordnen, oder auf das Auge tippen, um einen auszublenden</string>
     <string name="customise_save">Speichern</string>
     <string name="customise_reset">Zurücksetzen</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Auf der Startseite ausgeblendet</string>
+    <string name="customise_hide_section">%1$s ausblenden</string>
+    <string name="customise_show_section">%1$s einblenden</string>
     <string name="section_summary">Einnahmen- und Ausgabenübersicht</string>
     <string name="section_accounts">Konten</string>
     <string name="section_categories">Kategorien</string>
@@ -77,6 +81,9 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mehr anzeigen (%1$d)</string>
     <string name="notification_see_less">Weniger anzeigen</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Blende Bereiche der Startseite aus, die du nicht nutzt: Tippe in „Startseite anpassen“ auf das Auge neben einem Bereich</item>
+    </string-array>
     <string-array name="whats_new_1_4_36">
         <item>Das Startbildschirm-Widget zeigt jetzt das Symbol jeder Kategorie statt einer Geldbörse</item>
         <item>Neue Nutzer erhalten eine kurze Einführung und die Liste „Los geht’s“ auf der Startseite</item>
