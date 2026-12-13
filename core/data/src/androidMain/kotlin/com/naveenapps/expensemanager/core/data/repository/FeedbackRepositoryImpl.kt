@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.map
 class FeedbackRepositoryImpl(
     private val context: Context,
     private val feedbackDataStore: FeedbackDataStore,
-    private val firebaseCrashlytics: FirebaseCrashlytics,
+    private val firebaseCrashlytics: FirebaseCrashlytics?,
 ) : FeedbackRepository {
 
     override suspend fun setTransactionCreated(created: Boolean) {
@@ -89,7 +89,7 @@ class FeedbackRepositoryImpl(
         feedbackDataStore.setFeedbackDialogShown(shown)
     }
 
-    override fun didCrashOnPreviousExecution(): Boolean = runCatching { firebaseCrashlytics.didCrashOnPreviousExecution() }.getOrDefault(false)
+    override fun didCrashOnPreviousExecution(): Boolean = runCatching { firebaseCrashlytics?.didCrashOnPreviousExecution() ?: false }.getOrDefault(false)
 
     override fun getTransactionCreatedCount(): Flow<Int> = feedbackDataStore.getTransactionCreatedCount()
 

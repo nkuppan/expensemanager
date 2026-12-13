@@ -13,7 +13,7 @@ import org.koin.dsl.module
 val AppModule = module {
     // Unknown keys are ignored, as Gson did.
     single { Json { ignoreUnknownKeys = true } }
-    single<FirebaseRemoteConfig> { Firebase.remoteConfig }
-    single<FirebaseAnalytics> { Firebase.analytics }
-    single<FirebaseCrashlytics> { Firebase.crashlytics }
+    single<FirebaseRemoteConfig?> { runCatching { Firebase.remoteConfig }.getOrNull() }
+    single<FirebaseAnalytics?> { runCatching { Firebase.analytics }.getOrNull() }
+    single<FirebaseCrashlytics?> { runCatching { Firebase.crashlytics }.getOrNull() }
 }

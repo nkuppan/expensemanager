@@ -1,5 +1,4 @@
 import com.github.triplet.gradle.androidpublisher.ReleaseStatus
-import com.google.firebase.appdistribution.gradle.firebaseAppDistribution
 import java.io.FileInputStream
 import java.util.Locale
 import java.util.Properties
@@ -11,9 +10,6 @@ plugins {
     id("naveenapps.plugin.compose")
     id("naveenapps.plugin.di")
     id("com.github.triplet.play")
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
-    id("com.google.firebase.appdistribution")
     alias(libs.plugins.compose.compiler)
 }
 
@@ -93,57 +89,12 @@ if (playStorePublisher.exists()) {
     println("----- Publisher not available -----")
 }
 
-val firebasePublisher = getFirebasePublisherFile()
-if (firebasePublisher.exists()) {
-    println("----- Firebase Distribution Publisher available -----")
-    println("----- ${firebasePublisher.absolutePath} -----")
-    var firebaseDistGroups = System.getenv()["FIREBASE_DISTRIBUTION_GROUPS"]
-    if (firebaseDistGroups.isNullOrBlank()) {
-        firebaseDistGroups = "testers"
-    }
-
-    android {
-        buildTypes {
-            debug {
-                firebaseAppDistribution {
-                    serviceCredentialsFile = firebasePublisher.absolutePath
-                    // Same "What's new" text as the Play release (English).
-                    releaseNotesFile = file("src/main/play/release-notes/en-US/default.txt").absolutePath
-                    groups = firebaseDistGroups
-                }
-            }
-            release {
-                firebaseAppDistribution {
-                    serviceCredentialsFile = firebasePublisher.absolutePath
-                    // Same "What's new" text as the Play release (English).
-                    releaseNotesFile = file("src/main/play/release-notes/en-US/default.txt").absolutePath
-                    groups = firebaseDistGroups
-                }
-            }
-        }
-    }
-
-    /**
-     * Our APK path leads to our universal APK file - to guarantee that it's present, make each
-     * distribution upload task depend on the matching assemble task.
-     * (AGP 9 removed applicationVariants, so the upload tasks are matched by name instead.)
-     */
-    tasks.matching { it.name.startsWith("appDistributionUpload") }.configureEach {
-        val variantName = name.removePrefix("appDistributionUpload")
-        if (variantName.isNotEmpty()) {
-            dependsOn("assemble$variantName")
-        }
-    }
-} else {
-    println("----- Firebase Distribution Publisher not available -----")
-}
-
 android {
 
     namespace = "com.naveenapps.expensemanager"
 
     defaultConfig {
-        applicationId = "com.naveenapps.expensemanager"
+        applicationId = "com.venkat.expensemerit"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
