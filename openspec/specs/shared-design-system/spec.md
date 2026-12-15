@@ -101,3 +101,16 @@ add-attachment options SHALL be hidden.
 #### Scenario: Android still picks photos
 - **WHEN** the phone test adds an attachment to a transaction and a photo to a category
 - **THEN** both work as in 1.4.38
+
+### Requirement: Transaction rows are shared
+`TransactionItem` SHALL be in core:designsystem's `commonMain`, showing the row's day in the
+user's date format through core:settings and resolving stored colours with Android's
+`getColorValue` rules (empty or unparseable → black).
+
+#### Scenario: iOS builds
+- **WHEN** `./gradlew :core:designsystem:compileKotlinIosArm64 :core:designsystem:compileKotlinIosSimulatorArm64` runs
+- **THEN** it succeeds
+
+#### Scenario: Colours resolve as before
+- **WHEN** `SharedHelpersEquivalenceTest` compares `parseColorIntOr` with `getColorValue` for empty, null, valid, named and invalid colours
+- **THEN** every result is identical

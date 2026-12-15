@@ -6,8 +6,12 @@ import com.naveenapps.expensemanager.core.common.utils.toExactStartOfTheDayInsta
 import com.naveenapps.expensemanager.core.common.utils.toMonth
 import com.naveenapps.expensemanager.core.common.utils.toYearInt
 import com.naveenapps.expensemanager.core.designsystem.components.colors
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.getColorValue
+import com.naveenapps.expensemanager.core.foundation.COLOR_BLACK
 import com.naveenapps.expensemanager.core.foundation.monthNumberIn
 import com.naveenapps.expensemanager.core.foundation.parseColorInt
+import com.naveenapps.expensemanager.core.foundation.parseColorIntOr
+import com.naveenapps.expensemanager.core.foundation.toArgbHexString
 import com.naveenapps.expensemanager.core.foundation.toColorHexString
 import com.naveenapps.expensemanager.core.foundation.toStartOfDayInstant
 import com.naveenapps.expensemanager.core.foundation.yearIn
@@ -101,6 +105,20 @@ class SharedHelpersEquivalenceTest {
         assertThrows(IllegalArgumentException::class.java) { "".parseColorInt() }
         listOf(0, -1, 0x7F123456, 0xFF.toInt()).forEach {
             assertEquals(it.toString(), it.toColorString(), it.toColorHexString())
+        }
+    }
+
+    @Test
+    fun storedColoursResolveLikeGetColorValue() {
+        listOf(null, "", "#D32F2F", "#80D32F2F", "red", "#FFF", "#GGGGGG", "orange").forEach {
+            assertEquals(it.toString(), getColorValue(it), it.parseColorIntOr(COLOR_BLACK))
+        }
+    }
+
+    @Test
+    fun argbStringsMatchStringFormat() {
+        listOf(0, -1, 0x7F123456, 0xFF6D93FF.toInt(), 0x0000000F, Int.MIN_VALUE).forEach {
+            assertEquals(it.toString(), String.format("#%08X", it), it.toArgbHexString())
         }
     }
 }

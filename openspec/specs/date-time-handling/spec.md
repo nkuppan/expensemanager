@@ -52,8 +52,10 @@ calendar system.
 
 ### Requirement: Display text follows the app language
 Dates shown to the user (day and month names, times, ranges) SHALL be formatted in the app's
-selected language, through the Android formatters in core:common (`DateUtils.kt` and the
-`Instant` overloads in `InstantDisplay.kt`), which give the same text for `Instant` and `Date`.
+selected language and the user's Settings → Date format / Time format, through the shared display
+functions in core:settings (`…core.settings.display`), which format with the platform's own
+formatter (Android `SimpleDateFormat`, iOS `NSDateFormatter`); numeric patterns SHALL use Western
+digits in every language. core:common's display functions SHALL give the same text as before.
 
 #### Scenario: Month and year in the budget title
 - **WHEN** a budget for a past month is shown with the app in German
@@ -63,6 +65,14 @@ selected language, through the Android formatters in core:common (`DateUtils.kt`
 - **WHEN** any `Instant` display formatter formats a moment
 - **THEN** the text equals what its `java.util.Date` twin gives for the same moment, zone and
   language
+
+#### Scenario: Android text unchanged
+- **WHEN** `./gradlew :core:common:testDebugUnitTest` runs `DateTimeDisplayTest` unchanged
+- **THEN** every format, Arabic month names with Western digits and the system 24-hour case pass
+
+#### Scenario: Same formats on iOS
+- **WHEN** `DateTimeDisplayContractTest` runs with `./gradlew :core:settings:allTests`
+- **THEN** every date format and both time formats give the same English text on the JVM and the iOS simulator
 
 ### Requirement: Same keys and schedules on every platform
 The stored-key functions (month, year and day keys and their parsers), the period bounds and the

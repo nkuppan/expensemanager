@@ -51,6 +51,19 @@ fun String.parseColorInt(): Int {
     return requireNotNull(ANDROID_COLOR_NAMES[lowercase()]) { "Unknown color" }
 }
 
+/**
+ * A stored colour as an ARGB `Int`, or [default] when it is missing or doesn't parse. Same result
+ * as core:designsystem's Android `getColorValue` with a black default (OpenSpec change
+ * make-date-time-display-text-multiplatform, design D5).
+ */
+fun String?.parseColorIntOr(default: Int): Int = if (isNullOrEmpty()) default else runCatching { parseColorInt() }.getOrDefault(default)
+
+/** An ARGB colour as `#AARRGGBB`, upper case: what `String.format("#%08X", argb)` gives. */
+fun Int.toArgbHexString(): String = "#" + (toLong() and 0xFFFFFFFFL).toString(16).uppercase().padStart(8, '0')
+
+/** Opaque black, `getColorValue`'s fallback. */
+const val COLOR_BLACK: Int = -0x1000000
+
 // android.graphics.Color's name table (sColorNameMap), for stored values written by name.
 private val ANDROID_COLOR_NAMES: Map<String, Int> = mapOf(
     "black" to 0xFF000000.toInt(),

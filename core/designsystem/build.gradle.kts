@@ -42,6 +42,8 @@ kotlin {
             // design D3, D5): start-of-day and current month/year helpers, photos through Coil 3,
             // ObserveAsEvents and the icon picker's ViewModel on the multiplatform lifecycle and Koin.
             implementation(project(":core:foundation"))
+            // TransactionItem's day in the user's date format (OpenSpec change make-date-time-display-text-multiplatform).
+            implementation(project(":core:settings"))
             implementation(libs.coil.compose)
             implementation(libs.compose.mp.lifecycle.runtimeCompose)
             implementation(libs.compose.mp.lifecycle.viewmodelCompose)

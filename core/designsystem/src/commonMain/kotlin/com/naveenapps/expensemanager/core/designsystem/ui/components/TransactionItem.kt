@@ -46,11 +46,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.naveenapps.expensemanager.core.common.utils.dayKeyToDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
-import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
-import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
@@ -60,11 +57,13 @@ import com.naveenapps.expensemanager.core.designsystem.resources.delete
 import com.naveenapps.expensemanager.core.designsystem.resources.edit
 import com.naveenapps.expensemanager.core.designsystem.resources.recurring_badge
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
-import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
-import com.naveenapps.expensemanager.core.designsystem.ui.utils.getColorValue
+import com.naveenapps.expensemanager.core.foundation.COLOR_BLACK
+import com.naveenapps.expensemanager.core.foundation.parseColorIntOr
+import com.naveenapps.expensemanager.core.foundation.toArgbHexString
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.settings.display.dayKeyToDisplayDate
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.painterResource
@@ -201,7 +200,7 @@ fun TransactionItem(
             CategoryIconBox(
                 icon = if (isTransfer) "ic_transfer_account" else categoryIcon,
                 iconColor = if (isTransfer) {
-                    String.format("#%08X", EmTheme.colors.scheme.tertiary.toArgb())
+                    EmTheme.colors.scheme.tertiary.toArgb().toArgbHexString()
                 } else {
                     categoryColor
                 },
@@ -320,7 +319,7 @@ private fun CategoryIconBox(
     contentDescription: String,
     modifier: Modifier = Modifier,
 ) {
-    val tint = Color(getColorValue(iconColor))
+    val tint = Color(iconColor.parseColorIntOr(COLOR_BLACK))
 
     Box(
         modifier = modifier
@@ -353,7 +352,7 @@ private fun AccountSubtitle(
     accountName: String,
     modifier: Modifier = Modifier,
 ) {
-    val tint = Color(getColorValue(accountColor))
+    val tint = Color(accountColor.parseColorIntOr(COLOR_BLACK))
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -395,13 +394,13 @@ private fun TransferAccountsRow(
                 painter = painterResource(emIconFor(fromIcon)),
                 contentDescription = null,
                 size = EmTheme.icons.sm,
-                tint = Color(getColorValue(fromColor)),
+                tint = Color(fromColor.parseColorIntOr(COLOR_BLACK)),
             )
             Spacer(Modifier.width(EmTheme.spacing.xs))
             EmText(
                 text = fromName,
                 role = EmTextRole.Supporting,
-                color = Color(getColorValue(fromColor)).copy(alpha = 0.85f),
+                color = Color(fromColor.parseColorIntOr(COLOR_BLACK)).copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -421,13 +420,13 @@ private fun TransferAccountsRow(
                 painter = painterResource(emIconFor(toIcon)),
                 contentDescription = null,
                 size = EmTheme.icons.sm,
-                tint = Color(getColorValue(toColor)),
+                tint = Color(toColor.parseColorIntOr(COLOR_BLACK)),
             )
             Spacer(Modifier.width(EmTheme.spacing.xs))
             EmText(
                 text = toName,
                 role = EmTextRole.Supporting,
-                color = Color(getColorValue(toColor)).copy(alpha = 0.85f),
+                color = Color(toColor.parseColorIntOr(COLOR_BLACK)).copy(alpha = 0.85f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -465,30 +464,6 @@ private fun SwipeAction(
                 text = label,
                 role = EmTextRole.Label,
                 color = Color.White,
-            )
-        }
-    }
-}
-
-@EmPreviews
-@Composable
-fun TransactionUiStatePreview() {
-    ExpenseManagerPreviewTheme(padding = 0.dp) {
-        EmCard(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(EmTheme.spacing.lg),
-        ) {
-            TransactionItem(
-                categoryName = "Utilities",
-                categoryIcon = "agriculture",
-                categoryColor = "#A65A56",
-                fromAccountName = "Card-xxx",
-                fromAccountIcon = "account_balance",
-                fromAccountColor = "#A65A56",
-                amount = Amount(amount = 300.0, amountString = "300 ₹"),
-                date = "15/11/2019",
-                notes = "Sample notes given as per transaction",
             )
         }
     }

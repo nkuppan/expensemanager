@@ -69,4 +69,21 @@ class PickerValuesCommonTest {
             assertEquals(it, it.parseColorInt().toColorHexString())
         }
     }
+
+    @Test
+    fun storedColoursFallBackToTheDefault() {
+        assertEquals(0xFFD32F2F.toInt(), "#D32F2F".parseColorIntOr(COLOR_BLACK))
+        assertEquals(COLOR_BLACK, null.parseColorIntOr(COLOR_BLACK))
+        assertEquals(COLOR_BLACK, "".parseColorIntOr(COLOR_BLACK))
+        assertEquals(COLOR_BLACK, "#XYZ".parseColorIntOr(COLOR_BLACK))
+        assertEquals(0xFF000000.toInt(), COLOR_BLACK)
+    }
+
+    @Test
+    fun argbStringsKeepAlpha() {
+        assertEquals("#FF6D93FF", 0xFF6D93FF.toInt().toArgbHexString())
+        assertEquals("#00000000", 0.toArgbHexString())
+        assertEquals("#0000000F", 0xF.toArgbHexString())
+        assertEquals(0x806D93FF.toInt(), 0x806D93FF.toInt().toArgbHexString().parseColorInt())
+    }
 }
