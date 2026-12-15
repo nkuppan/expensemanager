@@ -1,7 +1,5 @@
 package com.naveenapps.expensemanager.core.navigation
 
-import androidx.navigation.NavOptions
-
 sealed class NavigationCommand {
 
     data object NavigateUp : NavigationCommand()
@@ -15,9 +13,14 @@ sealed class NavigationCommand {
      */
     data class ResetBackStack(val routes: List<Any>) : NavigationCommand()
 
+    /**
+     * Navigates to [route]; with [clearBackStack] the back stack is emptied first (Android:
+     * `popUpTo(0)`). A flag rather than Android's NavOptions so commands are shared code
+     * (OpenSpec change make-navigation-interface-multiplatform, design D2).
+     */
     data class NavigateToRoute(
         val route: Any,
-        val options: NavOptions? = null,
+        val clearBackStack: Boolean = false,
     ) : NavigationCommand()
 
     data class NavigateUpWithResult<T>(

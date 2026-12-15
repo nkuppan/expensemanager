@@ -1,7 +1,5 @@
 package com.naveenapps.expensemanager.core.navigation
 
-import androidx.navigation.navOptions
-
 class ExpenseManagerComposeNavigator : AppComposeNavigator() {
 
     override fun navigate(route: Any) {
@@ -9,14 +7,7 @@ class ExpenseManagerComposeNavigator : AppComposeNavigator() {
     }
 
     override fun navigateAndClearBackStack(route: Any) {
-        navigationCommands.tryEmit(
-            NavigationCommand.NavigateToRoute(
-                route,
-                navOptions {
-                    popUpTo(0)
-                },
-            ),
-        )
+        navigationCommands.tryEmit(NavigationCommand.NavigateToRoute(route, clearBackStack = true))
     }
 
     override fun resetBackStackTo(routes: List<Any>) {
