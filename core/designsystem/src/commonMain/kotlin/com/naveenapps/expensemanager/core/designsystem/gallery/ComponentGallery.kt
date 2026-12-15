@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -14,6 +15,9 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
+import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThumbnail
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountKind
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
@@ -63,7 +67,17 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.account_balance_wallet
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountSelectionScreen
+import com.naveenapps.expensemanager.core.designsystem.selection.CategorySelectionScreen
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
+import com.naveenapps.expensemanager.core.model.AccountType
+import com.naveenapps.expensemanager.core.model.AccountUiModel
+import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
+import com.naveenapps.expensemanager.core.model.Category
+import com.naveenapps.expensemanager.core.model.CategoryType
+import com.naveenapps.expensemanager.core.model.StoredIcon
+import kotlin.time.Instant
 import org.jetbrains.compose.resources.painterResource
 
 /**
@@ -97,6 +111,7 @@ fun ComponentGallery(
             StatusBlock(showIndeterminate)
             SheetBlock()
             NavigationBlock()
+            SelectionBlock()
             EmEmptyState(
                 illustration = painterResource(Res.drawable.account_balance_wallet),
                 title = "No accounts yet",
@@ -292,6 +307,77 @@ private fun NavigationBlock() {
         EmNavigationBar {
             EmNavigationBarItem(selected = true, onClick = {}, icon = Icons.Default.Palette, label = "Home")
             EmNavigationBarItem(selected = false, onClick = {}, icon = Icons.Default.Search, label = "Transactions")
+        }
+    }
+}
+
+// Sample data for the selection sheets. The category is stored as "Seeded food" with the built-in key
+// "food", so the sheet must show the translated built-in name ("Food" in English), which proves
+// Category.displayName() reads the shared strings (DesignSystemGalleryRenderTest checks it).
+private val galleryAccounts = listOf(
+    AccountUiModel(
+        id = "cash",
+        name = "Cash",
+        storedIcon = StoredIcon(name = "payments", backgroundColor = "#43A047"),
+        amount = Amount(4250.0, "₹4,250.00"),
+        amountTone = AmountTone.POSITIVE,
+    ),
+    AccountUiModel(
+        id = "card",
+        name = "Credit Card",
+        storedIcon = StoredIcon(name = "credit_card", backgroundColor = "#E53935"),
+        amount = Amount(-12400.0, "-₹12,400.00"),
+        amountTone = AmountTone.NEGATIVE,
+        type = AccountType.CREDIT,
+        availableCreditLimit = Amount(37600.0, "₹37,600.00"),
+    ),
+)
+
+private val galleryCategories = listOf(
+    Category(
+        id = "food",
+        name = "Seeded food",
+        type = CategoryType.EXPENSE,
+        storedIcon = StoredIcon(name = "restaurant", backgroundColor = "#E57373"),
+        createdOn = Instant.fromEpochMilliseconds(0),
+        updatedOn = Instant.fromEpochMilliseconds(0),
+        defaultKey = "food",
+    ),
+    Category(
+        id = "gym",
+        name = "Gym",
+        type = CategoryType.EXPENSE,
+        storedIcon = StoredIcon(name = "fitness_center", backgroundColor = "#5E35B1"),
+        createdOn = Instant.fromEpochMilliseconds(0),
+        updatedOn = Instant.fromEpochMilliseconds(0),
+    ),
+)
+
+@Composable
+private fun SelectionBlock() {
+    Column(verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
+        EmSectionHeader(title = "Selection sheets")
+        // Fixed heights: the sheets scroll their own lists (LazyColumn).
+        EmCard(variant = EmCardVariant.Filled) {
+            AccountSelectionScreen(
+                modifier = Modifier.height(260.dp),
+                accounts = galleryAccounts,
+                selectedAccount = galleryAccounts.first(),
+                createNewCallback = {},
+            )
+        }
+        EmCard(variant = EmCardVariant.Filled) {
+            CategorySelectionScreen(
+                modifier = Modifier.height(260.dp),
+                categories = galleryCategories,
+                selectedCategory = galleryCategories.first(),
+                createNewCallback = {},
+            )
+        }
+        EmSectionHeader(title = "Attachments")
+        Row(horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
+            AttachmentThumbnail(imagePath = "gallery/sample-receipt.jpg", onRemove = {})
+            AttachmentAddTile(onClick = {})
         }
     }
 }

@@ -51,4 +51,22 @@
     <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
     <string name="recurring_badge">Định kỳ</string>
     <string name="a11y_remove">Xóa %1$s</string>
+    <!-- Built-in category names (copies of core:common's, kept identical by CategoryNamesParityTest)
+         and the shared account/category selection sheets (copies of feature:account/category's). -->
+    <string name="category_clothing">Quần áo</string>
+    <string name="category_entertainment">Giải trí</string>
+    <string name="category_food">Ăn uống</string>
+    <string name="category_health">Sức khỏe</string>
+    <string name="category_leisure">Thư giãn</string>
+    <string name="category_shopping">Mua sắm</string>
+    <string name="category_transportation">Di chuyển</string>
+    <string name="category_utilities">Tiện ích</string>
+    <string name="category_salary">Lương</string>
+    <string name="category_gift">Quà tặng</string>
+    <string name="category_coupons">Phiếu giảm giá</string>
+    <string name="select_account">Chọn tài khoản</string>
+    <string name="search_accounts">Tìm tài khoản</string>
+    <string name="available_limit">Hạn mức khả dụng %1$s</string>
+    <string name="select_category">Chọn danh mục</string>
+    <string name="search_categories">Tìm danh mục</string>
 </resources>

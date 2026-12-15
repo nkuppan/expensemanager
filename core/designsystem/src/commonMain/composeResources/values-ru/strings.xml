@@ -51,4 +51,22 @@
     <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
     <string name="recurring_badge">Повторяющаяся</string>
     <string name="a11y_remove">Убрать %1$s</string>
+    <!-- Built-in category names (copies of core:common's, kept identical by CategoryNamesParityTest)
+         and the shared account/category selection sheets (copies of feature:account/category's). -->
+    <string name="category_clothing">Одежда</string>
+    <string name="category_entertainment">Развлечения</string>
+    <string name="category_food">Еда</string>
+    <string name="category_health">Здоровье</string>
+    <string name="category_leisure">Досуг</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_transportation">Транспорт</string>
+    <string name="category_utilities">Коммунальные услуги</string>
+    <string name="category_salary">Зарплата</string>
+    <string name="category_gift">Подарок</string>
+    <string name="category_coupons">Купоны</string>
+    <string name="select_account">Выбрать счёт</string>
+    <string name="search_accounts">Поиск счетов</string>
+    <string name="available_limit">Доступный лимит %1$s</string>
+    <string name="select_category">Выбрать категорию</string>
+    <string name="search_categories">Поиск категорий</string>
 </resources>

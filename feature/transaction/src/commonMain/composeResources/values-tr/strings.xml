@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_one">1</string>
+    <string name="number_two">2</string>
+    <string name="number_three">3</string>
+    <string name="number_four">4</string>
+    <string name="number_five">5</string>
+    <string name="number_six">6</string>
+    <string name="number_seven">7</string>
+    <string name="number_eight">8</string>
+    <string name="number_nine">9</string>
+    <string name="double_zero">00</string>
+
+    <string name="divide">/</string>
+    <string name="multiply">*</string>
+    <string name="minus">-</string>
+    <string name="dot">.</string>
+    <string name="zero">0</string>
+    <string name="plus">+</string>
+
+    <string name="unable_to_add_transaction">İşlem eklenemiyor</string>
+    <string name="unable_to_find_transaction">İşlem bulunamıyor</string>
+    <string name="transaction_delete_error_message">Bu işlem silinemiyor</string>
+
+    <string name="no_transactions_available">Seçilen dönem için işlem bulunmuyor.\nİşlemlerinizi not etmek için + düğmesine dokunun</string>
+    <string name="date">Tarih</string>
+    <string name="notes">Notlar</string>
+    <string name="expense">Gider</string>
+    <string name="income">Gelir</string>
+    <string name="transfer">Transfer</string>
+
+    <string name="refund">Refund</string>
+
+    <string name="select_different_account">Farklı bir hesap seçin. Kaynak ve hedef hesap aynı olamaz.</string>
+    <string name="amount_error_message">Lütfen geçerli bir tutar girin</string>
+    <string name="amount_should_greater_than_zero">Tutar sıfırdan büyük olmalıdır</string>
+    <string name="transaction_create_success">İşlem başarıyla oluşturuldu/güncellendi</string>
+    <string name="optional_details">İsteğe bağlı detaylar</string>
+    <string name="select_account">Hesap Seç</string>
+    <string name="select_category">Kategori Seç</string>
+    <string name="select_date">Tarih Seç</string>
+    <string name="select_time">Saat Seç</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
+
+    <string name="transaction">İşlem</string>
+    <string name="clear">Temizle</string>
+    <string name="cancel">İptal</string>
+    <string name="ok">Tamam</string>
+    <string name="amount">Tutar</string>
+    <string name="from_account">Kaynak Hesap</string>
+    <string name="to_account">Hedef Hesap</string>
+    <string name="attachments">Ekler</string>
+
+    <string name="edit_transaction">İşlemi Düzenle</string>
+    <string name="create_transaction">Yeni İşlem</string>
+    <string name="date_and_time">Tarih &amp; Saat</string>
+    <string name="delete">Sil</string>
+    <string name="save">Kaydet</string>
+    <string name="transaction_type">İşlem Türü</string>
+    <string name="details">Detaylar</string>
+
+    <string name="done">Bitti</string>
+    <string name="backspace">Geri sil</string>
+    <string name="add_transaction">İşlem Ekle</string>
+    <string name="repeat">Tekrarla</string>
+    <string name="repeat_never">Tekrarlanmaz</string>
+    <string name="repeat_daily">Günlük</string>
+    <string name="repeat_weekly">Haftalık</string>
+    <string name="repeat_monthly">Aylık</string>
+    <string name="repeat_yearly">Yıllık</string>
+    <string name="repeat_next">Sonraki kopya %1$s tarihinde kaydedilir</string>
+    <string name="recurring_transactions">Tekrarlayan işlemler</string>
+    <string name="recurring_schedule">%1$s · sonraki %2$s</string>
+    <string name="recurring_stop">Durdur</string>
+    <string name="recurring_stop_title">Tekrar durdurulsun mu?</string>
+    <string name="recurring_stop_message">Yeni kopya kaydedilmez. Kaydedilmiş işlemler kalır.</string>
+    <string name="recurring_empty_title">Henüz tekrarlayan işlem yok</string>
+    <string name="recurring_empty_message">İşlem eklerken Tekrarla altında Günlük, Haftalık, Aylık veya Yıllık seçin; sizin için kaydedilir.</string>
+    <string name="edit">Düzenle</string>
+    <string name="search_transactions_hint">Notlarda, kategorilerde, hesaplarda, tutarlarda ara</string>
+    <string name="search_spent">Harcanan %1$s</string>
+    <string name="search_earned">Kazanılan %1$s</string>
+    <string name="search_all_time">Tüm zamanlar</string>
+    <plurals name="search_result_count">
+        <item quantity="one">%1$d sonuç</item>
+        <item quantity="other">%1$d sonuç</item>
+    </plurals>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="no_matching_transactions">Aramanızla eşleşen işlem yok</string>
+    <string name="transaction_deleted">İşlem silindi</string>
+    <string name="undo">Geri al</string>
+    <string name="search_transactions">İşlem ara</string>
+    <string name="discard_changes_title">Değişiklikler silinsin mi?</string>
+    <string name="discard_changes_message">Bu işlemdeki değişiklikleriniz kaydedilmedi.</string>
+    <string name="discard">Sil</string>
+    <string name="keep_editing">Düzenlemeye devam et</string>
+    <string name="search_recurring">Tekrarlanan işlemlerde ara</string>
+    <string name="search_recurring_hint">Not, kategori, hesap ve tutar ara</string>
+    <string name="recurring_no_matches">Aramanızla eşleşen tekrarlanan işlem yok</string>
+    <string name="recurring_more_options">Diğer seçenekler</string>
+    <string name="recurring_edit">Düzenle</string>
+    <string name="edit_recurring_transaction">Tekrarlanan işlemi düzenle</string>
+    <string name="recurring_next_date">Sonraki tarih</string>
+    <string name="recurring_schedule_change_hint">Kaydettiğinizde yeni plan %1$s tarihinden başlar.</string>
+    <string name="recurring_edit_future_only">Değişiklikler yalnızca gelecek işlemlere uygulanır. Kaydedilmiş işlemler aynı kalır.</string>
+    <string name="recurring_next_date_in_past">Bugün veya sonrası için bir sonraki tarih seçin.</string>
+    <string name="recurring_part_of_series">Tekrarlanan serinin parçası</string>
+    <string name="recurring_edit_series">Gelecek işlemleri değiştirmek için seriyi düzenleyin</string>
+    <string name="add_recurring_transaction">Tekrarlanan işlem ekle</string>
+    <!-- Label above the one-tap chips of frequent entries on the add screen. -->
+    <string name="quick_picks">Sık kullanılanlar</string>
+    <!-- Repeat on a later date: only the plan is saved; the first entry is added on that day. -->
+    <string name="repeat_planned">Planlandı: ilk kez %1$s tarihinde eklenir. O zamana kadar hiçbir şey kaydedilmez.</string>
+    <string name="receipt_amount_not_found">Bu makbuzdan tutar okunamadı. Lütfen aşağıya girin.</string>
+    <string name="scan_receipt">Fişi tara</string>
+    <string name="reading_receipt">Fiş okunuyor…</string>
+    <string name="suggested_categories">Önerilen</string>
+    <string name="receipt_scanner_unavailable">Fiş tarayıcı bu cihazda kullanılamıyor</string>
+    <string name="receipt_scanner_preparing">Google Play Hizmetleri fiş tarayıcıyı indiriyor. Hazır olduğunda açılacak.</string>
+    <string name="debt_row_lent">%1$s kişisine borç verildi</string>
+    <string name="debt_row_borrowed">%1$s kişisinden borç alındı</string>
+    <string name="debt_row_received">%1$s geri ödedi</string>
+    <string name="debt_row_paid">%1$s kişisine geri ödendi</string>
+    <string name="amount_filter_active">Tutar filtresi: %1$s</string>
+    <string name="amount_filter_title">Tutara göre filtrele</string>
+    <string name="amount_filter_min">En az</string>
+    <string name="amount_filter_max">En fazla</string>
+    <string name="amount_filter_help">Sınır koymamak için alanı boş bırakın.</string>
+    <string name="amount_filter_range_error">En az tutar, en fazla tutardan büyük olamaz</string>
+    <string name="amount_filter_apply">Uygula</string>
+    <string name="amount_filter_at_least">%1$s veya daha fazla</string>
+    <string name="amount_filter_up_to">En fazla %1$s</string>
+    <string name="no_transactions_in_amount_range">Bu tutar aralığında işlem yok</string>
+
+    <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
+         make-transaction-form-multiplatform, design D2). -->
+    <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
+</resources>

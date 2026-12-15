@@ -1,5 +1,8 @@
 package com.naveenapps.expensemanager.core.designsystem.gallery
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onFirst
@@ -49,7 +52,12 @@ class DesignSystemGalleryRenderTest {
         setContent {
             // Read through Res, as EmTopBar does: proves the strings are bundled for iOS.
             back = stringResource(Res.string.a11y_back)
-            ExpenseManagerTheme(isDarkTheme = isDarkTheme) { ComponentGallery(showIndeterminate = false) }
+            // Scrollable, so every block lays out at full height as on the screenshot test's tall
+            // device: in the shorter test window the selection sheets near the bottom would get
+            // no height left, and their lazy lists would create no rows.
+            ExpenseManagerTheme(isDarkTheme = isDarkTheme) {
+                ComponentGallery(modifier = Modifier.verticalScroll(rememberScrollState()), showIndeterminate = false)
+            }
         }
         waitForIdle()
         assertTrue(back.isNotEmpty(), "a11y_back resolved to an empty string")
@@ -57,5 +65,13 @@ class DesignSystemGalleryRenderTest {
         onAllNodesWithContentDescription(back, useUnmergedTree = true).onFirst().assertExists()
         onNodeWithTag(EMPTY_STATE_TAG).assertExists()
         onNodeWithText("No accounts yet", useUnmergedTree = true).assertExists()
+        // The shared selection sheets (OpenSpec change move-remaining-designsystem-components-to-common).
+        // Section headers are Overline text, which EmText upper-cases ("SELECT ACCOUNT").
+        onNodeWithText("Select Account", ignoreCase = true, useUnmergedTree = true).assertExists()
+        onNodeWithText("Select Category", ignoreCase = true, useUnmergedTree = true).assertExists()
+        onNodeWithText("Credit Card", useUnmergedTree = true).assertExists()
+        // Stored as "Seeded food" with the built-in key "food": shown by its shared translated name.
+        onNodeWithText("Food", useUnmergedTree = true).assertExists()
+        onNodeWithText("Seeded food", useUnmergedTree = true).assertDoesNotExist()
     }
 }

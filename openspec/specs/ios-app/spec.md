@@ -56,3 +56,12 @@ cases and list the accounts with their balances and the transaction and category
 #### Scenario: Data on the simulator
 - **WHEN** the data screen opens on a fresh install, an account "Wallet" with 100 is added, then an expense of 25 from it, and the app is relaunched
 - **THEN** the screen lists Cash, Card-xxx, Bank Account and Wallet with Wallet at 75.00, 1 transaction and 11 categories
+
+### Requirement: The smoke app opens the shared transaction form
+The iOS smoke app SHALL present the shared transaction form from its data tab through a Swift
+entry point that takes only a close callback; saving SHALL add a real transaction and close the
+form.
+
+#### Scenario: Save from the shared form
+- **WHEN** the smoke app is built with `xcodebuild` and, on the simulator, an expense is saved from "Add (shared form)"
+- **THEN** the form closes and the data tab lists the new expense

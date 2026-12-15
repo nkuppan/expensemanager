@@ -31,9 +31,12 @@ class ComponentGalleryScreenshotTest {
         }
     }
 
-    /** Largest common accessibility font size: rows and buttons must not clip. */
+    /**
+     * Largest common accessibility font size: rows and buttons must not clip. A taller device than
+     * the other two: at 1.5x the gallery outgrew 3600dp when the selection sheets were added.
+     */
     @Test
-    @Config(fontScale = 1.5f)
+    @Config(qualifiers = "w411dp-h4200dp-xxhdpi", fontScale = 1.5f)
     fun componentsLargeFont() {
         captureRoboImage("src/androidHostTest/screenshots/component_gallery_font_1_5.png") {
             ExpenseManagerTheme(isDarkTheme = false) { ComponentGallery(showIndeterminate = false) }

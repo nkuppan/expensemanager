@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_one">1</string>
+    <string name="number_two">2</string>
+    <string name="number_three">3</string>
+    <string name="number_four">4</string>
+    <string name="number_five">5</string>
+    <string name="number_six">6</string>
+    <string name="number_seven">7</string>
+    <string name="number_eight">8</string>
+    <string name="number_nine">9</string>
+    <string name="double_zero">00</string>
+
+    <string name="divide">/</string>
+    <string name="multiply">*</string>
+    <string name="minus">-</string>
+    <string name="dot">.</string>
+    <string name="zero">0</string>
+    <string name="plus">+</string>
+
+    <string name="unable_to_add_transaction">लेन-देन जोड़ने में असमर्थ</string>
+    <string name="unable_to_find_transaction">लेन-देन खोजने में असमर्थ</string>
+    <string name="transaction_delete_error_message">इस लेन-देन को हटाने में असमर्थ</string>
+
+    <string name="no_transactions_available">चुनी गई अवधि के लिए कोई लेन-देन उपलब्ध नहीं है।\nअपना लेन-देन दर्ज करने के लिए + बटन दबाएं</string>
+    <string name="date">तारीख</string>
+    <string name="notes">नोट्स</string>
+    <string name="expense">खर्च</string>
+    <string name="income">आय</string>
+    <string name="transfer">ट्रांसफर</string>
+
+    <string name="refund">Refund</string>
+
+    <string name="select_different_account">अलग खाता चुनें। From और To खाता एक जैसा नहीं होना चाहिए।</string>
+    <string name="amount_error_message">कृपया मान्य राशि दर्ज करें</string>
+    <string name="amount_should_greater_than_zero">राशि शून्य से अधिक होनी चाहिए</string>
+    <string name="transaction_create_success">लेन-देन सफलतापूर्वक बनाया/अपडेट किया गया</string>
+    <string name="optional_details">वैकल्पिक विवरण</string>
+    <string name="select_account">खाता चुनें</string>
+    <string name="select_category">श्रेणी चुनें</string>
+    <string name="select_date">तारीख चुनें</string>
+    <string name="select_time">समय चुनें</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
+
+    <string name="transaction">लेन-देन</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="ok">OK</string>
+    <string name="amount">राशि</string>
+    <string name="from_account">किस खाते से</string>
+    <string name="to_account">किस खाते में</string>
+    <string name="attachments">अनुलग्नक</string>
+
+    <string name="edit_transaction">लेन-देन संपादित करें</string>
+    <string name="create_transaction">नया लेन-देन</string>
+    <string name="date_and_time">तारीख और समय</string>
+    <string name="delete">हटाएं</string>
+    <string name="save">सेव करें</string>
+    <string name="transaction_type">लेन-देन का प्रकार</string>
+    <string name="details">विवरण</string>
+
+    <string name="done">हो गया</string>
+    <string name="backspace">बैकस्पेस</string>
+    <string name="add_transaction">लेन-देन जोड़ें</string>
+    <string name="repeat">दोहराएँ</string>
+    <string name="repeat_never">नहीं दोहराएँ</string>
+    <string name="repeat_daily">रोज़</string>
+    <string name="repeat_weekly">हर हफ़्ते</string>
+    <string name="repeat_monthly">हर महीने</string>
+    <string name="repeat_yearly">हर साल</string>
+    <string name="repeat_next">अगली प्रति %1$s को दर्ज होगी</string>
+    <string name="recurring_transactions">आवर्ती लेन-देन</string>
+    <string name="recurring_schedule">%1$s · अगला %2$s को</string>
+    <string name="recurring_stop">रोकें</string>
+    <string name="recurring_stop_title">दोहराना बंद करें?</string>
+    <string name="recurring_stop_message">आगे कोई प्रति दर्ज नहीं होगी। पहले से दर्ज लेन-देन बने रहेंगे।</string>
+    <string name="recurring_empty_title">अभी कुछ नहीं दोहराया जा रहा</string>
+    <string name="recurring_empty_message">लेन-देन जोड़ते समय दोहराएँ में रोज़, हर हफ़्ते, हर महीने या हर साल चुनें, यह अपने आप दर्ज होगा।</string>
+    <string name="edit">एडिट करें</string>
+    <string name="search_transactions_hint">नोट, श्रेणियां, खाते, राशि खोजें</string>
+    <string name="search_spent">खर्च %1$s</string>
+    <string name="search_earned">आय %1$s</string>
+    <string name="search_all_time">पूरा समय</string>
+    <plurals name="search_result_count">
+        <item quantity="one">%1$d परिणाम</item>
+        <item quantity="other">%1$d परिणाम</item>
+    </plurals>
+    <string name="clear_search">खोज साफ़ करें</string>
+    <string name="no_matching_transactions">आपकी खोज से कोई लेन-देन मेल नहीं खाता</string>
+    <string name="transaction_deleted">लेन-देन हटाया गया</string>
+    <string name="undo">पूर्ववत करें</string>
+    <string name="search_transactions">लेन-देन खोजें</string>
+    <string name="discard_changes_title">बदलाव हटाएं?</string>
+    <string name="discard_changes_message">इस लेन-देन में आपके बदलाव सेव नहीं हुए हैं।</string>
+    <string name="discard">हटाएं</string>
+    <string name="keep_editing">संपादन जारी रखें</string>
+    <string name="search_recurring">आवर्ती लेन-देन खोजें</string>
+    <string name="search_recurring_hint">नोट्स, श्रेणियाँ, खाते, राशियाँ खोजें</string>
+    <string name="recurring_no_matches">आपकी खोज से कोई आवर्ती लेन-देन मेल नहीं खाता</string>
+    <string name="recurring_more_options">और विकल्प</string>
+    <string name="recurring_edit">संपादित करें</string>
+    <string name="edit_recurring_transaction">आवर्ती लेन-देन संपादित करें</string>
+    <string name="recurring_next_date">अगली तारीख</string>
+    <string name="recurring_schedule_change_hint">सहेजने पर नया शेड्यूल %1$s से शुरू होगा।</string>
+    <string name="recurring_edit_future_only">बदलाव केवल आने वाले लेन-देन पर लागू होते हैं। पहले से दर्ज लेन-देन वैसे ही रहते हैं।</string>
+    <string name="recurring_next_date_in_past">आज या उसके बाद की अगली तारीख चुनें।</string>
+    <string name="recurring_part_of_series">आवर्ती शृंखला का हिस्सा</string>
+    <string name="recurring_edit_series">आने वाले लेन-देन बदलने के लिए शृंखला संपादित करें</string>
+    <string name="add_recurring_transaction">आवर्ती लेन-देन जोड़ें</string>
+    <!-- Label above the one-tap chips of frequent entries on the add screen. -->
+    <string name="quick_picks">अक्सर जोड़े गए</string>
+    <!-- Repeat on a later date: only the plan is saved; the first entry is added on that day. -->
+    <string name="repeat_planned">योजना: पहली बार %1$s को जुड़ेगा। तब तक कुछ दर्ज नहीं होगा।</string>
+    <string name="receipt_amount_not_found">इस रसीद से राशि नहीं पढ़ी जा सकी। कृपया नीचे दर्ज करें।</string>
+    <string name="scan_receipt">रसीद स्कैन करें</string>
+    <string name="reading_receipt">रसीद पढ़ी जा रही है…</string>
+    <string name="suggested_categories">सुझाई गई</string>
+    <string name="receipt_scanner_unavailable">इस डिवाइस पर रसीद स्कैनर उपलब्ध नहीं है</string>
+    <string name="receipt_scanner_preparing">Google Play सेवाएँ रसीद स्कैनर डाउनलोड कर रही हैं। तैयार होते ही यह खुल जाएगा।</string>
+    <string name="debt_row_lent">%1$s को उधार दिया</string>
+    <string name="debt_row_borrowed">%1$s से उधार लिया</string>
+    <string name="debt_row_received">%1$s से वापस मिला</string>
+    <string name="debt_row_paid">%1$s को वापस किया</string>
+    <string name="amount_filter_active">राशि फ़िल्टर: %1$s</string>
+    <string name="amount_filter_title">राशि के अनुसार फ़िल्टर करें</string>
+    <string name="amount_filter_min">न्यूनतम</string>
+    <string name="amount_filter_max">अधिकतम</string>
+    <string name="amount_filter_help">कोई सीमा न रखने के लिए बॉक्स खाली छोड़ें।</string>
+    <string name="amount_filter_range_error">न्यूनतम राशि अधिकतम से ज़्यादा नहीं हो सकती</string>
+    <string name="amount_filter_apply">लागू करें</string>
+    <string name="amount_filter_at_least">%1$s या अधिक</string>
+    <string name="amount_filter_up_to">%1$s तक</string>
+    <string name="no_transactions_in_amount_range">इस राशि सीमा में कोई लेन-देन नहीं है</string>
+
+    <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
+         make-transaction-form-multiplatform, design D2). -->
+    <string name="error_save_failed">सेव नहीं हो सका। कृपया फिर से कोशिश करें।</string>
+    <string name="error_delete_failed">हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
+</resources>

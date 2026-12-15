@@ -1,6 +1,8 @@
 plugins {
     // Kotlin Multiplatform: Android + iOS (OpenSpec change add-ios-smoke-app).
     id("naveenapps.plugin.kmp.library")
+    // The shared transaction form in the smoke app (OpenSpec change make-transaction-form-multiplatform, D8).
+    id("naveenapps.plugin.kmp.compose")
 }
 
 // The one framework the iOS app links. It holds only Swift-facing entry points that delegate to
@@ -39,9 +41,17 @@ kotlin {
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)
+            // TransactionFormController: the shared form, its theme and the navigator it closes on
+            // (OpenSpec change make-transaction-form-multiplatform, design D8).
+            implementation(project(":feature:transaction"))
+            implementation(project(":core:navigation"))
+            implementation(project(":core:designsystem"))
+            implementation(libs.koin.compose.viewmodel)
         }
         iosTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
+            // IosKoinGraphTest resolves the form's ViewModel with a SavedStateHandle.
+            implementation(libs.compose.mp.lifecycle.viewmodelSavedstate)
         }
     }
 }

@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
+import com.naveenapps.expensemanager.core.navigation.handleNavigationCommands
 import com.naveenapps.expensemanager.core.repository.ActivityComponentProvider
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import kotlinx.coroutines.flow.filterNotNull

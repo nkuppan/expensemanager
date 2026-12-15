@@ -19,6 +19,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItem
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItemDefaults
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.MultiSelectionSheet
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
