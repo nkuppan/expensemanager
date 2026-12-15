@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.shared
 
+import androidx.lifecycle.SavedStateHandle
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.CheckAccountValidationUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.DeleteAccountUseCase
@@ -60,7 +61,10 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransact
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.UpdateTransactionUseCase
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.DateRangeType
+import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.repository.AccountRepository
+import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
@@ -69,14 +73,20 @@ import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
+import com.naveenapps.expensemanager.core.repository.FeedbackRepository
+import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.repository.OnboardingRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.RegionGuess
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
+import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
+import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateViewModel
+import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
+import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadViewModel
 import kotlin.reflect.KClass
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -90,6 +100,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.koin.core.annotation.KoinInternalApi
 import org.koin.core.context.loadKoinModules
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSFileManager
@@ -126,6 +137,17 @@ class IosKoinGraphTest {
         }
 
         assertEquals(emptyList(), failures)
+    }
+
+    @Test
+    fun theTransactionFormResolves() {
+        SharedApp.startIn(directory)
+        val koin = KoinPlatform.getKoin()
+
+        // As koinViewModel() does: the form reads its arguments from a SavedStateHandle (empty: a
+        // new transaction). OpenSpec change make-transaction-form-multiplatform, task 4.1.
+        koin.get<TransactionCreateViewModel> { parametersOf(SavedStateHandle()) }
+        koin.get<NumberPadViewModel>()
     }
 
     @OptIn(KoinInternalApi::class)
@@ -311,6 +333,14 @@ class IosKoinGraphTest {
             GetCountriesUseCase::class,
             PreselectCountryCurrencyUseCase::class,
             GetAverageDataUseCase::class,
+            // What the shared transaction form needs (make-transaction-form-multiplatform, D6, D7).
+            AnalyticsRepository::class,
+            FeedbackRepository::class,
+            BudgetAlertTrigger::class,
+            SharedReceiptRepository::class,
+            ImageStorageRepository::class,
+            AppComposeNavigator::class,
+            ReceiptTextReader::class,
         )
     }
 }

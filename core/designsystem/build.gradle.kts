@@ -38,6 +38,23 @@ kotlin {
             // (PinAndroidMaterial3Rule) removes that, so Android keeps 1.4.0 (design D4).
             api(libs.compose.mp.material3)
             api(libs.compose.mp.material.iconsExtended)
+            // The remaining components (OpenSpec change move-remaining-designsystem-components-to-common,
+            // design D3, D5): start-of-day and current month/year helpers, photos through Coil 3,
+            // ObserveAsEvents and the icon picker's ViewModel on the multiplatform lifecycle and Koin.
+            implementation(project(":core:foundation"))
+            // TransactionItem's day in the user's date format (OpenSpec change make-date-time-display-text-multiplatform).
+            implementation(project(":core:settings"))
+            implementation(libs.coil.compose)
+            implementation(libs.compose.mp.lifecycle.runtimeCompose)
+            implementation(libs.compose.mp.lifecycle.viewmodelCompose)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose.viewmodel)
+        }
+        // BackHandler's iOS actual (OpenSpec change move-remaining-designsystem-components-to-common,
+        // design D5). Android keeps the activity's OnBackPressedDispatcher, so it isn't added there.
+        iosMain.dependencies {
+            implementation(libs.compose.mp.navigationevent.compose)
         }
         // DesignSystemGalleryRenderTest renders the galleries on the iOS simulator (design D6).
         iosTest.dependencies {

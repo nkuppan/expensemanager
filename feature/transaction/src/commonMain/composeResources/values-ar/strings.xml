@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_one">1</string>
+    <string name="number_two">2</string>
+    <string name="number_three">3</string>
+    <string name="number_four">4</string>
+    <string name="number_five">5</string>
+    <string name="number_six">6</string>
+    <string name="number_seven">7</string>
+    <string name="number_eight">8</string>
+    <string name="number_nine">9</string>
+    <string name="double_zero">00</string>
+
+    <string name="divide">/</string>
+    <string name="multiply">*</string>
+    <string name="minus">-</string>
+    <string name="dot">.</string>
+    <string name="zero">0</string>
+    <string name="plus">+</string>
+
+    <string name="unable_to_add_transaction">تعذرت إضافة المعاملة</string>
+    <string name="unable_to_find_transaction">تعذر العثور على المعاملة</string>
+    <string name="transaction_delete_error_message">تعذر حذف هذه المعاملة</string>
+
+    <string name="no_transactions_available">لا توجد معاملات متاحة للفترة المحددة.\nانقر على زر + لتسجيل معاملاتك</string>
+    <string name="date">التاريخ</string>
+    <string name="notes">الملاحظات</string>
+    <string name="expense">المصروف</string>
+    <string name="income">الدخل</string>
+    <string name="transfer">تحويل</string>
+
+    <string name="select_different_account">اختر حسابًا مختلفًا. يجب ألا يكون حساب المصدر والوجهة متطابقين.</string>
+    <string name="amount_error_message">يرجى إدخال مبلغ صالح</string>
+    <string name="amount_should_greater_than_zero">يجب أن يكون المبلغ أكبر من صفر</string>
+    <string name="transaction_create_success">تم إنشاء/تحديث المعاملة بنجاح</string>
+    <string name="optional_details">تفاصيل اختيارية</string>
+    <string name="select_account">اختيار الحساب</string>
+    <string name="select_category">اختيار الفئة</string>
+    <string name="select_date">اختيار التاريخ</string>
+    <string name="select_time">اختيار الوقت</string>
+
+    <string name="transaction">المعاملة</string>
+    <string name="clear">مسح</string>
+    <string name="cancel">إلغاء</string>
+    <string name="ok">موافق</string>
+    <string name="amount">المبلغ</string>
+    <string name="from_account">من حساب</string>
+    <string name="to_account">إلى حساب</string>
+    <string name="attachments">المرفقات</string>
+
+    <string name="edit_transaction">تعديل المعاملة</string>
+    <string name="create_transaction">معاملة جديدة</string>
+    <string name="date_and_time">التاريخ والوقت</string>
+    <string name="delete">حذف</string>
+    <string name="save">حفظ</string>
+    <string name="transaction_type">نوع المعاملة</string>
+    <string name="details">التفاصيل</string>
+
+    <string name="done">تم</string>
+    <string name="backspace">رجوع للخلف</string>
+    <string name="add_transaction">إضافة معاملة</string>
+    <string name="repeat">التكرار</string>
+    <string name="repeat_never">بدون تكرار</string>
+    <string name="repeat_daily">يوميًا</string>
+    <string name="repeat_weekly">أسبوعيًا</string>
+    <string name="repeat_monthly">شهريًا</string>
+    <string name="repeat_yearly">سنويًا</string>
+    <string name="repeat_next">تُسجَّل النسخة التالية في %1$s</string>
+    <string name="recurring_transactions">المعاملات المتكررة</string>
+    <string name="recurring_schedule">%1$s · التالي في %2$s</string>
+    <string name="recurring_stop">إيقاف</string>
+    <string name="recurring_stop_title">إيقاف التكرار؟</string>
+    <string name="recurring_stop_message">لن تُسجَّل نسخ أخرى. تبقى المعاملات المسجلة كما هي.</string>
+    <string name="recurring_empty_title">لا شيء يتكرر بعد</string>
+    <string name="recurring_empty_message">عند إضافة معاملة، اختر يوميًا أو أسبوعيًا أو شهريًا أو سنويًا ضمن التكرار وستُسجَّل تلقائيًا.</string>
+    <string name="edit">تعديل</string>
+    <string name="search_transactions_hint">ابحث في الملاحظات والفئات والحسابات والمبالغ</string>
+    <string name="search_spent">المصروف %1$s</string>
+    <string name="search_earned">الدخل %1$s</string>
+    <string name="search_all_time">كل الأوقات</string>
+    <plurals name="search_result_count">
+        <item quantity="zero">%1$d نتيجة</item>
+        <item quantity="one">نتيجة واحدة</item>
+        <item quantity="two">نتيجتان</item>
+        <item quantity="few">%1$d نتائج</item>
+        <item quantity="many">%1$d نتيجة</item>
+        <item quantity="other">%1$d نتيجة</item>
+    </plurals>
+    <string name="clear_search">مسح البحث</string>
+    <string name="no_matching_transactions">لا توجد معاملات تطابق بحثك</string>
+    <string name="transaction_deleted">تم حذف المعاملة</string>
+    <string name="undo">تراجع</string>
+    <string name="search_transactions">البحث في المعاملات</string>
+    <string name="discard_changes_title">تجاهل التغييرات؟</string>
+    <string name="discard_changes_message">لم يتم حفظ تغييراتك على هذه المعاملة.</string>
+    <string name="discard">تجاهل</string>
+    <string name="keep_editing">متابعة التعديل</string>
+    <string name="search_recurring">البحث في المعاملات المتكررة</string>
+    <string name="search_recurring_hint">ابحث في الملاحظات والفئات والحسابات والمبالغ</string>
+    <string name="recurring_no_matches">لا توجد معاملات متكررة تطابق بحثك</string>
+    <string name="recurring_more_options">خيارات أخرى</string>
+    <string name="recurring_edit">تعديل</string>
+    <string name="edit_recurring_transaction">تعديل المعاملة المتكررة</string>
+    <string name="recurring_next_date">التاريخ التالي</string>
+    <string name="recurring_schedule_change_hint">سيبدأ الجدول الجديد عند الحفظ من %1$s.</string>
+    <string name="recurring_edit_future_only">تنطبق التغييرات على المعاملات القادمة فقط. تبقى المعاملات المسجلة كما هي.</string>
+    <string name="recurring_next_date_in_past">اختر تاريخًا تاليًا اليوم أو بعده.</string>
+    <string name="recurring_part_of_series">جزء من سلسلة متكررة</string>
+    <string name="recurring_edit_series">عدّل السلسلة لتغيير المعاملات القادمة</string>
+    <string name="add_recurring_transaction">إضافة معاملة متكررة</string>
+    <!-- Label above the one-tap chips of frequent entries on the add screen. -->
+    <string name="quick_picks">متكرر</string>
+    <!-- Repeat on a later date: only the plan is saved; the first entry is added on that day. -->
+    <string name="repeat_planned">مخطط: تُضاف أول مرة في %1$s. لا يُسجَّل شيء قبل ذلك.</string>
+    <string name="receipt_amount_not_found">تعذّرت قراءة مبلغ من هذا الإيصال. أدخله أدناه.</string>
+    <string name="scan_receipt">مسح الإيصال</string>
+    <string name="reading_receipt">جارٍ قراءة الإيصال…</string>
+    <string name="suggested_categories">مقترحة</string>
+    <string name="receipt_scanner_unavailable">ماسح الإيصالات غير متاح على هذا الجهاز</string>
+    <string name="receipt_scanner_preparing">تقوم خدمات Google Play بتنزيل ماسح الإيصالات، وسيفتح عندما يصبح جاهزًا.</string>
+    <string name="debt_row_lent">أقرضت %1$s</string>
+    <string name="debt_row_borrowed">اقترضت من %1$s</string>
+    <string name="debt_row_received">استرددت من %1$s</string>
+    <string name="debt_row_paid">سدّدت لـ %1$s</string>
+    <string name="amount_filter_active">تصفية المبلغ: %1$s</string>
+    <string name="amount_filter_title">التصفية حسب المبلغ</string>
+    <string name="amount_filter_min">الحد الأدنى</string>
+    <string name="amount_filter_max">الحد الأقصى</string>
+    <string name="amount_filter_help">اترك الحقل فارغًا لعدم تحديد حد.</string>
+    <string name="amount_filter_range_error">لا يمكن أن يكون الحد الأدنى أكبر من الحد الأقصى</string>
+    <string name="amount_filter_apply">تطبيق</string>
+    <string name="amount_filter_at_least">%1$s أو أكثر</string>
+    <string name="amount_filter_up_to">حتى %1$s</string>
+    <string name="no_transactions_in_amount_range">لا توجد معاملات ضمن نطاق المبلغ هذا</string>
+
+    <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
+         make-transaction-form-multiplatform, design D2). -->
+    <string name="error_save_failed">تعذّر الحفظ. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_delete_failed">تعذّر الحذف. يُرجى المحاولة مرة أخرى.</string>
+</resources>

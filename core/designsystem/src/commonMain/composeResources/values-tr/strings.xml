@@ -51,4 +51,22 @@
     <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
     <string name="recurring_badge">Yinelenen</string>
     <string name="a11y_remove">%1$s kaldır</string>
+    <!-- Built-in category names (copies of core:common's, kept identical by CategoryNamesParityTest)
+         and the shared account/category selection sheets (copies of feature:account/category's). -->
+    <string name="category_clothing">Giyim</string>
+    <string name="category_entertainment">Eğlence</string>
+    <string name="category_food">Yiyecek</string>
+    <string name="category_health">Sağlık</string>
+    <string name="category_leisure">Boş Zaman</string>
+    <string name="category_shopping">Alışveriş</string>
+    <string name="category_transportation">Ulaşım</string>
+    <string name="category_utilities">Faturalar</string>
+    <string name="category_salary">Maaş</string>
+    <string name="category_gift">Hediye</string>
+    <string name="category_coupons">Kuponlar</string>
+    <string name="select_account">Hesap Seç</string>
+    <string name="search_accounts">Hesap ara</string>
+    <string name="available_limit">Kullanılabilir limit %1$s</string>
+    <string name="select_category">Kategori Seç</string>
+    <string name="search_categories">Kategori ara</string>
 </resources>

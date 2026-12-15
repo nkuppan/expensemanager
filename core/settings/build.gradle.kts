@@ -11,6 +11,8 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.androidx.dataStore.preference.core)
             implementation(libs.kotlinx.coroutines.core)
+            // Date and time display text (OpenSpec change make-date-time-display-text-multiplatform).
+            implementation(libs.kotlinx.datetime)
             // The SettingsStore qualifier and the shared Koin module (OpenSpec change wire-koin-for-ios).
             implementation(project(":core:datastore"))
             implementation(project.dependencies.platform(libs.koin.bom))

@@ -14,12 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 
-/** The two entry points [IconAndColorComponent]'s Photo sheet needs — everything else (launcher
- * registration, the pending capture Uri, the runtime permission check) is handled internally. */
-data class ImagePickerActions(
-    val onCaptureRequested: () -> Unit,
-    val onGalleryRequested: () -> Unit,
-)
+// ImagePickerActions lives in commonMain (PlatformImagePicker.kt); this is Android's picker.
 
 /**
  * Wires up the camera-capture + gallery-pick flow shared by every "attach a custom photo" screen

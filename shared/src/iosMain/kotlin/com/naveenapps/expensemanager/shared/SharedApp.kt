@@ -10,7 +10,10 @@ import com.naveenapps.expensemanager.core.datastore.di.DataStoreScope
 import com.naveenapps.expensemanager.core.datastore.di.DatastoreModule
 import com.naveenapps.expensemanager.core.domain.usecase.di.UseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.PreloadDefaultDataUseCase
+import com.naveenapps.expensemanager.core.navigation.NavigationModule
 import com.naveenapps.expensemanager.core.settings.di.CoreSettingsModule
+import com.naveenapps.expensemanager.feature.transaction.di.TransactionFormIosModule
+import com.naveenapps.expensemanager.feature.transaction.di.TransactionFormViewModelModule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.job
@@ -36,6 +39,16 @@ internal val iosDataModules: List<Module> = listOf(
     UseCaseModule,
 )
 
+/**
+ * The data layer plus the shared screens the smoke app shows (OpenSpec change
+ * make-transaction-form-multiplatform, design D8): the navigator and the transaction form.
+ */
+internal val iosAppModules: List<Module> = iosDataModules + listOf(
+    NavigationModule,
+    TransactionFormViewModelModule,
+    TransactionFormIosModule,
+)
+
 /** Starts the shared data layer on iOS. Swift calls [start] once at launch. */
 object SharedApp {
 
@@ -56,7 +69,7 @@ object SharedApp {
                     ),
                 )
             }
-            modules(iosDataModules)
+            modules(iosAppModules)
         }
         // Awaited, so the first screen already sees the default categories and accounts.
         runBlocking { KoinPlatform.getKoin().get<PreloadDefaultDataUseCase>().invoke() }

@@ -63,11 +63,13 @@ import com.naveenapps.expensemanager.feature.settings.SettingsScreen
 import com.naveenapps.expensemanager.feature.settings.advanced.AdvancedSettingsScreen
 import com.naveenapps.expensemanager.feature.settings.autobackup.AutoBackupScreen
 import com.naveenapps.expensemanager.feature.settings.restore.RestoreScreen
-import com.naveenapps.expensemanager.feature.transaction.R as TransactionR
 import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateScreen
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditScreen
+import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
+import com.naveenapps.expensemanager.feature.transaction.resources.add_transaction
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 /** New installs get the guided flow; false brings back the single setup screen. */
@@ -286,7 +288,7 @@ fun HomeScreen(
             if (homeScreenBottomBarItems != HomeScreenBottomBarItems.Analysis) {
                 EmFab(
                     icon = Icons.Rounded.Add,
-                    contentDescription = stringResource(TransactionR.string.add_transaction),
+                    contentDescription = stringResource(TransactionRes.string.add_transaction),
                     onClick = viewModel::openAddTransaction,
                 )
             }
