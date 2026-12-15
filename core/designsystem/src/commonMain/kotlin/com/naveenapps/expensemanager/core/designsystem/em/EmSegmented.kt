@@ -42,7 +42,7 @@ fun EmSegmented(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    icons: List<ImageVector>? = null,
+    icons: List<ImageVector?>? = null,
     accents: List<Color>? = null,
 ) {
     if (options.isEmpty()) return

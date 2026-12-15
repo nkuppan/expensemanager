@@ -25,10 +25,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Repeat
@@ -49,11 +51,14 @@ import com.naveenapps.expensemanager.core.designsystem.components.AttachmentView
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
+import com.naveenapps.expensemanager.core.designsystem.em.EmCardVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmChip
 import com.naveenapps.expensemanager.core.designsystem.em.EmChipRow
 import com.naveenapps.expensemanager.core.designsystem.em.EmConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmDeleteConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmLoading
+import com.naveenapps.expensemanager.core.designsystem.em.EmLoadingVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmModalSheet
 import com.naveenapps.expensemanager.core.designsystem.em.EmNoSearchResults
 import com.naveenapps.expensemanager.core.designsystem.em.EmPickerField
@@ -95,6 +100,7 @@ import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Currency
+import com.naveenapps.expensemanager.core.model.CurrencyPosition
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.ReminderTimeState
 import com.naveenapps.expensemanager.core.model.StoredIcon
@@ -114,6 +120,7 @@ import com.naveenapps.expensemanager.feature.transaction.resources.amount_error_
 import com.naveenapps.expensemanager.feature.transaction.resources.attachments
 import com.naveenapps.expensemanager.feature.transaction.resources.create_transaction
 import com.naveenapps.expensemanager.feature.transaction.resources.delete
+import com.naveenapps.expensemanager.feature.transaction.resources.details
 import com.naveenapps.expensemanager.feature.transaction.resources.discard
 import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_message
 import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_title
@@ -139,6 +146,7 @@ import com.naveenapps.expensemanager.feature.transaction.resources.repeat_planne
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat_weekly
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat_yearly
 import com.naveenapps.expensemanager.feature.transaction.resources.save
+import com.naveenapps.expensemanager.feature.transaction.resources.scan_receipt
 import com.naveenapps.expensemanager.feature.transaction.resources.search_transactions_hint
 import com.naveenapps.expensemanager.feature.transaction.resources.select_account
 import com.naveenapps.expensemanager.feature.transaction.resources.select_category
@@ -146,6 +154,7 @@ import com.naveenapps.expensemanager.feature.transaction.resources.select_date
 import com.naveenapps.expensemanager.feature.transaction.resources.select_original_transaction
 import com.naveenapps.expensemanager.feature.transaction.resources.select_time
 import com.naveenapps.expensemanager.feature.transaction.resources.to_account
+import com.naveenapps.expensemanager.feature.transaction.resources.transaction_type
 import com.naveenapps.expensemanager.feature.transaction.resources.transfer
 import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
 import kotlin.time.Clock
@@ -219,6 +228,8 @@ internal fun TransactionCreateScreenContent(
     onScanReceipt: () -> Unit = {},
     snackbarHostState: EmSnackbarHostState = remember { EmSnackbarHostState() },
 ) {
+    val focusManager = LocalFocusManager.current
+
     // System back goes through the same path as the top-bar back arrow, so unsaved edits get a
     // "Discard changes?" prompt and attachments added in this session are cleaned up.
     BackHandler { onAction.invoke(TransactionCreateAction.ClosePage) }
@@ -244,28 +255,33 @@ internal fun TransactionCreateScreenContent(
             onConfirm = { amount ->
                 onAction.invoke(TransactionCreateAction.SetNumberPadValue(amount))
             },
+            // Scan receipt and the recent quick picks, one chip row over the result (asked
+            // 15 Dec in the canvas, OpenSpec change match-transaction-form-to-board).
             header = if (state.quickPicks.isEmpty() && !state.canScanReceipt) {
                 null
             } else {
                 {
-                    Column(modifier = Modifier.padding(top = EmTheme.spacing.lg)) {
-                        if (state.canScanReceipt) {
-                            ScanReceiptChip(
-                                modifier = Modifier.padding(horizontal = EmTheme.spacing.lg),
-                                isReading = state.isReadingReceipt,
-                                onClick = onScanReceipt,
-                            )
-                        }
-                        if (state.quickPicks.isNotEmpty()) {
-                            QuickPickRow(
-                                picks = state.quickPicks,
-                                onPick = { onAction.invoke(TransactionCreateAction.ApplyQuickPick(it)) },
-                                contentPadding = PaddingValues(horizontal = EmTheme.spacing.lg),
-                            )
-                        }
-                    }
+                    QuickPickRow(
+                        picks = state.quickPicks,
+                        onPick = { onAction.invoke(TransactionCreateAction.ApplyQuickPick(it)) },
+                        contentPadding = PaddingValues(horizontal = EmTheme.spacing.lg),
+                        showCaption = false,
+                        categoryIcons = true,
+                        leadingChip = if (state.canScanReceipt) {
+                            {
+                                ScanReceiptChip(
+                                    isReading = state.isReadingReceipt,
+                                    onClick = onScanReceipt,
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                    )
                 }
             },
+            currencySymbol = state.currency.symbol,
+            symbolAfterAmount = state.currency.position == CurrencyPosition.SUFFIX,
         )
     } else if (state.showCategorySelection) {
         CategorySelectionView(state, onAction)
@@ -289,7 +305,7 @@ internal fun TransactionCreateScreenContent(
         snackbarHostState = snackbarHostState,
         topBar = {
             EmTopBar(
-                navigation = EmTopBarNavigation.Back,
+                navigation = EmTopBarNavigation.Close,
                 onNavigationClick = {
                     onAction.invoke(TransactionCreateAction.ClosePage)
                 },
@@ -299,12 +315,30 @@ internal fun TransactionCreateScreenContent(
                     stringResource(TransactionRes.string.create_transaction)
                 },
                 actions = {
+                    // Only a new transaction can be filled from a receipt (OpenSpec change
+                    // move-transaction-form-scan-and-quick-picks).
+                    if (state.canScanReceipt) {
+                        if (state.isReadingReceipt) {
+                            EmLoading(
+                                modifier = Modifier.padding(EmTheme.spacing.md),
+                                variant = EmLoadingVariant.Inline,
+                            )
+                        } else {
+                            EmIconButton(
+                                icon = Icons.Outlined.DocumentScanner,
+                                contentDescription = stringResource(TransactionRes.string.scan_receipt),
+                                onClick = {
+                                    focusManager.clearFocus(force = true)
+                                    onScanReceipt()
+                                },
+                            )
+                        }
+                    }
                     if (state.showDeleteButton) {
                         EmIconButton(
                             icon = Icons.Outlined.Delete,
                             contentDescription = stringResource(TransactionRes.string.delete),
                             onClick = { onAction.invoke(TransactionCreateAction.ShowDeleteDialog) },
-                            tint = EmTheme.colors.scheme.error,
                         )
                     }
                 },
@@ -459,18 +493,49 @@ private fun TransactionCreateContent(
 
     Column(
         modifier = modifier.padding(horizontal = EmTheme.spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.md),
+        verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.xs),
     ) {
-        // The segmented control labels itself (Income / Expense / Transfer), so no header or card.
-        TransactionTypeSelectionView(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = EmTheme.spacing.sm),
-            selectedTransactionType = state.transactionType,
-            onTransactionTypeChange = {
-                onAction.invoke(TransactionCreateAction.ChangeTransactionType(it))
-            },
-        )
+        // Part of a recurring series: a highlighted card first (OpenSpec change match-transaction-form-to-board).
+        state.recurringRuleId?.let {
+            EmCard(
+                modifier = Modifier.padding(top = EmTheme.spacing.xs),
+                variant = EmCardVariant.Highlight,
+            ) {
+                EmSettingItem(
+                    icon = Icons.Outlined.EventRepeat,
+                    title = stringResource(TransactionRes.string.recurring_part_of_series),
+                    supporting = stringResource(TransactionRes.string.recurring_edit_series),
+                    onClick = { onAction.invoke(TransactionCreateAction.OpenRecurringSeries) },
+                )
+            }
+        }
+
+        // Frequent entries first, each with its category's icon: one tap fills the form.
+        if (state.quickPicks.isNotEmpty()) {
+            QuickPickRow(
+                modifier = Modifier.padding(top = EmTheme.spacing.sm),
+                showCaption = false,
+                categoryIcons = true,
+                picks = state.quickPicks,
+                onPick = {
+                    focusManager.clearFocus(force = true)
+                    onAction.invoke(TransactionCreateAction.ApplyQuickPick(it))
+                },
+            )
+        }
+
+        EmSection(
+            title = stringResource(TransactionRes.string.transaction_type),
+            modifier = if (state.quickPicks.isEmpty()) Modifier.padding(top = EmTheme.spacing.sm) else Modifier,
+        ) {
+            TransactionTypeSelectionView(
+                modifier = Modifier.fillMaxWidth(),
+                selectedTransactionType = state.transactionType,
+                onTransactionTypeChange = {
+                    onAction.invoke(TransactionCreateAction.ChangeTransactionType(it))
+                },
+            )
+        }
 
         if (state.transactionType.isRefund()) {
             EmSection(title = stringResource(TransactionRes.string.original_transaction)) {
@@ -492,15 +557,16 @@ private fun TransactionCreateContent(
             }
         }
 
-        // Amount, date and time, and notes: the fields label themselves, so no section header.
-        EmCard {
+        EmSection(title = stringResource(TransactionRes.string.details)) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(EmTheme.spacing.md),
-                verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.xs),
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
             ) {
                 EmAmountField(
+                    currencySymbol = state.currency.symbol,
+                    symbolAfterAmount = state.currency.position == CurrencyPosition.SUFFIX,
+                    large = true,
+                    filled = true,
                     value = state.amount.value,
                     onValueChange = { state.amount.onValueChange?.invoke(it) },
                     label = stringResource(TransactionRes.string.amount),
@@ -516,30 +582,9 @@ private fun TransactionCreateContent(
                     },
                 )
 
-                if (state.canScanReceipt) {
-                    ScanReceiptChip(
-                        isReading = state.isReadingReceipt,
-                        onClick = {
-                            focusManager.clearFocus(force = true)
-                            onScanReceipt()
-                        },
-                    )
-                }
-
-                if (state.quickPicks.isNotEmpty()) {
-                    QuickPickRow(
-                        modifier = Modifier.padding(vertical = EmTheme.spacing.xs),
-                        picks = state.quickPicks,
-                        onPick = {
-                            focusManager.clearFocus(force = true)
-                            onAction.invoke(TransactionCreateAction.ApplyQuickPick(it))
-                        },
-                    )
-                }
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.md),
+                    horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
                 ) {
                     EmPickerField(
                         label = stringResource(TransactionRes.string.select_date),
@@ -550,6 +595,7 @@ private fun TransactionCreateContent(
                         },
                         modifier = Modifier.weight(1f),
                         leadingIcon = Icons.Outlined.EditCalendar,
+                        filled = true,
                     )
                     EmPickerField(
                         label = stringResource(TransactionRes.string.select_time),
@@ -559,6 +605,7 @@ private fun TransactionCreateContent(
                         },
                         modifier = Modifier.weight(1f),
                         leadingIcon = Icons.Outlined.AccessTime,
+                        filled = true,
                     )
                 }
 
@@ -568,6 +615,7 @@ private fun TransactionCreateContent(
                     singleLine = false,
                     maxLines = 3,
                     leadingIcon = Icons.AutoMirrored.Filled.Notes,
+                    filled = true,
                     placeholder = stringResource(TransactionRes.string.optional_details),
                     label = stringResource(TransactionRes.string.notes),
                     onValueChange = {
@@ -582,26 +630,25 @@ private fun TransactionCreateContent(
             }
         }
 
-        state.recurringRuleId?.let {
-            EmSection(title = stringResource(TransactionRes.string.repeat)) {
-                EmCard {
-                    EmSettingItem(
-                        icon = Icons.Outlined.EventRepeat,
-                        title = stringResource(TransactionRes.string.recurring_part_of_series),
-                        supporting = stringResource(TransactionRes.string.recurring_edit_series),
-                        onClick = { onAction.invoke(TransactionCreateAction.OpenRecurringSeries) },
+        // Repeat: its title, the chips and the next-copy line in one card, under Details (asked
+        // 15 Dec in the canvas, OpenSpec change match-transaction-form-to-board).
+        if (state.canRepeat) {
+            EmCard(modifier = Modifier.padding(top = EmTheme.spacing.md)) {
+                Column(
+                    modifier = Modifier.padding(horizontal = EmTheme.spacing.lg, vertical = EmTheme.spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
+                ) {
+                    EmText(
+                        text = stringResource(TransactionRes.string.repeat),
+                        role = EmTextRole.Overline,
+                        color = EmTextColor.Supporting,
+                    )
+                    RepeatSelector(
+                        selected = state.repeat,
+                        startDate = state.dateTime,
+                        onSelect = { onAction.invoke(TransactionCreateAction.SelectRepeat(it)) },
                     )
                 }
-            }
-        }
-
-        if (state.canRepeat) {
-            EmSection(title = stringResource(TransactionRes.string.repeat)) {
-                RepeatSelector(
-                    selected = state.repeat,
-                    startDate = state.dateTime,
-                    onSelect = { onAction.invoke(TransactionCreateAction.SelectRepeat(it)) },
-                )
             }
         }
 
@@ -640,10 +687,10 @@ private fun TransactionCreateContent(
 
         EmSection(
             title = stringResource(
-                if (state.transactionType == TransactionType.TRANSFER) {
-                    TransactionRes.string.from_account
+                if (state.transactionType == TransactionType.INCOME) {
+                    TransactionRes.string.to_account
                 } else {
-                    TransactionRes.string.select_account
+                    TransactionRes.string.from_account
                 },
             ),
         ) {
@@ -651,8 +698,7 @@ private fun TransactionCreateContent(
                 name = state.selectedFromAccount.name,
                 icon = state.selectedFromAccount.storedIcon.name,
                 iconBackgroundColor = state.selectedFromAccount.storedIcon.backgroundColor,
-                amount = state.selectedFromAccount.amount.amountString,
-                amountTone = state.selectedFromAccount.amountTone,
+                subtitle = state.selectedFromAccount.amount.amountString,
                 customImagePath = state.selectedFromAccount.storedIcon.customImagePath,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
@@ -678,8 +724,7 @@ private fun TransactionCreateContent(
                     name = state.selectedToAccount.name,
                     icon = state.selectedToAccount.storedIcon.name,
                     iconBackgroundColor = state.selectedToAccount.storedIcon.backgroundColor,
-                    amount = state.selectedToAccount.amount.amountString,
-                    amountTone = state.selectedToAccount.amountTone,
+                    subtitle = state.selectedToAccount.amount.amountString,
                     customImagePath = state.selectedToAccount.storedIcon.customImagePath,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
@@ -747,33 +792,36 @@ private fun RepeatSelector(
         RecurringFrequency.MONTHLY to TransactionRes.string.repeat_monthly,
         RecurringFrequency.YEARLY to TransactionRes.string.repeat_yearly,
     )
-    EmCard {
-        Column(modifier = Modifier.padding(horizontal = EmTheme.spacing.md, vertical = EmTheme.spacing.sm)) {
-            EmChipRow {
-                options.forEach { (frequency, label) ->
-                    EmChip(
-                        label = stringResource(label),
-                        selected = selected == frequency,
-                        onClick = { onSelect(frequency) },
-                        leadingIcon = if (selected == frequency && frequency != null) Icons.Outlined.Repeat else null,
-                    )
-                }
-            }
-            if (selected != null) {
-                // Dated on a later day: only the plan is saved, and the first entry is added then.
-                val planned = remember(startDate) { isOnLaterDay(startDate) }
-                val next = remember(selected, startDate) { occurrenceDate(startDate, selected, 1) }
-                EmText(
-                    text = if (planned) {
-                        stringResource(TransactionRes.string.repeat_planned, startDate.toDisplayDate())
-                    } else {
-                        stringResource(TransactionRes.string.repeat_next, next.toDisplayDate())
+    Column {
+        EmChipRow {
+            options.forEach { (frequency, label) ->
+                EmChip(
+                    label = stringResource(label),
+                    selected = selected == frequency,
+                    onClick = { onSelect(frequency) },
+                    filled = true,
+                    leadingIcon = when {
+                        selected != frequency -> null
+                        frequency == null -> Icons.Default.Check
+                        else -> Icons.Outlined.Repeat
                     },
-                    modifier = Modifier.padding(top = EmTheme.spacing.xs),
-                    role = EmTextRole.Supporting,
-                    color = EmTextColor.Supporting,
                 )
             }
+        }
+        if (selected != null) {
+            // Dated on a later day: only the plan is saved, and the first entry is added then.
+            val planned = remember(startDate) { isOnLaterDay(startDate) }
+            val next = remember(selected, startDate) { occurrenceDate(startDate, selected, 1) }
+            EmText(
+                text = if (planned) {
+                    stringResource(TransactionRes.string.repeat_planned, startDate.toDisplayDate())
+                } else {
+                    stringResource(TransactionRes.string.repeat_next, next.toDisplayDate())
+                },
+                modifier = Modifier.padding(top = EmTheme.spacing.xs, start = EmTheme.spacing.xs),
+                role = EmTextRole.Supporting,
+                color = EmTextColor.Supporting,
+            )
         }
     }
 }

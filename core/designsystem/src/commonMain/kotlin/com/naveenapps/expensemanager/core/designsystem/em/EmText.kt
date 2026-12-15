@@ -14,6 +14,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 
 /** Typography roles; see EmTypography for what each is for. */
@@ -35,6 +36,9 @@ enum class EmTextRole {
 
     /** The title of a card that is a section of its own. */
     CardTitle,
+
+    /** A calculator's result: 36 sp, semi-bold, tabular figures (the number pad). */
+    Calculator,
 }
 
 /** Text colours by meaning. Anything else is a new token, not a one-off colour. */
@@ -48,6 +52,9 @@ enum class EmTextColor {
     Warning,
     Error,
     OnPrimary,
+
+    /** Text on a primary-container surface (tonal buttons, the number pad's operator keys). */
+    OnPrimaryContainer,
     Disabled,
 }
 
@@ -67,6 +74,7 @@ internal fun EmTextRole.style(): TextStyle {
         EmTextRole.Code -> type.code
         EmTextRole.Badge -> type.badge
         EmTextRole.CardTitle -> type.cardTitle
+        EmTextRole.Calculator -> type.amountLarge.copy(fontSize = 36.sp, lineHeight = 44.sp)
     }
 }
 
@@ -83,6 +91,7 @@ internal fun EmTextColor.color(): Color {
         EmTextColor.Warning -> colors.warning
         EmTextColor.Error -> colors.scheme.error
         EmTextColor.OnPrimary -> colors.scheme.onPrimary
+        EmTextColor.OnPrimaryContainer -> colors.scheme.onPrimaryContainer
         EmTextColor.Disabled -> colors.scheme.onSurface.copy(alpha = EmTheme.alpha.disabled)
     }
 }

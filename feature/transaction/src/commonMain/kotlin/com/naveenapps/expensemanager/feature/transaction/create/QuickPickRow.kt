@@ -17,10 +17,12 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmChipVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
+import com.naveenapps.expensemanager.core.designsystem.icons.emIconFor
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.feature.transaction.resources.Res
 import com.naveenapps.expensemanager.feature.transaction.resources.quick_picks
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -33,23 +35,34 @@ internal fun QuickPickRow(
     onPick: (QuickPick) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
+    /** The "Frequent" caption above the chips (the number pad's header shows it, the form doesn't). */
+    showCaption: Boolean = true,
+    /** Each chip shows its category's icon instead of the history icon. */
+    categoryIcons: Boolean = false,
+    /** A chip before the picks, such as the keypad's "Scan receipt". */
+    leadingChip: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.xs),
     ) {
-        EmText(
-            text = stringResource(Res.string.quick_picks),
-            modifier = Modifier.padding(
-                start = contentPadding.calculateStartPadding(LocalLayoutDirection.current),
-            ),
-            role = EmTextRole.Supporting,
-            color = EmTextColor.Supporting,
-        )
+        if (showCaption) {
+            EmText(
+                text = stringResource(Res.string.quick_picks),
+                modifier = Modifier.padding(
+                    start = contentPadding.calculateStartPadding(LocalLayoutDirection.current),
+                ),
+                role = EmTextRole.Supporting,
+                color = EmTextColor.Supporting,
+            )
+        }
         LazyRow(
             contentPadding = contentPadding,
             horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
         ) {
+            if (leadingChip != null) {
+                item(key = "leading") { leadingChip() }
+            }
             items(picks, key = { it.key }) { pick ->
                 val name = pick.notes.ifBlank {
                     pick.category.displayName()
@@ -58,7 +71,10 @@ internal fun QuickPickRow(
                     label = if (pick.amountText.isBlank()) name else "$name · ${pick.amountText}",
                     onClick = { onPick(pick) },
                     variant = EmChipVariant.Suggestion,
-                    leadingIcon = Icons.Outlined.History,
+                    leadingIcon = if (categoryIcons) null else Icons.Outlined.History,
+                    leadingPainter = if (categoryIcons) painterResource(emIconFor(pick.category.storedIcon.name)) else null,
+                    // On the form's background the chips are white, as on the board.
+                    filled = categoryIcons,
                 )
             }
         }

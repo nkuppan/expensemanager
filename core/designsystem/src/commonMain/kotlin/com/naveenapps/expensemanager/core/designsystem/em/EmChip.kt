@@ -19,6 +19,7 @@ import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -54,8 +55,11 @@ fun EmChip(
     onRemove: (() -> Unit)? = null,
     enabled: Boolean = true,
     loading: Boolean = false,
+    /** A card-coloured (white in light theme) background instead of a transparent one. */
+    filled: Boolean = false,
 ) {
     val shape = EmTheme.shapes.sm
+    val container = if (filled) EmTheme.colors.scheme.surfaceContainerLowest else Color.Transparent
     val text: @Composable () -> Unit = {
         Text(text = label, style = EmTheme.type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -79,6 +83,7 @@ fun EmChip(
                 null
             },
             colors = FilterChipDefaults.filterChipColors(
+                containerColor = container,
                 selectedContainerColor = EmTheme.colors.scheme.primaryContainer,
                 selectedLabelColor = EmTheme.colors.scheme.onPrimaryContainer,
                 selectedLeadingIconColor = EmTheme.colors.scheme.onPrimaryContainer,
@@ -116,6 +121,7 @@ fun EmChip(
             shape = shape,
             leadingIcon = leading,
             colors = AssistChipDefaults.assistChipColors(
+                containerColor = container,
                 leadingIconContentColor = EmTheme.colors.scheme.primary,
             ),
         )

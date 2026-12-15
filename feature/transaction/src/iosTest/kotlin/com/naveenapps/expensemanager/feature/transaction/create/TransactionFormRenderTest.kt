@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.feature.transaction.create
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
@@ -44,7 +45,8 @@ class TransactionFormRenderTest {
         }
         waitForIdle()
         onNodeWithText(texts.getValue("save"), useUnmergedTree = true).assertExists()
-        onNodeWithText(texts.getValue("scan"), useUnmergedTree = true).assertExists()
+        // Scan receipt is a top-bar icon (move-transaction-form-scan-and-quick-picks).
+        onNodeWithContentDescription(texts.getValue("scan"), useUnmergedTree = true).assertExists()
         onNodeWithText(texts.getValue("attachments"), ignoreCase = true, useUnmergedTree = true).assertExists()
     }
 
@@ -65,8 +67,24 @@ class TransactionFormRenderTest {
         }
         waitForIdle()
         onNodeWithText(texts.getValue("save"), useUnmergedTree = true).assertExists()
-        onNodeWithText(texts.getValue("scan"), useUnmergedTree = true).assertDoesNotExist()
+        onNodeWithContentDescription(texts.getValue("scan"), useUnmergedTree = true).assertDoesNotExist()
         onNodeWithText(texts.getValue("attachments"), ignoreCase = true, useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun amountShowsTheCurrencySymbol() = runComposeUiTest {
+        // match-transaction-form-to-board: the symbol sits in the amount field, before the amount.
+        val filled = TextFieldValue(value = "640", valueError = false, onValueChange = {})
+        setContent {
+            ExpenseManagerTheme(isDarkTheme = false) {
+                TransactionCreateScreenContent(
+                    state = getTransactionState(filled, TransactionType.EXPENSE),
+                    onAction = {},
+                )
+            }
+        }
+        waitForIdle()
+        onNodeWithText("$ ", useUnmergedTree = true).assertExists()
     }
 
     @Test

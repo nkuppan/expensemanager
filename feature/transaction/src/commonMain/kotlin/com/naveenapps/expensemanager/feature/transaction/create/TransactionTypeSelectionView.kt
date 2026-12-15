@@ -1,8 +1,6 @@
 package com.naveenapps.expensemanager.feature.transaction.create
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.TrendingDown
-import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.runtime.Composable
@@ -31,9 +29,11 @@ fun TransactionTypeSelectionView(
     )
     val colors = EmTheme.colors
     EmSegmented(
+        // "+ Income", "− Expense" and Transfer with its icon, as on the board (OpenSpec change
+        // match-transaction-form-to-board). The signs are the same in every language.
         options = listOf(
-            stringResource(Res.string.income),
-            stringResource(Res.string.expense),
+            "+ " + stringResource(Res.string.income),
+            "\u2212 " + stringResource(Res.string.expense),
             stringResource(Res.string.transfer),
             stringResource(Res.string.refund),
         ),
@@ -41,8 +41,8 @@ fun TransactionTypeSelectionView(
         onSelect = { onTransactionTypeChange(types[it]) },
         modifier = modifier,
         icons = listOf(
-            Icons.AutoMirrored.Rounded.TrendingUp,
-            Icons.AutoMirrored.Rounded.TrendingDown,
+            null,
+            null,
             Icons.Rounded.SwapHoriz,
             Icons.AutoMirrored.Rounded.Undo, // money coming back to the user
         ),

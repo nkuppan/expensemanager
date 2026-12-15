@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -67,7 +69,16 @@ fun EmTextField(
     visualTransformation: VisualTransformation = VisualTransformation.None,
     selectAllOnFocus: Boolean = false,
     interactionSource: MutableInteractionSource? = null,
+    /** Text before the value, such as a currency symbol (shown once the label has moved up). */
+    prefix: String? = null,
+    /** Text after the value, such as a currency symbol placed after amounts. */
+    suffix: String? = null,
+    /** The value's style; defaults to the item-title role. */
+    textStyle: TextStyle? = null,
+    /** A card-coloured (white in light theme) background inside the outline instead of none. */
+    filled: Boolean = false,
 ) {
+    val valueStyle = textStyle ?: EmTheme.type.itemTitle
     var fieldValue by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     if (fieldValue.text != value) {
         // Changed from outside (calculator, restored state): keep the caret valid.
@@ -90,7 +101,9 @@ fun EmTextField(
         modifier = modifier.onFocusChanged { isFocused = it.isFocused },
         enabled = enabled,
         readOnly = readOnly,
-        textStyle = EmTheme.type.itemTitle,
+        textStyle = valueStyle,
+        prefix = prefix?.let { { Text(text = it, style = valueStyle) } },
+        suffix = suffix?.let { { Text(text = it, style = valueStyle) } },
         label = label?.let { { Text(text = it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
         placeholder = placeholder?.let { { Text(text = it, style = EmTheme.type.body) } },
         leadingIcon = leadingIcon?.let { { EmIcon(icon = it, contentDescription = null, size = EmTheme.icons.md) } },
@@ -105,6 +118,17 @@ fun EmTextField(
         visualTransformation = visualTransformation,
         interactionSource = interactionSource,
         shape = EmTheme.shapes.sm,
+        colors = if (filled) {
+            val card = EmTheme.colors.scheme.surfaceContainerLowest
+            OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = card,
+                unfocusedContainerColor = card,
+                disabledContainerColor = card,
+                errorContainerColor = card,
+            )
+        } else {
+            OutlinedTextFieldDefaults.colors()
+        },
     )
 }
 
@@ -122,6 +146,14 @@ fun EmAmountField(
     errorMessage: String? = null,
     trailing: (@Composable () -> Unit)? = null,
     imeAction: ImeAction = ImeAction.Next,
+    /** The currency symbol shown with the amount; null shows none. */
+    currencySymbol: String? = null,
+    /** Shows [currencySymbol] after the amount instead of before it. */
+    symbolAfterAmount: Boolean = false,
+    /** A larger value (the screen title's size), for a form's main amount. */
+    large: Boolean = false,
+    /** A card-coloured background inside the outline (see [EmTextField]). */
+    filled: Boolean = false,
 ) {
     EmTextField(
         value = value,
@@ -133,6 +165,10 @@ fun EmAmountField(
         isError = isError,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = imeAction),
         selectAllOnFocus = true,
+        prefix = currencySymbol?.takeUnless { symbolAfterAmount }?.let { "$it " },
+        suffix = currencySymbol?.takeIf { symbolAfterAmount }?.let { " $it" },
+        textStyle = if (large) EmTheme.type.screenTitle else null,
+        filled = filled,
     )
 }
 
@@ -147,6 +183,8 @@ fun EmPickerField(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
+    /** A card-coloured background inside the outline (see [EmTextField]). */
+    filled: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -166,6 +204,7 @@ fun EmPickerField(
         leadingIcon = leadingIcon,
         readOnly = true,
         interactionSource = interactionSource,
+        filled = filled,
     )
 }
 
