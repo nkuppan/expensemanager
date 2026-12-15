@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Nothing repeats yet</string>
     <string name="recurring_empty_message">When you add a transaction, pick Daily, Weekly, Monthly or Yearly under Repeat and it will be logged for you.</string>
     <string name="edit">Edit</string>
-    <string name="search_transactions_hint">Search notes, categories, accounts</string>
+    <string name="search_transactions_hint">Search notes, categories, accounts, amounts</string>
     <string name="search_spent">Spent %1$s</string>
     <string name="search_earned">Earned %1$s</string>
     <string name="search_all_time">All time</string>
@@ -120,4 +120,15 @@
     <string name="debt_row_borrowed">Borrowed from %1$s</string>
     <string name="debt_row_received">Got back from %1$s</string>
     <string name="debt_row_paid">Paid back to %1$s</string>
+    <string name="amount_filter_active">Amount filter: %1$s</string>
+    <string name="amount_filter_title">Filter by amount</string>
+    <string name="amount_filter_min">Minimum</string>
+    <string name="amount_filter_max">Maximum</string>
+    <string name="amount_filter_help">Leave a box empty for no limit.</string>
+    <string name="amount_filter_range_error">Minimum can\'t be more than maximum</string>
+    <string name="amount_filter_apply">Apply</string>
+    <string name="amount_filter_at_least">%1$s or more</string>
+    <string name="amount_filter_up_to">Up to %1$s</string>
+    <string name="no_transactions_in_amount_range">No transactions in this amount range</string>
+    <string name="amount_filter_between" translatable="false">%1$s – %2$s</string>
 </resources>

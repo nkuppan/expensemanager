@@ -58,6 +58,7 @@ import androidx.glance.unit.ColorProvider
 import com.naveenapps.expensemanager.QuickAdd
 import com.naveenapps.expensemanager.R
 import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
+import com.naveenapps.expensemanager.core.designsystem.icons.emIconName
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
@@ -119,43 +120,60 @@ object WidgetColors {
     val OnIcon = fixedColor(Color.White)
 }
 
-private fun iconResForName(name: String): Int = when (name) {
-    "restaurant" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.restaurant
-    "shopping_cart" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.shopping_cart
-    "flight" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.flight
-    "flights_and_hotels" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.flights_and_hotels
-    "directions_car" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.directions_car
-    "car_rental" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.car_rental
-    "directions_bus" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.directions_bus
-    "directions_bike" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.directions_bike
-    "directions_boat" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.directions_boat
-    "train" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.train
-    "savings" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.savings
-    "payments" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.payments
-    "credit_card" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.credit_card
-    "fitness_center" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.fitness_center
-    "store" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.store
-    "devices" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.devices
-    "laptop_chromebook" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.laptop_chromebook
-    "sports_esports" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.sports_esports
-    "redeem" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.redeem
-    "account_balance" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.account_balance
-    "account_balance_wallet" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.account_balance_wallet
-    "liquor" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.liquor
-    "fluid_med" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.fluid_med
-    "travel" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.travel
-    "agriculture" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.agriculture
-    "apartment" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.apartment
-    "apparel" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.apparel
-    "diversity" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.diversity
-    "electric_rickshaw" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.electric_rickshaw
-    "electric_scooter" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.electric_scooter
-    "interactive_space" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.interactive_space
-    "other_admission" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.other_admission
-    "pool" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.pool
-    "qr_code" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.qr_code
-    "snowmobile" -> com.naveenapps.expensemanager.core.designsystem.R.drawable.snowmobile
-    else -> com.naveenapps.expensemanager.core.designsystem.R.drawable.wallet
+/**
+ * The widget's drawable for a stored icon name: the same name rule as the app (emIconName: plain
+ * or qualified), then the icons generated from core:designsystem (generateWidgetIcons).
+ */
+internal fun iconResForName(storedName: String): Int = when (emIconName(storedName)) {
+    "account_balance" -> com.naveenapps.expensemanager.R.drawable.account_balance
+    "account_balance_wallet" -> com.naveenapps.expensemanager.R.drawable.account_balance_wallet
+    "agriculture" -> com.naveenapps.expensemanager.R.drawable.agriculture
+    "apartment" -> com.naveenapps.expensemanager.R.drawable.apartment
+    "apparel" -> com.naveenapps.expensemanager.R.drawable.apparel
+    "car_rental" -> com.naveenapps.expensemanager.R.drawable.car_rental
+    "car_repair" -> com.naveenapps.expensemanager.R.drawable.car_repair
+    "credit_card" -> com.naveenapps.expensemanager.R.drawable.credit_card
+    "devices" -> com.naveenapps.expensemanager.R.drawable.devices
+    "dinner_dining" -> com.naveenapps.expensemanager.R.drawable.dinner_dining
+    "directions_bike" -> com.naveenapps.expensemanager.R.drawable.directions_bike
+    "directions_boat" -> com.naveenapps.expensemanager.R.drawable.directions_boat
+    "directions_bus" -> com.naveenapps.expensemanager.R.drawable.directions_bus
+    "directions_car" -> com.naveenapps.expensemanager.R.drawable.directions_car
+    "diversity" -> com.naveenapps.expensemanager.R.drawable.diversity
+    "electric_rickshaw" -> com.naveenapps.expensemanager.R.drawable.electric_rickshaw
+    "electric_scooter" -> com.naveenapps.expensemanager.R.drawable.electric_scooter
+    "emoji_food_beverage" -> com.naveenapps.expensemanager.R.drawable.emoji_food_beverage
+    "featured_seasonal_and_gifts" -> com.naveenapps.expensemanager.R.drawable.featured_seasonal_and_gifts
+    "fitness_center" -> com.naveenapps.expensemanager.R.drawable.fitness_center
+    "flight" -> com.naveenapps.expensemanager.R.drawable.flight
+    "flights_and_hotels" -> com.naveenapps.expensemanager.R.drawable.flights_and_hotels
+    "fluid_med" -> com.naveenapps.expensemanager.R.drawable.fluid_med
+    "hiking" -> com.naveenapps.expensemanager.R.drawable.hiking
+    "home_health" -> com.naveenapps.expensemanager.R.drawable.home_health
+    "interactive_space" -> com.naveenapps.expensemanager.R.drawable.interactive_space
+    "kayaking" -> com.naveenapps.expensemanager.R.drawable.kayaking
+    "laptop_chromebook" -> com.naveenapps.expensemanager.R.drawable.laptop_chromebook
+    "liquor" -> com.naveenapps.expensemanager.R.drawable.liquor
+    "local_shipping" -> com.naveenapps.expensemanager.R.drawable.local_shipping
+    "lunch_dining" -> com.naveenapps.expensemanager.R.drawable.lunch_dining
+    "medication" -> com.naveenapps.expensemanager.R.drawable.medication
+    "medication_liquid" -> com.naveenapps.expensemanager.R.drawable.medication_liquid
+    "other_admission" -> com.naveenapps.expensemanager.R.drawable.other_admission
+    "payments" -> com.naveenapps.expensemanager.R.drawable.payments
+    "pool" -> com.naveenapps.expensemanager.R.drawable.pool
+    "qr_code" -> com.naveenapps.expensemanager.R.drawable.qr_code
+    "redeem" -> com.naveenapps.expensemanager.R.drawable.redeem
+    "restaurant" -> com.naveenapps.expensemanager.R.drawable.restaurant
+    "savings" -> com.naveenapps.expensemanager.R.drawable.savings
+    "shopping_cart" -> com.naveenapps.expensemanager.R.drawable.shopping_cart
+    "snowmobile" -> com.naveenapps.expensemanager.R.drawable.snowmobile
+    "sports_esports" -> com.naveenapps.expensemanager.R.drawable.sports_esports
+    "sports_soccer" -> com.naveenapps.expensemanager.R.drawable.sports_soccer
+    "sports_tennis" -> com.naveenapps.expensemanager.R.drawable.sports_tennis
+    "store" -> com.naveenapps.expensemanager.R.drawable.store
+    "train" -> com.naveenapps.expensemanager.R.drawable.train
+    "travel" -> com.naveenapps.expensemanager.R.drawable.travel
+    else -> com.naveenapps.expensemanager.R.drawable.wallet
 }
 
 /**
@@ -386,7 +404,7 @@ fun CompactWidget(data: ExpenseWidgetData) {
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    provider = ImageProvider(com.naveenapps.expensemanager.core.designsystem.R.drawable.wallet),
+                    provider = ImageProvider(com.naveenapps.expensemanager.R.drawable.wallet),
                     contentDescription = null,
                     modifier = GlanceModifier.size(20.dp),
                     colorFilter = ColorFilter.tint(WidgetColors.Purple),

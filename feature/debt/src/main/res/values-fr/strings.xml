@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Désactivez pour seulement noter la dette, sans modifier le solde d\'un compte.</string>
     <string name="debt_person">Personne</string>
     <string name="debt_person_hint">Nom</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Tous</string>
+    <string name="debt_filter_owes_you">Vous doit</string>
+    <string name="debt_filter_you_owe">Vous devez</string>
+    <string name="debt_search_people">Rechercher une personne</string>
+    <string name="debt_pick_contact">Choisir dans les contacts</string>
+    <string name="debt_contact_failed">Impossible de lire ce contact. Saisissez plutôt le nom.</string>
+    <string name="debt_contact_unavailable">Aucune app de contacts trouvée. Saisissez plutôt le nom.</string>
     <string name="debt_person_error">Saisissez un nom</string>
     <string name="debt_amount">Montant</string>
     <string name="debt_amount_error">Saisissez un montant</string>

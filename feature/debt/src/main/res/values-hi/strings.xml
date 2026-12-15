@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">बंद करें ताकि सिर्फ़ उधार दर्ज हो, किसी खाते का बैलेंस न बदले।</string>
     <string name="debt_person">व्यक्ति</string>
     <string name="debt_person_hint">नाम</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">सभी</string>
+    <string name="debt_filter_owes_you">आपका देनदार</string>
+    <string name="debt_filter_you_owe">आप देनदार</string>
+    <string name="debt_search_people">लोग खोजें</string>
+    <string name="debt_pick_contact">संपर्कों से चुनें</string>
+    <string name="debt_contact_failed">यह संपर्क पढ़ा नहीं जा सका। इसकी जगह नाम लिखें।</string>
+    <string name="debt_contact_unavailable">कोई संपर्क ऐप नहीं मिला। इसकी जगह नाम लिखें।</string>
     <string name="debt_person_error">नाम लिखें</string>
     <string name="debt_amount">राशि</string>
     <string name="debt_amount_error">राशि लिखें</string>

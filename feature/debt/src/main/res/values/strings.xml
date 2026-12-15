@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Turn off to only record the debt, without changing any account balance.</string>
     <string name="debt_person">Person</string>
     <string name="debt_person_hint">Name</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">All</string>
+    <string name="debt_filter_owes_you">Owes you</string>
+    <string name="debt_filter_you_owe">You owe</string>
+    <string name="debt_search_people">Search people</string>
+    <string name="debt_pick_contact">Choose from contacts</string>
+    <string name="debt_contact_failed">Couldn’t read that contact. Type the name instead.</string>
+    <string name="debt_contact_unavailable">No contacts app found. Type the name instead.</string>
     <string name="debt_person_error">Enter a name</string>
     <string name="debt_amount">Amount</string>
     <string name="debt_amount_error">Enter an amount</string>

@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">أوقفه لتسجيل الدين فقط دون تغيير رصيد أي حساب.</string>
     <string name="debt_person">الشخص</string>
     <string name="debt_person_hint">الاسم</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">الكل</string>
+    <string name="debt_filter_owes_you">مدين لك</string>
+    <string name="debt_filter_you_owe">أنت مدين</string>
+    <string name="debt_search_people">ابحث عن شخص</string>
+    <string name="debt_pick_contact">اختر من جهات الاتصال</string>
+    <string name="debt_contact_failed">تعذّرت قراءة جهة الاتصال. اكتب الاسم بدلًا من ذلك.</string>
+    <string name="debt_contact_unavailable">لا يوجد تطبيق لجهات الاتصال. اكتب الاسم بدلًا من ذلك.</string>
     <string name="debt_person_error">أدخل اسمًا</string>
     <string name="debt_amount">المبلغ</string>
     <string name="debt_amount_error">أدخل مبلغًا</string>

@@ -58,9 +58,13 @@
     <string name="home_share_text">Expense Managerで支出を記録しています。無料で、データはスマホの中だけに保存されます: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">ホームをカスタマイズ</string>
-    <string name="customise_hint">長押ししてドラッグすると、ホームの項目を並べ替えられます</string>
+    <string name="customise_hint">長押ししてドラッグすると、ホームの項目を並べ替えられます。目のアイコンをタップすると非表示にできます</string>
     <string name="customise_save">保存</string>
     <string name="customise_reset">リセット</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">ホームに非表示</string>
+    <string name="customise_hide_section">%1$sを非表示</string>
+    <string name="customise_show_section">%1$sを表示</string>
     <string name="section_summary">収入と支出の概要</string>
     <string name="section_accounts">口座</string>
     <string name="section_categories">カテゴリ</string>
@@ -75,6 +79,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">もっと見る (%1$d)</string>
     <string name="notification_see_less">閉じる</string>
+    <string-array name="whats_new_1_4_39">
+        <item>使わないホームの項目を非表示にできます：「ホームをカスタマイズ」で項目の横にある目のアイコンをタップ</item>
+        <item>取引の添付ファイルをタップすると全画面で表示できます</item>
+        <item>貸し借り：名前で検索、貸している／借りている相手で絞り込み、連絡先から相手を選べます</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>ホーム画面ウィジェットに、財布ではなく各カテゴリのアイコンが表示されるようになりました</item>
+        <item>新規ユーザー向けに、短い紹介とホームの「はじめに」リストを追加しました</item>
+        <item>見出し、ボタン、ラベルがより太く読みやすくなりました</item>
+        <item>カテゴリ画面でデフォルトの支出・収入カテゴリを選べます</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>日曜日でも「今週」に今日を含む今週分が表示されるようになりました</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>アプリの言語を変更すると、金額の区切り記号がすぐに正しく表示されます</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>新機能：貸し借り。貸したお金・借りたお金、一部返済、返済期限を記録し、リマインダーも送れます（設定 → 貸し借り）</item>
         <item>予算内のときに予算が赤く表示されなくなりました</item>

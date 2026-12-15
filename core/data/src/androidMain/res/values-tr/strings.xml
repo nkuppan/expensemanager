@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amount">Tutar</string>
+    <string name="category">Kategori</string>
+    <string name="date">Tarih</string>
+    <string name="notes">Notlar</string>
+    <string name="average">Ortalama</string>
+    <string name="day">Gün</string>
+    <string name="week">Hafta</string>
+    <string name="time">Saat</string>
+    <string name="month">Ay</string>
+    <string name="from_account">Kaynak Hesap</string>
+    <string name="to_account">Hedef Hesap</string>
+    <string name="transaction_type">İşlem Türü</string>
+    <string name="category_type">Kategori Türü</string>
+    <string name="account_type">Hesap Türü</string>
+    <string name="exported_on">Dışa Aktarılma Tarihi</string>
+    <string name="total_transactions">Toplam İşlem</string>
+    <string name="total_income">Toplam Gelir</string>
+    <string name="total_expense">Toplam Gider</string>
+    <string name="net_balance">Net Bakiye</string>
+
+    <string name="light">Açık</string>
+    <string name="dark">Koyu</string>
+    <string name="set_by_battery_saver">Pil tasarrufu tarafından ayarlandı</string>
+    <string name="system_default">Sistem varsayılanı</string>
+
+</resources>

@@ -155,8 +155,12 @@ internal fun PassphraseDialog(
     isRequired: Boolean,
     onSubmit: (String) -> Unit,
     onDismiss: () -> Unit,
+    /** Ask twice: for a passphrase that will be needed later and can't be recovered. */
+    confirm: Boolean = false,
 ) {
     var passphrase by remember { mutableStateOf("") }
+    var repeated by remember { mutableStateOf("") }
+    val matches = !confirm || passphrase == repeated
     EmBottomSheet(
         onDismissRequest = onDismiss,
         title = title,
@@ -170,7 +174,7 @@ internal fun PassphraseDialog(
             EmButton(
                 text = confirmLabel,
                 onClick = { onSubmit(passphrase) },
-                enabled = !isRequired || passphrase.isNotEmpty(),
+                enabled = (!isRequired || passphrase.isNotEmpty()) && matches,
                 modifier = Modifier.weight(1f),
             )
         },
@@ -187,5 +191,20 @@ internal fun PassphraseDialog(
             ),
             modifier = Modifier.fillMaxWidth(),
         )
+        if (confirm) {
+            EmTextField(
+                value = repeated,
+                onValueChange = { repeated = it },
+                label = stringResource(id = R.string.passphrase_repeat_label),
+                supportingText = if (repeated.isNotEmpty() && !matches) stringResource(id = R.string.passphrase_mismatch) else null,
+                isError = repeated.isNotEmpty() && !matches,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Password,
+                    autoCorrectEnabled = false,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }

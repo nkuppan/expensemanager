@@ -59,10 +59,11 @@ internal fun rememberReceiptScanner(
             ?.imageUri
             ?.let { currentOnScanned(it.toString()) }
     }
-    val scanner = remember { GmsDocumentScanning.getClient(scannerOptions()) }
+    // Null when the scanner library can't even be set up; tapping scan then reports a failure.
+    val scanner = remember { runCatching { GmsDocumentScanning.getClient(scannerOptions()) }.getOrNull() }
     return remember(activity, launcher, scanner) {
         {
-            if (activity == null) {
+            if (activity == null || scanner == null) {
                 currentOnFailed()
             } else {
                 ReceiptScannerStarter(
@@ -88,9 +89,15 @@ private class ReceiptScannerStarter(
     private val onPreparing: () -> Unit,
     private val onFailed: () -> Unit,
 ) {
-    private val modules = ModuleInstall.getClient(activity)
+    // Created on first use, inside start()'s guard.
+    private val modules by lazy { ModuleInstall.getClient(activity) }
 
+    /** Never throws: anything Play services throws on the way ends in [onFailed]. */
     fun start() {
+        runCatching { checkPlayServicesThenOpen() }.onFailure { onFailed() }
+    }
+
+    private fun checkPlayServicesThenOpen() {
         val availability = GoogleApiAvailability.getInstance()
         val status = availability.isGooglePlayServicesAvailable(activity)
         if (status != ConnectionResult.SUCCESS) {
@@ -100,12 +107,15 @@ private class ReceiptScannerStarter(
             } else {
                 null
             }
-            dialog?.show() ?: onFailed()
+            // The screen can be finishing by now, and showing a dialog then throws.
+            val shown = dialog != null && !activity.isFinishing && runCatching { dialog.show() }.isSuccess
+            if (!shown) onFailed()
             return
         }
         modules.areModulesAvailable(scanner)
             .addOnSuccessListener { response ->
-                if (response.areModulesAvailable()) open() else installThenOpen()
+                runCatching { if (response.areModulesAvailable()) open() else installThenOpen() }
+                    .onFailure { onFailed() }
             }
             .addOnFailureListener { onFailed() }
     }
@@ -117,7 +127,7 @@ private class ReceiptScannerStarter(
                 when (update.installState) {
                     STATE_COMPLETED -> {
                         modules.unregisterListener(this)
-                        open()
+                        runCatching { open() }.onFailure { onFailed() }
                     }
 
                     STATE_FAILED, STATE_CANCELED -> {
@@ -135,7 +145,7 @@ private class ReceiptScannerStarter(
             .addOnSuccessListener { response ->
                 if (response.areModulesAlreadyInstalled()) {
                     modules.unregisterListener(listener)
-                    open()
+                    runCatching { open() }.onFailure { onFailed() }
                 }
             }
             .addOnFailureListener {

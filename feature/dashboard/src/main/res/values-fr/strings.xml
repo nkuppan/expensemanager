@@ -62,9 +62,13 @@
     <string name="home_share_text">J\'utilise Expense Manager pour suivre mes dépenses. C\'est gratuit et mes données restent sur mon téléphone : %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Personnaliser l’accueil</string>
-    <string name="customise_hint">Maintenez et faites glisser pour réorganiser les sections de l’accueil</string>
+    <string name="customise_hint">Maintenez et faites glisser pour réorganiser les sections de l’accueil, ou touchez l’œil pour en masquer une</string>
     <string name="customise_save">Enregistrer</string>
     <string name="customise_reset">Réinitialiser</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Masquée sur l’accueil</string>
+    <string name="customise_hide_section">Masquer %1$s</string>
+    <string name="customise_show_section">Afficher %1$s</string>
     <string name="section_summary">Résumé des revenus et dépenses</string>
     <string name="section_accounts">Comptes</string>
     <string name="section_categories">Catégories</string>
@@ -79,6 +83,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Voir plus (%1$d)</string>
     <string name="notification_see_less">Voir moins</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Masquez les sections de l’accueil que vous n’utilisez pas : touchez l’œil à côté d’une section dans Personnaliser l’accueil</item>
+        <item>Touchez une pièce jointe d’une transaction pour l’afficher en plein écran</item>
+        <item>Personnes et dettes : recherchez par nom, filtrez par qui vous doit ou à qui vous devez, et choisissez la personne dans vos contacts</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>Le widget de l’écran d’accueil affiche désormais l’icône de chaque catégorie au lieu d’un portefeuille</item>
+        <item>Les nouveaux utilisateurs ont une courte présentation et la liste « Pour commencer » sur l’accueil</item>
+        <item>Les titres, boutons et libellés sont désormais plus nets et plus marqués</item>
+        <item>Choisissez vos catégories par défaut sur l’écran Catégories</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>Le dimanche, « Cette semaine » affiche désormais la semaine en cours, aujourd’hui compris</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Les montants utilisent les bons séparateurs dès que vous changez la langue de l\'app</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Nouveau : Personnes et dettes. Notez l\'argent prêté ou emprunté, les remboursements partiels et les échéances, et envoyez un rappel aimable (Réglages → Personnes et dettes)</item>
         <item>Les budgets ne s\'affichent plus en rouge tant que vous restez dans la limite</item>

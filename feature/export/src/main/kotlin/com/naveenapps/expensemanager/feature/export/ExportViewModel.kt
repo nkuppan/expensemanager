@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.UiText
 import com.naveenapps.expensemanager.core.domain.usecase.settings.export.ExportFileUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
@@ -51,13 +52,14 @@ class ExportViewModel(
 
     init {
         getDateRangeUseCase.invoke().map { dateRange ->
+            val description = DateRangeText.description(dateRange)
             _state.update {
                 it.copy(
                     selectedDateRange = dateRange.type,
-                    selectedDateRangeText = if (dateRange.description.isBlank()) {
+                    selectedDateRangeText = if (description.isBlank()) {
                         UiText.StringResource(R.string.all)
                     } else {
-                        UiText.DynamicString(dateRange.description)
+                        UiText.DynamicString(description)
                     },
                 )
             }

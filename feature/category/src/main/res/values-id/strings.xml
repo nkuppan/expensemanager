@@ -49,4 +49,10 @@
         <item quantity="other">%d dipilih</item>
     </plurals>
     <string name="search_categories">Cari kategori</string>
+
+    <string name="category_default_expense">Kategori pengeluaran default</string>
+    <string name="category_default_income">Kategori pemasukan default</string>
+    <string name="category_default_badge">Default</string>
+    <string name="category_default_expense_help">Ketuk lingkaran untuk memilih default pengeluaran baru</string>
+    <string name="category_default_income_help">Ketuk lingkaran untuk memilih default pemasukan baru</string>
 </resources>

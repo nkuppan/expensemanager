@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">关闭后只记录借贷，不改变任何账户余额。</string>
     <string name="debt_person">对象</string>
     <string name="debt_person_hint">名字</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">全部</string>
+    <string name="debt_filter_owes_you">欠你的</string>
+    <string name="debt_filter_you_owe">你欠的</string>
+    <string name="debt_search_people">搜索联系人</string>
+    <string name="debt_pick_contact">从通讯录选择</string>
+    <string name="debt_contact_failed">无法读取该联系人，请直接输入姓名。</string>
+    <string name="debt_contact_unavailable">未找到通讯录应用，请直接输入姓名。</string>
     <string name="debt_person_error">请输入名字</string>
     <string name="debt_amount">金额</string>
     <string name="debt_amount_error">请输入金额</string>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amount">Amount</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="notes">Notes</string>
+    <string name="average">Average</string>
+    <string name="day">Day</string>
+    <string name="week">Week</string>
+    <string name="time">Time</string>
+    <string name="month">Month</string>
+    <string name="from_account">From Account</string>
+    <string name="to_account">To Account</string>
+    <string name="transaction_type">Transaction Type</string>
+    <string name="category_type">Category Type</string>
+    <string name="account_type">Account Type</string>
+    <string name="exported_on">Exported On</string>
+    <string name="total_transactions">Total Transactions</string>
+    <string name="total_income">Total Income</string>
+    <string name="total_expense">Total Expense</string>
+    <string name="net_balance">Net Balance</string>
+
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="set_by_battery_saver">Set by battery saver</string>
+    <string name="system_default">System default</string>
+
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <string name="language_hindi" translatable="false">हिन्दी</string>
+    <string name="language_chinese" translatable="false">中文</string>
+    <string name="language_japanese" translatable="false">日本語</string>
+    <string name="language_portuguese" translatable="false">Português</string>
+    <string name="language_russian" translatable="false">Русский</string>
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_polish" translatable="false">Polski</string>
+    <string name="language_turkish" translatable="false">Türkçe</string>
+    <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
+    <string name="language_italian" translatable="false">Italiano</string>
+    <string name="language_korean" translatable="false">한국어</string>
+
+</resources>

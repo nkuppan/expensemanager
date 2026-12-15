@@ -13,4 +13,6 @@ android {
 dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(project(":core:designsystem"))
+    // Came through com.naveenapps:designsystem until 1.4.36; NavController is part of this module's API.
+    api(libs.androidx.navigation.compose)
 }

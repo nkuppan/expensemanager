@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.feature.dashboard.di
 
 import com.naveenapps.expensemanager.feature.dashboard.DashboardViewModel
+import com.naveenapps.expensemanager.feature.dashboard.SetupChecklistViewModel
 import com.naveenapps.expensemanager.feature.dashboard.customise.DashboardReOrderViewModel
 import com.naveenapps.expensemanager.feature.dashboard.notifications.NotificationCentreViewModel
 import org.koin.core.module.dsl.viewModel
@@ -27,6 +28,21 @@ val DashboardViewModelModule = module {
             updateReminderStatusUseCase = get(),
             notificationScheduler = get(),
             getDebtTotalsUseCase = get(),
+        )
+    }
+    viewModel {
+        SetupChecklistViewModel(
+            onboardingRepository = get(),
+            feedbackRepository = get(),
+            budgetRepository = get(),
+            recurringTransactionRepository = get(),
+            debtRepository = get(),
+            autoBackupRepository = get(),
+            reminderTimeRepository = get(),
+            updateReminderStatusUseCase = get(),
+            notificationScheduler = get(),
+            composeNavigator = get(),
+            analyticsRepository = get(),
         )
     }
     viewModel {

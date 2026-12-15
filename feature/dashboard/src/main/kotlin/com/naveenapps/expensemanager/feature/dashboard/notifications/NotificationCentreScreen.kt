@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +40,9 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -56,10 +60,7 @@ import com.naveenapps.expensemanager.core.designsystem.theme.tint
 import com.naveenapps.expensemanager.core.model.Insight
 import com.naveenapps.expensemanager.core.model.InsightKind
 import com.naveenapps.expensemanager.feature.dashboard.R
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import kotlin.time.Instant
 import org.koin.compose.viewmodel.koinViewModel
 
 /** Notification centre from Home's bell: release notes and pushed insights, newest first. */
@@ -310,26 +311,23 @@ private val InsightKind.icon: ImageVector
         InsightKind.BUDGET_ALERT -> Icons.Outlined.Savings
     }
 
-/** "7 Nov 2026, 7:00 pm" in the app's language. */
+/** "30/11/2026, 19:00" in the user's date and time formats (month names in the app's language). */
 @Composable
 private fun formatDateTime(millis: Long): String {
     val locale = LocalConfiguration.current.locales[0]
-    return remember(millis, locale) {
-        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-            .withLocale(locale)
-            .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
+    val format by DateTimeDisplaySettings.current.collectAsState()
+    return remember(millis, locale, format) {
+        val instant = Instant.fromEpochMilliseconds(millis)
+        "${instant.toDisplayDate(format.date)}, ${instant.toDisplayTime(format.time)}"
     }
 }
 
-/** "7 Nov 2026" in the app's language. */
+/** "30/11/2026" in the user's date format. */
 @Composable
 private fun formatDate(millis: Long): String {
     val locale = LocalConfiguration.current.locales[0]
-    return remember(millis, locale) {
-        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-            .withLocale(locale)
-            .format(Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()))
-    }
+    val format by DateTimeDisplaySettings.current.collectAsState()
+    return remember(millis, locale, format) { Instant.fromEpochMilliseconds(millis).toDisplayDate(format.date) }
 }
 
 @EmPreviews

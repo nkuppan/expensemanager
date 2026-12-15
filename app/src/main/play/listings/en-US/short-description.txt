@@ -1,1 +1,1 @@
-Track expenses & budgets, see where your money goes. Simple, private, ad-free.
+Offline expense tracker & budget planner. No ads, no sign-up, free, open source.

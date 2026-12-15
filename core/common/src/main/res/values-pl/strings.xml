@@ -14,4 +14,13 @@
     <string name="category_salary">Wynagrodzenie</string>
     <string name="category_gift">Prezent</string>
     <string name="category_coupons">Kupony</string>
+    <string name="today">Dzisiaj</string>
+    <string name="this_week">Ten tydzień</string>
+    <string name="this_month">Ten miesiąc</string>
+    <string name="this_year">Ten rok</string>
+    <string name="all_time">Cały czas</string>
+    <string name="custom">Niestandardowy</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
+    <string name="error_delete_failed">Nie udało się usunąć. Spróbuj ponownie.</string>
 </resources>

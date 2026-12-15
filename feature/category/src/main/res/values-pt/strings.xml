@@ -51,4 +51,10 @@
         <item quantity="other">%d selecionados</item>
     </plurals>
     <string name="search_categories">Pesquisar categorias</string>
+
+    <string name="category_default_expense">Categoria de despesa predefinida</string>
+    <string name="category_default_income">Categoria de receita predefinida</string>
+    <string name="category_default_badge">Predefinida</string>
+    <string name="category_default_expense_help">Toque num círculo para definir a predefinida das novas despesas</string>
+    <string name="category_default_income_help">Toque num círculo para definir a predefinida das novas receitas</string>
 </resources>

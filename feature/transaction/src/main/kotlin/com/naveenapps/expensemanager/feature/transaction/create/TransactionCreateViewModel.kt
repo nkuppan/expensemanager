@@ -3,8 +3,7 @@ package com.naveenapps.expensemanager.feature.transaction.create
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.hourAndMinute
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptAccountMatcher
@@ -23,6 +22,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransac
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetFrequentTransactionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetPayeeSuggestionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.UpdateTransactionUseCase
+import com.naveenapps.expensemanager.core.foundation.hourAndMinute
 import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
@@ -596,7 +596,7 @@ class TransactionCreateViewModel(
                 }
                 .onFailure { error ->
                     analyticsRepository.logFailure(FAILED_PLAN, error)
-                    _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                    _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_save_failed))
                 }
         }
     }
@@ -639,7 +639,7 @@ class TransactionCreateViewModel(
                 closePage()
             } else {
                 analyticsRepository.logFailure(FAILED_SAVE, (response as? Resource.Error)?.exception)
-                _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_save_failed))
+                _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_save_failed))
             }
         }
     }
@@ -748,7 +748,7 @@ class TransactionCreateViewModel(
             } else {
                 analyticsRepository.logFailure(FAILED_DELETE, (result as? Resource.Error)?.exception)
                 _state.update { it.copy(showDeleteDialog = false) }
-                _event.send(TransactionCreateEvent.ShowMessage(DesignSystemR.string.error_delete_failed))
+                _event.send(TransactionCreateEvent.ShowMessage(CommonR.string.error_delete_failed))
             }
         }
     }
@@ -1025,6 +1025,14 @@ class TransactionCreateViewModel(
             }
 
             is TransactionCreateAction.RemoveAttachment -> removeAttachment(action.path)
+
+            is TransactionCreateAction.ViewAttachment -> _state.update {
+                it.copy(viewingAttachmentIndex = action.index.takeIf { index -> index in it.attachments.indices })
+            }
+
+            TransactionCreateAction.CloseAttachmentViewer -> _state.update {
+                it.copy(viewingAttachmentIndex = null)
+            }
 
             is TransactionCreateAction.ApplyQuickPick -> applyQuickPick(action.pick)
 

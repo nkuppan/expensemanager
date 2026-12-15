@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">オフにすると、口座残高を変えずに貸し借りだけを記録します。</string>
     <string name="debt_person">相手</string>
     <string name="debt_person_hint">名前</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">すべて</string>
+    <string name="debt_filter_owes_you">貸している</string>
+    <string name="debt_filter_you_owe">借りている</string>
+    <string name="debt_search_people">人を検索</string>
+    <string name="debt_pick_contact">連絡先から選択</string>
+    <string name="debt_contact_failed">連絡先を読み取れませんでした。名前を入力してください。</string>
+    <string name="debt_contact_unavailable">連絡先アプリが見つかりません。名前を入力してください。</string>
     <string name="debt_person_error">名前を入力してください</string>
     <string name="debt_amount">金額</string>
     <string name="debt_amount_error">金額を入力してください</string>

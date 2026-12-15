@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amount">Importe</string>
+    <string name="category">Categoría</string>
+    <string name="date">Fecha</string>
+    <string name="notes">Notas</string>
+    <string name="average">Promedio</string>
+    <string name="day">Día</string>
+    <string name="week">Semana</string>
+    <string name="time">Hora</string>
+    <string name="month">Mes</string>
+    <string name="from_account">Cuenta de origen</string>
+    <string name="to_account">Cuenta de destino</string>
+    <string name="transaction_type">Tipo de transacción</string>
+    <string name="category_type">Tipo de categoría</string>
+    <string name="account_type">Tipo de cuenta</string>
+    <string name="exported_on">Exportado el</string>
+    <string name="total_transactions">Total de transacciones</string>
+    <string name="total_income">Ingresos totales</string>
+    <string name="total_expense">Gastos totales</string>
+    <string name="net_balance">Saldo neto</string>
+
+    <string name="light">Claro</string>
+    <string name="dark">Oscuro</string>
+    <string name="set_by_battery_saver">Definido por el ahorro de batería</string>
+    <string name="system_default">Predeterminado del sistema</string>
+
+</resources>

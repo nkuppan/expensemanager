@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.provider.Settings
-import android.text.format.DateFormat
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -37,7 +36,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.naveenapps.expensemanager.core.common.utils.withTime
+import com.naveenapps.expensemanager.core.common.utils.displayTimeOf
+import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -49,7 +49,6 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
-import kotlin.time.Clock
 
 /**
  * "Daily reminders are off" on Home: a second, gentle chance for users who skipped or denied the
@@ -88,12 +87,12 @@ internal fun ReminderBannerItem(
     if (!state.showReminderBanner(canNotify)) return
 
     LaunchedEffect(Unit) { onAction(DashboardAction.ReminderBannerShown) }
-    val suggestedTime = state.suggestedReminderTime?.let { context.formatReminderTime(it.hour, it.minute) }
+    val suggestedTime = state.suggestedReminderTime?.let { displayTimeOf(it.hour, it.minute) }
     HomeReminderBanner(
         modifier = modifier,
         suggestedTime = suggestedTime,
         onTurnOn = {
-            val is24Hour = DateFormat.is24HourFormat(context)
+            val is24Hour = isDisplay24Hour()
             when {
                 activity.canAskForNotifications(state.notificationPermissionAsks) -> {
                     onAction(
@@ -197,14 +196,8 @@ private fun HomeReminderBanner(
     }
 }
 
-/** "9:00 PM" or "21:00", following the phone's 12/24-hour setting. */
-private fun Context.formatReminderTime(hour: Int, minute: Int): String {
-    val todayAt = Clock.System.now().withTime(hour, minute)
-    return DateFormat.getTimeFormat(this).format(todayAt.toEpochMilliseconds())
-}
-
 /** True when the app may post notifications (always below Android 13). */
-private fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+internal fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
     ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
     PackageManager.PERMISSION_GRANTED
 
@@ -212,14 +205,14 @@ private fun Context.canPostNotifications(): Boolean = Build.VERSION.SDK_INT < Bu
  * Whether the system dialog will still appear: never asked yet, or Android wants a rationale (one
  * denial so far). After a second denial it shows nothing, so the app opens Settings instead.
  */
-private fun Activity?.canAskForNotifications(asksSoFar: Int): Boolean {
+internal fun Activity?.canAskForNotifications(asksSoFar: Int): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
     if (asksSoFar == 0) return true
     return this?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
 }
 
 /** This app's notification settings page (minSdk 26, so always available). */
-private fun Context.openAppNotificationSettings() {
+internal fun Context.openAppNotificationSettings() {
     val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
         .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

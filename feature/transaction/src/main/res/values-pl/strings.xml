@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Nic się jeszcze nie powtarza</string>
     <string name="recurring_empty_message">Dodając transakcję, wybierz w Powtarzaj: Codziennie, Co tydzień, Co miesiąc lub Co rok, a będzie zapisywana za Ciebie.</string>
     <string name="edit">Edytuj</string>
-    <string name="search_transactions_hint">Szukaj w notatkach, kategoriach, kontach</string>
+    <string name="search_transactions_hint">Szukaj w notatkach, kategoriach, kontach, kwotach</string>
     <string name="search_spent">Wydano %1$s</string>
     <string name="search_earned">Otrzymano %1$s</string>
     <string name="search_all_time">Cały okres</string>
@@ -120,4 +120,14 @@
     <string name="debt_row_borrowed">Pożyczone od: %1$s</string>
     <string name="debt_row_received">Odzyskane od: %1$s</string>
     <string name="debt_row_paid">Oddane dla: %1$s</string>
+    <string name="amount_filter_active">Filtr kwoty: %1$s</string>
+    <string name="amount_filter_title">Filtruj według kwoty</string>
+    <string name="amount_filter_min">Minimum</string>
+    <string name="amount_filter_max">Maksimum</string>
+    <string name="amount_filter_help">Zostaw pole puste, aby nie ustawiać limitu.</string>
+    <string name="amount_filter_range_error">Minimum nie może być większe niż maksimum</string>
+    <string name="amount_filter_apply">Zastosuj</string>
+    <string name="amount_filter_at_least">%1$s lub więcej</string>
+    <string name="amount_filter_up_to">Do %1$s</string>
+    <string name="no_transactions_in_amount_range">Brak transakcji w tym zakresie kwot</string>
 </resources>

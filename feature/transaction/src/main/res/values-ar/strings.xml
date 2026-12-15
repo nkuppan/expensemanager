@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">لا شيء يتكرر بعد</string>
     <string name="recurring_empty_message">عند إضافة معاملة، اختر يوميًا أو أسبوعيًا أو شهريًا أو سنويًا ضمن التكرار وستُسجَّل تلقائيًا.</string>
     <string name="edit">تعديل</string>
-    <string name="search_transactions_hint">ابحث في الملاحظات والفئات والحسابات</string>
+    <string name="search_transactions_hint">ابحث في الملاحظات والفئات والحسابات والمبالغ</string>
     <string name="search_spent">المصروف %1$s</string>
     <string name="search_earned">الدخل %1$s</string>
     <string name="search_all_time">كل الأوقات</string>
@@ -122,4 +122,14 @@
     <string name="debt_row_borrowed">اقترضت من %1$s</string>
     <string name="debt_row_received">استرددت من %1$s</string>
     <string name="debt_row_paid">سدّدت لـ %1$s</string>
+    <string name="amount_filter_active">تصفية المبلغ: %1$s</string>
+    <string name="amount_filter_title">التصفية حسب المبلغ</string>
+    <string name="amount_filter_min">الحد الأدنى</string>
+    <string name="amount_filter_max">الحد الأقصى</string>
+    <string name="amount_filter_help">اترك الحقل فارغًا لعدم تحديد حد.</string>
+    <string name="amount_filter_range_error">لا يمكن أن يكون الحد الأدنى أكبر من الحد الأقصى</string>
+    <string name="amount_filter_apply">تطبيق</string>
+    <string name="amount_filter_at_least">%1$s أو أكثر</string>
+    <string name="amount_filter_up_to">حتى %1$s</string>
+    <string name="no_transactions_in_amount_range">لا توجد معاملات ضمن نطاق المبلغ هذا</string>
 </resources>

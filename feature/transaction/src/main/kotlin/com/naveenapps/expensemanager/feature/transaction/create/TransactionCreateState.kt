@@ -33,6 +33,8 @@ data class TransactionCreateState(
     val showTimeSelection: Boolean,
     val attachments: List<String> = emptyList(),
     val showAttachmentPicker: Boolean = false,
+    /** Index in [attachments] open in the full-screen viewer; null = viewer closed. */
+    val viewingAttachmentIndex: Int? = null,
     /** Repeat rule for a new transaction; null = doesn't repeat. */
     val repeat: RecurringFrequency? = null,
     /** Only new transactions can be made recurring; editing one never changes a rule. */

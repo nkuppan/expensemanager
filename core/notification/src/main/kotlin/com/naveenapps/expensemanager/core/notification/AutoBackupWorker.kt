@@ -10,6 +10,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
+import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import kotlinx.coroutines.flow.first
 
 /** Periodic automatic backup into the folder chosen in Settings → Backup (or the app's storage). */
@@ -19,6 +20,7 @@ class AutoBackupWorker(
     private val autoBackupRepository: AutoBackupRepository,
     private val notificationScheduler: NotificationScheduler,
     private val analyticsRepository: AnalyticsRepository,
+    private val cloudBackupRepository: CloudBackupRepository,
 ) : CoroutineWorker(context, workerParams) {
 
     override suspend fun doWork(): Result {
@@ -28,6 +30,9 @@ class AutoBackupWorker(
         return when (val result = autoBackupRepository.backupNow(BackupKind.AUTO)) {
             AutoBackupResult.SUCCESS -> {
                 notificationScheduler.cancelAutoBackupFailedNotification()
+                // Also upload to Drive when the user turned that on. Its outcome never changes the
+                // result of the local backup, and is shown on the Backup page.
+                cloudBackupRepository.autoBackup()
                 analyticsRepository.logEvent(AnalyticsEvents.AUTO_BACKUP_COMPLETED, mapOf(AnalyticsParams.SOURCE to "background"))
                 Result.success()
             }
