@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
-import com.naveenapps.expensemanager.feature.transaction.resources.clear
 
 @EmPreviews
 @Composable
@@ -17,10 +16,9 @@ fun NumberPadScreenPreview() {
             modifier = Modifier.wrapContentHeight(),
             value = "8,064",
             amountString = "5697+2367",
-            {},
-            {},
-            {},
-            {},
+            onChange = {},
+            confirm = {},
+            clear = {},
         )
     }
 }

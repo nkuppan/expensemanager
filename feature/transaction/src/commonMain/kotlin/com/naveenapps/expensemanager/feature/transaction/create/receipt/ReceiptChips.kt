@@ -37,6 +37,7 @@ internal fun ScanReceiptChip(
         variant = EmChipVariant.Suggestion,
         leadingIcon = Icons.Outlined.DocumentScanner,
         loading = isReading,
+        filled = true,
     )
 }
 
