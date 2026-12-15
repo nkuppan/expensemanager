@@ -51,4 +51,22 @@
     <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
     <string name="recurring_badge">周期性</string>
     <string name="a11y_remove">移除%1$s</string>
+    <!-- Built-in category names (copies of core:common's, kept identical by CategoryNamesParityTest)
+         and the shared account/category selection sheets (copies of feature:account/category's). -->
+    <string name="category_clothing">服装</string>
+    <string name="category_entertainment">娱乐</string>
+    <string name="category_food">餐饮</string>
+    <string name="category_health">健康</string>
+    <string name="category_leisure">休闲</string>
+    <string name="category_shopping">购物</string>
+    <string name="category_transportation">交通</string>
+    <string name="category_utilities">水电煤气</string>
+    <string name="category_salary">工资</string>
+    <string name="category_gift">礼物</string>
+    <string name="category_coupons">优惠券</string>
+    <string name="select_account">选择账户</string>
+    <string name="search_accounts">搜索账户</string>
+    <string name="available_limit">可用额度 %1$s</string>
+    <string name="select_category">选择分类</string>
+    <string name="search_categories">搜索类别</string>
 </resources>

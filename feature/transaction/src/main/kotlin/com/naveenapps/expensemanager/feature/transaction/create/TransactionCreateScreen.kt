@@ -70,6 +70,12 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountItem
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountItemDefaults
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountSelectionScreen
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItem
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItemDefaults
+import com.naveenapps.expensemanager.core.designsystem.selection.CategorySelectionScreen
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
@@ -94,12 +100,6 @@ import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.repository.ShareRepository
-import com.naveenapps.expensemanager.feature.account.selection.AccountItem
-import com.naveenapps.expensemanager.feature.account.selection.AccountItemDefaults
-import com.naveenapps.expensemanager.feature.account.selection.AccountSelectionScreen
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItem
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItemDefaults
-import com.naveenapps.expensemanager.feature.category.selection.CategorySelectionScreen
 import com.naveenapps.expensemanager.feature.transaction.R
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ScanReceiptChip
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.SuggestedCategoryRow

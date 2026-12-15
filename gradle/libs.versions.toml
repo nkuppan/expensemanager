@@ -77,6 +77,12 @@ composeMultiplatform = "1.12.2"  # built on Jetpack Compose 1.12.1 = androidxCom
 # variant asks for androidx material3 1.5.0-alpha22; core:designsystem pins Android to `material3`
 # (1.4.0) with a strict constraint (OpenSpec change move-designsystem-components-to-common, D4).
 composeMultiplatformMaterial3 = "1.12.0-alpha03"
+# Lifecycle for Compose Multiplatform: the version CMP 1.12.2 lists, built on androidx lifecycle 2.11.0.
+# On Android Gradle still selects the catalog's androidxLifecycle (2.11.1), the higher of the two
+# (OpenSpec change move-remaining-designsystem-components-to-common, D5).
+composeMultiplatformLifecycle = "2.11.0"
+# Back handling on iOS (BackHandler.ios.kt): the Navigation Event version CMP 1.12.2 lists.
+composeMultiplatformNavigationEvent = "1.1.0"
 koin-bom = "4.2.2"
 androidxGlance = "1.2.0"
 naveenapps-settings = "1.0.4"
@@ -161,6 +167,9 @@ compose-mp-animation = { group = "org.jetbrains.compose.animation", name = "anim
 compose-mp-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "composeMultiplatformMaterial3" }
 compose-mp-material-iconsExtended = { group = "org.jetbrains.compose.material", name = "material-icons-extended", version = "1.7.3" }  # last release; resolves to androidx 1.7.x on Android
 compose-mp-ui-test = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "composeMultiplatform" }
+compose-mp-lifecycle-runtimeCompose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "composeMultiplatformLifecycle" }
+compose-mp-lifecycle-viewmodelCompose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "composeMultiplatformLifecycle" }
+compose-mp-navigationevent-compose = { group = "org.jetbrains.androidx.navigationevent", name = "navigationevent-compose", version.ref = "composeMultiplatformNavigationEvent" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
 cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }
@@ -190,6 +199,8 @@ koin-core = { module = "io.insert-koin:koin-core" }
 koin-android = { module = "io.insert-koin:koin-android" }
 koin-android-work-manager = { module = "io.insert-koin:koin-androidx-workmanager" }
 koin-android-compose = { module = "io.insert-koin:koin-androidx-compose" }
+# koinViewModel() in Compose Multiplatform commonMain (core:designsystem IconSelectionScreen).
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
 
 androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "androidxGlance" }
 androidx-glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "androidxGlance" }

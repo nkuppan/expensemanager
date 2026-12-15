@@ -44,6 +44,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.resources.Res
 import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_category
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItem
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItemDefaults
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.ItemSpecModifier
@@ -52,8 +54,6 @@ import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.feature.category.R
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItem
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItemDefaults
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel

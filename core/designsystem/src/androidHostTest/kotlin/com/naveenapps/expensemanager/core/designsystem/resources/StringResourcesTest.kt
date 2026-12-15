@@ -29,7 +29,7 @@ class StringResourcesTest {
         val folders = languageFolders("src/commonMain/composeResources")
         assertEquals(16, folders.size)
         val english = names(File("src/commonMain/composeResources/values/strings.xml"))
-        assertEquals(43, english.size)
+        assertEquals(61, english.size)
         folders.forEach { folder ->
             assertEquals(folder.name, english, names(File(folder, "strings.xml")))
         }
@@ -55,5 +55,6 @@ class StringResourcesTest {
         )
         assertEquals("Remove Food", getString(Res.string.a11y_remove, "Food"))
         assertEquals("View All", getString(Res.string.view_all))
+        assertEquals("Attachment 2 of 3", getString(Res.string.attachment_position, 2, 3))
     }
 }

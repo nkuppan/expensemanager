@@ -51,4 +51,22 @@
     <!-- Spoken for the small repeat mark on a transaction a recurring rule added. -->
     <string name="recurring_badge">Recorrente</string>
     <string name="a11y_remove">Remover %1$s</string>
+    <!-- Built-in category names (copies of core:common's, kept identical by CategoryNamesParityTest)
+         and the shared account/category selection sheets (copies of feature:account/category's). -->
+    <string name="category_clothing">Vestuário</string>
+    <string name="category_entertainment">Entretenimento</string>
+    <string name="category_food">Alimentação</string>
+    <string name="category_health">Saúde</string>
+    <string name="category_leisure">Lazer</string>
+    <string name="category_shopping">Compras</string>
+    <string name="category_transportation">Transporte</string>
+    <string name="category_utilities">Contas e serviços</string>
+    <string name="category_salary">Salário</string>
+    <string name="category_gift">Presente</string>
+    <string name="category_coupons">Cupões</string>
+    <string name="select_account">Selecionar conta</string>
+    <string name="search_accounts">Pesquisar contas</string>
+    <string name="available_limit">Limite disponível %1$s</string>
+    <string name="select_category">Selecionar categoria</string>
+    <string name="search_categories">Pesquisar categorias</string>
 </resources>
