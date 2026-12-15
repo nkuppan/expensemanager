@@ -7,7 +7,7 @@
         errorLine1="        super.onCleared()"
         errorLine2="              ~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/create/TransactionCreateViewModel.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/create/TransactionCreateViewModel.kt"
             line="1050"
             column="15"/>
     </issue>
@@ -18,7 +18,7 @@
         errorLine1="        super.onCleared()"
         errorLine2="              ~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListViewModel.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListViewModel.kt"
             line="248"
             column="15"/>
     </issue>
@@ -29,7 +29,7 @@
         errorLine1="            _calculatedAmount.value = String.format(&quot;%.2f&quot;, it)"
         errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/numberpad/NumberPadViewModel.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/numberpad/NumberPadViewModel.kt"
             line="157"
             column="39"/>
     </issue>
@@ -38,7 +38,7 @@
         id="LocaleFolder"
         message="The locale folder &quot;`id`&quot; should be called &quot;`in`&quot; instead; see the `java.util.Locale` documentation">
         <location
-            file="src/main/res/values-id"/>
+            file="src/androidMain/res/values-id"/>
     </issue>
 
     <issue
@@ -47,7 +47,7 @@
         errorLine1="            configuration.setLocales(LocaleList.forLanguageTags(locale.tag))"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/search/CategoryDisplayNames.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/search/CategoryDisplayNames.kt"
             line="42"
             column="13"/>
     </issue>
@@ -58,7 +58,7 @@
         errorLine1="                    message = context.getString(R.string.transaction_deleted),"
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
             line="89"
             column="31"/>
     </issue>
@@ -69,7 +69,7 @@
         errorLine1="                    actionLabel = context.getString(R.string.undo),"
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
             line="90"
             column="35"/>
     </issue>
@@ -80,7 +80,7 @@
         errorLine1="                snackbarHostState.showSnackbar(context.getString(event.messageRes))"
         errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/list/TransactionListScreen.kt"
             line="103"
             column="48"/>
     </issue>
@@ -91,7 +91,7 @@
         errorLine1="    val resources = LocalContext.current.resources"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/recurring/edit/RecurringTransactionEditScreen.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/recurring/edit/RecurringTransactionEditScreen.kt"
             line="87"
             column="21"/>
     </issue>
@@ -102,7 +102,7 @@
         errorLine1="    val resources = LocalContext.current.resources"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/naveenapps/expensemanager/feature/transaction/create/TransactionCreateScreen.kt"
+            file="src/androidMain/kotlin/com/naveenapps/expensemanager/feature/transaction/create/TransactionCreateScreen.kt"
             line="114"
             column="21"/>
     </issue>

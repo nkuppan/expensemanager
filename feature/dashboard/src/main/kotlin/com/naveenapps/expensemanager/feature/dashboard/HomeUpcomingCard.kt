@@ -40,12 +40,13 @@ import com.naveenapps.expensemanager.core.designsystem.theme.tint
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.TransactionType
-import com.naveenapps.expensemanager.feature.transaction.recurring.labelResId
+import com.naveenapps.expensemanager.feature.transaction.recurring.label
 import java.time.format.DateTimeFormatter
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toJavaLocalDate
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Home's "Upcoming" card, styled like the budget card. On top, two tinted tiles with what the
@@ -149,7 +150,7 @@ private fun UpcomingRow(item: UpcomingItemUi, onClick: () -> Unit) {
     // frequency; otherwise the category is the name.
     val title = rule.notes.ifBlank { categoryName }
     val detail = listOfNotNull(
-        stringResource(rule.frequency.labelResId),
+        stringResource(rule.frequency.label),
         categoryName.takeIf { rule.notes.isNotBlank() && it.isNotBlank() },
     ).joinToString(" · ")
     val (prefix, amountColor) = when (rule.type) {

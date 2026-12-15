@@ -38,3 +38,12 @@ system, and the region guess SHALL be the region setting only, with source `loca
 #### Scenario: Device details on the simulator
 - **WHEN** `IosPlatformRepositoriesTest` reads the device properties
 - **THEN** the device name, brand and OS version are not empty, and every region guess has a two-letter code and source `locale`
+
+### Requirement: iOS placeholders for Android-only services
+Until Phase 4, iOS SHALL bind analytics, feedback, budget alerts, shared receipts and image
+storage to placeholders that send nothing, ask for nothing and store nothing on disk, so shared
+ViewModels resolve.
+
+#### Scenario: The form's ViewModel resolves on iOS
+- **WHEN** `IosKoinGraphTest` runs on the iOS simulator
+- **THEN** `TransactionCreateViewModel` resolves

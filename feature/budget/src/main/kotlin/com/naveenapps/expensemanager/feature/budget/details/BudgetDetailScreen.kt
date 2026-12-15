@@ -57,8 +57,11 @@ import com.naveenapps.expensemanager.feature.budget.text
 import com.naveenapps.expensemanager.feature.category.transaction.CategorySpendingChartCard
 import com.naveenapps.expensemanager.feature.category.transaction.categorySpendingItems
 import com.naveenapps.expensemanager.feature.transaction.list.getTransactionItem
+import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
+import com.naveenapps.expensemanager.feature.transaction.resources.add_transaction
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -106,7 +109,7 @@ private fun BudgetDetailsScaffoldView(
         floatingActionButton = {
             EmFab(
                 icon = Icons.Default.Add,
-                contentDescription = stringResource(com.naveenapps.expensemanager.feature.transaction.R.string.add_transaction),
+                contentDescription = stringResource(TransactionRes.string.add_transaction),
                 onClick = { openTransactionCreateScreen.invoke(null) },
             )
         },

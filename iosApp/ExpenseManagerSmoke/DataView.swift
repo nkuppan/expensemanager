@@ -12,6 +12,7 @@ struct DataView: View {
     @State private var expenseAmount = "25"
     @State private var expenseAccountId: String?
     @State private var errorText: String?
+    @State private var showSharedForm = false
 
     private var accounts: [SmokeAccount] { summary?.accounts ?? [] }
 
@@ -37,6 +38,9 @@ struct DataView: View {
                     Button("Add expense") { Task { await addExpense() } }
                         .disabled(expenseAccountId == nil || Self.number(expenseAmount) == nil)
                 }
+                Section("Shared Compose form") {
+                    Button("Add (shared form)") { showSharedForm = true }
+                }
                 Section("Accounts") {
                     ForEach(accounts, id: \.id) { account in
                         LabeledContent(account.name, value: Formats.amount(account.balance))
@@ -52,6 +56,10 @@ struct DataView: View {
             }
             .navigationTitle("Shared data")
             .task { await refresh() }
+            .sheet(isPresented: $showSharedForm, onDismiss: { Task { await refresh() } }) {
+                SharedFormView { showSharedForm = false }
+                    .ignoresSafeArea()
+            }
         }
     }
 
