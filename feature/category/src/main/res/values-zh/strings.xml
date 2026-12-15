@@ -49,4 +49,10 @@
         <item quantity="other">已选择 %d 项</item>
     </plurals>
     <string name="search_categories">搜索类别</string>
+
+    <string name="category_default_expense">默认支出分类</string>
+    <string name="category_default_income">默认收入分类</string>
+    <string name="category_default_badge">默认</string>
+    <string name="category_default_expense_help">点按圆圈，设为新支出的默认分类</string>
+    <string name="category_default_income_help">点按圆圈，设为新收入的默认分类</string>
 </resources>

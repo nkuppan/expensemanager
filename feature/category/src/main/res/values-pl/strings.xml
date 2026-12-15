@@ -55,4 +55,10 @@
         <item quantity="other">Wybrano: %d</item>
     </plurals>
     <string name="search_categories">Szukaj kategorii</string>
+
+    <string name="category_default_expense">Domyślna kategoria wydatków</string>
+    <string name="category_default_income">Domyślna kategoria przychodów</string>
+    <string name="category_default_badge">Domyślna</string>
+    <string name="category_default_expense_help">Dotknij kółka, aby ustawić domyślną dla nowych wydatków</string>
+    <string name="category_default_income_help">Dotknij kółka, aby ustawić domyślną dla nowych przychodów</string>
 </resources>

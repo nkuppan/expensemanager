@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DashboardCustomize
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -39,12 +40,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.AppShareLink
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.shareAppMessage
 import com.naveenapps.expensemanager.core.designsystem.components.AmountInfoWidget
 import com.naveenapps.expensemanager.core.designsystem.components.AmountInfoWidgetCompact
@@ -55,6 +56,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
+import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyAction
 import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyState
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
@@ -66,6 +68,9 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.emColorOf
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_accounts
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_transaction
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
@@ -76,26 +81,37 @@ import com.naveenapps.expensemanager.core.model.CategoryTransaction
 import com.naveenapps.expensemanager.core.model.CategoryTransactionState
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.DashboardSection
+import com.naveenapps.expensemanager.core.model.DateRangeModel
+import com.naveenapps.expensemanager.core.model.DateRangeType
+import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.getDummyPieChartData
 import com.naveenapps.expensemanager.feature.account.list.DashBoardAccountItem
 import com.naveenapps.expensemanager.feature.account.list.getRandomAccountUiModel
 import com.naveenapps.expensemanager.feature.category.list.getCategoryData
+import com.naveenapps.expensemanager.feature.debt.R as DebtR
 import com.naveenapps.expensemanager.feature.debt.list.DebtTotalsCard
 import com.naveenapps.expensemanager.feature.filter.FilterView
 import com.naveenapps.expensemanager.feature.transaction.list.getTransactionItem
 import kotlin.random.Random
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun DashboardScreen(
     viewModel: DashboardViewModel = koinViewModel(),
+    setupChecklistViewModel: SetupChecklistViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val setupChecklistState by setupChecklistViewModel.state.collectAsStateWithLifecycle()
+
+    SetupChecklistPhoneState(onAction = setupChecklistViewModel::processAction)
 
     DashboardScaffoldContent(
         state = state,
         onAction = viewModel::processAction,
+        setupChecklistState = setupChecklistState,
+        onSetupChecklistAction = setupChecklistViewModel::processAction,
     )
 }
 
@@ -103,6 +119,8 @@ fun DashboardScreen(
 private fun DashboardScaffoldContent(
     state: DashboardState,
     onAction: (DashboardAction) -> Unit,
+    setupChecklistState: SetupChecklistState = SetupChecklistState(mode = SetupChecklistMode.LEGACY),
+    onSetupChecklistAction: (SetupChecklistAction) -> Unit = {},
 ) {
     EmScaffold(
         topBar = {
@@ -131,6 +149,8 @@ private fun DashboardScaffoldContent(
                 .padding(top = innerPadding.calculateTopPadding()),
             state = state,
             onAction = onAction,
+            setupChecklistState = setupChecklistState,
+            onSetupChecklistAction = onSetupChecklistAction,
         )
     }
 }
@@ -140,6 +160,8 @@ private fun DashboardScreenContent(
     modifier: Modifier = Modifier,
     state: DashboardState,
     onAction: (DashboardAction) -> Unit,
+    setupChecklistState: SetupChecklistState,
+    onSetupChecklistAction: (SetupChecklistAction) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
@@ -173,7 +195,12 @@ private fun DashboardScreenContent(
             )
         }
         item {
-            GettingStartedSection(state = state, onAction = onAction)
+            SetupChecklistSection(
+                state = setupChecklistState,
+                notificationPermissionAsks = state.notificationPermissionAsks,
+                onAction = onSetupChecklistAction,
+                legacy = { GettingStartedSection(state = state, onAction = onAction) },
+            )
         }
         // The user's order from Customise dashboard (DashboardSection.DEFAULT_ORDER until changed).
         state.sectionOrder.forEach { section ->
@@ -248,8 +275,9 @@ private fun Modifier.sectionTitle(): Modifier = this
 /** Income, expense and balance for the selected period. */
 private fun LazyListScope.summarySection(state: DashboardState) {
     item("summary") {
+        val context = LocalContext.current
         IncomeExpenseBalanceView(
-            transactionPeriod = state.transactionPeriod,
+            transactionPeriod = state.transactionPeriod?.let { DateRangeText.nameWithDates(context, it) }.orEmpty(),
             expenseFlowState = state.expenseFlowState,
             isCompact = state.isCompactSummary,
             modifier = Modifier
@@ -300,7 +328,7 @@ private fun LazyListScope.accountsSection(
                 }
             } else {
                 EmEmptyState(
-                    illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_accounts),
+                    illustration = painterResource(Res.drawable.ic_no_accounts),
                     title = stringResource(id = com.naveenapps.expensemanager.feature.account.R.string.no_account_available_short),
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                     compact = true,
@@ -310,12 +338,16 @@ private fun LazyListScope.accountsSection(
     }
 }
 
-/** What people owe the user and what the user owes; only while there are open debts. */
+/**
+ * What people owe the user and what the user owes. With no open debts it shows an empty card
+ * that records a first loan in one tap (Lent / Borrowed).
+ */
 private fun LazyListScope.debtsSection(
     state: DashboardState,
     onAction: (DashboardAction) -> Unit,
 ) {
-    val debts = state.debtTotals ?: return
+    if (!state.debtsLoaded) return
+    val debts = state.debtTotals
     item("debts_item") {
         Column {
             EmSectionHeader(
@@ -323,12 +355,29 @@ private fun LazyListScope.debtsSection(
                 title = stringResource(id = R.string.home_debts_title),
                 onViewAllClick = { onAction.invoke(DashboardAction.OpenDebts) },
             )
-            DebtTotalsCard(
-                toGet = debts.toGet,
-                toGive = debts.toGive,
-                onClick = { onAction.invoke(DashboardAction.OpenDebts) },
-                modifier = Modifier.padding(horizontal = EmTheme.spacing.lg),
-            )
+            if (debts != null) {
+                DebtTotalsCard(
+                    toGet = debts.toGet,
+                    toGive = debts.toGive,
+                    onClick = { onAction.invoke(DashboardAction.OpenDebts) },
+                    modifier = Modifier.padding(horizontal = EmTheme.spacing.lg),
+                )
+            } else {
+                EmCard(modifier = Modifier.padding(horizontal = EmTheme.spacing.lg)) {
+                    EmEmptyState(
+                        icon = Icons.Outlined.People,
+                        title = stringResource(id = DebtR.string.debt_empty_title),
+                        body = stringResource(id = DebtR.string.debt_empty_message),
+                        action = EmEmptyAction(stringResource(id = DebtR.string.debt_add_lent)) {
+                            onAction.invoke(DashboardAction.AddDebt(DebtEntryKind.LENT))
+                        },
+                        secondaryAction = EmEmptyAction(stringResource(id = DebtR.string.debt_add_borrowed)) {
+                            onAction.invoke(DashboardAction.AddDebt(DebtEntryKind.BORROWED))
+                        },
+                        compact = true,
+                    )
+                }
+            }
         }
     }
 }
@@ -428,7 +477,7 @@ private fun LazyListScope.transactionsSection(
     } else {
         item {
             EmEmptyState(
-                illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_transaction),
+                illustration = painterResource(Res.drawable.ic_no_transaction),
                 title = stringResource(id = R.string.no_transactions_available),
                 modifier = Modifier
                     .fillMaxSize()
@@ -528,7 +577,7 @@ fun DashboardScaffoldContentPreview() {
                     getTransactionItem("2"),
                     getTransactionItem("3"),
                 ),
-                transactionPeriod = "This month (Feb 2026)",
+                transactionPeriod = DateRangeModel(DateRangeType.ALL, listOf(0L, Long.MAX_VALUE)),
             ),
             onAction = {},
         )

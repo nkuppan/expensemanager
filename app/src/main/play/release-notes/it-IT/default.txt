@@ -1,5 +1,3 @@
-• Novità: Persone e debiti. Registra denaro prestato o preso in prestito, rimborsi parziali e scadenze, e invia un promemoria (Impostazioni → Persone e debiti)
-• I budget non appaiono più in rosso finché sei entro il limite
-• L'esportazione funziona su ogni telefono: senza selettore di file, il file si apre nel menu di condivisione
-• Annulla nel filtro date non cambia più il periodo selezionato
-• Un aspetto più pulito e coerente
+• Nascondi le sezioni della home che non usi: tocca l’occhio accanto a una sezione in Personalizza la home
+• Tocca un allegato di una transazione per vederlo a schermo intero
+• Persone e debiti: cerca per nome, filtra per chi ti deve o a chi devi e scegli la persona dai contatti

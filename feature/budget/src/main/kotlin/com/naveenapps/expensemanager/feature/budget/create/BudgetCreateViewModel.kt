@@ -3,11 +3,7 @@ package com.naveenapps.expensemanager.feature.budget.create
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.monthAndYearKeyToLocalDate
-import com.naveenapps.expensemanager.core.common.utils.toMonthAndYearKey
-import com.naveenapps.expensemanager.core.common.utils.toYearKey
-import com.naveenapps.expensemanager.core.common.utils.yearKeyToLocalDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.R as CommonR
 import com.naveenapps.expensemanager.core.domain.usecase.account.FindAccountByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.DeleteBudgetUseCase
@@ -16,6 +12,10 @@ import com.naveenapps.expensemanager.core.domain.usecase.budget.UpdateBudgetUseC
 import com.naveenapps.expensemanager.core.domain.usecase.category.FindCategoryByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
+import com.naveenapps.expensemanager.core.foundation.monthAndYearKeyToLocalDate
+import com.naveenapps.expensemanager.core.foundation.toMonthAndYearKey
+import com.naveenapps.expensemanager.core.foundation.toYearKey
+import com.naveenapps.expensemanager.core.foundation.yearKeyToLocalDate
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Budget
@@ -182,7 +182,7 @@ class BudgetCreateViewModel(
                     is Resource.Error -> {
                         analyticsRepository.logFailure(FAILED_DELETE, result.exception)
                         _state.update { it.copy(showDeleteDialog = false) }
-                        _errorMessage.send(DesignSystemR.string.error_delete_failed)
+                        _errorMessage.send(CommonR.string.error_delete_failed)
                     }
 
                     is Resource.Success -> {
@@ -246,7 +246,7 @@ class BudgetCreateViewModel(
             when (response) {
                 is Resource.Error -> {
                     analyticsRepository.logFailure(FAILED_SAVE, response.exception)
-                    _errorMessage.send(DesignSystemR.string.error_save_failed)
+                    _errorMessage.send(CommonR.string.error_save_failed)
                 }
 
                 is Resource.Success -> {

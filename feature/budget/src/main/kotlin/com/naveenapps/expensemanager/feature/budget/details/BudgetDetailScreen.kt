@@ -21,11 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
 import com.naveenapps.expensemanager.core.designsystem.em.EmChip
@@ -41,12 +39,15 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_transaction
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.domain.usecase.budget.BudgetUiModel
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.BudgetStatus
 import com.naveenapps.expensemanager.core.model.BudgetTitle
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.feature.budget.R
@@ -57,6 +58,7 @@ import com.naveenapps.expensemanager.feature.category.transaction.CategorySpendi
 import com.naveenapps.expensemanager.feature.category.transaction.categorySpendingItems
 import com.naveenapps.expensemanager.feature.transaction.list.getTransactionItem
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -213,7 +215,7 @@ private fun BudgetDetailContent(
         if (transactions.isEmpty()) {
             item(key = "empty") {
                 EmEmptyState(
-                    illustration = painterResource(id = DesignSystemR.drawable.ic_no_transaction),
+                    illustration = painterResource(Res.drawable.ic_no_transaction),
                     title = stringResource(id = com.naveenapps.expensemanager.feature.category.R.string.no_transactions_available),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -290,7 +292,7 @@ fun BudgetDetailsScaffoldViewPreview() {
             id = "sample",
             title = BudgetTitle.Custom("Groceries"),
             selectedMonth = "June 2026",
-            progressBarColor = com.naveenapps.expensemanager.core.common.R.color.green_500,
+            status = BudgetStatus.SAFE,
             amount = Amount(100.0, "$100.00"),
             transactionAmount = Amount(50.0, "$50.00"),
             percent = 50.0f,

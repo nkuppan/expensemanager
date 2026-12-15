@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">반복 거래가 없습니다</string>
     <string name="recurring_empty_message">거래를 추가할 때 반복에서 매일, 매주, 매월 또는 매년을 선택하면 자동으로 기록됩니다.</string>
     <string name="edit">수정</string>
-    <string name="search_transactions_hint">메모, 카테고리, 계좌 검색</string>
+    <string name="search_transactions_hint">메모, 카테고리, 계좌, 금액 검색</string>
     <string name="search_spent">지출 %1$s</string>
     <string name="search_earned">수입 %1$s</string>
     <string name="search_all_time">전체 기간</string>
@@ -117,4 +117,14 @@
     <string name="debt_row_borrowed">%1$s 님에게 빌림</string>
     <string name="debt_row_received">%1$s 님에게 돌려받음</string>
     <string name="debt_row_paid">%1$s 님에게 갚음</string>
+    <string name="amount_filter_active">금액 필터: %1$s</string>
+    <string name="amount_filter_title">금액으로 필터</string>
+    <string name="amount_filter_min">최소</string>
+    <string name="amount_filter_max">최대</string>
+    <string name="amount_filter_help">제한을 두지 않으려면 칸을 비워 두세요.</string>
+    <string name="amount_filter_range_error">최소 금액은 최대 금액보다 클 수 없습니다</string>
+    <string name="amount_filter_apply">적용</string>
+    <string name="amount_filter_at_least">%1$s 이상</string>
+    <string name="amount_filter_up_to">%1$s 이하</string>
+    <string name="no_transactions_in_amount_range">이 금액 범위에 해당하는 거래가 없습니다</string>
 </resources>

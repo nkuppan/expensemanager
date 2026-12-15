@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Matikan untuk hanya mencatat utang tanpa mengubah saldo akun.</string>
     <string name="debt_person">Orang</string>
     <string name="debt_person_hint">Nama</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Semua</string>
+    <string name="debt_filter_owes_you">Berutang pada Anda</string>
+    <string name="debt_filter_you_owe">Anda berutang</string>
+    <string name="debt_search_people">Cari orang</string>
+    <string name="debt_pick_contact">Pilih dari kontak</string>
+    <string name="debt_contact_failed">Kontak tidak dapat dibaca. Ketik namanya saja.</string>
+    <string name="debt_contact_unavailable">Aplikasi kontak tidak ditemukan. Ketik namanya saja.</string>
     <string name="debt_person_error">Masukkan nama</string>
     <string name="debt_amount">Jumlah</string>
     <string name="debt_amount_error">Masukkan jumlah</string>

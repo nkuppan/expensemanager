@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.EditNotifications
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Info
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Payments
 import androidx.compose.material.icons.outlined.People
 import androidx.compose.material.icons.outlined.RateReview
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.ScreenshotMonitor
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Tune
@@ -36,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.AppShareLink
 import com.naveenapps.expensemanager.core.common.utils.shareAppMessage
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
@@ -52,8 +56,11 @@ import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPrevi
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.repository.ShareRepository
+import com.naveenapps.expensemanager.core.settings.domain.model.DateFormatType
+import com.naveenapps.expensemanager.core.settings.domain.model.TimeFormatType
 import com.naveenapps.expensemanager.feature.language.LanguageDialogView
 import com.naveenapps.expensemanager.feature.theme.ThemeDialogView
+import kotlin.time.Clock
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -191,6 +198,8 @@ private fun SettingsScreenContent(
                     onClick = { onAction.invoke(SettingAction.ShowLanguageSelection) },
                 )
                 EmDivider()
+                DateAndTimeFormatItems(state = state, onAction = onAction)
+                EmDivider()
                 EmSettingItem(
                     icon = Icons.Outlined.Payments,
                     title = stringResource(id = R.string.currency),
@@ -323,5 +332,42 @@ private fun Context.shareApp() {
     shareAppMessage(
         message = getString(R.string.share_app_text, AppShareLink.playStore(AppShareLink.MEDIUM_SETTINGS)),
         chooserTitle = getString(R.string.share_app),
+    )
+}
+
+/**
+ * Settings → Date format and Time format. Each option is shown as an example (today's date, the
+ * current time), so the list needs no translating and month names follow the app's language.
+ */
+@Composable
+private fun DateAndTimeFormatItems(
+    state: SettingState,
+    onAction: (SettingAction) -> Unit,
+) {
+    val now = remember { Clock.System.now() }
+    val dateOptions = DateFormatType.entries
+    SelectionSettingItem(
+        label = stringResource(id = R.string.date_format),
+        selectedValue = now.toDisplayDate(state.dateFormat),
+        icon = Icons.Outlined.CalendarMonth,
+        items = dateOptions.map { now.toDisplayDate(it) },
+        onItemSelected = { index -> onAction.invoke(SettingAction.SelectDateFormat(dateOptions[index])) },
+    )
+    EmDivider()
+    val timeOptions = TimeFormatType.entries
+    val timeLabels = timeOptions.map { format ->
+        val name = when (format) {
+            TimeFormatType.SYSTEM -> stringResource(id = R.string.system_default)
+            TimeFormatType.TWELVE_HOUR -> stringResource(id = R.string.time_format_12_hour)
+            TimeFormatType.TWENTY_FOUR_HOUR -> stringResource(id = R.string.time_format_24_hour)
+        }
+        "$name (${now.toDisplayTime(format)})"
+    }
+    SelectionSettingItem(
+        label = stringResource(id = R.string.time_format),
+        selectedValue = timeLabels[timeOptions.indexOf(state.timeFormat)],
+        icon = Icons.Outlined.Schedule,
+        items = timeLabels,
+        onItemSelected = { index -> onAction.invoke(SettingAction.SelectTimeFormat(timeOptions[index])) },
     )
 }

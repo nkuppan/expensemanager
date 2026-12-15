@@ -1,0 +1,25 @@
+package com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange
+
+import com.naveenapps.expensemanager.core.model.DateRangeType
+import com.naveenapps.expensemanager.core.model.Resource
+import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
+
+class MoveDateRangeBackwardUseCase(
+    private val dateRangeFilterRepository: DateRangeFilterRepository,
+) {
+
+    @OptIn(ExperimentalTime::class)
+    suspend operator fun invoke(type: DateRangeType): Resource<Boolean> {
+        val dateRangeModel = dateRangeFilterRepository.getDateRangeModel(type)
+        var startTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[0])
+        var endTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[1])
+        startTime = startTime.minusRespectiveFrame(type)
+        endTime = endTime.minusRespectiveFrame(type)
+        dateRangeFilterRepository.setDateRanges(
+            listOf(startTime, endTime),
+        )
+        return Resource.Success(true)
+    }
+}

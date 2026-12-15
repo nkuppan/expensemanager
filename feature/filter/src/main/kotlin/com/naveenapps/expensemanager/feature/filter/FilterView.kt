@@ -28,19 +28,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.common.utils.toCapitalize
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmBadge
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmModalSheet
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_next_period
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_previous_period
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
@@ -49,6 +53,7 @@ import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.feature.filter.datefilter.DateFilterSelectionView
 import com.naveenapps.expensemanager.feature.filter.type.FilterTypeSelectionView
 import com.naveenapps.expensemanager.feature.filter.type.InputChipView
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -112,7 +117,7 @@ private fun FilterContentView(
         ) {
             EmIconButton(
                 icon = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                contentDescription = stringResource(DesignSystemR.string.a11y_previous_period),
+                contentDescription = stringResource(Res.string.a11y_previous_period),
                 onClick = { onAction.invoke(FilterAction.MoveDateBackward) },
                 enabled = filterState.showBackward,
             )
@@ -135,7 +140,11 @@ private fun FilterContentView(
                 )
                 Spacer(modifier = Modifier.width(EmTheme.spacing.sm))
                 EmText(
-                    text = filterState.date,
+                    text = if (filterState.dateRangeType == DateRangeType.ALL) {
+                        DateRangeText.name(LocalContext.current, DateRangeType.ALL)
+                    } else {
+                        filterState.date
+                    },
                     role = EmTextRole.SectionTitle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -144,7 +153,7 @@ private fun FilterContentView(
 
             EmIconButton(
                 icon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                contentDescription = stringResource(DesignSystemR.string.a11y_next_period),
+                contentDescription = stringResource(Res.string.a11y_next_period),
                 onClick = { onAction.invoke(FilterAction.MoveDateForward) },
                 enabled = filterState.showForward,
             )

@@ -1,0 +1,77 @@
+package com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange
+
+import com.naveenapps.expensemanager.core.model.DateRangeType
+import com.naveenapps.expensemanager.core.model.Resource
+import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+
+class MoveDateRangeForwardUseCase(
+    private val dateRangeFilterRepository: DateRangeFilterRepository,
+) {
+
+    @OptIn(ExperimentalTime::class)
+    suspend operator fun invoke(type: DateRangeType): Resource<Boolean> {
+        val dateRangeModel = dateRangeFilterRepository.getDateRangeModel(type)
+        var startTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[0])
+        var endTime = Instant.fromEpochMilliseconds(dateRangeModel.dateRanges[1])
+        startTime = startTime.addRespectiveFrame(type)
+        endTime = endTime.addRespectiveFrame(type)
+        dateRangeFilterRepository.setDateRanges(
+            listOf(startTime, endTime),
+        )
+        return Resource.Success(true)
+    }
+}
+
+@OptIn(ExperimentalTime::class)
+fun Instant.addRespectiveFrame(
+    type: DateRangeType,
+    timeZone: TimeZone = TimeZone.currentSystemDefault(),
+): Instant = when (type) {
+    DateRangeType.TODAY -> {
+        this.plus(1, DateTimeUnit.DAY, timeZone)
+    }
+
+    DateRangeType.THIS_WEEK -> {
+        this.plus(1, DateTimeUnit.WEEK, timeZone)
+    }
+
+    DateRangeType.THIS_MONTH -> {
+        this.plus(1, DateTimeUnit.MONTH, timeZone)
+    }
+
+    DateRangeType.THIS_YEAR -> {
+        this.plus(1, DateTimeUnit.YEAR, timeZone)
+    }
+
+    else -> this
+}
+
+@OptIn(ExperimentalTime::class)
+fun Instant.minusRespectiveFrame(
+    type: DateRangeType,
+    timeZone: TimeZone = TimeZone.currentSystemDefault(),
+): Instant = when (type) {
+    DateRangeType.TODAY -> {
+        this.minus(1, DateTimeUnit.DAY, timeZone)
+    }
+
+    DateRangeType.THIS_WEEK -> {
+        this.minus(1, DateTimeUnit.WEEK, timeZone)
+    }
+
+    DateRangeType.THIS_MONTH -> {
+        this.minus(1, DateTimeUnit.MONTH, timeZone)
+    }
+
+    DateRangeType.THIS_YEAR -> {
+        this.minus(1, DateTimeUnit.YEAR, timeZone)
+    }
+
+    else -> this
+}

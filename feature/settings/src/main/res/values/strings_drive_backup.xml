@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optional Google Drive backup. English only for now: translate before release, then drop the
+     tools:ignore. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="drive_backup_title">Google Drive</string>
+    <string name="drive_backup_subtitle">Optional. Keep an encrypted copy in your own Drive.</string>
+    <string name="drive_backup_connected">Connected. Backups are encrypted with your passphrase.</string>
+    <string name="drive_connect">Back up to Google Drive</string>
+    <string name="drive_backup_details">Encrypted · %1$s</string>
+    <string name="drive_connected_note">Connected · only this app can see these files</string>
+    <string name="drive_disconnect">Disconnect</string>
+    <string name="drive_backup_now">Back up to Drive</string>
+    <string name="drive_backup_now_message">Choose a passphrase and upload a backup</string>
+    <string name="drive_no_backups">No backups in Drive yet</string>
+    <string name="drive_restore">Restore</string>
+    <string name="drive_passphrase_title">Protect this backup</string>
+    <string name="drive_passphrase_message">Choose a passphrase. You\'ll need it to restore, and it can\'t be recovered if you forget it.</string>
+    <string name="drive_backup_action">Back up</string>
+    <string name="drive_restore_message">Your current data will be replaced with the Drive backup from %1$s, and the app will restart. Enter the passphrase you chose for it.</string>
+    <string name="drive_backup_success">Backup uploaded to Drive</string>
+    <string name="drive_sign_in_failed">Couldn\'t get access to Google Drive. Try again.</string>
+    <string name="drive_storage_full">Your Google Drive is full.</string>
+    <string name="drive_network">Couldn\'t reach Google Drive. Check your connection.</string>
+    <string name="drive_failed">Something went wrong with Google Drive. Please try again.</string>
+    <string name="drive_auto_title">Automatic Drive backup</string>
+    <string name="drive_auto_subtitle">Upload each automatic backup to Drive</string>
+    <string name="drive_auto_needs_local">Turn on Automatic backup above to start uploads</string>
+    <string name="drive_auto_reconnect">Google needs you to connect again. Tap Back up to Drive once.</string>
+    <string name="drive_auto_last">Last automatic upload: %1$s</string>
+    <string name="drive_auto_wifi">Wi-Fi only</string>
+    <string name="drive_auto_passphrase_title">Passphrase for automatic backups</string>
+    <string name="drive_auto_passphrase_message">It is saved encrypted on this phone so backups can run on their own. You\'ll need it to restore on a new phone, and it can\'t be recovered if you forget it.</string>
+    <string name="drive_auto_turn_on">Turn on</string>
+    <string name="passphrase_repeat_label">Repeat passphrase</string>
+    <string name="passphrase_mismatch">The passphrases don\'t match</string>
+</resources>

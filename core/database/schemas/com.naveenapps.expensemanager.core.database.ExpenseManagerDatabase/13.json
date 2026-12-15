@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 13,
-    "identityHash": "6f3d158e6a3f239b7f8008d915e10bb3",
+    "identityHash": "0d9fa7a3654b68bacaa7a88ae1f3223a",
     "entities": [
       {
         "tableName": "category",
@@ -72,7 +72,7 @@
       },
       {
         "tableName": "transaction",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `notes` TEXT NOT NULL, `category_id` TEXT NOT NULL, `from_account_id` TEXT NOT NULL, `type` INTEGER NOT NULL, `amount` REAL NOT NULL, `image_path` TEXT NOT NULL, `created_on` INTEGER NOT NULL, `updated_on` INTEGER NOT NULL, `to_account_id` TEXT, `original_transaction_id` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`from_account_id`) REFERENCES `account`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`to_account_id`) REFERENCES `account`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`original_transaction_id`) REFERENCES `transaction`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`category_id`) REFERENCES `category`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `notes` TEXT NOT NULL, `category_id` TEXT NOT NULL, `from_account_id` TEXT NOT NULL, `type` INTEGER NOT NULL, `amount` REAL NOT NULL, `image_path` TEXT NOT NULL, `created_on` INTEGER NOT NULL, `updated_on` INTEGER NOT NULL, `to_account_id` TEXT, PRIMARY KEY(`id`), FOREIGN KEY(`from_account_id`) REFERENCES `account`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`to_account_id`) REFERENCES `account`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`category_id`) REFERENCES `category`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "id",
@@ -132,11 +132,6 @@
             "fieldPath": "toAccountId",
             "columnName": "to_account_id",
             "affinity": "TEXT"
-          },
-          {
-            "fieldPath": "originalTransactionId",
-            "columnName": "original_transaction_id",
-            "affinity": "TEXT"
           }
         ],
         "primaryKey": {
@@ -181,15 +176,6 @@
             ],
             "orders": [],
             "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_category_id` ON `${TABLE_NAME}` (`category_id`)"
-          },
-          {
-            "name": "index_transaction_original_transaction_id",
-            "unique": false,
-            "columnNames": [
-              "original_transaction_id"
-            ],
-            "orders": [],
-            "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_original_transaction_id` ON `${TABLE_NAME}` (`original_transaction_id`)"
           }
         ],
         "foreignKeys": [
@@ -210,17 +196,6 @@
             "onUpdate": "NO ACTION",
             "columns": [
               "to_account_id"
-            ],
-            "referencedColumns": [
-              "id"
-            ]
-          },
-          {
-            "table": "transaction",
-            "onDelete": "SET NULL",
-            "onUpdate": "NO ACTION",
-            "columns": [
-              "original_transaction_id"
             ],
             "referencedColumns": [
               "id"
@@ -425,6 +400,26 @@
             "id"
           ]
         },
+        "indices": [
+          {
+            "name": "index_budget_category_relation_budget_id",
+            "unique": false,
+            "columnNames": [
+              "budget_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budget_category_relation_budget_id` ON `${TABLE_NAME}` (`budget_id`)"
+          },
+          {
+            "name": "index_budget_category_relation_category_id",
+            "unique": false,
+            "columnNames": [
+              "category_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budget_category_relation_category_id` ON `${TABLE_NAME}` (`category_id`)"
+          }
+        ],
         "foreignKeys": [
           {
             "table": "budget",
@@ -491,6 +486,26 @@
             "id"
           ]
         },
+        "indices": [
+          {
+            "name": "index_budget_account_relation_budget_id",
+            "unique": false,
+            "columnNames": [
+              "budget_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budget_account_relation_budget_id` ON `${TABLE_NAME}` (`budget_id`)"
+          },
+          {
+            "name": "index_budget_account_relation_account_id",
+            "unique": false,
+            "columnNames": [
+              "account_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_budget_account_relation_account_id` ON `${TABLE_NAME}` (`account_id`)"
+          }
+        ],
         "foreignKeys": [
           {
             "table": "budget",
@@ -900,7 +915,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6f3d158e6a3f239b7f8008d915e10bb3')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0d9fa7a3654b68bacaa7a88ae1f3223a')"
     ]
   }
 }

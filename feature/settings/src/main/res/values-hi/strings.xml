@@ -121,4 +121,8 @@
     <string name="preferences_message">नई एंट्री के डिफ़ॉल्ट, होम और अधिक</string>
     <string name="debts_setting">लोग और उधार</string>
     <string name="debts_setting_message">आपने जो पैसे उधार दिए या लिए</string>
+    <string name="date_format">तारीख का प्रारूप</string>
+    <string name="time_format">समय का प्रारूप</string>
+    <string name="time_format_12_hour">12-घंटे</string>
+    <string name="time_format_24_hour">24-घंटे</string>
 </resources>

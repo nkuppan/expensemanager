@@ -34,6 +34,10 @@ data class TransactionCreateState(
     val showTimeSelection: Boolean,
     val attachments: List<String> = emptyList(),
     val showAttachmentPicker: Boolean = false,
+    /** Index in [attachments] open in the full-screen viewer; null = viewer closed. */
+    val viewingAttachmentIndex: Int? = null,
+    /** Repeat rule for a new transaction; null = doesn't repeat. */
+    val repeat: RecurringFrequency? = null,
     /** Only new transactions can be made recurring; editing one never changes a rule. */
     val canRepeat: Boolean = true,
     /** Set when editing a transaction a recurring rule logged and that rule still exists. */
@@ -46,8 +50,6 @@ data class TransactionCreateState(
     val refundCandidates: List<Transaction> = emptyList(),
     /** The original transaction a refund is linked to, for display. */
     val originalTransaction: Transaction? = null,
-    /** Repeat rule for a new transaction; null = doesn't repeat. */
-    val repeat: RecurringFrequency? = null,
     /** "Discard changes?" confirmation, shown when leaving a form with unsaved edits. */
     val showDiscardDialog: Boolean = false,
     /** Frequent entries offered as one-tap chips; only for a new transaction. */

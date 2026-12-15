@@ -121,4 +121,8 @@
     <string name="preferences_message">الإعدادات الافتراضية للإدخالات الجديدة والصفحة الرئيسية والمزيد</string>
     <string name="debts_setting">الأشخاص والديون</string>
     <string name="debts_setting_message">المال الذي أقرضته أو اقترضته</string>
+    <string name="date_format">تنسيق التاريخ</string>
+    <string name="time_format">تنسيق الوقت</string>
+    <string name="time_format_12_hour">12 ساعة</string>
+    <string name="time_format_24_hour">24 ساعة</string>
 </resources>

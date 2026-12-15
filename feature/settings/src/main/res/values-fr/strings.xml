@@ -121,4 +121,8 @@
     <string name="preferences_message">Valeurs par défaut, accueil et plus</string>
     <string name="debts_setting">Personnes et dettes</string>
     <string name="debts_setting_message">Argent prêté ou emprunté</string>
+    <string name="date_format">Format de date</string>
+    <string name="time_format">Format de l\'heure</string>
+    <string name="time_format_12_hour">12 heures</string>
+    <string name="time_format_24_hour">24 heures</string>
 </resources>

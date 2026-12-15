@@ -49,4 +49,10 @@
         <item quantity="other">%d개 선택됨</item>
     </plurals>
     <string name="search_categories">카테고리 검색</string>
+
+    <string name="category_default_expense">기본 지출 카테고리</string>
+    <string name="category_default_income">기본 수입 카테고리</string>
+    <string name="category_default_badge">기본</string>
+    <string name="category_default_expense_help">원을 탭해 새 지출의 기본 카테고리를 설정하세요</string>
+    <string name="category_default_income_help">원을 탭해 새 수입의 기본 카테고리를 설정하세요</string>
 </resources>

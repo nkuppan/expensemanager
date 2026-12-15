@@ -23,6 +23,7 @@ import com.naveenapps.expensemanager.core.navigation.ExpenseManagerArgsNames
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.logFailure
@@ -69,6 +70,12 @@ sealed class DebtEntryAction {
     data object ClosePage : DebtEntryAction()
     data class SelectKind(val kind: DebtEntryKind) : DebtEntryAction()
     data class PickPerson(val person: DebtPerson) : DebtEntryAction()
+
+    /** The system contact picker returned [contactUri] (its result Uri as a string). */
+    data class ContactPicked(val contactUri: String) : DebtEntryAction()
+
+    /** The device has no app that can pick a contact. */
+    data object ContactPickerUnavailable : DebtEntryAction()
     data object ShowNumberPad : DebtEntryAction()
     data class SetNumberPadValue(val amount: String?) : DebtEntryAction()
     data class SetLinkAccount(val link: Boolean) : DebtEntryAction()
@@ -107,6 +114,7 @@ class DebtEntryViewModel(
     private val settingsRepository: SettingsRepository,
     private val appComposeNavigator: AppComposeNavigator,
     private val analyticsRepository: AnalyticsRepository,
+    private val contactRepository: ContactRepository,
 ) : ViewModel() {
 
     private val entryId: String? = savedStateHandle.get<String>(ExpenseManagerArgsNames.ID)
@@ -238,11 +246,12 @@ class DebtEntryViewModel(
                 it.copy(kind = action.kind, dueDate = it.dueDate.takeIf { action.kind.isNewDebt })
             }
 
-            is DebtEntryAction.PickPerson -> {
-                personId = action.person.id
-                _state.update {
-                    it.copy(personName = it.personName.copy(value = action.person.name, valueError = false))
-                }
+            is DebtEntryAction.PickPerson -> pickPerson(action.person)
+
+            is DebtEntryAction.ContactPicked -> onContactPicked(action.contactUri)
+
+            DebtEntryAction.ContactPickerUnavailable -> viewModelScope.launch {
+                _event.send(DebtEntryEvent.ShowMessage(R.string.debt_contact_unavailable))
             }
 
             DebtEntryAction.ShowNumberPad -> _state.update {
@@ -290,6 +299,34 @@ class DebtEntryViewModel(
             DebtEntryAction.DismissDelete -> _state.update { it.copy(showDeleteDialog = false) }
 
             DebtEntryAction.ConfirmDelete -> delete()
+        }
+    }
+
+    private fun pickPerson(person: DebtPerson) {
+        personId = person.id
+        _state.update {
+            it.copy(personName = it.personName.copy(value = person.name, valueError = false))
+        }
+    }
+
+    /**
+     * Fills the name from the picked contact. Someone already in the ledger with that name is
+     * that person (no duplicate); otherwise the name is used like a typed one.
+     */
+    private fun onContactPicked(contactUri: String) {
+        if (_state.value.fixedPersonName != null) return
+        viewModelScope.launch {
+            val name = contactRepository.displayName(contactUri)
+            if (name == null) {
+                _event.send(DebtEntryEvent.ShowMessage(R.string.debt_contact_failed))
+                return@launch
+            }
+            val existing = _state.value.people.find { it.name.equals(name, ignoreCase = true) }
+            if (existing != null) {
+                pickPerson(existing)
+            } else {
+                setPersonName(name)
+            }
         }
     }
 

@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">끄면 계좌 잔액을 바꾸지 않고 빚만 기록해요.</string>
     <string name="debt_person">사람</string>
     <string name="debt_person_hint">이름</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">전체</string>
+    <string name="debt_filter_owes_you">받을 돈</string>
+    <string name="debt_filter_you_owe">갚을 돈</string>
+    <string name="debt_search_people">사람 검색</string>
+    <string name="debt_pick_contact">연락처에서 선택</string>
+    <string name="debt_contact_failed">연락처를 읽을 수 없습니다. 이름을 직접 입력하세요.</string>
+    <string name="debt_contact_unavailable">연락처 앱이 없습니다. 이름을 직접 입력하세요.</string>
     <string name="debt_person_error">이름을 입력하세요</string>
     <string name="debt_amount">금액</string>
     <string name="debt_amount_error">금액을 입력하세요</string>

@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Выключите, чтобы только записать долг без изменения баланса счёта.</string>
     <string name="debt_person">Человек</string>
     <string name="debt_person_hint">Имя</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Все</string>
+    <string name="debt_filter_owes_you">Должны вам</string>
+    <string name="debt_filter_you_owe">Вы должны</string>
+    <string name="debt_search_people">Поиск людей</string>
+    <string name="debt_pick_contact">Выбрать из контактов</string>
+    <string name="debt_contact_failed">Не удалось прочитать контакт. Введите имя вручную.</string>
+    <string name="debt_contact_unavailable">Приложение «Контакты» не найдено. Введите имя вручную.</string>
     <string name="debt_person_error">Введите имя</string>
     <string name="debt_amount">Сумма</string>
     <string name="debt_amount_error">Введите сумму</string>

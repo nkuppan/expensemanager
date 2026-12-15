@@ -15,6 +15,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.feature.transaction.R
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
+import com.naveenapps.expensemanager.feature.transaction.search.amountSearchFields
 import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -117,9 +118,7 @@ internal fun RecurringItemUi.matches(
         rule.category?.let(displayName),
         rule.fromAccount?.name,
         rule.toAccount?.name,
-        amount,
-        rule.amount.toBigDecimal().stripTrailingZeros().toPlainString(),
-    ),
+    ) + amountSearchFields(rule.amount, amount),
 )
 
 val RecurringFrequency.labelResId: Int

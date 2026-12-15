@@ -59,4 +59,10 @@
         <item quantity="other">تم تحديد %d عنصر</item>
     </plurals>
     <string name="search_categories">البحث في الفئات</string>
+
+    <string name="category_default_expense">فئة المصروف الافتراضية</string>
+    <string name="category_default_income">فئة الدخل الافتراضية</string>
+    <string name="category_default_badge">افتراضية</string>
+    <string name="category_default_expense_help">اضغط على الدائرة لتعيين الفئة الافتراضية للمصروفات الجديدة</string>
+    <string name="category_default_income_help">اضغط على الدائرة لتعيين الفئة الافتراضية للدخل الجديد</string>
 </resources>

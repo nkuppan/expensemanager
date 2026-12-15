@@ -58,6 +58,9 @@ val TransactionViewModelModule = module {
             imageStorageRepository = get(),
             analyticsRepository = get(),
             getDebtActivityUseCase = get(),
+            getTransactionListAmountRangeUseCase = get(),
+            updateTransactionListAmountRangeUseCase = get(),
+            numberFormatRepository = get(),
             categoryDisplayNames = get(),
         )
     }

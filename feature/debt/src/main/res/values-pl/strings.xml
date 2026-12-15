@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Wyłącz, aby tylko zapisać dług bez zmiany salda konta.</string>
     <string name="debt_person">Osoba</string>
     <string name="debt_person_hint">Imię</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Wszyscy</string>
+    <string name="debt_filter_owes_you">Winni tobie</string>
+    <string name="debt_filter_you_owe">Ty winien</string>
+    <string name="debt_search_people">Szukaj osób</string>
+    <string name="debt_pick_contact">Wybierz z kontaktów</string>
+    <string name="debt_contact_failed">Nie udało się odczytać kontaktu. Wpisz imię.</string>
+    <string name="debt_contact_unavailable">Nie znaleziono aplikacji kontaktów. Wpisz imię.</string>
     <string name="debt_person_error">Wpisz imię</string>
     <string name="debt_amount">Kwota</string>
     <string name="debt_amount_error">Wpisz kwotę</string>

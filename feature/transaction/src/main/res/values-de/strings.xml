@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">Noch nichts wiederholt sich</string>
     <string name="recurring_empty_message">Wähle beim Hinzufügen einer Buchung unter Wiederholen Täglich, Wöchentlich, Monatlich oder Jährlich – sie wird dann für dich erfasst.</string>
     <string name="edit">Bearbeiten</string>
-    <string name="search_transactions_hint">Notizen, Kategorien, Konten suchen</string>
+    <string name="search_transactions_hint">Notizen, Kategorien, Konten, Beträge suchen</string>
     <string name="search_spent">Ausgegeben %1$s</string>
     <string name="search_earned">Eingenommen %1$s</string>
     <string name="search_all_time">Gesamter Zeitraum</string>
@@ -118,4 +118,14 @@
     <string name="debt_row_borrowed">Geliehen von %1$s</string>
     <string name="debt_row_received">Zurück von %1$s</string>
     <string name="debt_row_paid">Zurückgezahlt an %1$s</string>
+    <string name="amount_filter_active">Betragsfilter: %1$s</string>
+    <string name="amount_filter_title">Nach Betrag filtern</string>
+    <string name="amount_filter_min">Minimum</string>
+    <string name="amount_filter_max">Maximum</string>
+    <string name="amount_filter_help">Lass ein Feld leer, wenn es keine Grenze geben soll.</string>
+    <string name="amount_filter_range_error">Das Minimum darf nicht größer als das Maximum sein</string>
+    <string name="amount_filter_apply">Anwenden</string>
+    <string name="amount_filter_at_least">%1$s oder mehr</string>
+    <string name="amount_filter_up_to">Bis %1$s</string>
+    <string name="no_transactions_in_amount_range">Keine Transaktionen in diesem Betragsbereich</string>
 </resources>

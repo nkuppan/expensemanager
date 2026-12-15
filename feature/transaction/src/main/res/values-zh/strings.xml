@@ -74,7 +74,7 @@
     <string name="recurring_empty_title">还没有重复的交易</string>
     <string name="recurring_empty_message">添加交易时，在“重复”中选择每天、每周、每月或每年，系统会自动帮你记录。</string>
     <string name="edit">编辑</string>
-    <string name="search_transactions_hint">搜索备注、类别、账户</string>
+    <string name="search_transactions_hint">搜索备注、类别、账户、金额</string>
     <string name="search_spent">支出 %1$s</string>
     <string name="search_earned">收入 %1$s</string>
     <string name="search_all_time">全部时间</string>
@@ -117,4 +117,14 @@
     <string name="debt_row_borrowed">向 %1$s 借入</string>
     <string name="debt_row_received">%1$s 已还款</string>
     <string name="debt_row_paid">已还给 %1$s</string>
+    <string name="amount_filter_active">金额筛选：%1$s</string>
+    <string name="amount_filter_title">按金额筛选</string>
+    <string name="amount_filter_min">最小值</string>
+    <string name="amount_filter_max">最大值</string>
+    <string name="amount_filter_help">留空表示不设限制。</string>
+    <string name="amount_filter_range_error">最小值不能大于最大值</string>
+    <string name="amount_filter_apply">应用</string>
+    <string name="amount_filter_at_least">%1$s 及以上</string>
+    <string name="amount_filter_up_to">最多 %1$s</string>
+    <string name="no_transactions_in_amount_range">此金额范围内没有交易</string>
 </resources>

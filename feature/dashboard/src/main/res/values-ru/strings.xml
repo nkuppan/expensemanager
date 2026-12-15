@@ -64,9 +64,13 @@
     <string name="home_share_text">Я веду учёт расходов в Expense Manager. Бесплатно, и данные остаются на телефоне: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Настроить главный экран</string>
-    <string name="customise_hint">Удерживайте и перетаскивайте, чтобы изменить порядок разделов</string>
+    <string name="customise_hint">Удерживайте и перетаскивайте, чтобы изменить порядок разделов, или нажмите на глаз, чтобы скрыть раздел</string>
     <string name="customise_save">Сохранить</string>
     <string name="customise_reset">Сбросить</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Скрыт на главном экране</string>
+    <string name="customise_hide_section">Скрыть: %1$s</string>
+    <string name="customise_show_section">Показать: %1$s</string>
     <string name="section_summary">Сводка доходов и расходов</string>
     <string name="section_accounts">Счета</string>
     <string name="section_categories">Категории</string>
@@ -81,6 +85,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Показать ещё (%1$d)</string>
     <string name="notification_see_less">Свернуть</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Скрывайте ненужные разделы главного экрана: нажмите на глаз рядом с разделом в «Настроить главный экран»</item>
+        <item>Нажмите на вложение операции, чтобы открыть его на весь экран</item>
+        <item>Люди и долги: поиск по имени, фильтр «должны вам» или «вы должны» и выбор человека из контактов</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>Виджет на главном экране теперь показывает значок каждой категории вместо кошелька</item>
+        <item>Новые пользователи увидят краткое знакомство и список «Начало работы» на главной</item>
+        <item>Заголовки, кнопки и подписи стали чётче и заметнее</item>
+        <item>Выбирайте категории по умолчанию на экране категорий</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>По воскресеньям «Эта неделя» теперь показывает текущую неделю, включая сегодня</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Суммы сразу отображаются с правильными разделителями после смены языка приложения</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Новое: Люди и долги. Записывайте долги, частичные возвраты и сроки и отправляйте напоминания (Настройки → Люди и долги)</item>
         <item>Бюджеты больше не краснеют, пока вы укладываетесь в лимит</item>

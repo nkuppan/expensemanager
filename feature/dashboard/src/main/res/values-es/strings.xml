@@ -62,9 +62,13 @@
     <string name="home_share_text">Uso Expense Manager para controlar mis gastos. Es gratis y mis datos se quedan en mi teléfono: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Personalizar inicio</string>
-    <string name="customise_hint">Mantén pulsado y arrastra para reordenar las secciones de inicio</string>
+    <string name="customise_hint">Mantén pulsado y arrastra para reordenar las secciones de inicio, o toca el ojo para ocultar una</string>
     <string name="customise_save">Guardar</string>
     <string name="customise_reset">Restablecer</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Oculta en inicio</string>
+    <string name="customise_hide_section">Ocultar %1$s</string>
+    <string name="customise_show_section">Mostrar %1$s</string>
     <string name="section_summary">Resumen de ingresos y gastos</string>
     <string name="section_accounts">Cuentas</string>
     <string name="section_categories">Categorías</string>
@@ -79,6 +83,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Ver más (%1$d)</string>
     <string name="notification_see_less">Ver menos</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Oculta las secciones de inicio que no usas: toca el ojo junto a una sección en Personalizar inicio</item>
+        <item>Toca un archivo adjunto de una transacción para verlo a pantalla completa</item>
+        <item>Personas y deudas: busca por nombre, filtra por quién te debe o a quién debes y elige a la persona de tus contactos</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>El widget de la pantalla de inicio ahora muestra el icono de cada categoría en lugar de una cartera</item>
+        <item>Los usuarios nuevos ven una breve introducción y la lista «Primeros pasos» en Inicio</item>
+        <item>Los títulos, botones y etiquetas se ven ahora más claros y marcados</item>
+        <item>Elige tus categorías predeterminadas en la pantalla Categorías</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>Los domingos, «Esta semana» ahora muestra la semana actual, incluido hoy</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Los importes usan los separadores correctos en cuanto cambias el idioma de la app</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Nuevo: Personas y deudas. Registra dinero prestado o pedido, pagos parciales y vencimientos, y envía un recordatorio amable (Ajustes → Personas y deudas)</item>
         <item>Los presupuestos ya no se muestran en rojo mientras sigues dentro del límite</item>

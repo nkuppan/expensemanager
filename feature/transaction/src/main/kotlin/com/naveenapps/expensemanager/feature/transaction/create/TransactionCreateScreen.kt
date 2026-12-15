@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
@@ -46,15 +47,14 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.hourAndMinute
+import com.naveenapps.expensemanager.core.common.utils.isDisplay24Hour
 import com.naveenapps.expensemanager.core.common.utils.localizedCategoryName
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.common.utils.toTimeAndMinutes
-import com.naveenapps.expensemanager.core.common.utils.withTime
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayTime
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentAddTile
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentPickerScreen
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThumbnail
+import com.naveenapps.expensemanager.core.designsystem.components.AttachmentViewer
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -78,6 +78,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
@@ -87,6 +89,8 @@ import com.naveenapps.expensemanager.core.designsystem.ui.utils.rememberImagePic
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.isOnLaterDay
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.occurrenceDate
+import com.naveenapps.expensemanager.core.foundation.hourAndMinute
+import com.naveenapps.expensemanager.core.foundation.withTime
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
@@ -116,6 +120,7 @@ import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -233,6 +238,14 @@ private fun TransactionCreateScreenContent(
         AttachmentPickerView(onAction, onCaptureRequested, onGalleryRequested)
     } else if (state.showOriginalTransactionSelection) {
         OriginalTransactionSelectionView(state, onAction)
+    }
+
+    state.viewingAttachmentIndex?.let { index ->
+        AttachmentViewer(
+            imagePaths = state.attachments,
+            initialIndex = index,
+            onDismiss = { onAction.invoke(TransactionCreateAction.CloseAttachmentViewer) },
+        )
     }
 
     EmScaffold(
@@ -375,7 +388,7 @@ private fun TransactionCreateScreen(
     if (state.showTimeSelection) {
         val reminder = state.dateTime.toTime()
         AppTimePickerDialog(
-            reminderTimeState = Triple(reminder.hour, reminder.minute, reminder.is24Hour),
+            reminderTimeState = Triple(reminder.hour, reminder.minute, isDisplay24Hour()),
             onTimeSelected = {
                 val reminderTimeState = ReminderTimeState(it.first, it.second, it.third)
                 onAction.invoke(
@@ -441,7 +454,7 @@ private fun TransactionCreateContent(
                                 original.notes.ifBlank { original.category.name },
                             )
                         } ?: stringResource(R.string.select_original_transaction),
-                        supporting = state.originalTransaction?.createdOn?.toCompleteDateWithDate(),
+                        supporting = state.originalTransaction?.createdOn?.toDisplayDate(),
                         onClick = {
                             onAction.invoke(TransactionCreateAction.ShowOriginalTransactionSelection)
                         },
@@ -468,7 +481,7 @@ private fun TransactionCreateContent(
                         trailing = {
                             EmIconButton(
                                 icon = Icons.Outlined.Calculate,
-                                contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                                contentDescription = stringResource(Res.string.a11y_open_calculator),
                                 onClick = { onAction.invoke(TransactionCreateAction.ShowNumberPad) },
                             )
                         },
@@ -501,7 +514,7 @@ private fun TransactionCreateContent(
                     ) {
                         EmPickerField(
                             label = stringResource(id = R.string.select_date),
-                            value = state.dateTime.toCompleteDateWithDate(),
+                            value = state.dateTime.toDisplayDate(),
                             onClick = {
                                 focusManager.clearFocus(force = true)
                                 onAction.invoke(TransactionCreateAction.ShowDateSelection)
@@ -511,7 +524,7 @@ private fun TransactionCreateContent(
                         )
                         EmPickerField(
                             label = stringResource(id = R.string.select_time),
-                            value = state.dateTime.toTimeAndMinutes(),
+                            value = state.dateTime.toDisplayTime(),
                             onClick = {
                                 onAction.invoke(TransactionCreateAction.ShowTimeSelection)
                             },
@@ -660,11 +673,15 @@ private fun TransactionCreateContent(
                 contentPadding = PaddingValues(vertical = EmTheme.spacing.xs),
                 horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
             ) {
-                items(state.attachments, key = { it }) { path ->
+                itemsIndexed(state.attachments, key = { _, path -> path }) { index, path ->
                     AttachmentThumbnail(
                         imagePath = path,
                         onRemove = {
                             onAction.invoke(TransactionCreateAction.RemoveAttachment(path))
+                        },
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            onAction.invoke(TransactionCreateAction.ViewAttachment(index))
                         },
                     )
                 }
@@ -718,9 +735,9 @@ private fun RepeatSelector(
                 val next = remember(selected, startDate) { occurrenceDate(startDate, selected, 1) }
                 EmText(
                     text = if (planned) {
-                        stringResource(id = R.string.repeat_planned, startDate.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_planned, startDate.toDisplayDate())
                     } else {
-                        stringResource(id = R.string.repeat_next, next.toCompleteDateWithDate())
+                        stringResource(id = R.string.repeat_next, next.toDisplayDate())
                     },
                     modifier = Modifier.padding(top = EmTheme.spacing.xs),
                     role = EmTextRole.Supporting,
@@ -818,7 +835,7 @@ private fun OriginalTransactionSelectionView(
                         .ifBlank { fallbackTitle }
                     EmSelectableItem(
                         title = title,
-                        supporting = transaction.createdOn.toCompleteDateWithDate(),
+                        supporting = transaction.createdOn.toDisplayDate(),
                         selected = transaction.id == state.originalTransactionId,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {

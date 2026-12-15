@@ -63,6 +63,11 @@ sealed class TransactionCreateAction {
 
     data class RemoveAttachment(val path: String) : TransactionCreateAction()
 
+    /** Open the attachment at [index] full screen. */
+    data class ViewAttachment(val index: Int) : TransactionCreateAction()
+
+    data object CloseAttachmentViewer : TransactionCreateAction()
+
     data class SelectRepeat(val frequency: RecurringFrequency?) : TransactionCreateAction()
 
     /** Opens the rule ("series") this transaction was logged by. */

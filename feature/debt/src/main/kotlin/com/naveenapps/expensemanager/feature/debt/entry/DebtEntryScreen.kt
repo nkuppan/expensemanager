@@ -1,5 +1,8 @@
 package com.naveenapps.expensemanager.feature.debt.entry
 
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -17,6 +20,7 @@ import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Contacts
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.Event
@@ -32,8 +36,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -53,6 +56,8 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_open_calculator
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
@@ -66,6 +71,7 @@ import com.naveenapps.expensemanager.feature.debt.labelRes
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
 import kotlin.time.Clock
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -168,7 +174,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             trailing = {
                 EmIconButton(
                     icon = Icons.Outlined.Calculate,
-                    contentDescription = stringResource(DesignSystemR.string.a11y_open_calculator),
+                    contentDescription = stringResource(Res.string.a11y_open_calculator),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowNumberPad)
@@ -181,7 +187,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
 
         EmPickerField(
             label = stringResource(id = R.string.debt_date),
-            value = state.date.toCompleteDateWithDate(),
+            value = state.date.toDisplayDate(),
             onClick = {
                 focusManager.clearFocus(force = true)
                 onAction(DebtEntryAction.ShowDateSelection)
@@ -194,7 +200,7 @@ private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit
             Row(verticalAlignment = Alignment.CenterVertically) {
                 EmPickerField(
                     label = stringResource(id = R.string.debt_due_date),
-                    value = state.dueDate?.toCompleteDateWithDate().orEmpty(),
+                    value = state.dueDate?.toDisplayDate().orEmpty(),
                     onClick = {
                         focusManager.clearFocus(force = true)
                         onAction(DebtEntryAction.ShowDueDateSelection)
@@ -243,6 +249,11 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
+        // The system contact picker: no contacts permission, the app only sees the one contact.
+        val contactPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri ->
+            uri?.let { onAction(DebtEntryAction.ContactPicked(it.toString())) }
+        }
+        val focusManager = LocalFocusManager.current
         EmTextField(
             modifier = Modifier.fillMaxWidth(),
             value = state.personName.value,
@@ -250,6 +261,20 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
             singleLine = true,
             isError = state.personName.valueError,
             leadingIcon = Icons.Outlined.Person,
+            trailing = {
+                EmIconButton(
+                    icon = Icons.Outlined.Contacts,
+                    contentDescription = stringResource(R.string.debt_pick_contact),
+                    onClick = {
+                        focusManager.clearFocus(force = true)
+                        try {
+                            contactPicker.launch(null)
+                        } catch (_: ActivityNotFoundException) {
+                            onAction(DebtEntryAction.ContactPickerUnavailable)
+                        }
+                    },
+                )
+            },
             label = stringResource(R.string.debt_person),
             placeholder = stringResource(R.string.debt_person_hint),
             supportingText = if (state.personName.valueError) stringResource(R.string.debt_person_error) else null,

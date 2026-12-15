@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
@@ -200,7 +200,7 @@ private fun RecurringRow(item: RecurringItemUi, onClick: () -> Unit, onStop: () 
                 text = stringResource(
                     R.string.recurring_schedule,
                     stringResource(rule.frequency.labelResId),
-                    rule.nextDueDate.toCompleteDateWithDate(),
+                    rule.nextDueDate.toDisplayDate(),
                 ),
                 role = EmTextRole.Supporting,
                 color = EmTextColor.Supporting,
