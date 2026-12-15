@@ -110,7 +110,8 @@ class TransactionListViewModel(
             if (all) getTransactionWithFilterUseCase.allTime() else getTransactionWithFilterUseCase.invoke()
         }
         // Lent / borrowed / repaid entries that moved money in an account, so a balance change
-        // always has a row explaining it. Never counted in the day totals or search totals.
+        // always has a row explaining it. Counted in the day totals by the way the money moved
+        // (lent, paid back: out; borrowed, got back: in); not in the search totals.
         val debts = allTime.flatMapLatest { all -> getDebtActivityUseCase(allTime = all) }
         // The amount range is this list's own filter: Home, Analysis, budgets and the widget
         // don't see it. It narrows search results too.
@@ -176,13 +177,16 @@ class TransactionListViewModel(
                     date = activity.entry.date,
                     transaction = null,
                     item = activity.toTransactionUiItem(amount),
+                    debtFlow = activity.entry.kind.accountSign * activity.entry.amountMilli.milliToDouble(),
                 )
             }
             val groupedItem = rows.sortedByDescending { it.date }.groupBy {
                 it.date.toCompleteDateWithDate()
             }.map {
-                // The day's total counts real transactions only, not debt entries.
-                val totalAmount = it.value.mapNotNull { row -> row.transaction }.toTransactionSum()
+                // The day's total is the money that moved that day: transactions (transfers count
+                // zero) plus debt entries, so the total matches the rows shown under it.
+                val totalAmount = it.value.mapNotNull { row -> row.transaction }.toTransactionSum() +
+                    it.value.sumOf { row -> row.debtFlow }
                 TransactionGroup(
                     date = it.key,
                     amountTone = AmountTone.of(totalAmount),
@@ -380,7 +384,13 @@ class TransactionListViewModel(
 }
 
 /** One row of the list: a transaction, or a debt entry shown beside them (transaction = null). */
-private data class ListRow(val date: Instant, val transaction: Transaction?, val item: TransactionUiItem)
+private data class ListRow(
+    val date: Instant,
+    val transaction: Transaction?,
+    val item: TransactionUiItem,
+    /** A debt entry's effect on the day's total: + money in, − money out; 0 for a transaction. */
+    val debtFlow: Double = 0.0,
+)
 
 /**
  * A debt entry as a list row. Money leaving the account (lent, paid back) shows like an expense,

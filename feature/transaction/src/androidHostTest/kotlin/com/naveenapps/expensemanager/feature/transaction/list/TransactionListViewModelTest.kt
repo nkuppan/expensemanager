@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.feature.transaction.list
 
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
+import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
@@ -14,6 +15,8 @@ import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.AmountRange
 import com.naveenapps.expensemanager.core.model.Currency
+import com.naveenapps.expensemanager.core.model.DebtEntry
+import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
@@ -33,6 +36,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.any
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
@@ -85,6 +89,7 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
 
     private fun viewModel(
         transactions: List<Transaction> = listOf(groceries, rent),
+        debts: List<DebtActivity> = emptyList(),
     ): TransactionListViewModel {
         whenever(getCurrencyUseCase.invoke()).thenReturn(flowOf(Currency("$", "USD")))
         whenever(getFormattedAmountUseCase.invoke(any(), any())).thenReturn(Amount(0.0, "$0"))
@@ -106,7 +111,7 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
             imageStorageRepository = imageStorageRepository,
             analyticsRepository = mock(),
             getDebtActivityUseCase = mock<GetDebtActivityUseCase>().also {
-                whenever(it.invoke(any())).thenReturn(flowOf(emptyList()))
+                whenever(it.invoke(any())).thenReturn(flowOf(debts))
             },
             getTransactionListAmountRangeUseCase = GetTransactionListAmountRangeUseCase(amountFilterRepository),
             updateTransactionListAmountRangeUseCase = UpdateTransactionListAmountRangeUseCase(amountFilterRepository),
@@ -127,6 +132,32 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
 
         assertThat(viewModel.state.value.isLoading).isFalse()
         assertThat(viewModel.state.value.ids()).containsExactly("groceries", "rent")
+    }
+
+    @Test
+    fun `the day total counts debt entries by the way the money moved`() = runTest {
+        // groceries (45) and rent (1200) are on the same day; lent 50 from the same account then.
+        val lent = DebtActivity(
+            entry = DebtEntry(
+                id = "lent",
+                personId = "ravi",
+                kind = DebtEntryKind.LENT,
+                amountMilli = 50_000,
+                accountId = FAKE_ACCOUNT.id,
+                date = groceries.createdOn,
+                dueDate = null,
+                note = "",
+                createdOn = groceries.createdOn,
+                updatedOn = groceries.createdOn,
+            ),
+            personName = "Ravi",
+            account = FAKE_ACCOUNT,
+        )
+        viewModel(debts = listOf(lent))
+        advanceUntilIdle()
+
+        // Money out: −45 − 1200 − 50.
+        verify(getFormattedAmountUseCase).invoke(eq(-1295.0), any())
     }
 
     @Test

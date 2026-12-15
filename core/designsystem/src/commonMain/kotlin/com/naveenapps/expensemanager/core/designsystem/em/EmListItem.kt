@@ -89,11 +89,13 @@ fun EmIconTile(
     icon: ImageVector,
     modifier: Modifier = Modifier,
     color: Color = EmTheme.colors.scheme.primary,
+    /** A round tile instead of a rounded square (history rows, people). */
+    circle: Boolean = false,
 ) {
     Box(
         modifier = modifier
             .size(EmTheme.icons.tile)
-            .background(color.tint(), EmTheme.shapes.md),
+            .background(color.tint(), if (circle) EmTheme.shapes.pill else EmTheme.shapes.md),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

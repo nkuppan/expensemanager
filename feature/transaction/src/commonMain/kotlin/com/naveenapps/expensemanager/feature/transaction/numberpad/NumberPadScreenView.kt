@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
@@ -112,6 +113,9 @@ internal fun NumberPadScreenView(
     confirm: (() -> Unit),
     clear: (() -> Unit),
 ) {
+    // 64 dp keys on every screen (decided 15 Dec): big enough to tap, and the sheet still fits
+    // small phones without cutting off Done.
+    val keyHeight = KEY_HEIGHT.dp
     Column(modifier = modifier) {
         // The expression (small) over the result (large), both on the right.
         Column(
@@ -163,6 +167,7 @@ internal fun NumberPadScreenView(
                 ) {
                     row.forEach { key ->
                         NumberPadKey(
+                            height = keyHeight,
                             kind = if (key in OPERATORS) NumberPadKeyKind.Operator else NumberPadKeyKind.Digit,
                             onClick = { onChange.invoke(key) },
                             modifier = Modifier.weight(1f),
@@ -183,6 +188,7 @@ internal fun NumberPadScreenView(
             ) {
                 val clearLabel = stringResource(Res.string.clear)
                 NumberPadKey(
+                    height = keyHeight,
                     kind = NumberPadKeyKind.Operator,
                     onClick = clear,
                     modifier = Modifier.weight(1f).semantics { contentDescription = clearLabel },
@@ -191,6 +197,7 @@ internal fun NumberPadScreenView(
                 }
                 val backspaceLabel = stringResource(Res.string.backspace)
                 NumberPadKey(
+                    height = keyHeight,
                     kind = NumberPadKeyKind.Operator,
                     onClick = { onChange.invoke("") },
                     modifier = Modifier.weight(1f),
@@ -202,6 +209,7 @@ internal fun NumberPadScreenView(
                     )
                 }
                 NumberPadKey(
+                    height = keyHeight,
                     kind = NumberPadKeyKind.Done,
                     onClick = confirm,
                     modifier = Modifier.weight(2f),
@@ -221,6 +229,7 @@ private enum class NumberPadKeyKind { Digit, Operator, Done }
 
 @Composable
 private fun NumberPadKey(
+    height: Dp,
     kind: NumberPadKeyKind,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -234,7 +243,7 @@ private fun NumberPadKey(
     }
     Box(
         modifier = modifier
-            .height(KEY_HEIGHT.dp)
+            .height(height)
             .clip(EmTheme.shapes.lg)
             .background(background)
             .clickable(role = Role.Button, onClick = onClick),
@@ -248,4 +257,4 @@ private val OPERATORS = setOf("/", "*", "-", "+")
 
 /** "640.00" → "640", "640,00" → "640" (the keypad's text follows the locale); "12.50" stays. */
 internal fun String.withoutZeroCents(): String = replace(Regex("[.,]00$"), "")
-private const val KEY_HEIGHT = 56
+private const val KEY_HEIGHT = 64

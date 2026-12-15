@@ -184,6 +184,8 @@ private fun DebtFilters(
                 ),
                 selected = filter == option,
                 onClick = { onAction(DebtListAction.SelectFilter(option)) },
+                // White like the transaction form's chips, so they stand out on the grey page.
+                filled = true,
             )
         }
     }

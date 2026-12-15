@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +41,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
 import com.naveenapps.expensemanager.core.designsystem.em.EmConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmIconTile
 import com.naveenapps.expensemanager.core.designsystem.em.EmMenuItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmOverflowMenu
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
@@ -207,11 +210,15 @@ private fun BalanceHeader(state: DebtPersonState, onAction: (DebtPersonAction) -
 
 @Composable
 private fun EntryRow(row: DebtEntryRow, onClick: () -> Unit) {
+    // As the mockup's history row: a round arrow tile, "date · note · due" under the kind, and
+    // the amount coloured by which way the money went (in green, out red).
     val details = listOfNotNull(
         row.date.toDisplayDate(),
-        row.accountName,
+        row.note.takeIf { it.isNotBlank() },
         row.dueDate?.let { stringResource(R.string.debt_due_on, it.toDisplayDate()) },
     ).joinToString(" · ")
+    val moneyIn = row.kind == DebtEntryKind.RECEIVED || row.kind == DebtEntryKind.BORROWED
+    val flowColor = if (moneyIn) EmTheme.colors.income else EmTheme.colors.expense
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -219,6 +226,12 @@ private fun EntryRow(row: DebtEntryRow, onClick: () -> Unit) {
             .padding(horizontal = EmTheme.spacing.lg, vertical = EmTheme.spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        EmIconTile(
+            icon = if (moneyIn) Icons.Outlined.ArrowDownward else Icons.Outlined.ArrowUpward,
+            color = flowColor,
+            circle = true,
+        )
+        Spacer(modifier = Modifier.width(EmTheme.spacing.md))
         Column(modifier = Modifier.weight(1f)) {
             EmText(
                 text = stringResource(row.kind.labelRes()),
@@ -231,22 +244,11 @@ private fun EntryRow(row: DebtEntryRow, onClick: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (row.note.isNotBlank()) {
-                EmText(
-                    text = row.note,
-                    role = EmTextRole.Supporting,
-                    color = EmTextColor.Supporting,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
         }
         Spacer(modifier = Modifier.width(EmTheme.spacing.sm))
-        // Lent / paid back add to what they owe; borrowed / got back reduce it.
-        val status = if (row.kind.balanceSign > 0) DebtStatus.OWES_YOU else DebtStatus.YOU_OWE
         EmAmountText(
             amount = row.amount,
-            color = status.color(),
+            color = flowColor,
         )
     }
 }
