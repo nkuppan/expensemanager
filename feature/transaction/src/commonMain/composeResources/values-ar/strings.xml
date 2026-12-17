@@ -29,6 +29,8 @@
     <string name="income">الدخل</string>
     <string name="transfer">تحويل</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">اختر حسابًا مختلفًا. يجب ألا يكون حساب المصدر والوجهة متطابقين.</string>
     <string name="amount_error_message">يرجى إدخال مبلغ صالح</string>
     <string name="amount_should_greater_than_zero">يجب أن يكون المبلغ أكبر من صفر</string>
@@ -38,6 +40,10 @@
     <string name="select_category">اختيار الفئة</string>
     <string name="select_date">اختيار التاريخ</string>
     <string name="select_time">اختيار الوقت</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">المعاملة</string>
     <string name="clear">مسح</string>

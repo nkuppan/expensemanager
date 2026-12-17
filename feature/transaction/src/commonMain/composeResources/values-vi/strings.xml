@@ -29,6 +29,8 @@
     <string name="income">Thu nhập</string>
     <string name="transfer">Chuyển khoản</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">Chọn tài khoản khác. Tài khoản nguồn và tài khoản đích không được trùng nhau.</string>
     <string name="amount_error_message">Vui lòng nhập số tiền hợp lệ</string>
     <string name="amount_should_greater_than_zero">Số tiền phải lớn hơn 0</string>
@@ -38,6 +40,10 @@
     <string name="select_category">Chọn danh mục</string>
     <string name="select_date">Chọn ngày</string>
     <string name="select_time">Chọn giờ</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">Giao dịch</string>
     <string name="clear">Xóa</string>

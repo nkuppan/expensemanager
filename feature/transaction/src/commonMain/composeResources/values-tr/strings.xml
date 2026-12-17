@@ -29,6 +29,8 @@
     <string name="income">Gelir</string>
     <string name="transfer">Transfer</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">Farklı bir hesap seçin. Kaynak ve hedef hesap aynı olamaz.</string>
     <string name="amount_error_message">Lütfen geçerli bir tutar girin</string>
     <string name="amount_should_greater_than_zero">Tutar sıfırdan büyük olmalıdır</string>
@@ -38,6 +40,10 @@
     <string name="select_category">Kategori Seç</string>
     <string name="select_date">Tarih Seç</string>
     <string name="select_time">Saat Seç</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">İşlem</string>
     <string name="clear">Temizle</string>

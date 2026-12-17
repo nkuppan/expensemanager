@@ -29,6 +29,8 @@
     <string name="income">Pemasukan</string>
     <string name="transfer">Transfer</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">Pilih akun yang berbeda. Akun Dari dan Ke tidak boleh sama.</string>
     <string name="amount_error_message">Silakan masukkan jumlah yang valid</string>
     <string name="amount_should_greater_than_zero">Jumlah harus lebih besar dari nol</string>
@@ -38,6 +40,10 @@
     <string name="select_category">Pilih Kategori</string>
     <string name="select_date">Pilih Tanggal</string>
     <string name="select_time">Pilih Waktu</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">Transaksi</string>
     <string name="clear">Hapus</string>

@@ -15,13 +15,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
+import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.AccessTime
@@ -33,8 +36,11 @@ import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,9 +60,12 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmLoading
 import com.naveenapps.expensemanager.core.designsystem.em.EmLoadingVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmModalSheet
+import com.naveenapps.expensemanager.core.designsystem.em.EmNoSearchResults
 import com.naveenapps.expensemanager.core.designsystem.em.EmPickerField
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
+import com.naveenapps.expensemanager.core.designsystem.em.EmSearchField
 import com.naveenapps.expensemanager.core.designsystem.em.EmSection
+import com.naveenapps.expensemanager.core.designsystem.em.EmSelectableItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmSettingItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmSnackbarHostState
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
@@ -97,6 +106,7 @@ import com.naveenapps.expensemanager.core.model.ReminderTimeState
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.model.isRefund
 import com.naveenapps.expensemanager.core.settings.display.isDisplay24Hour
 import com.naveenapps.expensemanager.core.settings.display.toDisplayDate
 import com.naveenapps.expensemanager.core.settings.display.toDisplayTime
@@ -115,12 +125,18 @@ import com.naveenapps.expensemanager.feature.transaction.resources.discard
 import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_message
 import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_title
 import com.naveenapps.expensemanager.feature.transaction.resources.edit_transaction
+import com.naveenapps.expensemanager.feature.transaction.resources.expense
 import com.naveenapps.expensemanager.feature.transaction.resources.from_account
+import com.naveenapps.expensemanager.feature.transaction.resources.income
 import com.naveenapps.expensemanager.feature.transaction.resources.keep_editing
+import com.naveenapps.expensemanager.feature.transaction.resources.no_original_transactions_available
 import com.naveenapps.expensemanager.feature.transaction.resources.notes
 import com.naveenapps.expensemanager.feature.transaction.resources.optional_details
+import com.naveenapps.expensemanager.feature.transaction.resources.original_transaction
 import com.naveenapps.expensemanager.feature.transaction.resources.recurring_edit_series
 import com.naveenapps.expensemanager.feature.transaction.resources.recurring_part_of_series
+import com.naveenapps.expensemanager.feature.transaction.resources.refund
+import com.naveenapps.expensemanager.feature.transaction.resources.refund_of
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat_daily
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat_monthly
@@ -131,14 +147,20 @@ import com.naveenapps.expensemanager.feature.transaction.resources.repeat_weekly
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat_yearly
 import com.naveenapps.expensemanager.feature.transaction.resources.save
 import com.naveenapps.expensemanager.feature.transaction.resources.scan_receipt
+import com.naveenapps.expensemanager.feature.transaction.resources.search_transactions_hint
+import com.naveenapps.expensemanager.feature.transaction.resources.select_account
 import com.naveenapps.expensemanager.feature.transaction.resources.select_category
 import com.naveenapps.expensemanager.feature.transaction.resources.select_date
+import com.naveenapps.expensemanager.feature.transaction.resources.select_original_transaction
 import com.naveenapps.expensemanager.feature.transaction.resources.select_time
 import com.naveenapps.expensemanager.feature.transaction.resources.to_account
 import com.naveenapps.expensemanager.feature.transaction.resources.transaction_type
+import com.naveenapps.expensemanager.feature.transaction.resources.transfer
+import com.naveenapps.expensemanager.feature.transaction.search.matchesSearch
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -267,6 +289,8 @@ internal fun TransactionCreateScreenContent(
         AccountSelectionView(state, onAction)
     } else if (state.showAttachmentPicker) {
         AttachmentPickerView(onAction, onCaptureRequested, onGalleryRequested)
+    } else if (state.showOriginalTransactionSelection) {
+        OriginalTransactionSelectionView(state, onAction)
     }
 
     state.viewingAttachmentIndex?.let { index ->
@@ -511,6 +535,26 @@ private fun TransactionCreateContent(
                     onAction.invoke(TransactionCreateAction.ChangeTransactionType(it))
                 },
             )
+        }
+
+        if (state.transactionType.isRefund()) {
+            EmSection(title = stringResource(TransactionRes.string.original_transaction)) {
+                EmCard {
+                    EmSettingItem(
+                        icon = Icons.AutoMirrored.Outlined.Undo,
+                        title = state.originalTransaction?.let { original ->
+                            stringResource(
+                                TransactionRes.string.refund_of,
+                                original.notes.ifBlank { original.category.name },
+                            )
+                        } ?: stringResource(TransactionRes.string.select_original_transaction),
+                        supporting = state.originalTransaction?.createdOn?.toDisplayDate(),
+                        onClick = {
+                            onAction.invoke(TransactionCreateAction.ShowOriginalTransactionSelection)
+                        },
+                    )
+                }
+            }
         }
 
         EmSection(title = stringResource(TransactionRes.string.details)) {
@@ -780,6 +824,111 @@ private fun RepeatSelector(
             )
         }
     }
+}
+
+@Composable
+private fun OriginalTransactionSelectionView(
+    state: TransactionCreateState,
+    onAction: (TransactionCreateAction) -> Unit,
+) {
+    // Search by the same things the rows show: notes, the category (translated name for built-in
+    // categories) and the account, so the entry to link is one short query away.
+    var query by rememberSaveable { mutableStateOf("") }
+    val localizedCategories = state.refundCandidates.map { it.id to it.category.displayName() }
+    val visibleTransactions = remember(state.refundCandidates, query, localizedCategories) {
+        state.refundCandidates.filter { transaction ->
+            val localizedCategory = localizedCategories
+                .firstOrNull { it.first == transaction.id }?.second
+                ?: transaction.category.name
+            matchesSearch(
+                query,
+                listOf(
+                    transaction.notes,
+                    transaction.category.name,
+                    localizedCategory,
+                    transaction.fromAccount.name,
+                ),
+            )
+        }
+    }
+
+    EmModalSheet(
+        onDismissRequest = {
+            onAction.invoke(TransactionCreateAction.DismissOriginalTransactionSelection)
+        },
+    ) {
+        EmText(
+            text = stringResource(TransactionRes.string.select_original_transaction),
+            role = EmTextRole.ScreenTitle,
+            modifier = Modifier.padding(
+                horizontal = EmTheme.spacing.xl,
+                vertical = EmTheme.spacing.sm,
+            ),
+        )
+        if (state.refundCandidates.isEmpty()) {
+            EmText(
+                text = stringResource(TransactionRes.string.no_original_transactions_available),
+                role = EmTextRole.Supporting,
+                color = EmTextColor.Supporting,
+                modifier = Modifier.padding(
+                    horizontal = EmTheme.spacing.xl,
+                    vertical = EmTheme.spacing.sm,
+                ),
+            )
+        } else {
+            EmSearchField(
+                query = query,
+                onQueryChange = { query = it },
+                placeholder = stringResource(TransactionRes.string.search_transactions_hint),
+                modifier = Modifier.padding(horizontal = EmTheme.spacing.xl),
+            )
+            if (visibleTransactions.isEmpty()) {
+                EmNoSearchResults(
+                    modifier = Modifier.padding(
+                        horizontal = EmTheme.spacing.xl,
+                        vertical = EmTheme.spacing.xl,
+                    ),
+                )
+            }
+            // The title and search stay put while the results scroll under them.
+            LazyColumn(
+                modifier = Modifier.weight(1f, fill = false),
+                contentPadding = PaddingValues(
+                    start = EmTheme.spacing.xl,
+                    end = EmTheme.spacing.xl,
+                    top = EmTheme.spacing.md,
+                    bottom = EmTheme.spacing.xxxl,
+                ),
+                verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
+            ) {
+                items(visibleTransactions, key = { it.id }) { transaction ->
+                    val fallbackTitle = stringResource(transaction.type.labelRes())
+                    val categoryName = transaction.category.displayName()
+                    val title = transaction.notes
+                        .ifBlank { categoryName }
+                        .ifBlank { fallbackTitle }
+                    EmSelectableItem(
+                        title = title,
+                        supporting = transaction.createdOn.toDisplayDate(),
+                        selected = transaction.id == state.originalTransactionId,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = {
+                            onAction.invoke(
+                                TransactionCreateAction.SelectOriginalTransaction(transaction),
+                            )
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun TransactionType.labelRes(): StringResource = when (this) {
+    TransactionType.EXPENSE -> TransactionRes.string.expense
+    TransactionType.INCOME -> TransactionRes.string.income
+    TransactionType.TRANSFER -> TransactionRes.string.transfer
+    TransactionType.REFUND -> TransactionRes.string.refund
 }
 
 fun Instant.toTime(): ReminderTimeState {

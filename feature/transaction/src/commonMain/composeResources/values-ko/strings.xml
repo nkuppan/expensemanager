@@ -29,6 +29,8 @@
     <string name="income">수입</string>
     <string name="transfer">이체</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">다른 계좌를 선택하세요. 출금 계좌와 입금 계좌가 같을 수 없습니다.</string>
     <string name="amount_error_message">올바른 금액을 입력해 주세요</string>
     <string name="amount_should_greater_than_zero">금액은 0보다 커야 합니다</string>
@@ -38,6 +40,10 @@
     <string name="select_category">카테고리 선택</string>
     <string name="select_date">날짜 선택</string>
     <string name="select_time">시간 선택</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">거래</string>
     <string name="clear">지우기</string>

@@ -29,6 +29,8 @@
     <string name="income">Доход</string>
     <string name="transfer">Перевод</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">Выберите другой счёт. Счета списания и зачисления не должны совпадать.</string>
     <string name="amount_error_message">Пожалуйста, введите корректную сумму</string>
     <string name="amount_should_greater_than_zero">Сумма должна быть больше нуля</string>
@@ -38,6 +40,10 @@
     <string name="select_category">Выбрать категорию</string>
     <string name="select_date">Выбрать дату</string>
     <string name="select_time">Выбрать время</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">Операция</string>
     <string name="clear">Очистить</string>
