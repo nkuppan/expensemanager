@@ -9,6 +9,8 @@ import com.naveenapps.expensemanager.core.data.repository.legacy.LegacyDateRange
 import com.naveenapps.expensemanager.core.data.repository.legacy.LegacyDateRangeModel
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.foundation.endOfDayMillis
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.Resource
@@ -152,7 +154,16 @@ class DateRangeEquivalenceTest {
             current.setDateRangeFilterType(DateRangeType.CUSTOM)
             current.setDateRanges(range)
             val where = "$language custom $from–$to"
-            assertEquals(legacy.getDateRangeFilterTypeString(DateRangeType.CUSTOM), current.labelled(DateRangeType.CUSTOM), where)
+            // The intended difference: a custom range's end day is kept whole (the end bound
+            // moves to the last millisecond of the picked day), so BETWEEN keeps that day.
+            val legacyCustom = legacy.getDateRangeFilterTypeString(DateRangeType.CUSTOM)
+            val expectedCustom = legacyCustom.copy(
+                dateRanges = listOf(
+                    legacyCustom.dateRanges[0],
+                    Instant.fromEpochMilliseconds(legacyCustom.dateRanges[1]).toLocalDateIn(zone).endOfDayMillis(zone),
+                ),
+            )
+            assertEquals(expectedCustom, current.labelled(DateRangeType.CUSTOM), where)
             assertEquals(legacy.all(isSunday = false), current.allLabelled(isSunday = false), where)
         }
 
