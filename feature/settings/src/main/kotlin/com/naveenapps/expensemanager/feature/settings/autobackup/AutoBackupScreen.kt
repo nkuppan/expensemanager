@@ -33,6 +33,7 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -106,7 +107,20 @@ fun AutoBackupScreen(
         viewModel.processAction(AutoBackupAction.DriveTokenReceived(token))
     }
 
+    // authorize() answers on a later main-thread message. By then this composition may be gone (the
+    // user left the page, the Activity was recreated) and its launcher unregistered, so the callbacks
+    // read the latest launcher and ViewModel, and a launch that finds none registered is dropped.
+    val currentDriveAuthLauncher by rememberUpdatedState(driveAuthLauncher)
+    val currentOnAction by rememberUpdatedState(viewModel::processAction)
+
     fun requestDriveToken() {
+        // Without Google Play services (some Huawei and de-Googled phones) there is no Drive: answer
+        // "no token" at once, so a silent reconnect on opening the page ends quietly instead of
+        // calling an API that isn't there.
+        if (!context.isGoogleDriveAvailable()) {
+            currentOnAction(AutoBackupAction.DriveTokenReceived(null))
+            return
+        }
         val request = AuthorizationRequest.builder()
             .setRequestedScopes(listOf(Scope(CloudBackupRepository.DRIVE_APP_DATA_SCOPE)))
             .build()
@@ -114,15 +128,21 @@ fun AutoBackupScreen(
             .addOnSuccessListener { result ->
                 val pending = result.pendingIntent
                 if (result.hasResolution() && pending != null) {
-                    driveAuthLauncher.launch(IntentSenderRequest.Builder(pending.intentSender).build())
+                    try {
+                        currentDriveAuthLauncher.launch(IntentSenderRequest.Builder(pending.intentSender).build())
+                    } catch (e: IllegalStateException) {
+                        // The launcher was unregistered: the page is already gone, nothing to resume.
+                        Log.w(DRIVE_LOG_TAG, "Drive authorization dialog skipped: ${e.message}")
+                        currentOnAction(AutoBackupAction.DriveTokenReceived(null))
+                    }
                 } else {
-                    viewModel.processAction(AutoBackupAction.DriveTokenReceived(result.accessToken))
+                    currentOnAction(AutoBackupAction.DriveTokenReceived(result.accessToken))
                 }
             }
             .addOnFailureListener {
                 // Status 10 = DEVELOPER_ERROR: the OAuth client / SHA-1 / package name doesn't match this build.
                 Log.w(DRIVE_LOG_TAG, "Drive authorize() failed: ${it.javaClass.simpleName}: ${it.message}")
-                viewModel.processAction(AutoBackupAction.DriveTokenReceived(null))
+                currentOnAction(AutoBackupAction.DriveTokenReceived(null))
             }
     }
 

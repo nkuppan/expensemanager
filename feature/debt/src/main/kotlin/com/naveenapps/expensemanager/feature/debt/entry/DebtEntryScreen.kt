@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Contacts
@@ -48,6 +49,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmModalSheet
 import com.naveenapps.expensemanager.core.designsystem.em.EmPickerField
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.em.EmSection
+import com.naveenapps.expensemanager.core.designsystem.em.EmSegmented
 import com.naveenapps.expensemanager.core.designsystem.em.EmSnackbarHostState
 import com.naveenapps.expensemanager.core.designsystem.em.EmSwitch
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
@@ -63,12 +65,25 @@ import com.naveenapps.expensemanager.core.designsystem.selection.AccountItemDefa
 import com.naveenapps.expensemanager.core.designsystem.selection.AccountSelectionScreen
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.AppDatePickerDialog
+import com.naveenapps.expensemanager.core.designsystem.ui.components.AppTimePickerDialog
+import com.naveenapps.expensemanager.core.designsystem.utils.BackHandler
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
+import com.naveenapps.expensemanager.core.foundation.hourAndMinute
+import com.naveenapps.expensemanager.core.settings.display.isDisplay24Hour
+import com.naveenapps.expensemanager.core.settings.display.toDisplayTime
+import com.naveenapps.expensemanager.core.model.CurrencyPosition
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.feature.debt.R
 import com.naveenapps.expensemanager.feature.debt.accountLabelRes
 import com.naveenapps.expensemanager.feature.debt.labelRes
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
+import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
+import com.naveenapps.expensemanager.feature.transaction.resources.details
+import com.naveenapps.expensemanager.feature.transaction.resources.discard
+import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_message
+import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_title
+import com.naveenapps.expensemanager.feature.transaction.resources.keep_editing
+import com.naveenapps.expensemanager.feature.transaction.resources.select_time
 import kotlin.time.Clock
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -98,13 +113,16 @@ private fun DebtEntryContent(
     onAction: (DebtEntryAction) -> Unit,
     snackbarHostState: EmSnackbarHostState,
 ) {
+    // System back asks before throwing edits away, like the top-bar close.
+    BackHandler { onAction(DebtEntryAction.ClosePage) }
+
     EntryDialogs(state = state, onAction = onAction)
 
     EmScaffold(
         snackbarHostState = snackbarHostState,
         topBar = {
             EmTopBar(
-                navigation = EmTopBarNavigation.Back,
+                navigation = EmTopBarNavigation.Close,
                 onNavigationClick = { onAction(DebtEntryAction.ClosePage) },
                 title = stringResource(if (state.isEditing) R.string.debt_edit_entry else R.string.debt_new_entry),
                 actions = {
@@ -113,7 +131,6 @@ private fun DebtEntryContent(
                             icon = Icons.Outlined.Delete,
                             contentDescription = stringResource(R.string.debt_delete),
                             onClick = { onAction(DebtEntryAction.ShowDelete) },
-                            tint = EmTheme.colors.scheme.error,
                         )
                     }
                 },
@@ -141,94 +158,126 @@ private fun DebtEntryContent(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EntryForm(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit, modifier: Modifier = Modifier) {
     val focusManager = LocalFocusManager.current
     Column(
         modifier = modifier.padding(horizontal = EmTheme.spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.lg),
+        verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.xs),
     ) {
-        FlowRow(
+        // The same pill switch as the transaction form's type: money going out in the expense
+        // colour, money coming in in the income colour.
+        val kinds = DebtEntryKind.entries
+        val colors = EmTheme.colors
+        EmSegmented(
+            options = kinds.map { stringResource(it.labelRes()) },
+            selectedIndex = kinds.indexOf(state.kind),
+            onSelect = { onAction(DebtEntryAction.SelectKind(kinds[it])) },
+            modifier = Modifier.fillMaxWidth().padding(top = EmTheme.spacing.sm),
+            accents = kinds.map { if (it.accountSign < 0) colors.expense else colors.income },
+        )
+
+        EmSection(
+            title = stringResource(TransactionRes.string.details),
             modifier = Modifier.padding(top = EmTheme.spacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
         ) {
-            DebtEntryKind.entries.forEach { kind ->
-                EmChip(
-                    label = stringResource(kind.labelRes()),
-                    selected = state.kind == kind,
-                    onClick = { onAction(DebtEntryAction.SelectKind(kind)) },
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
+            ) {
+                PersonField(state = state, onAction = onAction)
+
+                EmAmountField(
+                    currencySymbol = state.currency.symbol,
+                    symbolAfterAmount = state.currency.position == CurrencyPosition.SUFFIX,
+                    large = true,
+                    filled = true,
+                    value = state.amount.value,
+                    onValueChange = { state.amount.onValueChange?.invoke(it) },
+                    label = stringResource(id = R.string.debt_amount),
+                    modifier = Modifier.fillMaxWidth(),
+                    isError = state.amount.valueError,
+                    errorMessage = stringResource(R.string.debt_amount_error),
+                    trailing = {
+                        EmIconButton(
+                            icon = Icons.Outlined.Calculate,
+                            contentDescription = stringResource(Res.string.a11y_open_calculator),
+                            onClick = {
+                                focusManager.clearFocus(force = true)
+                                onAction(DebtEntryAction.ShowNumberPad)
+                            },
+                        )
+                    },
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
+                ) {
+                    EmPickerField(
+                        label = stringResource(id = R.string.debt_date),
+                        value = state.date.toDisplayDate(),
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            onAction(DebtEntryAction.ShowDateSelection)
+                        },
+                        modifier = Modifier.weight(1f),
+                        leadingIcon = Icons.Outlined.EditCalendar,
+                        filled = true,
+                    )
+                    EmPickerField(
+                        label = stringResource(TransactionRes.string.select_time),
+                        value = state.date.toDisplayTime(),
+                        onClick = {
+                            focusManager.clearFocus(force = true)
+                            onAction(DebtEntryAction.ShowTimeSelection)
+                        },
+                        modifier = Modifier.weight(1f),
+                        leadingIcon = Icons.Outlined.AccessTime,
+                        filled = true,
+                    )
+                }
+
+                if (state.kind.isNewDebt) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        EmPickerField(
+                            label = stringResource(id = R.string.debt_due_date),
+                            value = state.dueDate?.toDisplayDate().orEmpty(),
+                            onClick = {
+                                focusManager.clearFocus(force = true)
+                                onAction(DebtEntryAction.ShowDueDateSelection)
+                            },
+                            modifier = Modifier.weight(1f),
+                            leadingIcon = Icons.Outlined.Event,
+                            filled = true,
+                        )
+                        if (state.dueDate != null) {
+                            EmIconButton(
+                                icon = Icons.Outlined.Close,
+                                contentDescription = stringResource(R.string.debt_clear_due),
+                                onClick = { onAction(DebtEntryAction.ClearDueDate) },
+                            )
+                        }
+                    }
+                }
+
+                EmTextField(
+                    modifier = Modifier.fillMaxWidth(),
+                    value = state.note.value,
+                    onValueChange = { state.note.onValueChange?.invoke(it) },
+                    singleLine = false,
+                    maxLines = 3,
+                    leadingIcon = Icons.AutoMirrored.Filled.Notes,
+                    filled = true,
+                    label = stringResource(R.string.debt_note),
+                    placeholder = stringResource(R.string.debt_note_hint),
                 )
             }
         }
-
-        PersonField(state = state, onAction = onAction)
-
-        EmAmountField(
-            value = state.amount.value,
-            onValueChange = { state.amount.onValueChange?.invoke(it) },
-            label = stringResource(id = R.string.debt_amount),
-            modifier = Modifier.fillMaxWidth(),
-            isError = state.amount.valueError,
-            errorMessage = stringResource(R.string.debt_amount_error),
-            trailing = {
-                EmIconButton(
-                    icon = Icons.Outlined.Calculate,
-                    contentDescription = stringResource(Res.string.a11y_open_calculator),
-                    onClick = {
-                        focusManager.clearFocus(force = true)
-                        onAction(DebtEntryAction.ShowNumberPad)
-                    },
-                )
-            },
-        )
 
         AccountSection(state = state, onAction = onAction)
 
-        EmPickerField(
-            label = stringResource(id = R.string.debt_date),
-            value = state.date.toDisplayDate(),
-            onClick = {
-                focusManager.clearFocus(force = true)
-                onAction(DebtEntryAction.ShowDateSelection)
-            },
-            modifier = Modifier.fillMaxWidth(),
-            leadingIcon = Icons.Outlined.EditCalendar,
-        )
-
-        if (state.kind.isNewDebt) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                EmPickerField(
-                    label = stringResource(id = R.string.debt_due_date),
-                    value = state.dueDate?.toDisplayDate().orEmpty(),
-                    onClick = {
-                        focusManager.clearFocus(force = true)
-                        onAction(DebtEntryAction.ShowDueDateSelection)
-                    },
-                    modifier = Modifier.weight(1f),
-                    leadingIcon = Icons.Outlined.Event,
-                )
-                if (state.dueDate != null) {
-                    EmIconButton(
-                        icon = Icons.Outlined.Close,
-                        contentDescription = stringResource(R.string.debt_clear_due),
-                        onClick = { onAction(DebtEntryAction.ClearDueDate) },
-                    )
-                }
-            }
-        }
-
-        EmTextField(
-            modifier = Modifier.fillMaxWidth(),
-            value = state.note.value,
-            onValueChange = { state.note.onValueChange?.invoke(it) },
-            maxLines = 3,
-            leadingIcon = Icons.AutoMirrored.Filled.Notes,
-            label = stringResource(R.string.debt_note),
-            placeholder = stringResource(R.string.debt_note_hint),
-        )
-
-        Spacer(modifier = Modifier.height(80.dp))
+        Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
     }
 }
 
@@ -244,6 +293,7 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
             readOnly = true,
             enabled = false,
             leadingIcon = Icons.Outlined.Person,
+            filled = true,
             label = stringResource(R.string.debt_person),
         )
         return
@@ -261,6 +311,7 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
             singleLine = true,
             isError = state.personName.valueError,
             leadingIcon = Icons.Outlined.Person,
+            filled = true,
             trailing = {
                 EmIconButton(
                     icon = Icons.Outlined.Contacts,
@@ -301,7 +352,10 @@ private fun PersonField(state: DebtEntryState, onAction: (DebtEntryAction) -> Un
 
 @Composable
 private fun AccountSection(state: DebtEntryState, onAction: (DebtEntryAction) -> Unit) {
-    EmSection(title = stringResource(state.kind.accountLabelRes())) {
+    EmSection(
+        title = stringResource(state.kind.accountLabelRes()),
+        modifier = Modifier.padding(top = EmTheme.spacing.sm),
+    ) {
         EmCard(modifier = Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(
@@ -335,8 +389,7 @@ private fun AccountSection(state: DebtEntryState, onAction: (DebtEntryAction) ->
                 name = account.name,
                 icon = account.storedIcon.name,
                 iconBackgroundColor = account.storedIcon.backgroundColor,
-                amount = account.amount.amountString,
-                amountTone = account.amountTone,
+                subtitle = account.amount.amountString,
                 customImagePath = account.storedIcon.customImagePath,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = { onAction(DebtEntryAction.ShowAccountSelection) },
@@ -352,6 +405,8 @@ private fun EntryDialogs(state: DebtEntryState, onAction: (DebtEntryAction) -> U
         state.showNumberPad -> NumberPadDialogView(
             initialAmount = state.numberPadInitialAmount,
             onConfirm = { onAction(DebtEntryAction.SetNumberPadValue(it)) },
+            currencySymbol = state.currency.symbol,
+            symbolAfterAmount = state.currency.position == CurrencyPosition.SUFFIX,
         )
 
         state.showAccountSelection -> EmModalSheet(
@@ -371,10 +426,29 @@ private fun EntryDialogs(state: DebtEntryState, onAction: (DebtEntryAction) -> U
             onDismiss = { onAction(DebtEntryAction.DismissDateSelection) },
         )
 
+        state.showTimeSelection -> {
+            val (hour, minute) = state.date.hourAndMinute()
+            AppTimePickerDialog(
+                reminderTimeState = Triple(hour, minute, isDisplay24Hour()),
+                onTimeSelected = { onAction(DebtEntryAction.SelectTime(it.first, it.second)) },
+                onDismiss = { onAction(DebtEntryAction.DismissDateSelection) },
+            )
+        }
+
         state.showDueDateSelection -> AppDatePickerDialog(
             selectedDate = state.dueDate ?: Clock.System.now(),
             onDateSelected = { onAction(DebtEntryAction.SelectDueDate(it)) },
             onDismiss = { onAction(DebtEntryAction.DismissDateSelection) },
+        )
+
+        state.showDiscardDialog -> EmConfirm(
+            title = stringResource(TransactionRes.string.discard_changes_title),
+            message = stringResource(TransactionRes.string.discard_changes_message),
+            confirmText = stringResource(TransactionRes.string.discard),
+            onConfirm = { onAction(DebtEntryAction.ConfirmDiscard) },
+            onDismiss = { onAction(DebtEntryAction.DismissDiscardDialog) },
+            dismissText = stringResource(TransactionRes.string.keep_editing),
+            destructive = true,
         )
 
         state.showDeleteDialog -> EmConfirm(
