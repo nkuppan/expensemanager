@@ -69,10 +69,10 @@ import com.naveenapps.expensemanager.core.designsystem.ui.components.AppTimePick
 import com.naveenapps.expensemanager.core.designsystem.utils.BackHandler
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.foundation.hourAndMinute
-import com.naveenapps.expensemanager.core.settings.display.isDisplay24Hour
-import com.naveenapps.expensemanager.core.settings.display.toDisplayTime
 import com.naveenapps.expensemanager.core.model.CurrencyPosition
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
+import com.naveenapps.expensemanager.core.settings.display.isDisplay24Hour
+import com.naveenapps.expensemanager.core.settings.display.toDisplayTime
 import com.naveenapps.expensemanager.feature.debt.R
 import com.naveenapps.expensemanager.feature.debt.accountLabelRes
 import com.naveenapps.expensemanager.feature.debt.labelRes
