@@ -53,7 +53,26 @@ data class TransactionCreateState(
     val isReadingReceipt: Boolean = false,
     /** Categories used before for the receipt's payee, most used first; shown as chips. */
     val suggestedCategories: List<Category> = emptyList(),
+    /** AI-ranked categories for the current note; merged with [suggestedCategories] when shown. */
+    val aiCategorySuggestions: List<Category> = emptyList(),
+    val isSuggestingCategory: Boolean = false,
+    /** Shown once before the first transmission of data to the AI gateway. */
+    val showAiConsentPrompt: Boolean = false,
+    val aiConsentContext: AiConsentContext = AiConsentContext.CATEGORY,
+    /** "Ask AI" sheet: a sentence is turned into a transaction draft. */
+    val showAskAiSheet: Boolean = false,
+    val askAiText: String = "",
+    val isParsingAiDraft: Boolean = false,
+    val aiDraft: com.naveenapps.expensemanager.core.model.ai.ResolvedAiDraft? = null,
+    /** The draft came from the on-device parser because the gateway was unavailable. */
+    val aiDraftIsOffline: Boolean = false,
+    /** First-open guide: null entry mode means the user hasn't chosen yet. */
+    val showEntryGuide: Boolean = false,
+    val entryMode: String? = null,
+    val highlightAskAi: Boolean = false,
 )
+
+enum class AiConsentContext { CATEGORY, QUICK_ADD }
 
 enum class AccountSelection {
     FROM_ACCOUNT,

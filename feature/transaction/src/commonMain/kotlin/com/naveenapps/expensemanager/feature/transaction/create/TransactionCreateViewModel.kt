@@ -1,9 +1,16 @@
 package com.naveenapps.expensemanager.feature.transaction.create
 
+import androidx.compose.ui.text.intl.Locale
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiEntryModeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiTransactionDraftUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SuggestCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptAccountMatcher
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptParser
@@ -36,6 +43,8 @@ import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.model.ai.AiEntryMode
+import com.naveenapps.expensemanager.core.model.ai.ResolvedAiDraft
 import com.naveenapps.expensemanager.core.model.getAvailableCreditLimit
 import com.naveenapps.expensemanager.core.model.isExpense
 import com.naveenapps.expensemanager.core.model.isIncome
@@ -44,6 +53,7 @@ import com.naveenapps.expensemanager.core.model.toAccountUiModel
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerArgsNames
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
+import com.naveenapps.expensemanager.core.repository.AiFailureReason
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
@@ -56,6 +66,13 @@ import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.resources.Res
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_failed
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_invalid
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_error_offline
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_error_rate_limited
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_error_server
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_error_timeout
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_error_unauthorized
 import com.naveenapps.expensemanager.feature.transaction.resources.error_delete_failed
 import com.naveenapps.expensemanager.feature.transaction.resources.error_save_failed
 import com.naveenapps.expensemanager.feature.transaction.resources.receipt_amount_not_found
@@ -63,12 +80,16 @@ import com.naveenapps.expensemanager.feature.transaction.resources.receipt_scann
 import com.naveenapps.expensemanager.feature.transaction.resources.receipt_scanner_unavailable
 import com.naveenapps.expensemanager.feature.transaction.resources.select_different_account
 import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.launchIn
@@ -79,7 +100,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class TransactionCreateViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     getCurrencyUseCase: GetCurrencyUseCase,
     getAllAccountsUseCase: GetAllAccountsUseCase,
     private val getAllCategoryUseCase: GetAllCategoryUseCase,
@@ -103,9 +124,18 @@ class TransactionCreateViewModel(
     private val sharedReceiptRepository: SharedReceiptRepository,
     private val receiptTextReader: ReceiptTextReader,
     private val getPayeeSuggestionsUseCase: GetPayeeSuggestionsUseCase,
+    private val suggestCategoryUseCase: SuggestCategoryUseCase,
+    private val getAiConsentUseCase: GetAiConsentUseCase,
+    private val setAiConsentUseCase: SetAiConsentUseCase,
+    private val getAiTransactionDraftUseCase: GetAiTransactionDraftUseCase,
+    private val getAiEntryModeUseCase: GetAiEntryModeUseCase,
+    private val setAiEntryModeUseCase: SetAiEntryModeUseCase,
 ) : ViewModel() {
 
     private val sessionCreatedAttachmentPaths = mutableListOf<String>()
+
+    // Debounced so typing a note doesn't fire one request per keystroke.
+    private var aiSuggestJob: Job? = null
 
     // Repeat pre-selected by the caller (only for a new transaction). It's the starting point,
     // so leaving it as-is doesn't count as an unsaved change.
@@ -205,6 +235,7 @@ class TransactionCreateViewModel(
         loadTransactionWhenReady(savedStateHandle)
         openCalculatorIfEnabled(savedStateHandle)
         observeQuickPicks(savedStateHandle, getAllCategoryUseCase)
+        observeEntryMode()
         if (fromShare) applySharedReceipt()
         if (journey != null) {
             viewModelScope.launch { savesBeforeVisit = feedbackRepository.getTransactionCreatedCount().first() }
@@ -856,9 +887,150 @@ class TransactionCreateViewModel(
         }
     }
 
+    /** One-time guide: ask once, remember the answer, then adapt only the quiet cues. */
+    private fun observeEntryMode() {
+        getAiEntryModeUseCase().distinctUntilChanged().onEach { mode ->
+            if (mode == null) {
+                _state.update { it.copy(showEntryGuide = true) }
+            } else {
+                _state.update { it.copy(entryMode = mode, showEntryGuide = false) }
+                if (mode == AiEntryMode.AI) highlightAskAiOnce()
+            }
+        }.launchIn(viewModelScope)
+    }
+
+    private suspend fun highlightAskAiOnce() {
+        _state.update { it.copy(highlightAskAi = true) }
+        delay(ASK_AI_HIGHLIGHT_MS)
+        _state.update { it.copy(highlightAskAi = false) }
+    }
+
+    private fun selectEntryMode(mode: String) {
+        viewModelScope.launch {
+            setAiEntryModeUseCase(mode)
+            _state.update { it.copy(showEntryGuide = false, entryMode = mode) }
+            if (mode == AiEntryMode.AI) highlightAskAiOnce()
+        }
+    }
+
     private fun setNotes(notes: String) {
         journey?.touch(AddFormJourney.FIELD_NOTES)
         _state.update { it.copy(notes = it.notes.copy(value = notes)) }
+        requestAiSuggestions()
+    }
+
+    /** Local first, AI only after explicit consent; a failure leaves the form unchanged. */
+    private fun requestAiSuggestions() {
+        aiSuggestJob?.cancel()
+        val current = _state.value
+        if (current.transactionType == TransactionType.TRANSFER || current.notes.value.isBlank()) {
+            _state.update { it.copy(aiCategorySuggestions = emptyList(), isSuggestingCategory = false) }
+            return
+        }
+        aiSuggestJob = viewModelScope.launch {
+            delay(AI_SUGGESTION_DEBOUNCE_MS)
+            val consent = getAiConsentUseCase().first()
+            if (!consent.canTransmit) {
+                _state.update { it.copy(aiCategorySuggestions = emptyList(), isSuggestingCategory = false) }
+                return@launch
+            }
+            _state.update { it.copy(isSuggestingCategory = true) }
+            val result = suggestCategoryUseCase(
+                type = _state.value.transactionType,
+                note = _state.value.notes.value,
+                locale = Locale.current.toString(),
+            )
+            _state.update {
+                it.copy(
+                    aiCategorySuggestions = result.categories,
+                    isSuggestingCategory = false,
+                    showAiConsentPrompt = result.needsConsent,
+                )
+            }
+        }
+    }
+
+    private fun offerAiConsent() {
+        analyticsRepository.logEvent(AnalyticsEvents.AI_CONSENT_SHOWN, emptyMap())
+        _state.update { it.copy(showAiConsentPrompt = true) }
+    }
+
+    private fun acceptAiConsent() {
+        viewModelScope.launch {
+            setAiConsentUseCase(true)
+            analyticsRepository.logEvent(AnalyticsEvents.AI_CONSENT_ACCEPTED, emptyMap())
+            val context = _state.value.aiConsentContext
+            _state.update { it.copy(showAiConsentPrompt = false) }
+            if (context == AiConsentContext.QUICK_ADD) {
+                parseAiDraft(_state.value.askAiText)
+            } else {
+                requestAiSuggestions()
+            }
+        }
+    }
+
+    private fun offerQuickAddConsent() {
+        analyticsRepository.logEvent(AnalyticsEvents.AI_CONSENT_SHOWN, emptyMap())
+        _state.update {
+            it.copy(showAiConsentPrompt = true, aiConsentContext = AiConsentContext.QUICK_ADD)
+        }
+    }
+
+    /** Extracts a draft; nothing is written to the form until the user confirms the preview. */
+    private fun parseAiDraft(text: String) {
+        if (text.isBlank()) return
+        viewModelScope.launch {
+            _state.update { it.copy(isParsingAiDraft = true, aiDraft = null) }
+            val result = getAiTransactionDraftUseCase(
+                text = text,
+                currencyCode = _state.value.currency.code.ifBlank { _state.value.currency.name },
+                locale = Locale.current.toString(),
+            )
+            _state.update { it.copy(isParsingAiDraft = false) }
+            when {
+                result.needsConsent -> offerQuickAddConsent()
+                result.invalid -> _event.send(TransactionCreateEvent.ShowMessage(Res.string.ai_draft_invalid))
+                result.draft == null -> _event.send(
+                    TransactionCreateEvent.ShowMessage(messageFor(result.failureReason)),
+                )
+                else -> _state.update {
+                    it.copy(aiDraft = result.draft, aiDraftIsOffline = result.usedLocalFallback)
+                }
+            }
+        }
+    }
+
+    private fun messageFor(reason: AiFailureReason?) = when (reason) {
+        AiFailureReason.OFFLINE -> Res.string.ai_error_offline
+        AiFailureReason.TIMEOUT -> Res.string.ai_error_timeout
+        AiFailureReason.RATE_LIMITED -> Res.string.ai_error_rate_limited
+        AiFailureReason.UNAUTHORIZED -> Res.string.ai_error_unauthorized
+        AiFailureReason.SERVER, AiFailureReason.INVALID_RESPONSE -> Res.string.ai_error_server
+        else -> Res.string.ai_draft_failed
+    }
+
+    /** Applies the confirmed draft to the same fields the receipt/manual flow uses. */
+    private fun applyAiDraft(draft: ResolvedAiDraft) {
+        transactionType.update { draft.type }
+        journey?.touch(AddFormJourney.FIELD_NOTES)
+        _state.update { current ->
+            current.copy(
+                transactionType = draft.type,
+                amount = current.amount.copy(
+                    value = numberFormatRepository.formatForEditing(draft.amount),
+                    valueError = false,
+                ),
+                notes = current.notes.copy(value = draft.notes),
+                dateTime = draft.date,
+                selectedCategory = draft.category ?: current.selectedCategory,
+                showAskAiSheet = false,
+                askAiText = "",
+                aiDraft = null,
+                aiDraftIsOffline = false,
+                aiCategorySuggestions = emptyList(),
+            )
+        }
+        analyticsRepository.logEvent(AnalyticsEvents.AI_SUGGESTION_APPLIED, mapOf(AnalyticsParams.TYPE to "draft"))
     }
 
     private fun changeTransactionType(type: TransactionType) {
@@ -876,7 +1048,12 @@ class TransactionCreateViewModel(
                 current.selectedToAccount
             }
             // A receipt's category suggestions belong to the type it was read as.
-            current.copy(transactionType = type, selectedToAccount = toAccount, suggestedCategories = emptyList())
+            current.copy(
+                transactionType = type,
+                selectedToAccount = toAccount,
+                suggestedCategories = emptyList(),
+                aiCategorySuggestions = emptyList(),
+            )
         }
     }
 
@@ -963,6 +1140,69 @@ class TransactionCreateViewModel(
                 journey?.touch(AddFormJourney.FIELD_CATEGORY)
                 _state.update { it.copy(selectedCategory = action.category, showCategorySelection = false) }
             }
+
+            TransactionCreateAction.RequestAiCategorySuggestion -> {
+                journey?.touch(AddFormJourney.FIELD_AI_SUGGESTION)
+                viewModelScope.launch {
+                    if (getAiConsentUseCase().first().canTransmit) requestAiSuggestions()
+                    else offerAiConsent()
+                }
+            }
+
+            is TransactionCreateAction.ApplyAiCategorySuggestion -> {
+                journey?.touch(AddFormJourney.FIELD_AI_SUGGESTION)
+                _state.update { it.copy(selectedCategory = action.category) }
+                analyticsRepository.logEvent(
+                    AnalyticsEvents.AI_SUGGESTION_APPLIED,
+                    mapOf(AnalyticsParams.TYPE to "category"),
+                )
+            }
+
+            TransactionCreateAction.AcceptAiConsent -> acceptAiConsent()
+
+            TransactionCreateAction.DismissAiConsentPrompt ->
+                _state.update {
+                    it.copy(showAiConsentPrompt = false, aiConsentContext = AiConsentContext.CATEGORY)
+                }
+
+            TransactionCreateAction.ShowAskAiSheet -> _state.update {
+                it.copy(showAskAiSheet = true, askAiText = "", aiDraft = null, aiDraftIsOffline = false)
+            }
+
+            TransactionCreateAction.DismissAskAiSheet -> _state.update {
+                it.copy(
+                    showAskAiSheet = false,
+                    aiDraft = null,
+                    aiDraftIsOffline = false,
+                    isParsingAiDraft = false,
+                )
+            }
+
+            is TransactionCreateAction.SetAskAiText -> _state.update { it.copy(askAiText = action.text) }
+
+            TransactionCreateAction.SubmitAskAiText -> {
+                viewModelScope.launch {
+                    if (getAiConsentUseCase().first().canTransmit) {
+                        parseAiDraft(_state.value.askAiText)
+                    } else {
+                        offerQuickAddConsent()
+                    }
+                }
+            }
+
+            // The preview's confirm button uses the validated draft held in state.
+            TransactionCreateAction.ApplyAiDraft -> _state.value.aiDraft?.let(::applyAiDraft)
+
+            TransactionCreateAction.DismissAiDraft -> _state.update {
+                it.copy(aiDraft = null, aiDraftIsOffline = false)
+            }
+
+            is TransactionCreateAction.SelectEntryMode -> selectEntryMode(action.mode)
+
+            TransactionCreateAction.DismissEntryGuide -> _state.update { it.copy(showEntryGuide = false) }
+
+            TransactionCreateAction.ConsumeAskAiHighlight ->
+                _state.update { it.copy(highlightAskAi = false) }
 
             is TransactionCreateAction.ShowAccountSelection -> _state.update {
                 it.copy(showAccountSelection = true, accountSelection = action.type)
@@ -1083,6 +1323,8 @@ class TransactionCreateViewModel(
         private const val OPENED_DEFAULT = "default"
         private const val RECEIPT_TEXT = "text"
         private const val RECEIPT_IMAGE = "image"
+        private const val AI_SUGGESTION_DEBOUNCE_MS = 400L
+        private const val ASK_AI_HIGHLIGHT_MS = 3_000L
 
         private val defaultCategory = Category(
             id = "1",

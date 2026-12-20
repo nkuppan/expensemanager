@@ -246,6 +246,27 @@ internal val MIGRATION_12_13 = object : Migration(12, 13) {
 }
 
 /**
+ * Adds the AI response cache. A new table only: no existing row is touched. The SQL is Room's own
+ * `createSql` from schemas/14.json (column order and index name included), so opening an upgraded
+ * database passes Room's schema validation.
+ */
+internal val MIGRATION_13_14 = object : Migration(13, 14) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `ai_cache` (" +
+                "`key` TEXT NOT NULL, " +
+                "`payload` TEXT NOT NULL, " +
+                "`locale` TEXT, " +
+                "`created_on` INTEGER NOT NULL, " +
+                "`expires_on` INTEGER NOT NULL, " +
+                "`schema_version` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`key`))",
+        )
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_ai_cache_expires_on` ON `ai_cache` (`expires_on`)")
+    }
+}
+
+/**
  * Every migration, oldest first. The database builder and the migration tests both use this list,
  * so a new migration can't be registered in one place and forgotten in the other.
  */
@@ -262,4 +283,5 @@ internal val ALL_MIGRATIONS = arrayOf(
     MIGRATION_10_11,
     MIGRATION_11_12,
     MIGRATION_12_13,
+    MIGRATION_13_14,
 )

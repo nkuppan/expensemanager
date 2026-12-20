@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.core.domain.usecase.di
 
 import com.naveenapps.expensemanager.core.domain.usecase.account.AccountUseCaseModule
+import com.naveenapps.expensemanager.core.domain.usecase.ai.AiUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.budget.BudgetUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.category.CategoryUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.country.CountryUseCaseModule
@@ -13,6 +14,7 @@ import org.koin.dsl.module
 
 val UseCaseModule = module {
     includes(
+        AiUseCaseModule,
         AccountUseCaseModule,
         BudgetUseCaseModule,
         CategoryUseCaseModule,

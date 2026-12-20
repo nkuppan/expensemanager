@@ -27,4 +27,5 @@
     <string name="compare_same">समान</string>
     <string name="compare_biggest_changes">सबसे बड़े बदलाव</string>
     <string name="compare_category_detail">%1$s बनाम %2$s</string>
+    <string name="open_ai_insights">AI insights</string>
 </resources>

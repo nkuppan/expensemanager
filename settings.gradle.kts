@@ -58,6 +58,7 @@ include(":core:repository")
 include(":core:testing")
 
 include(":feature:account")
+include(":feature:ai")
 include(":feature:analysis")
 include(":feature:budget")
 include(":feature:debt")

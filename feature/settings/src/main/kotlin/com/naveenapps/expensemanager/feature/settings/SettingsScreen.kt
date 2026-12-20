@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.EditNotifications
 import androidx.compose.material.icons.outlined.EventRepeat
@@ -211,6 +212,12 @@ private fun SettingsScreenContent(
                     icon = Icons.Outlined.EditNotifications,
                     title = stringResource(id = R.string.reminders),
                     onClick = { onAction.invoke(SettingAction.OpenNotification) },
+                )
+                EmDivider()
+                EmSettingItem(
+                    icon = Icons.Outlined.AutoAwesome,
+                    title = stringResource(id = R.string.open_ai_guide),
+                    onClick = { onAction.invoke(SettingAction.OpenAiGuide) },
                 )
             }
         }

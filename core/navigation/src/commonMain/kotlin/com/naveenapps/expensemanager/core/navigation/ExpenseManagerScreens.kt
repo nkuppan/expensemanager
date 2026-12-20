@@ -102,6 +102,14 @@ sealed class ExpenseManagerScreens {
         val fromShare: Boolean = false,
     ) : ExpenseManagerScreens()
 
+    /** Guided tour of the implemented AI features; shown once and replayable from Settings. */
+    @Serializable
+    data object AiGuide : ExpenseManagerScreens()
+
+    /** AI insights hub: monthly analysis, budget advisor and chat. */
+    @Serializable
+    data class AiHub(val locale: String) : ExpenseManagerScreens()
+
     /** Edits a repeating transaction rule (the parent of every future occurrence). */
     @Serializable
     data class RecurringTransactionEdit(val id: String) : ExpenseManagerScreens()

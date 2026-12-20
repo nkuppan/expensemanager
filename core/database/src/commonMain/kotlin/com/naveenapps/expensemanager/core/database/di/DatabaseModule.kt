@@ -9,6 +9,7 @@ internal expect val platformDatabaseModule: Module
 
 val DatabaseModule = module {
     includes(platformDatabaseModule)
+    single { get<ExpenseManagerDatabase>().aiCacheDao() }
     single { get<ExpenseManagerDatabase>().categoryDao() }
     single { get<ExpenseManagerDatabase>().accountDao() }
     single { get<ExpenseManagerDatabase>().transactionDao() }

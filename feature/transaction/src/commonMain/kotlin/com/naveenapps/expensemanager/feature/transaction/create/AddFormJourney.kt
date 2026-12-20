@@ -43,6 +43,7 @@ internal class AddFormJourney(private val startedAt: Long) {
         const val FIELD_REPEAT = "repeat"
         const val FIELD_QUICK_PICK = "quick_pick"
         const val FIELD_RECEIPT = "receipt"
+        const val FIELD_AI_SUGGESTION = "ai_suggestion"
 
         const val STAGE_UNTOUCHED = "untouched"
         const val STAGE_DETAILS = "details"

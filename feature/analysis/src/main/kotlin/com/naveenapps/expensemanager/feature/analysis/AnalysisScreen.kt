@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.naveenapps.expensemanager.core.designsystem.em.EmChip
+import com.naveenapps.expensemanager.core.designsystem.em.EmChipVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
@@ -18,16 +20,23 @@ import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPrevi
 import com.naveenapps.expensemanager.feature.filter.FilterView
 
 @Composable
-fun AnalysisScreen() {
-    AnalysisScreenScaffoldView()
+fun AnalysisScreen(onOpenAi: () -> Unit = {}) {
+    AnalysisScreenScaffoldView(onOpenAi)
 }
 
 @Composable
-private fun AnalysisScreenScaffoldView() {
+private fun AnalysisScreenScaffoldView(onOpenAi: () -> Unit) {
     EmScaffold(
         topBar = {
             EmTopBar(
                 title = stringResource(R.string.analysis),
+                actions = {
+                    EmChip(
+                        label = stringResource(R.string.open_ai_insights),
+                        onClick = onOpenAi,
+                        variant = EmChipVariant.Suggestion,
+                    )
+                },
             )
         },
     ) { innerPadding ->

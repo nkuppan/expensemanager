@@ -28,8 +28,8 @@ class TransactionStringsTest {
     fun everyLanguageHasEveryString() {
         assertEquals(16, folders.size)
         val english = names(File("src/commonMain/composeResources/values/strings.xml"))
-        // 116 translated strings and plurals, the untranslated range separator, the two error copies.
-        assertEquals(119, english.size)
+        // 143 translated strings and plurals, the untranslated range separator, the two error copies.
+        assertEquals(146, english.size)
         folders.forEach { folder ->
             assertEquals(folder.name, english - "amount_filter_between", names(File(folder, "strings.xml")) - "amount_filter_between")
         }

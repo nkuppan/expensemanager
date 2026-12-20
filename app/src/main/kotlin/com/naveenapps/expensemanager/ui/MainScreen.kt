@@ -7,6 +7,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiGuideStatusUseCase
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.navigation.handleNavigationCommands
@@ -32,6 +33,7 @@ fun MainScreen(
     ExpenseManagerTheme(isDarkTheme = isDarkTheme) {
         val navHostController = rememberNavController()
         val analyticsRepository: AnalyticsRepository = koinInject()
+        val aiGuideStatus: GetAiGuideStatusUseCase = koinInject()
 
         // One screen_view per navigation destination. Type-safe routes look like
         // "com.naveenapps...ExpenseManagerScreens.TransactionCreate?id={id}", so keep only
@@ -51,6 +53,17 @@ fun MainScreen(
 
         LaunchedEffect(Unit) {
             composeNavigator.handleNavigationCommands(navHostController)
+        }
+
+        // Show the feature tour once, after onboarding, so first-run users learn what exists.
+        LaunchedEffect(landingScreen) {
+            if (landingScreen == ExpenseManagerScreens.Onboarding) return@LaunchedEffect
+            if (!aiGuideStatus().first()) {
+                snapshotFlow { navHostController.currentBackStackEntry }.filterNotNull().first()
+                navHostController.navigate(ExpenseManagerScreens.AiGuide) {
+                    launchSingleTop = true
+                }
+            }
         }
 
         // Quick add (widget "+", launcher shortcut, reminder tap): open the keypad on top of

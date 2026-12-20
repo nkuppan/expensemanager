@@ -2,6 +2,10 @@ package com.naveenapps.expensemanager.core.datastore.di
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.naveenapps.expensemanager.core.datastore.AiConsentDataStore
+import com.naveenapps.expensemanager.core.datastore.AiEntryModeDataStore
+import com.naveenapps.expensemanager.core.datastore.AiGuideDataStore
+import com.naveenapps.expensemanager.core.datastore.AiSessionDataStore
 import com.naveenapps.expensemanager.core.datastore.AutoBackupDataStore
 import com.naveenapps.expensemanager.core.datastore.CurrencyDataStore
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
@@ -50,7 +54,12 @@ val DatastoreModule = module {
     single { DateRangeDataStore(get(AppStore)) }
     single { FeedbackDataStore(get(AppStore)) }
     single { TransactionListFilterDataStore(get(AppStore)) }
+    // A user setting: the AI opt-in survives backup/restore with the rest of Settings.
+    single { AiConsentDataStore(get(AppStore)) }
+    single { AiEntryModeDataStore(get(AppStore)) }
+    single { AiGuideDataStore(get(AppStore)) }
     // Not backed up: per-device state, and folder access doesn't carry over to another phone.
     single { DeviceLocalDataStore(get(DeviceLocalStore)) }
     single { AutoBackupDataStore(get(DeviceLocalStore)) }
+    single { AiSessionDataStore(get(DeviceLocalStore)) }
 }

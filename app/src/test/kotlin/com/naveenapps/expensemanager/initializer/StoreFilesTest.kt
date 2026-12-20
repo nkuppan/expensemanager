@@ -8,6 +8,10 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import com.naveenapps.expensemanager.core.datastore.AiConsentDataStore
+import com.naveenapps.expensemanager.core.datastore.AiEntryModeDataStore
+import com.naveenapps.expensemanager.core.datastore.AiGuideDataStore
+import com.naveenapps.expensemanager.core.datastore.AiSessionDataStore
 import com.naveenapps.expensemanager.core.datastore.AutoBackupDataStore
 import com.naveenapps.expensemanager.core.datastore.CurrencyDataStore
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
@@ -88,6 +92,10 @@ class StoreFilesTest {
 
     private companion object {
         val STORES: List<KClass<*>> = listOf(
+            AiConsentDataStore::class,
+            AiEntryModeDataStore::class,
+            AiGuideDataStore::class,
+            AiSessionDataStore::class,
             ThemeDataStore::class,
             LocaleDataStore::class,
             CurrencyDataStore::class,
@@ -109,6 +117,10 @@ class StoreFilesTest {
         private const val SETTINGS = "expense_manager_settings"
         private const val DEVICE_LOCAL = "expense_manager_device_local"
         val EXPECTED: Map<String, String> = mapOf(
+            "AiConsentDataStore" to SETTINGS,
+            "AiEntryModeDataStore" to SETTINGS,
+            "AiGuideDataStore" to SETTINGS,
+            "AiSessionDataStore" to DEVICE_LOCAL,
             "ThemeDataStore" to SETTINGS,
             "LocaleDataStore" to SETTINGS,
             "CurrencyDataStore" to SETTINGS,

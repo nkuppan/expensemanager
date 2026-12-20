@@ -128,6 +128,9 @@ class SettingsViewModel(
 
             SettingAction.OpenAboutUs -> openAboutUs()
 
+            SettingAction.OpenAiGuide ->
+                appComposeNavigator.navigate(ExpenseManagerScreens.AiGuide)
+
             SettingAction.OpenAdvancedSettings -> openAdvancedSettings()
 
             SettingAction.OpenCurrencyEdit -> openCurrencyCustomiseScreen()

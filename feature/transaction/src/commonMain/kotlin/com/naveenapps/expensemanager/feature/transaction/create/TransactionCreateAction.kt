@@ -84,4 +84,34 @@ sealed class TransactionCreateAction {
 
     /** Play services is downloading the scanner; it opens by itself when ready. */
     data object ReceiptScannerPreparing : TransactionCreateAction()
+
+    /** Ask the gateway to rank categories for the note typed so far. */
+    data object RequestAiCategorySuggestion : TransactionCreateAction()
+
+    data class ApplyAiCategorySuggestion(val category: Category) : TransactionCreateAction()
+
+    /** First-use disclosure: the user accepted sending a note to the AI gateway. */
+    data object AcceptAiConsent : TransactionCreateAction()
+
+    data object DismissAiConsentPrompt : TransactionCreateAction()
+
+    /** Natural-language quick add: "today my expense cloth purchase amount 30000". */
+    data object ShowAskAiSheet : TransactionCreateAction()
+
+    data object DismissAskAiSheet : TransactionCreateAction()
+
+    data class SetAskAiText(val text: String) : TransactionCreateAction()
+
+    data object SubmitAskAiText : TransactionCreateAction()
+
+    data object ApplyAiDraft : TransactionCreateAction()
+
+    data object DismissAiDraft : TransactionCreateAction()
+
+    /** First-open guide: the user picked Ask AI or manual entry. */
+    data class SelectEntryMode(val mode: String) : TransactionCreateAction()
+
+    data object DismissEntryGuide : TransactionCreateAction()
+
+    data object ConsumeAskAiHighlight : TransactionCreateAction()
 }

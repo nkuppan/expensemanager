@@ -27,4 +27,5 @@
     <string name="compare_same">Aynı</string>
     <string name="compare_biggest_changes">En büyük değişimler</string>
     <string name="compare_category_detail">%1$s / %2$s</string>
+    <string name="open_ai_insights">AI insights</string>
 </resources>

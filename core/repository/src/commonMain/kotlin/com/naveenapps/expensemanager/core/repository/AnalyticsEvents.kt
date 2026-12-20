@@ -185,6 +185,15 @@ object AnalyticsEvents {
 
     const val REVIEW_REQUESTED = "review_requested"
     const val RATE_US_CLICKED = "rate_us_clicked"
+
+    // SpendWise AI. Never send notes, payees, category names or money values here: only the
+    // feature name, a choice/outcome, a count bucket, or an error class name.
+    const val AI_CONSENT_SHOWN = "ai_consent_shown"
+    const val AI_CONSENT_ACCEPTED = "ai_consent_accepted"
+    const val AI_CONSENT_DECLINED = "ai_consent_declined"
+    const val AI_FEATURE_OPENED = "ai_feature_opened"
+    const val AI_SUGGESTION_APPLIED = "ai_suggestion_applied"
+    const val AI_REQUEST_FAILED = "ai_request_failed"
 }
 
 object AnalyticsParams {

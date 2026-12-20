@@ -132,4 +132,31 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
     <string name="error_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
+    <string name="ai_suggest_category">Suggest with AI</string>
+    <string name="ai_suggesting">Asking AI…</string>
+    <string name="ai_consent_title">Use AI to suggest categories?</string>
+    <string name="ai_consent_message">If you turn this on, the note you type (up to 80 characters) and your category names are sent to the SpendWise AI gateway. No amounts, accounts or dates are sent. You can turn this off any time in Settings.</string>
+    <string name="ai_enable">Enable AI</string>
+    <string name="ai_not_now">Not now</string>
+    <string name="ask_ai">Ask AI</string>
+    <string name="ask_ai_hint">Describe the expense, e.g. today cloth purchase 30000</string>
+    <string name="ask_ai_send">Create draft</string>
+    <string name="ai_draft_title">Check this transaction</string>
+    <string name="ai_draft_preview">%1$s | %2$s | %3$s</string>
+    <string name="ai_draft_no_category">Category not found - pick one</string>
+    <string name="ai_draft_invalid">Could not understand the amount or type. Try again.</string>
+    <string name="ai_draft_failed">AI is not available right now. Try again or enter it manually.</string>
+    <string name="ai_draft_edit">Edit manually</string>
+    <string name="ai_draft_use">Use this</string>
+    <string name="ai_error_offline">AI is offline and could not understand that. Try again or enter it manually.</string>
+    <string name="ai_error_timeout">AI took too long. Try again or enter it manually.</string>
+    <string name="ai_error_rate_limited">Too many AI requests. Try again in a moment.</string>
+    <string name="ai_error_unauthorized">AI session expired. Try again.</string>
+    <string name="ai_error_server">AI service error. Try again or enter it manually.</string>
+    <string name="ai_draft_offline_hint">Offline suggestion</string>
+    <string name="entry_guide_title">Ask AI</string>
+    <string name="entry_guide_message">Describe your expense in one sentence and we will fill in the details for you. Or enter everything yourself - whichever you prefer.</string>
+    <string name="entry_guide_ask_ai">Ask AI</string>
+    <string name="entry_guide_manual">Enter manually</string>
+    <string name="ask_ai_example">e.g. today cloth purchase amount 30000</string>
 </resources>

@@ -4,6 +4,14 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.AiDraftResult
+import com.naveenapps.expensemanager.core.domain.usecase.ai.CategorySuggestionResult
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiEntryModeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiTransactionDraftUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SuggestCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.CreateRecurringTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.FindRecurringTransactionByIdUseCase
@@ -33,6 +41,9 @@ import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.model.ai.AiConsentState
+import com.naveenapps.expensemanager.core.model.ai.AiEntryMode
+import com.naveenapps.expensemanager.core.model.ai.ResolvedAiDraft
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerArgsNames
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
@@ -97,6 +108,12 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
     private val sharedReceiptRepository: SharedReceiptRepository = mock()
     private val receiptTextReader: ReceiptTextReader = mock()
     private val getPayeeSuggestionsUseCase: GetPayeeSuggestionsUseCase = mock()
+    private val suggestCategoryUseCase: SuggestCategoryUseCase = mock()
+    private val getAiConsentUseCase: GetAiConsentUseCase = mock()
+    private val setAiConsentUseCase: SetAiConsentUseCase = mock()
+    private val getAiTransactionDraftUseCase: GetAiTransactionDraftUseCase = mock()
+    private val getAiEntryModeUseCase: GetAiEntryModeUseCase = mock()
+    private val setAiEntryModeUseCase: SetAiEntryModeUseCase = mock()
 
     private lateinit var viewModel: TransactionCreateViewModel
 
@@ -143,8 +160,15 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         whenever(feedbackRepository.shouldShowFeedbackDialog()).thenReturn(flowOf(false))
         whenever(getFormattedAmountUseCase.invoke(any(), any())).thenReturn(Amount(0.0))
         whenever(getFrequentTransactionsUseCase.invoke(any())).thenReturn(flowOf(emptyList()))
+        whenever(getAiConsentUseCase.invoke()).thenReturn(flowOf(AiConsentState(granted = false)))
+        whenever(getAiEntryModeUseCase.invoke()).thenReturn(flowOf(null))
         runBlocking {
             whenever(getPayeeSuggestionsUseCase.invoke(any(), anyOrNull())).thenReturn(PayeeSuggestions())
+            whenever(suggestCategoryUseCase.invoke(any(), anyOrNull(), anyOrNull())).thenReturn(
+                CategorySuggestionResult(),
+            )
+            whenever(getAiTransactionDraftUseCase.invoke(any(), any(), anyOrNull()))
+                .thenReturn(AiDraftResult(needsConsent = true))
         }
 
         viewModel = createViewModel()
@@ -175,6 +199,12 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         sharedReceiptRepository = sharedReceiptRepository,
         receiptTextReader = receiptTextReader,
         getPayeeSuggestionsUseCase = getPayeeSuggestionsUseCase,
+        suggestCategoryUseCase = suggestCategoryUseCase,
+        getAiConsentUseCase = getAiConsentUseCase,
+        setAiConsentUseCase = setAiConsentUseCase,
+        getAiTransactionDraftUseCase = getAiTransactionDraftUseCase,
+        getAiEntryModeUseCase = getAiEntryModeUseCase,
+        setAiEntryModeUseCase = setAiEntryModeUseCase,
     )
 
     // region helpers
@@ -872,6 +902,114 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         viewModel.processAction(TransactionCreateAction.ViewAttachment(0))
 
         assertThat(viewModel.state.value.viewingAttachmentIndex).isNull()
+    }
+
+    // endregion
+
+    // region AI category suggestions
+
+    @Test
+    fun `AI suggestion asks for consent before any request`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.RequestAiCategorySuggestion)
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.showAiConsentPrompt).isTrue()
+        verify(suggestCategoryUseCase, never()).invoke(any(), anyOrNull(), anyOrNull())
+    }
+
+    @Test
+    fun `applying an AI suggestion selects the category`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.ApplyAiCategorySuggestion(fakeCategory))
+
+        assertThat(viewModel.state.value.selectedCategory).isEqualTo(fakeCategory)
+        verify(analyticsRepository).logEvent(
+            eq(AnalyticsEvents.AI_SUGGESTION_APPLIED),
+            any(),
+        )
+    }
+
+    // endregion
+
+    // region AI quick add
+
+    @Test
+    fun `ask AI asks for consent before sending the sentence`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.ShowAskAiSheet)
+        viewModel.processAction(TransactionCreateAction.SetAskAiText("today cloth purchase amount 30000"))
+        viewModel.processAction(TransactionCreateAction.SubmitAskAiText)
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.showAiConsentPrompt).isTrue()
+        assertThat(viewModel.state.value.aiConsentContext).isEqualTo(AiConsentContext.QUICK_ADD)
+        verify(getAiTransactionDraftUseCase, never()).invoke(any(), any(), anyOrNull())
+    }
+
+    @Test
+    fun `confirming a draft fills the same fields as manual entry`() = runTest {
+        whenever(getAiConsentUseCase.invoke()).thenReturn(
+            flowOf(AiConsentState(granted = true, version = AiConsentState.CURRENT_CONSENT_VERSION)),
+        )
+        whenever(numberFormatRepository.formatForEditing(30000.0)).thenReturn("30000.00")
+        val draft = ResolvedAiDraft(
+            type = TransactionType.EXPENSE,
+            amount = 30000.0,
+            category = fakeCategory,
+            date = Clock.System.now(),
+            notes = "cloth purchase",
+        )
+        runBlocking {
+            whenever(getAiTransactionDraftUseCase.invoke(any(), any(), anyOrNull()))
+                .thenReturn(AiDraftResult(draft = draft))
+        }
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.ShowAskAiSheet)
+        viewModel.processAction(TransactionCreateAction.SetAskAiText("today cloth purchase amount 30000"))
+        viewModel.processAction(TransactionCreateAction.SubmitAskAiText)
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.aiDraft).isEqualTo(draft)
+
+        viewModel.processAction(TransactionCreateAction.ApplyAiDraft)
+
+        assertThat(viewModel.state.value.amount.value).isEqualTo("30000.00")
+        assertThat(viewModel.state.value.notes.value).isEqualTo("cloth purchase")
+        assertThat(viewModel.state.value.selectedCategory).isEqualTo(fakeCategory)
+        assertThat(viewModel.state.value.aiDraft).isNull()
+    }
+
+    // endregion
+
+    // region entry guide
+
+    @Test
+    fun `first open shows the entry guide`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.showEntryGuide).isTrue()
+    }
+
+    @Test
+    fun `choosing a mode persists it and closes the guide`() = runTest {
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.SelectEntryMode(AiEntryMode.AI))
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.showEntryGuide).isFalse()
+        assertThat(viewModel.state.value.entryMode).isEqualTo(AiEntryMode.AI)
+        runBlocking { verify(setAiEntryModeUseCase).invoke(AiEntryMode.AI) }
     }
 
     // endregion

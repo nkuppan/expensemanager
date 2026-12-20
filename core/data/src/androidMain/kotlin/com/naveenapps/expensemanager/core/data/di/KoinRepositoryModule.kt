@@ -1,5 +1,10 @@
 package com.naveenapps.expensemanager.core.data.di
 
+import com.naveenapps.expensemanager.core.data.repository.ai.AI_GATEWAY_BASE_URL
+import com.naveenapps.expensemanager.core.data.repository.ai.AiRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.ai.AiSessionProvider
+import com.naveenapps.expensemanager.core.data.repository.ai.AiTransport
+import com.naveenapps.expensemanager.core.data.repository.ai.HttpUrlConnectionAiTransport
 import com.naveenapps.expensemanager.core.data.repository.AnalyticsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
@@ -21,6 +26,7 @@ import com.naveenapps.expensemanager.core.data.repository.androidWeekRules
 import com.naveenapps.expensemanager.core.data.repository.export.CsvExportStrategy
 import com.naveenapps.expensemanager.core.data.repository.export.PdfExportStrategy
 import com.naveenapps.expensemanager.core.data.utils.convertFileToString
+import com.naveenapps.expensemanager.core.repository.AiRepository
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.BackupRepository
@@ -84,6 +90,21 @@ val RepositoryModule = module {
     single<AnalyticsRepository> {
         AnalyticsRepositoryImpl(
             firebaseAnalytics = get(),
+        )
+    }
+    // No HTTP library and no LLM SDK: one small transport to our own gateway, injectable for tests.
+    single<AiTransport> {
+        HttpUrlConnectionAiTransport(baseUrl = AI_GATEWAY_BASE_URL, dispatchers = get())
+    }
+    single { AiSessionProvider(transport = get(), sessionDataStore = get()) }
+    single<AiRepository> {
+        AiRepositoryImpl(
+            transport = get(),
+            sessionProvider = get(),
+            consentRepository = get(),
+            cacheDao = get(),
+            dispatchers = get(),
+            analyticsRepository = get(),
         )
     }
     single<CountryRepository> {

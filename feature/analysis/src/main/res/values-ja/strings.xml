@@ -27,4 +27,5 @@
     <string name="compare_same">変化なし</string>
     <string name="compare_biggest_changes">大きな変化</string>
     <string name="compare_category_detail">%1$s / 前回 %2$s</string>
+    <string name="open_ai_insights">AI insights</string>
 </resources>

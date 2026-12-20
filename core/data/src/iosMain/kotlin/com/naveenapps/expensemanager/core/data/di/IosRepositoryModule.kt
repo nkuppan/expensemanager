@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.core.data.di
 import com.naveenapps.expensemanager.core.data.repository.COUNTRIES_JSON
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.IosAiRepository
 import com.naveenapps.expensemanager.core.data.repository.IosAnalyticsRepository
 import com.naveenapps.expensemanager.core.data.repository.IosBudgetAlertTrigger
 import com.naveenapps.expensemanager.core.data.repository.IosDevicePropertyRepository
@@ -10,6 +11,7 @@ import com.naveenapps.expensemanager.core.data.repository.IosFeedbackRepository
 import com.naveenapps.expensemanager.core.data.repository.IosImageStorageRepository
 import com.naveenapps.expensemanager.core.data.repository.IosSharedReceiptRepository
 import com.naveenapps.expensemanager.core.data.repository.iosWeekRules
+import com.naveenapps.expensemanager.core.repository.AiRepository
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
@@ -42,6 +44,7 @@ val IosRepositoryModule = module {
     // Placeholders until Phase 4 (OpenSpec change make-transaction-form-multiplatform, design D6),
     // so the shared transaction form resolves.
     single<AnalyticsRepository> { IosAnalyticsRepository() }
+    single<AiRepository> { IosAiRepository() }
     single<FeedbackRepository> { IosFeedbackRepository() }
     single<BudgetAlertTrigger> { IosBudgetAlertTrigger() }
     single<SharedReceiptRepository> { IosSharedReceiptRepository() }

@@ -28,7 +28,7 @@ class MigrationFullChainTest {
 
     // Pinned on purpose, not DATABASE_VERSION: a schema bump has to update this (and so look at
     // this test) together with its migration.
-    private val latestVersion = 13
+    private val latestVersion = 14
 
     @get:Rule
     val helper = MigrationTestHelper(

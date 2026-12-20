@@ -179,3 +179,8 @@ CREATE INDEX IF NOT EXISTS `index_budget_account_relation_budget_id` ON `budget_
 ;;
 CREATE INDEX IF NOT EXISTS `index_budget_account_relation_account_id` ON `budget_account_relation` (`account_id`)
 ;;
+=== 13 -> 14
+CREATE TABLE IF NOT EXISTS `ai_cache` (`key` TEXT NOT NULL, `payload` TEXT NOT NULL, `locale` TEXT, `created_on` INTEGER NOT NULL, `expires_on` INTEGER NOT NULL, `schema_version` INTEGER NOT NULL, PRIMARY KEY(`key`))
+;;
+CREATE INDEX IF NOT EXISTS `index_ai_cache_expires_on` ON `ai_cache` (`expires_on`)
+;;

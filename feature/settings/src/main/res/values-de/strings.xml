@@ -125,4 +125,5 @@
     <string name="time_format">Zeitformat</string>
     <string name="time_format_12_hour">12-Stunden</string>
     <string name="time_format_24_hour">24-Stunden</string>
+    <string name="open_ai_guide">AI features guide</string>
 </resources>

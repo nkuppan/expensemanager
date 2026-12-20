@@ -17,6 +17,8 @@ sealed class SettingAction {
 
     data object OpenAboutUs : SettingAction()
 
+    data object OpenAiGuide : SettingAction()
+
     data object OpenNotification : SettingAction()
 
     data object OpenCurrencyEdit : SettingAction()

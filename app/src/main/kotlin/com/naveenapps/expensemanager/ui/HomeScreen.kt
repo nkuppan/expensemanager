@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,16 +28,20 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
 import com.naveenapps.expensemanager.core.designsystem.em.EmFab
 import com.naveenapps.expensemanager.core.designsystem.em.EmNavigationBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmNavigationBarItem
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.utils.BackHandler
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
+import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.repository.ActivityComponentProvider
 import com.naveenapps.expensemanager.feature.about.AboutScreen
 import com.naveenapps.expensemanager.feature.about.licenses.OpenSourceLicenseDetailScreen
 import com.naveenapps.expensemanager.feature.about.licenses.OpenSourceLicensesScreen
+import com.naveenapps.expensemanager.feature.ai.AiGuideScreen
+import com.naveenapps.expensemanager.feature.ai.AiHubScreen
 import com.naveenapps.expensemanager.feature.account.create.AccountCreateScreen
 import com.naveenapps.expensemanager.feature.account.list.AccountListScreen
 import com.naveenapps.expensemanager.feature.account.reorder.AccountReOrderScreen
@@ -70,6 +75,7 @@ import com.naveenapps.expensemanager.feature.transaction.recurring.edit.Recurrin
 import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
 import com.naveenapps.expensemanager.feature.transaction.resources.add_transaction
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /** New installs get the guided flow; false brings back the single setup screen. */
@@ -154,7 +160,21 @@ fun NavGraphBuilder.expenseManagerNavigation(
         BudgetDetailScreen()
     }
     composable<ExpenseManagerScreens.AnalysisScreen> {
-        AnalysisScreen()
+        val navigator = koinInject<AppComposeNavigator>()
+        AnalysisScreen(
+            onOpenAi = {
+                navigator.navigate(
+                    ExpenseManagerScreens.AiHub(locale = Locale.current.toString()),
+                )
+            },
+        )
+    }
+    composable<ExpenseManagerScreens.AiGuide> {
+        AiGuideScreen()
+    }
+    composable<ExpenseManagerScreens.AiHub> { backStackEntry ->
+        val route = backStackEntry.toRoute<ExpenseManagerScreens.AiHub>()
+        AiHubScreen()
     }
     composable<ExpenseManagerScreens.Settings> {
         SettingsScreen(

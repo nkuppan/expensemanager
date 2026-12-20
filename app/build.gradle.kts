@@ -219,6 +219,7 @@ dependencies {
     implementation(project(":core:settings"))
 
     implementation(project(":feature:account"))
+    implementation(project(":feature:ai"))
     implementation(project(":feature:analysis"))
     implementation(project(":feature:budget"))
     implementation(project(":feature:debt"))

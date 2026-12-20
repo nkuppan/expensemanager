@@ -1,6 +1,9 @@
 package com.naveenapps.expensemanager.core.data.di
 
 import com.naveenapps.expensemanager.core.data.repository.AccountRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.AiConsentRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.AiEntryModeRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.AiGuideRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BudgetRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CategoryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CurrencyRepositoryImpl
@@ -13,6 +16,9 @@ import com.naveenapps.expensemanager.core.data.repository.SettingsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionListFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.repository.AccountRepository
+import com.naveenapps.expensemanager.core.repository.AiConsentRepository
+import com.naveenapps.expensemanager.core.repository.AiEntryModeRepository
+import com.naveenapps.expensemanager.core.repository.AiGuideRepository
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
@@ -31,6 +37,9 @@ import org.koin.dsl.module
  * RepositoryModule includes this module, and so does the iOS graph in :shared.
  */
 val SharedRepositoryModule = module {
+    single<AiConsentRepository> { AiConsentRepositoryImpl(dataStore = get()) }
+    single<AiEntryModeRepository> { AiEntryModeRepositoryImpl(dataStore = get()) }
+    single<AiGuideRepository> { AiGuideRepositoryImpl(dataStore = get()) }
     single<DateRangeFilterRepository> {
         DateRangeFilterRepositoryImpl(
             dataStore = get(),

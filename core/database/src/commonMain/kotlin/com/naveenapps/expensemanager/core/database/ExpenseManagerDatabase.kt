@@ -6,12 +6,14 @@ import androidx.room3.Database
 import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
 import com.naveenapps.expensemanager.core.database.dao.AccountDao
+import com.naveenapps.expensemanager.core.database.dao.AiCacheDao
 import com.naveenapps.expensemanager.core.database.dao.BudgetDao
 import com.naveenapps.expensemanager.core.database.dao.CategoryDao
 import com.naveenapps.expensemanager.core.database.dao.DebtDao
 import com.naveenapps.expensemanager.core.database.dao.RecurringTransactionDao
 import com.naveenapps.expensemanager.core.database.dao.TransactionDao
 import com.naveenapps.expensemanager.core.database.entity.AccountEntity
+import com.naveenapps.expensemanager.core.database.entity.AiCacheEntity
 import com.naveenapps.expensemanager.core.database.entity.BudgetAccountEntity
 import com.naveenapps.expensemanager.core.database.entity.BudgetCategoryEntity
 import com.naveenapps.expensemanager.core.database.entity.BudgetEntity
@@ -34,10 +36,11 @@ import com.naveenapps.expensemanager.core.database.utils.TransactionTypeConverte
  */
 
 const val DATABASE_NAME = "expense_manager_database.db"
-const val DATABASE_VERSION = 13
+const val DATABASE_VERSION = 14
 
 @Database(
     entities = [
+        AiCacheEntity::class,
         CategoryEntity::class,
         TransactionEntity::class,
         AccountEntity::class,
@@ -60,6 +63,8 @@ const val DATABASE_VERSION = 13
 )
 @ConstructedBy(ExpenseManagerDatabaseConstructor::class)
 abstract class ExpenseManagerDatabase : RoomDatabase() {
+
+    abstract fun aiCacheDao(): AiCacheDao
 
     abstract fun categoryDao(): CategoryDao
 

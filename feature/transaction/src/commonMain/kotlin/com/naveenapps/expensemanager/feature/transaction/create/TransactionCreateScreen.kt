@@ -25,11 +25,13 @@ import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DocumentScanner
 import androidx.compose.material.icons.outlined.EditCalendar
 import androidx.compose.material.icons.outlined.EventRepeat
+import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,10 +46,13 @@ import com.naveenapps.expensemanager.core.designsystem.components.AttachmentThum
 import com.naveenapps.expensemanager.core.designsystem.components.AttachmentViewer
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomActionBar
+import com.naveenapps.expensemanager.core.designsystem.em.EmButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmChip
 import com.naveenapps.expensemanager.core.designsystem.em.EmChipRow
+import com.naveenapps.expensemanager.core.designsystem.em.EmChipVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmDeleteConfirm
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
@@ -88,6 +93,7 @@ import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.AmountTone
+import com.naveenapps.expensemanager.core.model.ai.AiEntryMode
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Currency
@@ -105,11 +111,32 @@ import com.naveenapps.expensemanager.feature.transaction.create.receipt.Suggeste
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.rememberPlatformReceiptScanner
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadDialogView
 import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_consent_message
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_consent_title
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_edit
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_no_category
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_offline_hint
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_preview
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_title
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_draft_use
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_enable
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_not_now
+import com.naveenapps.expensemanager.feature.transaction.resources.ai_suggest_category
+import com.naveenapps.expensemanager.feature.transaction.resources.ask_ai
+import com.naveenapps.expensemanager.feature.transaction.resources.ask_ai_example
+import com.naveenapps.expensemanager.feature.transaction.resources.entry_guide_ask_ai
+import com.naveenapps.expensemanager.feature.transaction.resources.entry_guide_manual
+import com.naveenapps.expensemanager.feature.transaction.resources.entry_guide_message
+import com.naveenapps.expensemanager.feature.transaction.resources.entry_guide_title
+import com.naveenapps.expensemanager.feature.transaction.resources.ask_ai_hint
+import com.naveenapps.expensemanager.feature.transaction.resources.ask_ai_send
 import com.naveenapps.expensemanager.feature.transaction.resources.amount
 import com.naveenapps.expensemanager.feature.transaction.resources.amount_error_message
 import com.naveenapps.expensemanager.feature.transaction.resources.attachments
 import com.naveenapps.expensemanager.feature.transaction.resources.create_transaction
 import com.naveenapps.expensemanager.feature.transaction.resources.delete
+import com.naveenapps.expensemanager.feature.transaction.resources.expense
+import com.naveenapps.expensemanager.feature.transaction.resources.income
 import com.naveenapps.expensemanager.feature.transaction.resources.details
 import com.naveenapps.expensemanager.feature.transaction.resources.discard
 import com.naveenapps.expensemanager.feature.transaction.resources.discard_changes_message
@@ -212,7 +239,41 @@ internal fun TransactionCreateScreenContent(
     // "Discard changes?" prompt and attachments added in this session are cleaned up.
     BackHandler { onAction.invoke(TransactionCreateAction.ClosePage) }
 
-    if (state.showDiscardDialog) {
+    if (state.showAiConsentPrompt) {
+        EmConfirm(
+            title = stringResource(TransactionRes.string.ai_consent_title),
+            message = stringResource(TransactionRes.string.ai_consent_message),
+            confirmText = stringResource(TransactionRes.string.ai_enable),
+            dismissText = stringResource(TransactionRes.string.ai_not_now),
+            onConfirm = { onAction.invoke(TransactionCreateAction.AcceptAiConsent) },
+            onDismiss = { onAction.invoke(TransactionCreateAction.DismissAiConsentPrompt) },
+        )
+    } else if (state.aiDraft != null) {
+        // Mandatory preview: the sentence never writes money into the form without confirmation.
+        val draft = state.aiDraft
+        EmConfirm(
+            title = stringResource(TransactionRes.string.ai_draft_title),
+            message = buildString {
+                append(
+                    stringResource(
+                        TransactionRes.string.ai_draft_preview,
+                        stringResource(if (draft.type == com.naveenapps.expensemanager.core.model.TransactionType.INCOME) TransactionRes.string.income else TransactionRes.string.expense),
+                        "${state.currency.symbol}${draft.amount}",
+                        draft.category?.displayName()
+                            ?: stringResource(TransactionRes.string.ai_draft_no_category),
+                    ),
+                )
+                if (state.aiDraftIsOffline) {
+                    append('\n')
+                    append(stringResource(TransactionRes.string.ai_draft_offline_hint))
+                }
+            },
+            confirmText = stringResource(TransactionRes.string.ai_draft_use),
+            dismissText = stringResource(TransactionRes.string.ai_draft_edit),
+            onConfirm = { onAction.invoke(TransactionCreateAction.ApplyAiDraft) },
+            onDismiss = { onAction.invoke(TransactionCreateAction.DismissAiDraft) },
+        )
+    } else if (state.showDiscardDialog) {
         EmConfirm(
             title = stringResource(TransactionRes.string.discard_changes_title),
             message = stringResource(TransactionRes.string.discard_changes_message),
@@ -227,6 +288,8 @@ internal fun TransactionCreateScreenContent(
             onConfirm = { onAction.invoke(TransactionCreateAction.Delete) },
             onDismiss = { onAction.invoke(TransactionCreateAction.DismissDeleteDialog) },
         )
+    } else if (state.showEntryGuide) {
+        EntryGuideView(onAction)
     } else if (state.showNumberPad) {
         NumberPadDialogView(
             initialAmount = state.numberPadInitialAmount,
@@ -267,6 +330,8 @@ internal fun TransactionCreateScreenContent(
         AccountSelectionView(state, onAction)
     } else if (state.showAttachmentPicker) {
         AttachmentPickerView(onAction, onCaptureRequested, onGalleryRequested)
+    } else if (state.showAskAiSheet) {
+        AskAiView(state, onAction)
     }
 
     state.viewingAttachmentIndex?.let { index ->
@@ -387,6 +452,81 @@ private fun AccountSelectionView(
                 onAction.invoke(TransactionCreateAction.SelectAccount(it))
             },
         )
+    }
+}
+
+/** First-open guide: lets AI and manual users choose their path once, without blocking either. */
+@Composable
+private fun EntryGuideView(onAction: (TransactionCreateAction) -> Unit) {
+    EmModalSheet(
+        onDismissRequest = { onAction.invoke(TransactionCreateAction.DismissEntryGuide) },
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(EmTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.md),
+        ) {
+            EmText(
+                text = stringResource(TransactionRes.string.entry_guide_title),
+                role = EmTextRole.ItemTitle,
+            )
+            EmText(
+                text = stringResource(TransactionRes.string.entry_guide_message),
+                role = EmTextRole.Supporting,
+                color = EmTextColor.Supporting,
+            )
+            EmButton(
+                text = stringResource(TransactionRes.string.entry_guide_ask_ai),
+                onClick = { onAction.invoke(TransactionCreateAction.SelectEntryMode(AiEntryMode.AI)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            EmButton(
+                text = stringResource(TransactionRes.string.entry_guide_manual),
+                onClick = { onAction.invoke(TransactionCreateAction.SelectEntryMode(AiEntryMode.MANUAL)) },
+                modifier = Modifier.fillMaxWidth(),
+                variant = EmButtonVariant.Secondary,
+            )
+        }
+    }
+}
+
+/** Natural-language quick add. The user confirms the preview before any field is written. */
+@Composable
+private fun AskAiView(
+    state: TransactionCreateState,
+    onAction: (TransactionCreateAction) -> Unit,
+) {
+    EmModalSheet(
+        onDismissRequest = { onAction.invoke(TransactionCreateAction.DismissAskAiSheet) },
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(EmTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.md),
+        ) {
+            EmText(
+                text = stringResource(TransactionRes.string.ask_ai),
+                role = EmTextRole.ItemTitle,
+            )
+            EmTextField(
+                modifier = Modifier.fillMaxWidth(),
+                value = state.askAiText,
+                onValueChange = { onAction.invoke(TransactionCreateAction.SetAskAiText(it)) },
+                label = stringResource(TransactionRes.string.ask_ai),
+                placeholder = stringResource(TransactionRes.string.ask_ai_hint),
+                singleLine = false,
+                maxLines = 3,
+                filled = true,
+            )
+            EmButton(
+                text = stringResource(TransactionRes.string.ask_ai_send),
+                onClick = { onAction.invoke(TransactionCreateAction.SubmitAskAiText) },
+                enabled = state.askAiText.isNotBlank(),
+                loading = state.isParsingAiDraft,
+            )
+        }
     }
 }
 
@@ -630,7 +770,36 @@ private fun TransactionCreateContent(
                             CategoryItemDefaults.ChevronTrailing()
                         },
                     )
-                    if (state.suggestedCategories.isNotEmpty()) {
+                    EmChip(
+                        label = stringResource(TransactionRes.string.ai_suggest_category),
+                        onClick = { onAction.invoke(TransactionCreateAction.RequestAiCategorySuggestion) },
+                        leadingIcon = Icons.Outlined.AutoAwesome,
+                        variant = EmChipVariant.Suggestion,
+                        loading = state.isSuggestingCategory,
+                    )
+                    EmChip(
+                        label = stringResource(TransactionRes.string.ask_ai),
+                        onClick = { onAction.invoke(TransactionCreateAction.ShowAskAiSheet) },
+                        leadingIcon = Icons.Outlined.QuestionAnswer,
+                        variant = EmChipVariant.Suggestion,
+                        filled = state.highlightAskAi,
+                    )
+                    if (state.highlightAskAi) {
+                        EmText(
+                            text = stringResource(TransactionRes.string.ask_ai_example),
+                            role = EmTextRole.Supporting,
+                            color = EmTextColor.Primary,
+                        )
+                    }
+                    if (state.aiCategorySuggestions.isNotEmpty()) {
+                        SuggestedCategoryRow(
+                            categories = state.aiCategorySuggestions,
+                            selected = state.selectedCategory,
+                            onSelect = {
+                                onAction.invoke(TransactionCreateAction.ApplyAiCategorySuggestion(it))
+                            },
+                        )
+                    } else if (state.suggestedCategories.isNotEmpty()) {
                         SuggestedCategoryRow(
                             categories = state.suggestedCategories,
                             selected = state.selectedCategory,
