@@ -22,9 +22,11 @@ class AiGuideViewModel(
             AiGuideAction.Next -> _state.update {
                 it.copy(step = (it.step + 1).coerceAtMost(TOTAL_STEPS - 1))
             }
+
             AiGuideAction.Previous -> _state.update {
                 it.copy(step = (it.step - 1).coerceAtLeast(0))
             }
+
             AiGuideAction.Finish -> finish()
         }
     }

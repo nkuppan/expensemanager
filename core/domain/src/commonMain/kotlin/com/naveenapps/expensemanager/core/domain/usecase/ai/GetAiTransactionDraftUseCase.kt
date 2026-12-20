@@ -13,8 +13,8 @@ import com.naveenapps.expensemanager.core.repository.AiConsentRepository
 import com.naveenapps.expensemanager.core.repository.AiException
 import com.naveenapps.expensemanager.core.repository.AiFailureReason
 import com.naveenapps.expensemanager.core.repository.AiRepository
-import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.logFailure
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
@@ -66,6 +66,7 @@ class GetAiTransactionDraftUseCase(
 
         val fromGateway = when (result) {
             is Resource.Success -> resolve(result.data, categories, trimmed)
+
             is Resource.Error -> {
                 analyticsRepository.logFailure("ai_draft", result.exception)
                 null

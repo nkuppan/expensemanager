@@ -6,13 +6,13 @@ import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.TransactionType
-import com.naveenapps.expensemanager.core.model.ai.AiCategoryOption
 import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
+import com.naveenapps.expensemanager.core.model.ai.AiCategoryOption
 import com.naveenapps.expensemanager.core.repository.AiConsentRepository
 import com.naveenapps.expensemanager.core.repository.AiFailureReason
 import com.naveenapps.expensemanager.core.repository.AiRepository
-import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.logFailure
 import kotlinx.coroutines.flow.first
 
 enum class SuggestionSource { LOCAL, AI, MIXED }
@@ -81,6 +81,7 @@ class SuggestCategoryUseCase(
                     },
                 )
             }
+
             is Resource.Error -> {
                 analyticsRepository.logFailure("ai_categorize", result.exception)
                 CategorySuggestionResult(

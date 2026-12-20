@@ -45,7 +45,12 @@ class Migration13To14Test {
         val db = helper.runMigrationsAndValidate(14, listOf(MIGRATION_13_14))
 
         assertThat(columnNames(db, "ai_cache")).containsExactly(
-            "key", "payload", "locale", "created_on", "expires_on", "schema_version",
+            "key",
+            "payload",
+            "locale",
+            "created_on",
+            "expires_on",
+            "schema_version",
         ).inOrder()
         assertThat(indexNames(db, "ai_cache")).containsExactly("index_ai_cache_expires_on")
 

@@ -8,9 +8,9 @@ import com.naveenapps.expensemanager.core.domain.usecase.ai.AiDraftResult
 import com.naveenapps.expensemanager.core.domain.usecase.ai.CategorySuggestionResult
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiConsentUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiEntryModeUseCase
-import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiTransactionDraftUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.SuggestCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.CreateRecurringTransactionUseCase

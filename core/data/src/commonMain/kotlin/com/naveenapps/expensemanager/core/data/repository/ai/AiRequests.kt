@@ -1,8 +1,8 @@
 package com.naveenapps.expensemanager.core.data.repository.ai
 
 import com.naveenapps.expensemanager.core.model.ai.AiAnalysisInput
-import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetInput
+import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
 import com.naveenapps.expensemanager.core.model.ai.AiCategoryShare
 import com.naveenapps.expensemanager.core.model.ai.AiChatInput
 import com.naveenapps.expensemanager.core.model.ai.AiDraftInput

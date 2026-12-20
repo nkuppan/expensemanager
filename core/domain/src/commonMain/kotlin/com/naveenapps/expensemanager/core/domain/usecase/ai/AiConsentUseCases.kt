@@ -5,8 +5,8 @@ import com.naveenapps.expensemanager.core.model.ai.AiConsentState
 import com.naveenapps.expensemanager.core.repository.AiConsentRepository
 import com.naveenapps.expensemanager.core.repository.AiRepository
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
-import com.naveenapps.expensemanager.core.repository.logSettingChanged
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.logSettingChanged
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 

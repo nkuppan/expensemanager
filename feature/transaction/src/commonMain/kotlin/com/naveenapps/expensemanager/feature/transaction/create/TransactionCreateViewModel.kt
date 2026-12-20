@@ -7,9 +7,9 @@ import androidx.lifecycle.viewModelScope
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiConsentUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiEntryModeUseCase
-import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.GetAiTransactionDraftUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiConsentUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.ai.SetAiEntryModeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.ai.SuggestCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.receipt.ReceiptAccountMatcher
@@ -989,10 +989,13 @@ class TransactionCreateViewModel(
             _state.update { it.copy(isParsingAiDraft = false) }
             when {
                 result.needsConsent -> offerQuickAddConsent()
+
                 result.invalid -> _event.send(TransactionCreateEvent.ShowMessage(Res.string.ai_draft_invalid))
+
                 result.draft == null -> _event.send(
                     TransactionCreateEvent.ShowMessage(messageFor(result.failureReason)),
                 )
+
                 else -> _state.update {
                     it.copy(aiDraft = result.draft, aiDraftIsOffline = result.usedLocalFallback)
                 }
@@ -1144,8 +1147,11 @@ class TransactionCreateViewModel(
             TransactionCreateAction.RequestAiCategorySuggestion -> {
                 journey?.touch(AddFormJourney.FIELD_AI_SUGGESTION)
                 viewModelScope.launch {
-                    if (getAiConsentUseCase().first().canTransmit) requestAiSuggestions()
-                    else offerAiConsent()
+                    if (getAiConsentUseCase().first().canTransmit) {
+                        requestAiSuggestions()
+                    } else {
+                        offerAiConsent()
+                    }
                 }
             }
 

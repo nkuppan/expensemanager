@@ -5,10 +5,10 @@ import com.naveenapps.expensemanager.core.model.ai.AiAnalysisInput
 import com.naveenapps.expensemanager.core.model.ai.AiAnalysisPayload
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetAdvice
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetInput
+import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
 import com.naveenapps.expensemanager.core.model.ai.AiCategorySuggestion
 import com.naveenapps.expensemanager.core.model.ai.AiChatInput
 import com.naveenapps.expensemanager.core.model.ai.AiChatReply
-import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
 import com.naveenapps.expensemanager.core.model.ai.AiDraftInput
 import com.naveenapps.expensemanager.core.model.ai.AiPredictionInput
 import com.naveenapps.expensemanager.core.model.ai.AiPredictionNarrative

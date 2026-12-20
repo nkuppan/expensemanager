@@ -1,10 +1,5 @@
 package com.naveenapps.expensemanager.core.data.di
 
-import com.naveenapps.expensemanager.core.data.repository.ai.AI_GATEWAY_BASE_URL
-import com.naveenapps.expensemanager.core.data.repository.ai.AiRepositoryImpl
-import com.naveenapps.expensemanager.core.data.repository.ai.AiSessionProvider
-import com.naveenapps.expensemanager.core.data.repository.ai.AiTransport
-import com.naveenapps.expensemanager.core.data.repository.ai.HttpUrlConnectionAiTransport
 import com.naveenapps.expensemanager.core.data.repository.AnalyticsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
@@ -22,6 +17,11 @@ import com.naveenapps.expensemanager.core.data.repository.ShareRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.SharedReceiptRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ThemeRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.VersionCheckerRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.ai.AI_GATEWAY_BASE_URL
+import com.naveenapps.expensemanager.core.data.repository.ai.AiRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.ai.AiSessionProvider
+import com.naveenapps.expensemanager.core.data.repository.ai.AiTransport
+import com.naveenapps.expensemanager.core.data.repository.ai.HttpUrlConnectionAiTransport
 import com.naveenapps.expensemanager.core.data.repository.androidWeekRules
 import com.naveenapps.expensemanager.core.data.repository.export.CsvExportStrategy
 import com.naveenapps.expensemanager.core.data.repository.export.PdfExportStrategy

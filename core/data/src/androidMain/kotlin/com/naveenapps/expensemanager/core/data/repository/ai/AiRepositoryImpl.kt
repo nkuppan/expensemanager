@@ -5,11 +5,11 @@ import com.naveenapps.expensemanager.core.database.entity.AiCacheEntity
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.ai.AiAnalysisInput
-import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
 import com.naveenapps.expensemanager.core.model.ai.AiAnalysisPayload
-import com.naveenapps.expensemanager.core.model.ai.AiCategorySuggestion
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetAdvice
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetInput
+import com.naveenapps.expensemanager.core.model.ai.AiCategorizationInput
+import com.naveenapps.expensemanager.core.model.ai.AiCategorySuggestion
 import com.naveenapps.expensemanager.core.model.ai.AiChatInput
 import com.naveenapps.expensemanager.core.model.ai.AiChatReply
 import com.naveenapps.expensemanager.core.model.ai.AiDraftInput
@@ -20,8 +20,8 @@ import com.naveenapps.expensemanager.core.repository.AiConsentRepository
 import com.naveenapps.expensemanager.core.repository.AiException
 import com.naveenapps.expensemanager.core.repository.AiFailureReason
 import com.naveenapps.expensemanager.core.repository.AiRepository
-import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.logFailure
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first

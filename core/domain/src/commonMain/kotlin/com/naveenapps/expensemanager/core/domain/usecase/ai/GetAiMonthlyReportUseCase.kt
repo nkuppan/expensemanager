@@ -69,6 +69,7 @@ class GetAiMonthlyReportUseCase(
             when (result) {
                 is com.naveenapps.expensemanager.core.model.Resource.Success ->
                     narrative = result.data.narrative
+
                 is com.naveenapps.expensemanager.core.model.Resource.Error -> {
                     analyticsRepository.logFailure("ai_analysis", result.exception)
                     offline = true

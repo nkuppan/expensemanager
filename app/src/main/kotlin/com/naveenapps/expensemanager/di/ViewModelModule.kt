@@ -4,8 +4,8 @@ import com.naveenapps.expensemanager.MainViewModel
 import com.naveenapps.expensemanager.core.designsystem.components.CommonViewModelModule
 import com.naveenapps.expensemanager.core.settings.di.CoreSettingsModule
 import com.naveenapps.expensemanager.feature.about.di.AboutViewModelModule
-import com.naveenapps.expensemanager.feature.ai.di.AiHubViewModelModule
 import com.naveenapps.expensemanager.feature.account.di.AccountViewModelModule
+import com.naveenapps.expensemanager.feature.ai.di.AiHubViewModelModule
 import com.naveenapps.expensemanager.feature.analysis.di.AnalysisViewModelModule
 import com.naveenapps.expensemanager.feature.budget.di.BudgetViewModelModule
 import com.naveenapps.expensemanager.feature.category.di.CategoryViewModelModule

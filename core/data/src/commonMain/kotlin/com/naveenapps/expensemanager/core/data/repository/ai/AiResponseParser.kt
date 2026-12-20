@@ -2,16 +2,16 @@ package com.naveenapps.expensemanager.core.data.repository.ai
 
 import com.naveenapps.expensemanager.core.model.ai.AiAdviceKind
 import com.naveenapps.expensemanager.core.model.ai.AiAnalysisPayload
-import com.naveenapps.expensemanager.core.model.ai.AiCategorySuggestion
 import com.naveenapps.expensemanager.core.model.ai.AiBudgetAdvice
+import com.naveenapps.expensemanager.core.model.ai.AiCategorySuggestion
 import com.naveenapps.expensemanager.core.model.ai.AiChatReply
 import com.naveenapps.expensemanager.core.model.ai.AiChatSuggestedAction
 import com.naveenapps.expensemanager.core.model.ai.AiDirection
-import com.naveenapps.expensemanager.core.model.ai.AiTransactionDraft
 import com.naveenapps.expensemanager.core.model.ai.AiInsight
 import com.naveenapps.expensemanager.core.model.ai.AiInsightKind
 import com.naveenapps.expensemanager.core.model.ai.AiPredictionDriver
 import com.naveenapps.expensemanager.core.model.ai.AiPredictionNarrative
+import com.naveenapps.expensemanager.core.model.ai.AiTransactionDraft
 import com.naveenapps.expensemanager.core.repository.AiException
 import com.naveenapps.expensemanager.core.repository.AiFailureReason
 import kotlinx.serialization.SerializationException
@@ -42,8 +42,11 @@ internal object AiResponseParser {
 
     fun suggestions(body: String): List<AiCategorySuggestion> = parse(body).suggestions.orEmpty().mapNotNull { dto ->
         val id = dto.categoryId.trim()
-        if (id.isEmpty() || dto.confidence !in 0.0..1.0) null
-        else AiCategorySuggestion(id, dto.confidence.toFloat())
+        if (id.isEmpty() || dto.confidence !in 0.0..1.0) {
+            null
+        } else {
+            AiCategorySuggestion(id, dto.confidence.toFloat())
+        }
     }
 
     fun analysis(body: String): AiAnalysisPayload = parse(body).let { envelope ->

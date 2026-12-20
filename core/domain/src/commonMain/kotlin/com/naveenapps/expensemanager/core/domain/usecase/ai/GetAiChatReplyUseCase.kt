@@ -46,6 +46,7 @@ class GetAiChatReplyUseCase(
                     offline = false
                     // Prose only; the deterministic local figures above remain authoritative.
                 }
+
                 is Resource.Error -> analyticsRepository.logFailure("ai_chat", result.exception)
             }
         }
@@ -57,15 +58,22 @@ class GetAiChatReplyUseCase(
         val q = question.lowercase()
         return when {
             BUDGET_WORDS.any { q.contains(it) } ->
-                if (budgetCount == 0) "You haven't set a budget yet."
-                else "You have $budgetCount budget(s). Open Budget advisor for each one's status and pace."
+                if (budgetCount == 0) {
+                    "You haven't set a budget yet."
+                } else {
+                    "You have $budgetCount budget(s). Open Budget advisor for each one's status and pace."
+                }
+
             CATEGORY_WORDS.any { q.contains(it) } ->
                 report.topCategories.firstOrNull()?.let { "Your biggest category is ${it.name}: ${it.amount} (${it.sharePercent}%)." }
                     ?: "No category spending in this period yet."
+
             SAVING_WORDS.any { q.contains(it) } ->
                 "Your savings rate is ${report.savingsRate}. A good next step is to review ${report.topCategories.firstOrNull()?.name ?: "your largest category"}."
+
             TREND_WORDS.any { q.contains(it) } ->
                 report.comparison ?: "There's no previous period to compare with yet."
+
             else -> "This period you spent ${report.totalExpense} and received ${report.totalIncome}. Ask me about categories, savings or budgets."
         }
     }
