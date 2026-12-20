@@ -19,7 +19,7 @@
     <string name="filter">筛选</string>
     <string name="filter_message">可选择日期筛选以查看支出</string>
 
-    <string name="developed_by">开发者：Naveen Kumar Kuppan</string>
+    <string name="developed_by">开发者：Saminath</string>
     <string name="system_default">系统默认</string>
     <string name="app_version">版本：%s</string>
     <string name="advanced">高级</string>

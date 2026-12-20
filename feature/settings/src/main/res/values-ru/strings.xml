@@ -19,7 +19,7 @@
     <string name="filter">Фильтр</string>
     <string name="filter_message">Можно выбрать фильтр по дате для просмотра расходов</string>
 
-    <string name="developed_by">Разработано Навином Кумаром Куппаном</string>
+    <string name="developed_by">Разработано Saminath</string>
     <string name="system_default">Системная по умолчанию</string>
     <string name="app_version">Версия: %s</string>
     <string name="advanced">Дополнительно</string>

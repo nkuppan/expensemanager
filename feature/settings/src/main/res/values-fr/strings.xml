@@ -19,7 +19,7 @@
     <string name="filter">Filtre</string>
     <string name="filter_message">Vous pouvez sélectionner le filtre de date pour afficher les dépenses</string>
 
-    <string name="developed_by">Développé par Naveen Kumar Kuppan</string>
+    <string name="developed_by">Développé par Saminath</string>
     <string name="system_default">Par défaut du système</string>
     <string name="app_version">Version : %s</string>
     <string name="advanced">Avancé</string>

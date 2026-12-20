@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark-mode variants matching expensemanager.naveenapps.com -->
+    <!-- Dark-mode variants matching the app palette -->
     <color name="red_500">#F0616D</color>
     <color name="light_green_500">#CDDC39</color>
     <color name="green_500">#22C97A</color>

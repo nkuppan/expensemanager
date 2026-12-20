@@ -19,7 +19,7 @@
     <string name="filter">フィルター</string>
     <string name="filter_message">日付フィルターを選択して支出を表示できます</string>
 
-    <string name="developed_by">Naveen Kumar Kuppan 開発</string>
+    <string name="developed_by">Saminath 開発</string>
     <string name="system_default">システムのデフォルト</string>
     <string name="app_version">バージョン: %s</string>
     <string name="advanced">詳細設定</string>

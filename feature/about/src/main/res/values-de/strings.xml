@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">Entwickelt von Naveen Kumar Kuppan</string>
+    <string name="developed_by">Entwickelt von Saminath</string>
     <string name="system_default">Systemstandard</string>
     <string name="app_version">Version: %s</string>
     <string name="about_us">Über uns</string>

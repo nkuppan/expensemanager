@@ -19,7 +19,7 @@
     <string name="filter">Filtr</string>
     <string name="filter_message">Możesz wybrać filtr daty, aby zobaczyć wydatki</string>
 
-    <string name="developed_by">Opracowane przez Naveen Kumar Kuppan</string>
+    <string name="developed_by">Opracowane przez Saminath</string>
     <string name="system_default">Domyślne systemowe</string>
     <string name="app_version">Wersja: %s</string>
     <string name="advanced">Zaawansowane</string>

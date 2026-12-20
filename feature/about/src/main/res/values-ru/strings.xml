@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">Разработано Навином Кумаром Куппаном</string>
+    <string name="developed_by">Разработано Saminath</string>
     <string name="system_default">Системная по умолчанию</string>
     <string name="app_version">Версия: %s</string>
     <string name="about_us">О нас</string>

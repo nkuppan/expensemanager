@@ -19,7 +19,7 @@
     <string name="filter">Filtro</string>
     <string name="filter_message">Puedes seleccionar el filtro de fecha para ver los gastos</string>
 
-    <string name="developed_by">Desarrollado por Naveen Kumar Kuppan</string>
+    <string name="developed_by">Desarrollado por Saminath</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="app_version">Versión: %s</string>
     <string name="advanced">Avanzado</string>

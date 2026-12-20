@@ -19,7 +19,7 @@
     <string name="filter">필터</string>
     <string name="filter_message">날짜 필터를 선택해서 지출을 확인할 수 있습니다</string>
 
-    <string name="developed_by">개발자: Naveen Kumar Kuppan</string>
+    <string name="developed_by">개발자: Saminath</string>
     <string name="system_default">시스템 기본값</string>
     <string name="app_version">버전: %s</string>
     <string name="advanced">고급</string>

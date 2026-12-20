@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">Phát triển bởi Naveen Kumar Kuppan</string>
+    <string name="developed_by">Phát triển bởi Saminath</string>
     <string name="system_default">Mặc định hệ thống</string>
     <string name="app_version">Phiên bản: %s</string>
     <string name="about_us">Về chúng tôi</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">Geliştirici: Naveen Kumar Kuppan</string>
+    <string name="developed_by">Geliştirici: Saminath</string>
     <string name="system_default">Sistem Varsayılanı</string>
     <string name="app_version">Sürüm: %s</string>
     <string name="about_us">Hakkımızda</string>

@@ -19,7 +19,7 @@
     <string name="filter">Filter</string>
     <string name="filter_message">Du kannst den Datumsfilter auswählen, um Ausgaben anzuzeigen</string>
 
-    <string name="developed_by">Entwickelt von Naveen Kumar Kuppan</string>
+    <string name="developed_by">Entwickelt von Saminath</string>
     <string name="system_default">Systemstandard</string>
     <string name="app_version">Version: %s</string>
     <string name="advanced">Erweitert</string>

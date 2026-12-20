@@ -19,7 +19,7 @@
     <string name="filter">Bộ lọc</string>
     <string name="filter_message">Có thể chọn bộ lọc ngày để xem chi tiêu</string>
 
-    <string name="developed_by">Phát triển bởi Naveen Kumar Kuppan</string>
+    <string name="developed_by">Phát triển bởi Saminath</string>
     <string name="system_default">Mặc định hệ thống</string>
     <string name="app_version">Phiên bản: %s</string>
     <string name="advanced">Nâng cao</string>

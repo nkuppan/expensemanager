@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">تم التطوير بواسطة Naveen Kumar Kuppan</string>
+    <string name="developed_by">تم التطوير بواسطة Saminath</string>
     <string name="system_default">افتراضي النظام</string>
     <string name="app_version">الإصدار: %s</string>
     <string name="about_us">من نحن</string>

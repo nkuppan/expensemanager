@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="developed_by">Dikembangkan oleh Naveen Kumar Kuppan</string>
+    <string name="developed_by">Dikembangkan oleh Saminath</string>
     <string name="system_default">Default Sistem</string>
     <string name="app_version">Versi: %s</string>
     <string name="about_us">Tentang Kami</string>

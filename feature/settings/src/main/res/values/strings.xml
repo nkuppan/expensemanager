@@ -19,7 +19,7 @@
     <string name="filter">Filter</string>
     <string name="filter_message">Can select the date filter to view expenses</string>
 
-    <string name="developed_by">Developed by Naveen Kumar Kuppan</string>
+    <string name="developed_by">Developed by Saminath</string>
     <string name="system_default">System Default</string>
     <string name="app_version">Version: %s</string>
     <string name="advanced">Advanced</string>
