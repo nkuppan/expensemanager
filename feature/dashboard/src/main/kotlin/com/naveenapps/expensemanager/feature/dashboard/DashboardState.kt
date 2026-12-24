@@ -7,6 +7,7 @@ import com.naveenapps.expensemanager.core.model.AutoBackupError
 import com.naveenapps.expensemanager.core.model.CategoryTransactionState
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.DashboardSection
+import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.RecurringTransaction
 import com.naveenapps.expensemanager.core.model.ReminderTimeState
@@ -14,7 +15,8 @@ import com.naveenapps.expensemanager.core.model.TransactionUiItem
 
 @Stable
 data class DashboardState(
-    val transactionPeriod: String,
+    /** The selected period; the screen builds its label (DateRangeText). */
+    val transactionPeriod: DateRangeModel?,
     val expenseFlowState: ExpenseFlowState,
     val transactions: List<TransactionUiItem>,
     val homeBudgets: HomeBudgets = HomeBudgets(),
@@ -47,12 +49,14 @@ data class DashboardState(
     val upcoming: UpcomingUi = UpcomingUi(),
     /** People & debts card: open totals, formatted; null when nothing is owed either way. */
     val debtTotals: DebtTotalsUi? = null,
+    /** True once the debt totals have loaded, so the empty card can't flash up before them. */
+    val debtsLoaded: Boolean = false,
     /**
      * Home's share banner is hidden until this time (epoch millis). Defaults to "never" so it
      * can't flash up before the stored value loads.
      */
     val shareBannerHiddenUntil: Long = Long.MAX_VALUE,
-    /** Order of the reorderable Home sections (Customise dashboard). */
+    /** The Home sections to show, in order (Customise dashboard; hidden sections left out). */
     val sectionOrder: List<DashboardSection> = DashboardSection.DEFAULT_ORDER,
     /** A dot on Home's bell: unread release notes or an insight since the centre was last opened. */
     val hasUnreadNotifications: Boolean = false,

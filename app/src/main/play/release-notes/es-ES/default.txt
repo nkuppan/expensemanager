@@ -1,5 +1,3 @@
-• Nuevo: Personas y deudas. Registra dinero prestado o pedido, pagos parciales y vencimientos, y envía un recordatorio amable (Ajustes → Personas y deudas)
-• Los presupuestos ya no se muestran en rojo mientras sigues dentro del límite
-• Exportar funciona en todos los teléfonos: si el tuyo no tiene selector de archivos, el archivo se abre para compartir
-• Cancelar en el filtro de fechas ya no cambia el periodo seleccionado
-• Un diseño más limpio y coherente
+• Oculta las secciones de inicio que no usas: toca el ojo junto a una sección en Personalizar inicio
+• Toca un archivo adjunto de una transacción para verlo a pantalla completa
+• Personas y deudas: busca por nombre, filtra por quién te debe o a quién debes y elige a la persona de tus contactos

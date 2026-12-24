@@ -51,4 +51,10 @@
         <item quantity="other">%d sélectionnés</item>
     </plurals>
     <string name="search_categories">Rechercher des catégories</string>
+
+    <string name="category_default_expense">Catégorie de dépense par défaut</string>
+    <string name="category_default_income">Catégorie de revenu par défaut</string>
+    <string name="category_default_badge">Par défaut</string>
+    <string name="category_default_expense_help">Touchez un cercle pour définir la catégorie par défaut des dépenses</string>
+    <string name="category_default_income_help">Touchez un cercle pour définir la catégorie par défaut des revenus</string>
 </resources>

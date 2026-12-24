@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">Chọn trình duyệt</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">Quần áo</string>
+    <string name="category_entertainment">Giải trí</string>
+    <string name="category_food">Ăn uống</string>
+    <string name="category_health">Sức khỏe</string>
+    <string name="category_leisure">Thư giãn</string>
+    <string name="category_shopping">Mua sắm</string>
+    <string name="category_transportation">Di chuyển</string>
+    <string name="category_utilities">Tiện ích</string>
+    <string name="category_salary">Lương</string>
+    <string name="category_gift">Quà tặng</string>
+    <string name="category_coupons">Phiếu giảm giá</string>
+    <string name="today">Hôm nay</string>
+    <string name="this_week">Tuần này</string>
+    <string name="this_month">Tháng này</string>
+    <string name="this_year">Năm này</string>
+    <string name="all_time">Toàn bộ thời gian</string>
+    <string name="custom">Tùy chỉnh</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Không thể lưu. Vui lòng thử lại.</string>
+    <string name="error_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
 </resources>

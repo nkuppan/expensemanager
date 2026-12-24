@@ -58,9 +58,13 @@
     <string name="home_share_text">Expense Manager로 지출을 기록하고 있어요. 무료이고 데이터는 내 폰에만 저장돼요: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">홈 화면 편집</string>
-    <string name="customise_hint">길게 눌러 끌어서 홈 화면 섹션의 순서를 바꾸세요</string>
+    <string name="customise_hint">길게 눌러 끌어서 홈 화면 섹션의 순서를 바꾸거나, 눈 아이콘을 눌러 섹션을 숨기세요</string>
     <string name="customise_save">저장</string>
     <string name="customise_reset">초기화</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">홈 화면에서 숨김</string>
+    <string name="customise_hide_section">%1$s 숨기기</string>
+    <string name="customise_show_section">%1$s 표시</string>
     <string name="section_summary">수입 및 지출 요약</string>
     <string name="section_accounts">계좌</string>
     <string name="section_categories">카테고리</string>
@@ -75,6 +79,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">더 보기 (%1$d)</string>
     <string name="notification_see_less">간단히 보기</string>
+    <string-array name="whats_new_1_4_39">
+        <item>사용하지 않는 홈 화면 섹션을 숨길 수 있습니다: 홈 화면 편집에서 섹션 옆의 눈 아이콘을 누르세요</item>
+        <item>거래의 첨부 파일을 누르면 전체 화면으로 볼 수 있습니다</item>
+        <item>사람 및 채무: 이름으로 검색하고, 받을 돈/갚을 돈으로 필터링하고, 연락처에서 사람을 선택하세요</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>홈 화면 위젯에 지갑 대신 각 카테고리의 아이콘이 표시됩니다</item>
+        <item>새 사용자에게 간단한 소개와 홈의 ‘시작하기’ 목록을 제공합니다</item>
+        <item>제목, 버튼, 라벨이 더 또렷하고 굵게 표시됩니다</item>
+        <item>카테고리 화면에서 기본 지출·수입 카테고리를 선택하세요</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>일요일에도 ‘이번 주’에 오늘을 포함한 이번 주가 표시됩니다</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>앱 언어를 바꾸면 금액에 바로 올바른 구분 기호가 표시됩니다</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>새 기능: 사람과 빚. 빌려주거나 빌린 돈, 부분 상환, 마감일을 기록하고 알림을 보낼 수 있어요 (설정 → 사람과 빚)</item>
         <item>예산 범위 안에 있을 때 더 이상 빨간색으로 표시되지 않아요</item>
@@ -117,4 +138,7 @@
     <string name="reminder_banner_body_with_time">그 시간에 매일 알림을 받아 놓치는 일이 없게 하세요.</string>
     <string name="reminder_banner_turn_on_at">%1$s에 알림 받기</string>
     <string name="home_debts_title">사람과 빚</string>
+    <string name="converted_at_fixed_rates">다른 통화의 금액은 설정한 고정 환율로 환산됩니다.</string>
+    <string name="currencies_not_converted">통화 환산이 꺼져 있습니다. 통화별로 따로 합산됩니다.</string>
+    <string name="converted_at_current_rates">다른 통화의 금액은 거래 당일이 아닌 오늘 환율로 환산됩니다.</string>
 </resources>

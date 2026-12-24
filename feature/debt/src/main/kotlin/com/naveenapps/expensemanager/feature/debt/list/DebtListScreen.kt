@@ -19,34 +19,48 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.CallMade
 import androidx.compose.material.icons.automirrored.outlined.CallReceived
 import androidx.compose.material.icons.outlined.People
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
+import com.naveenapps.expensemanager.core.common.utils.toDisplayDate
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
+import com.naveenapps.expensemanager.core.designsystem.em.EmChip
+import com.naveenapps.expensemanager.core.designsystem.em.EmChipRow
 import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyAction
 import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyState
+import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmNoSearchResults
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
+import com.naveenapps.expensemanager.core.designsystem.em.EmSearchField
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.a11y_close
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.feature.debt.DebtStatus
 import com.naveenapps.expensemanager.feature.debt.PersonAvatar
 import com.naveenapps.expensemanager.feature.debt.R
 import com.naveenapps.expensemanager.feature.debt.color
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -63,6 +77,19 @@ private fun DebtListContent(state: DebtListState, onAction: (DebtListAction) -> 
                 navigation = EmTopBarNavigation.Back,
                 onNavigationClick = { onAction(DebtListAction.ClosePage) },
                 title = stringResource(R.string.debt_title),
+                actions = {
+                    if (state.isLoaded && state.people.isNotEmpty()) {
+                        EmIconButton(
+                            icon = if (state.isSearching) Icons.Rounded.Close else Icons.Rounded.Search,
+                            contentDescription = if (state.isSearching) {
+                                stringResource(Res.string.a11y_close)
+                            } else {
+                                stringResource(R.string.debt_search_people)
+                            },
+                            onClick = { onAction(DebtListAction.ToggleSearch) },
+                        )
+                    }
+                },
             )
         },
         bottomBar = {
@@ -94,16 +121,72 @@ private fun DebtListContent(state: DebtListState, onAction: (DebtListAction) -> 
                     modifier = Modifier.padding(bottom = EmTheme.spacing.lg),
                 )
             }
-            itemsIndexed(state.people, key = { _, row -> row.id }) { index, row ->
+            item(key = "filters") {
+                DebtFilters(
+                    filter = state.filter,
+                    isSearching = state.isSearching,
+                    query = state.query,
+                    onAction = onAction,
+                    modifier = Modifier.padding(bottom = EmTheme.spacing.sm),
+                )
+            }
+            if (state.visiblePeople.isEmpty()) {
+                item(key = "no_results") {
+                    EmNoSearchResults(modifier = Modifier.padding(vertical = EmTheme.spacing.lg))
+                }
+            }
+            itemsIndexed(state.visiblePeople, key = { _, row -> row.id }) { index, row ->
                 EmCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(bottom = EmTheme.spacing.xxs),
-                    position = EmCardPosition.of(index, state.people),
+                    position = EmCardPosition.of(index, state.visiblePeople),
                 ) {
                     PersonRow(row = row, onClick = { onAction(DebtListAction.OpenPerson(row.id)) })
                 }
             }
+        }
+    }
+}
+
+/**
+ * One row: the All / Owes you / You owe chips, or, while searching (top bar icon), the search
+ * box in their place. The filter still applies while searching.
+ */
+@Composable
+private fun DebtFilters(
+    filter: DebtFilter,
+    isSearching: Boolean,
+    query: String,
+    onAction: (DebtListAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    if (isSearching) {
+        val focusRequester = remember { FocusRequester() }
+        LaunchedEffect(Unit) { focusRequester.requestFocus() }
+        EmSearchField(
+            query = query,
+            onQueryChange = { onAction(DebtListAction.Search(it)) },
+            placeholder = stringResource(R.string.debt_search_people),
+            modifier = modifier.focusRequester(focusRequester),
+        )
+        return
+    }
+    EmChipRow(modifier = modifier) {
+        DebtFilter.entries.forEach { option ->
+            EmChip(
+                label = stringResource(
+                    when (option) {
+                        DebtFilter.ALL -> R.string.debt_filter_all
+                        DebtFilter.OWES_YOU -> R.string.debt_filter_owes_you
+                        DebtFilter.YOU_OWE -> R.string.debt_filter_you_owe
+                    },
+                ),
+                selected = filter == option,
+                onClick = { onAction(DebtListAction.SelectFilter(option)) },
+                // White like the transaction form's chips, so they stand out on the grey page.
+                filled = true,
+            )
         }
     }
 }
@@ -177,9 +260,9 @@ private fun PersonRow(row: DebtPersonRow, onClick: () -> Unit) {
                 row.status == DebtStatus.SETTLED -> stringResource(R.string.debt_settled)
 
                 row.dueDate != null && row.isOverdue ->
-                    stringResource(R.string.debt_overdue_since, row.dueDate.toCompleteDateWithDate())
+                    stringResource(R.string.debt_overdue_since, row.dueDate.toDisplayDate())
 
-                row.dueDate != null -> stringResource(R.string.debt_due_on, row.dueDate.toCompleteDateWithDate())
+                row.dueDate != null -> stringResource(R.string.debt_due_on, row.dueDate.toDisplayDate())
 
                 row.status == DebtStatus.OWES_YOU -> stringResource(R.string.debt_owes_you)
 

@@ -1,5 +1,3 @@
-• Neu: Personen & Schulden. Verliehenes und geliehenes Geld, Teilrückzahlungen und Fälligkeiten erfassen und freundlich erinnern (Einstellungen → Personen & Schulden)
-• Budgets werden nicht mehr rot angezeigt, solange du noch im Rahmen bist
-• Export funktioniert auf jedem Handy: Ohne Dateiauswahl öffnet sich die Datei im Teilen-Menü
-• Abbrechen im Datumsfilter ändert den gewählten Zeitraum nicht mehr
-• Ein klareres, einheitlicheres Design
+• Blende Bereiche der Startseite aus, die du nicht nutzt: Tippe in „Startseite anpassen“ auf das Auge neben einem Bereich
+• Tippe auf einen Anhang einer Buchung, um ihn im Vollbild zu sehen
+• Personen & Schulden: nach Namen suchen, nach „schuldet dir“ oder „du schuldest“ filtern und Personen aus den Kontakten wählen

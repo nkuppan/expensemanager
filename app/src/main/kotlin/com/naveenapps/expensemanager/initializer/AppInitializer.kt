@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.startup.Initializer
 import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.ProcessRecurringTransactionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.locale.ApplyLocaleUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.theme.ApplyThemeUseCase
@@ -13,6 +14,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
+import com.naveenapps.expensemanager.core.settings.domain.repository.DateTimeFormatSettingRepository
 import com.naveenapps.expensemanager.widget.observeDataForWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +33,13 @@ class AppInitializer : Initializer<Unit> {
         val analyticsRepository: AnalyticsRepository = GlobalContext.get().get()
         val autoBackupRepository: AutoBackupRepository = GlobalContext.get().get()
         val autoBackupScheduler: AutoBackupScheduler = GlobalContext.get().get()
+
+        // The user's date and time formats, read once here and kept current (DateTimeDisplay.kt).
+        DateTimeDisplaySettings.bind(
+            context = context,
+            formats = GlobalContext.get().get<DateTimeFormatSettingRepository>().getDateTimeFormat(),
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Main),
+        )
 
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
             applyThemeUseCase.invoke()

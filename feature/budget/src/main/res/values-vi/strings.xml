@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">Chi tiêu theo danh mục</string>
     <string name="budget_transactions">Giao dịch</string>
     <string name="budget_show_all_transactions">Hiện tất cả giao dịch</string>
+    <string name="budget_currency">Tiền tệ của ngân sách</string>
+    <string name="budget_currency_locked">%1$s · cố định sau khi tạo</string>
+    <string name="budget_other_currencies_excluded">Quy đổi tiền tệ đang tắt: chi tiêu bằng tiền tệ khác không được tính.</string>
 </resources>

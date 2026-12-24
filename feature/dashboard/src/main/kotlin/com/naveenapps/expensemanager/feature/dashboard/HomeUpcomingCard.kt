@@ -37,13 +37,16 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.TransactionType
-import com.naveenapps.expensemanager.feature.transaction.recurring.labelResId
-import java.time.LocalDate
-import java.time.ZoneId
+import com.naveenapps.expensemanager.feature.transaction.recurring.label
 import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
-import java.util.Date
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.toJavaLocalDate
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Home's "Upcoming" card, styled like the budget card. On top, two tinted tiles with what the
@@ -141,13 +144,13 @@ private fun UpcomingTotalTile(label: String, amount: String, color: Color, modif
 private fun UpcomingRow(item: UpcomingItemUi, onClick: () -> Unit) {
     val rule = item.rule
     val categoryName = rule.category?.let { category ->
-        category.titleResId?.let { stringResource(it) } ?: category.name
+        category.displayName()
     }.orEmpty()
     // The notes name the payment when there are any ("Rent"), with the category beside the
     // frequency; otherwise the category is the name.
     val title = rule.notes.ifBlank { categoryName }
     val detail = listOfNotNull(
-        stringResource(rule.frequency.labelResId),
+        stringResource(rule.frequency.label),
         categoryName.takeIf { rule.notes.isNotBlank() && it.isNotBlank() },
     ).joinToString(" · ")
     val (prefix, amountColor) = when (rule.type) {
@@ -206,10 +209,10 @@ private fun UpcomingRow(item: UpcomingItemUi, onClick: () -> Unit) {
 
 /** Day of the month over a short month name, like a calendar page. */
 @Composable
-private fun DateTile(date: Date, highlighted: Boolean) {
+private fun DateTile(date: Instant, highlighted: Boolean) {
     val locale = LocalConfiguration.current.locales[0]
-    val local = remember(date) { date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate() }
-    val month = remember(local, locale) { local.format(DateTimeFormatter.ofPattern("MMM", locale)) }
+    val local = remember(date) { date.toLocalDateIn() }
+    val month = remember(local, locale) { local.toJavaLocalDate().format(DateTimeFormatter.ofPattern("MMM", locale)) }
     val container = if (highlighted) {
         EmTheme.colors.scheme.primaryContainer
     } else {
@@ -265,10 +268,7 @@ private fun DuePill(daysAway: Long, highlighted: Boolean) {
     )
 }
 
-private fun daysUntil(date: Date): Long {
-    val zone = ZoneId.systemDefault()
-    return ChronoUnit.DAYS.between(LocalDate.now(zone), date.toInstant().atZone(zone).toLocalDate())
-}
+private fun daysUntil(date: Instant): Long = Clock.System.now().toLocalDateIn().daysUntil(date.toLocalDateIn()).toLong()
 
 @Composable
 private fun UpcomingEmpty(onPlan: () -> Unit) {

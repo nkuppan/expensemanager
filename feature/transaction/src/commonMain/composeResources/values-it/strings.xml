@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_one">1</string>
+    <string name="number_two">2</string>
+    <string name="number_three">3</string>
+    <string name="number_four">4</string>
+    <string name="number_five">5</string>
+    <string name="number_six">6</string>
+    <string name="number_seven">7</string>
+    <string name="number_eight">8</string>
+    <string name="number_nine">9</string>
+    <string name="double_zero">00</string>
+
+    <string name="divide">/</string>
+    <string name="multiply">*</string>
+    <string name="minus">-</string>
+    <string name="dot">.</string>
+    <string name="zero">0</string>
+    <string name="plus">+</string>
+
+    <string name="unable_to_add_transaction">Impossibile aggiungere la transazione</string>
+    <string name="unable_to_find_transaction">Impossibile trovare la transazione</string>
+    <string name="transaction_delete_error_message">Impossibile eliminare questa transazione</string>
+
+    <string name="no_transactions_available">Nessuna transazione disponibile per il periodo selezionato.\nTocca il pulsante + per registrare le tue transazioni</string>
+    <string name="date">Data</string>
+    <string name="notes">Note</string>
+    <string name="expense">Spesa</string>
+    <string name="income">Entrata</string>
+    <string name="transfer">Trasferimento</string>
+
+    <string name="select_different_account">Seleziona un conto diverso. Il conto di origine e di destinazione non devono essere uguali.</string>
+    <string name="amount_error_message">Inserisci un importo valido</string>
+    <string name="amount_should_greater_than_zero">L'importo deve essere maggiore di zero</string>
+    <string name="transaction_create_success">Transazione creata/aggiornata con successo</string>
+    <string name="optional_details">Dettagli facoltativi</string>
+    <string name="select_account">Seleziona conto</string>
+    <string name="select_category">Seleziona categoria</string>
+    <string name="select_date">Seleziona data</string>
+    <string name="select_time">Seleziona ora</string>
+
+    <string name="transaction">Transazione</string>
+    <string name="clear">Cancella</string>
+    <string name="cancel">Annulla</string>
+    <string name="ok">OK</string>
+    <string name="amount">Importo</string>
+    <string name="from_account">Dal conto</string>
+    <string name="to_account">Al conto</string>
+    <string name="attachments">Allegati</string>
+
+    <string name="edit_transaction">Modifica transazione</string>
+    <string name="create_transaction">Nuova transazione</string>
+    <string name="date_and_time">Data e ora</string>
+    <string name="delete">Elimina</string>
+    <string name="save">Salva</string>
+    <string name="transaction_type">Tipo di transazione</string>
+    <string name="details">Dettagli</string>
+
+    <string name="done">Fine</string>
+    <string name="backspace">Backspace</string>
+    <string name="add_transaction">Aggiungi transazione</string>
+    <string name="repeat">Ripeti</string>
+    <string name="repeat_never">Non si ripete</string>
+    <string name="repeat_daily">Giornaliero</string>
+    <string name="repeat_weekly">Settimanale</string>
+    <string name="repeat_monthly">Mensile</string>
+    <string name="repeat_yearly">Annuale</string>
+    <string name="repeat_next">La prossima copia verrà registrata il %1$s</string>
+    <string name="recurring_transactions">Transazioni ricorrenti</string>
+    <string name="recurring_schedule">%1$s · prossima il %2$s</string>
+    <string name="recurring_stop">Interrompi</string>
+    <string name="recurring_stop_title">Interrompere la ripetizione?</string>
+    <string name="recurring_stop_message">Non verranno registrate altre copie. Le transazioni già registrate restano.</string>
+    <string name="recurring_empty_title">Ancora nulla si ripete</string>
+    <string name="recurring_empty_message">Quando aggiungi una transazione, scegli Giornaliero, Settimanale, Mensile o Annuale in Ripeti e verrà registrata per te.</string>
+    <string name="edit">Modifica</string>
+    <string name="search_transactions_hint">Cerca note, categorie, conti, importi</string>
+    <string name="search_spent">Speso %1$s</string>
+    <string name="search_earned">Entrate %1$s</string>
+    <string name="search_all_time">Sempre</string>
+    <plurals name="search_result_count">
+        <item quantity="one">%1$d risultato</item>
+        <item quantity="many">%1$d risultati</item>
+        <item quantity="other">%1$d risultati</item>
+    </plurals>
+    <string name="clear_search">Cancella ricerca</string>
+    <string name="no_matching_transactions">Nessuna transazione corrisponde alla ricerca</string>
+    <string name="transaction_deleted">Transazione eliminata</string>
+    <string name="undo">Annulla</string>
+    <string name="search_transactions">Cerca transazioni</string>
+    <string name="discard_changes_title">Annullare le modifiche?</string>
+    <string name="discard_changes_message">Le modifiche a questa transazione non sono state salvate.</string>
+    <string name="discard">Annulla modifiche</string>
+    <string name="keep_editing">Continua a modificare</string>
+    <string name="search_recurring">Cerca transazioni ricorrenti</string>
+    <string name="search_recurring_hint">Cerca note, categorie, conti, importi</string>
+    <string name="recurring_no_matches">Nessuna transazione ricorrente corrisponde alla ricerca</string>
+    <string name="recurring_more_options">Altre opzioni</string>
+    <string name="recurring_edit">Modifica</string>
+    <string name="edit_recurring_transaction">Modifica transazione ricorrente</string>
+    <string name="recurring_next_date">Prossima data</string>
+    <string name="recurring_schedule_change_hint">Salvando, la nuova pianificazione inizia il %1$s.</string>
+    <string name="recurring_edit_future_only">Le modifiche valgono solo per le prossime transazioni. Quelle già registrate restano invariate.</string>
+    <string name="recurring_next_date_in_past">Scegli una prossima data da oggi in poi.</string>
+    <string name="recurring_part_of_series">Parte di una serie ricorrente</string>
+    <string name="recurring_edit_series">Modifica la serie per cambiare le prossime transazioni</string>
+    <string name="add_recurring_transaction">Aggiungi transazione ricorrente</string>
+    <!-- Label above the one-tap chips of frequent entries on the add screen. -->
+    <string name="quick_picks">Frequenti</string>
+    <!-- Repeat on a later date: only the plan is saved; the first entry is added on that day. -->
+    <string name="repeat_planned">Pianificato: aggiunto per la prima volta il %1$s. Fino ad allora non viene registrato nulla.</string>
+    <string name="receipt_amount_not_found">Impossibile leggere un importo da questa ricevuta. Inseriscilo qui sotto.</string>
+    <string name="scan_receipt">Scansiona ricevuta</string>
+    <string name="reading_receipt">Lettura della ricevuta…</string>
+    <string name="suggested_categories">Suggerite</string>
+    <string name="receipt_scanner_unavailable">Lo scanner di ricevute non è disponibile su questo dispositivo</string>
+    <string name="receipt_scanner_preparing">Google Play Services sta scaricando lo scanner di ricevute. Si aprirà quando sarà pronto.</string>
+    <string name="debt_row_lent">Prestato a %1$s</string>
+    <string name="debt_row_borrowed">Preso in prestito da %1$s</string>
+    <string name="debt_row_received">Restituito da %1$s</string>
+    <string name="debt_row_paid">Restituito a %1$s</string>
+    <string name="amount_filter_active">Filtro importo: %1$s</string>
+    <string name="amount_filter_title">Filtra per importo</string>
+    <string name="amount_filter_min">Minimo</string>
+    <string name="amount_filter_max">Massimo</string>
+    <string name="amount_filter_help">Lascia un campo vuoto per non porre limiti.</string>
+    <string name="amount_filter_range_error">Il minimo non può superare il massimo</string>
+    <string name="amount_filter_apply">Applica</string>
+    <string name="amount_filter_at_least">%1$s o più</string>
+    <string name="amount_filter_up_to">Fino a %1$s</string>
+    <string name="no_transactions_in_amount_range">Nessuna transazione in questo intervallo di importi</string>
+
+    <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
+         make-transaction-form-multiplatform, design D2). -->
+    <string name="error_save_failed">Impossibile salvare. Riprova.</string>
+    <string name="error_delete_failed">Impossibile eliminare. Riprova.</string>
+
+    <string name="exchange_rate">Tasso di cambio</string>
+    <string name="exchange_rate_required">Inserisci un tasso maggiore di 0</string>
+    <string name="exchange_rate_loading">Recupero del tasso di oggi…</string>
+    <string name="exchange_rate_fetched_from">Recuperato da %1$s alle %2$s. Puoi modificarlo con il tasso che hai effettivamente ottenuto.</string>
+    <string name="exchange_rate_entered_by_you">Inserito da te</string>
+    <string name="exchange_rate_received">Il conto di destinazione riceve %1$s</string>
+    <string name="exchange_rate_use_fetched">Usa il tasso recuperato</string>
+    <string name="exchange_rate_fixed">Il tuo tasso fisso per questa coppia. Puoi modificarlo con il tasso che hai effettivamente ottenuto.</string>
+    <string name="exchange_rate_use_fixed">Usa il tuo tasso fisso</string>
+</resources>

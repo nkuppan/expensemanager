@@ -10,23 +10,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.naveenapps.expensemanager.core.designsystem.em.EmButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmButtonSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
+import com.naveenapps.expensemanager.core.designsystem.em.EmChip
+import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
+import com.naveenapps.expensemanager.core.designsystem.em.EmText
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.model.CurrencyApiPreset
 import org.koin.compose.viewmodel.koinViewModel
@@ -43,13 +44,12 @@ fun CurrencyApiProfileScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CurrencyApiProfileScreenContent(
     state: CurrencyApiProfileState,
     onAction: (CurrencyApiProfileAction) -> Unit,
 ) {
-    Scaffold(
+    EmScaffold(
         topBar = {
             EmTopBar(
                 navigation = EmTopBarNavigation.Back,
@@ -63,65 +63,63 @@ private fun CurrencyApiProfileScreenContent(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(horizontal = EmTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.lg),
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
 
-            Text(
+            EmText(
                 text = "No payment is handled in-app — paste an API key you already " +
                     "generated on the provider's own platform, if the provider requires one.",
             )
 
             EmCard {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(text = "Provider preset")
-                    Spacer(modifier = Modifier.height(8.dp))
+                Column(modifier = Modifier.padding(EmTheme.spacing.lg)) {
+                    EmText(text = "Provider preset")
+                    Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
                     ) {
                         CurrencyApiPreset.entries.forEach { preset ->
-                            FilterChip(
+                            EmChip(
                                 selected = state.preset == preset,
                                 onClick = {
                                     onAction.invoke(CurrencyApiProfileAction.SelectPreset(preset))
                                 },
-                                label = { Text(preset.name) },
+                                label = preset.name,
                             )
                         }
                     }
                 }
             }
 
-            OutlinedTextField(
+            EmTextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = state.baseUrl,
                 onValueChange = { onAction.invoke(CurrencyApiProfileAction.ChangeBaseUrl(it)) },
-                label = { Text("Base URL") },
-                singleLine = true,
+                label = "Base URL",
             )
 
-            OutlinedTextField(
+            EmTextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = state.apiKey,
                 onValueChange = { onAction.invoke(CurrencyApiProfileAction.ChangeApiKey(it)) },
-                label = { Text("API key (optional)") },
-                singleLine = true,
+                label = "API key (optional)",
             )
 
             if (state.errorMessage != null) {
-                Text(text = state.errorMessage)
+                EmText(text = state.errorMessage, role = EmTextRole.Supporting, color = EmTextColor.Error)
             }
 
-            Button(
-                modifier = Modifier.fillMaxWidth(),
+            EmButton(
+                text = "Save",
                 onClick = { onAction.invoke(CurrencyApiProfileAction.Save) },
-            ) {
-                Text("Save")
-            }
+                modifier = Modifier.fillMaxWidth(),
+                size = EmButtonSize.Large,
+            )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
         }
     }
 }

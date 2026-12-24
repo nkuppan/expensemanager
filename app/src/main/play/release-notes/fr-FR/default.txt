@@ -1,5 +1,3 @@
-• Nouveau : Personnes et dettes. Notez l'argent prêté ou emprunté, les remboursements partiels et les échéances, et envoyez un rappel aimable (Réglages → Personnes et dettes)
-• Les budgets ne s'affichent plus en rouge tant que vous restez dans la limite
-• L'export fonctionne sur tous les téléphones : sans sélecteur de fichiers, le fichier s'ouvre dans le menu de partage
-• Annuler dans le filtre de dates ne modifie plus la période choisie
-• Un design plus net et cohérent
+• Masquez les sections de l’accueil que vous n’utilisez pas : touchez l’œil à côté d’une section dans Personnaliser l’accueil
+• Touchez une pièce jointe d’une transaction pour l’afficher en plein écran
+• Personnes et dettes : recherchez par nom, filtrez par qui vous doit ou à qui vous devez, et choisissez la personne dans vos contacts

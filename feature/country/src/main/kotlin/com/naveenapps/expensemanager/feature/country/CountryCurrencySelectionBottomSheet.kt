@@ -2,12 +2,11 @@ package com.naveenapps.expensemanager.feature.country
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.naveenapps.expensemanager.core.designsystem.em.EmModalSheet
+import com.naveenapps.expensemanager.core.designsystem.em.EmText
+import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -28,10 +27,9 @@ fun CountryCurrencySelectionBottomSheet(
     ) {
         Column {
             if (message != null) {
-                Text(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                EmText(
+                    modifier = Modifier.padding(horizontal = EmTheme.spacing.lg, vertical = EmTheme.spacing.sm),
                     text = message,
-                    style = MaterialTheme.typography.bodyMedium,
                 )
             }
             CountryCurrencyListAndSearchView(

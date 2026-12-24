@@ -57,4 +57,12 @@
     <string name="account_delete_last_title">Das ist dein einziges Konto</string>
     <string name="account_delete_last_message">Jede Transaktion braucht ein Konto. Lege zuerst ein weiteres Konto an, dann kannst du dieses löschen.</string>
     <string name="search_accounts">Konten suchen</string>
+    <string name="currency">Währung</string>
+    <string name="currency_not_set">Nicht festgelegt – zum Auswählen tippen</string>
+    <string name="currency_error">Wähle vor dem Speichern eine Währung für dieses Konto</string>
+    <string name="archive_account">Konto archivieren</string>
+    <string name="fixed_details">Feste Angaben</string>
+    <string name="fixed_details_hint">Name, Typ, Währung und Saldo eines Kontos können nach dem Erstellen nicht geändert werden. Der Saldo ändert sich nur durch Transaktionen.</string>
+    <string name="archived_accounts">Archiviert</string>
+    <string name="unarchive">Wiederherstellen</string>
 </resources>

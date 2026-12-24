@@ -57,4 +57,12 @@
     <string name="account_delete_last_title">Bu sizin tek hesabınız</string>
     <string name="account_delete_last_message">Her işlem bir hesap gerektirir. Önce başka bir hesap oluşturun, ardından bunu silebilirsiniz.</string>
     <string name="search_accounts">Hesap ara</string>
+    <string name="currency">Para birimi</string>
+    <string name="currency_not_set">Ayarlanmadı — seçmek için dokunun</string>
+    <string name="currency_error">Kaydetmeden önce bu hesap için bir para birimi seçin</string>
+    <string name="archive_account">Hesabı arşivle</string>
+    <string name="fixed_details">Sabit bilgiler</string>
+    <string name="fixed_details_hint">Bir hesabın adı, türü, para birimi ve bakiyesi oluşturulduktan sonra değiştirilemez. Bakiye yalnızca işlemlerle değişir.</string>
+    <string name="archived_accounts">Arşivlenenler</string>
+    <string name="unarchive">Arşivden çıkar</string>
 </resources>

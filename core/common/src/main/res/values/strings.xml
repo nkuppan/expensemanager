@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="choose_web_browser">Choose browser</string>
+
+    <!-- Built-in category names, looked up by Category.defaultKey (see DefaultCategoryNames.kt). -->
+    <string name="category_clothing">Clothing</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_food">Food</string>
+    <string name="category_health">Health</string>
+    <string name="category_leisure">Leisure</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_transportation">Transportation</string>
+    <string name="category_utilities">Utilities</string>
+    <string name="category_salary">Salary</string>
+    <string name="category_gift">Gift</string>
+    <string name="category_coupons">Coupons</string>
+    <!-- Date-range filter periods (moved from core:data, OpenSpec change make-date-range-filter-multiplatform). -->
+    <string name="today">Today</string>
+    <string name="this_week">This Week</string>
+    <string name="this_month">This Month</string>
+    <string name="this_year">This Year</string>
+    <string name="all_time">All time</string>
+    <string name="custom">Custom</string>
+    <!-- Moved from core:designsystem (make-designsystem-resources-multiplatform): sent by feature view models as @StringRes. -->
+    <string name="error_save_failed">Couldn\'t save. Please try again.</string>
+    <string name="error_delete_failed">Couldn\'t delete. Please try again.</string>
 </resources>

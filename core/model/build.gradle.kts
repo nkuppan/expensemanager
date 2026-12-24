@@ -1,15 +1,17 @@
 plugins {
-    id("naveenapps.plugin.android.library")
-    id("naveenapps.plugin.kotlin.basic")
+    // Kotlin Multiplatform: Android + iOS (OpenSpec change make-core-model-multiplatform).
+    id("naveenapps.plugin.kmp.library")
 }
 
-android {
-    namespace = "com.naveenapps.expensemanager.core.model"
-}
-
-dependencies {
-    implementation(project(":core:common"))
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.kotlinx.datetime)
-    implementation(libs.androidx.compose.runtime.annotation)
+// Domain models shared by every platform. No Android, no java.*: the iOS compile enforces it,
+// so no shared-layer lint check is needed.
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            // api: model classes expose kotlinx-datetime types (LocalDate, ...) to every consumer.
+            api(libs.kotlinx.datetime)
+            // @Stable; published for iOS too.
+            implementation(libs.androidx.compose.runtime.annotation)
+        }
+    }
 }

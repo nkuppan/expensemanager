@@ -21,13 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAny
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmChip
@@ -37,18 +35,25 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
+import com.naveenapps.expensemanager.core.designsystem.icons.emIconFor
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.expense
+import com.naveenapps.expensemanager.core.designsystem.resources.income
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
-import com.naveenapps.expensemanager.core.designsystem.ui.extensions.getDrawable
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.feature.filter.R
-import java.util.Date
+import kotlin.time.Clock
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -127,7 +132,7 @@ private fun FilterSelectionView(
                     val isSelected = state.selectedTransactionTypes.fastAny { it == type }
                     FilterChipView(
                         selected = isSelected,
-                        label = stringResource(type.labelRes()),
+                        label = type.label(),
                         onSelection = { onAction.invoke(FilterTypeAction.SelectTransactionType(type)) },
                     )
                 }
@@ -170,7 +175,7 @@ private fun FilterSelectionView(
                     val isSelected = state.selectedCategories.fastAny { it.id == category.id }
                     FilterChipView(
                         selected = isSelected,
-                        label = category.titleResId?.let { stringResource(it) } ?: category.name,
+                        label = category.displayName(),
                         iconName = category.storedIcon.name,
                         onSelection = { onAction.invoke(FilterTypeAction.SelectCategory(category)) },
                     )
@@ -219,10 +224,11 @@ private fun FilterSelectionView(
 }
 
 /** Translated chip label; the enum name was shown before ("Income" in every language). */
-private fun TransactionType.labelRes(): Int = when (this) {
-    TransactionType.INCOME -> DesignSystemR.string.income
-    TransactionType.EXPENSE -> DesignSystemR.string.expense
-    TransactionType.TRANSFER -> R.string.filter_type_transfer
+@Composable
+private fun TransactionType.label(): String = when (this) {
+    TransactionType.INCOME -> stringResource(Res.string.income)
+    TransactionType.EXPENSE -> stringResource(Res.string.expense)
+    TransactionType.TRANSFER -> stringResource(R.string.filter_type_transfer)
 }
 
 @Composable
@@ -275,7 +281,7 @@ fun FilterChipView(
         label = label,
         selected = selected,
         onClick = onSelection,
-        leadingPainter = iconName?.let { painterResource(id = context.getDrawable(it)) },
+        leadingPainter = iconName?.let { painterResource(emIconFor(it)) },
     )
 }
 
@@ -293,7 +299,7 @@ fun InputChipView(
         onClick = onSelection,
         variant = EmChipVariant.Input,
         selected = selected,
-        leadingPainter = iconName?.let { painterResource(id = context.getDrawable(it)) },
+        leadingPainter = iconName?.let { painterResource(emIconFor(it)) },
         onRemove = onSelection,
     )
 }
@@ -325,7 +331,7 @@ fun getAccount(index: Int): AccountUiModel = AccountUiModel(
         "#000000",
     ),
     amount = Amount(0.0, "$ 0.0", currency = null),
-    amountTextColor = com.naveenapps.expensemanager.core.common.R.color.green_500,
+    amountTone = AmountTone.POSITIVE,
 )
 
 fun getCategory(index: Int): Category = Category(
@@ -336,6 +342,6 @@ fun getCategory(index: Int): Category = Category(
         "account_balance",
         "#000000",
     ),
-    createdOn = Date(),
-    updatedOn = Date(),
+    createdOn = Clock.System.now(),
+    updatedOn = Clock.System.now(),
 )

@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">الإنفاق حسب الفئة</string>
     <string name="budget_transactions">المعاملات</string>
     <string name="budget_show_all_transactions">عرض كل المعاملات</string>
+    <string name="budget_currency">عملة الميزانية</string>
+    <string name="budget_currency_locked">%1$s · ثابتة بعد الإنشاء</string>
+    <string name="budget_other_currencies_excluded">تحويل العملات متوقف: لا يُحتسب الإنفاق بالعملات الأخرى.</string>
 </resources>

@@ -58,9 +58,13 @@
     <string name="home_share_text">Saya pakai Expense Manager untuk mencatat pengeluaran. Gratis dan data tetap di ponsel saya: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Sesuaikan dasbor</string>
-    <string name="customise_hint">Tahan dan seret untuk mengubah urutan bagian di beranda</string>
+    <string name="customise_hint">Tahan dan seret untuk mengubah urutan bagian di beranda, atau ketuk ikon mata untuk menyembunyikannya</string>
     <string name="customise_save">Simpan</string>
     <string name="customise_reset">Atur ulang</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Disembunyikan dari beranda</string>
+    <string name="customise_hide_section">Sembunyikan %1$s</string>
+    <string name="customise_show_section">Tampilkan %1$s</string>
     <string name="section_summary">Ringkasan pemasukan &amp; pengeluaran</string>
     <string name="section_accounts">Akun</string>
     <string name="section_categories">Kategori</string>
@@ -75,6 +79,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Lihat lainnya (%1$d)</string>
     <string name="notification_see_less">Lihat lebih sedikit</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Sembunyikan bagian beranda yang tidak Anda gunakan: ketuk ikon mata di samping bagian di Sesuaikan dasbor</item>
+        <item>Ketuk lampiran transaksi untuk melihatnya dalam layar penuh</item>
+        <item>Orang &amp; utang: cari berdasarkan nama, filter siapa yang berutang pada Anda atau yang Anda utangi, dan pilih orang dari kontak</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>Widget layar utama kini menampilkan ikon masing-masing kategori, bukan ikon dompet</item>
+        <item>Pengguna baru mendapat perkenalan singkat dan daftar “Mulai” di Beranda</item>
+        <item>Judul, tombol, dan label kini tampil lebih jelas dan tebal</item>
+        <item>Pilih kategori default langsung di layar Kategori</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>Pada hari Minggu, “Minggu Ini” kini menampilkan minggu berjalan, termasuk hari ini</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Jumlah langsung memakai pemisah yang benar setelah Anda mengganti bahasa aplikasi</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Baru: Orang &amp; utang. Catat uang yang dipinjamkan atau dipinjam, cicilan, dan jatuh tempo, lalu kirim pengingat (Pengaturan → Orang &amp; utang)</item>
         <item>Anggaran tidak lagi tampil merah selama Anda masih di bawah batas</item>
@@ -117,4 +138,7 @@
     <string name="reminder_banner_body_with_time">Dapatkan pengingat harian saat itu agar tidak ada yang terlewat.</string>
     <string name="reminder_banner_turn_on_at">Ingatkan pukul %1$s</string>
     <string name="home_debts_title">Orang &amp; utang</string>
+    <string name="converted_at_fixed_rates">Jumlah dalam mata uang lain dikonversi dengan kurs tetap Anda.</string>
+    <string name="currencies_not_converted">Konversi mata uang nonaktif: setiap mata uang dijumlahkan sendiri-sendiri.</string>
+    <string name="converted_at_current_rates">Jumlah dalam mata uang lain dikonversi dengan kurs hari ini, bukan kurs pada hari terjadinya.</string>
 </resources>

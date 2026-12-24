@@ -11,36 +11,34 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
+import com.naveenapps.expensemanager.core.designsystem.em.EmBottomSheet
+import com.naveenapps.expensemanager.core.designsystem.em.EmButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
+import com.naveenapps.expensemanager.core.designsystem.em.EmChip
+import com.naveenapps.expensemanager.core.designsystem.em.EmDivider
+import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
+import com.naveenapps.expensemanager.core.designsystem.em.EmRadio
+import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
+import com.naveenapps.expensemanager.core.designsystem.em.EmText
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextField
+import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.model.ExchangeMethod
 import com.naveenapps.expensemanager.core.model.StaticExchangeRate
@@ -65,14 +63,14 @@ private fun ExchangeMethodScreenContent(
     onAction: (ExchangeMethodAction) -> Unit,
 ) {
     state.editor?.let { editor ->
-        StaticRateEditorDialog(
+        StaticRateEditorSheet(
             editor = editor,
             currencyCodes = state.currencyCodes,
             onAction = onAction,
         )
     }
 
-    Scaffold(
+    EmScaffold(
         topBar = {
             EmTopBar(
                 navigation = EmTopBarNavigation.Back,
@@ -86,15 +84,15 @@ private fun ExchangeMethodScreenContent(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(horizontal = EmTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.lg),
         ) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
 
-            Text(
+            EmText(
                 text = stringResource(R.string.exchange_method_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                role = EmTextRole.Body,
+                color = EmTextColor.Supporting,
             )
 
             EmCard {
@@ -104,14 +102,14 @@ private fun ExchangeMethodScreenContent(
                     description = stringResource(R.string.exchange_method_api_description),
                     onClick = { onAction(ExchangeMethodAction.SelectMethod(ExchangeMethod.API)) },
                 )
-                HorizontalDivider()
+                EmDivider()
                 MethodOption(
                     selected = state.method == ExchangeMethod.STATIC,
                     title = stringResource(R.string.exchange_method_static),
                     description = stringResource(R.string.exchange_method_static_description),
                     onClick = { onAction(ExchangeMethodAction.SelectMethod(ExchangeMethod.STATIC)) },
                 )
-                HorizontalDivider()
+                EmDivider()
                 MethodOption(
                     selected = state.method == ExchangeMethod.DISABLED,
                     title = stringResource(R.string.exchange_method_disabled),
@@ -128,7 +126,7 @@ private fun ExchangeMethodScreenContent(
                 ExchangeMethod.DISABLED -> Unit
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
         }
     }
 }
@@ -144,20 +142,19 @@ private fun MethodOption(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
+            .padding(horizontal = EmTheme.spacing.sm, vertical = EmTheme.spacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RadioButton(selected = selected, onClick = onClick)
-        Column(modifier = Modifier.padding(start = 4.dp, end = 8.dp)) {
-            Text(
+        EmRadio(selected = selected, onClick = onClick)
+        Column(modifier = Modifier.padding(start = EmTheme.spacing.xs, end = EmTheme.spacing.sm)) {
+            EmText(
                 text = title,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                role = EmTextRole.ItemTitle,
             )
-            Text(
+            EmText(
                 text = description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                role = EmTextRole.Supporting,
+                color = EmTextColor.Supporting,
             )
         }
     }
@@ -170,20 +167,22 @@ private fun ApiProviderCard(
 ) {
     EmCard {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(EmTheme.spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
         ) {
-            Text(
+            EmText(
                 text = if (apiProvider != null) {
                     stringResource(R.string.exchange_method_provider, apiProvider)
                 } else {
                     stringResource(R.string.exchange_method_no_provider)
                 },
-                style = MaterialTheme.typography.bodyMedium,
+                role = EmTextRole.Body,
             )
-            OutlinedButton(onClick = { onAction(ExchangeMethodAction.OpenApiProfile) }) {
-                Text(stringResource(R.string.exchange_method_configure_provider))
-            }
+            EmButton(
+                text = stringResource(R.string.exchange_method_configure_provider),
+                onClick = { onAction(ExchangeMethodAction.OpenApiProfile) },
+                variant = EmButtonVariant.Secondary,
+            )
         }
     }
 }
@@ -194,13 +193,13 @@ private fun StaticRatesCard(
     onAction: (ExchangeMethodAction) -> Unit,
 ) {
     EmCard {
-        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(vertical = EmTheme.spacing.sm)) {
             if (rates.isEmpty()) {
-                Text(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                EmText(
+                    modifier = Modifier.padding(horizontal = EmTheme.spacing.lg, vertical = EmTheme.spacing.sm),
                     text = stringResource(R.string.exchange_method_no_pairs),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    role = EmTextRole.Body,
+                    color = EmTextColor.Supporting,
                 )
             }
             rates.forEach { rate ->
@@ -208,131 +207,98 @@ private fun StaticRatesCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onAction(ExchangeMethodAction.EditStaticRate(rate)) }
-                        .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                        .padding(start = EmTheme.spacing.lg, end = EmTheme.spacing.xs, top = EmTheme.spacing.sm, bottom = EmTheme.spacing.sm),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(
+                        EmText(
                             text = "1 ${rate.baseCode} → ${rate.quoteCode}",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
+                            role = EmTextRole.ItemTitle,
                         )
-                        Text(
+                        EmText(
                             text = stringResource(
                                 R.string.exchange_method_buy_sell,
                                 rate.buy.toDisplayRate(),
                                 rate.sell.toDisplayRate(),
                             ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            role = EmTextRole.Supporting,
+                            color = EmTextColor.Supporting,
                         )
                     }
-                    IconButton(onClick = { onAction(ExchangeMethodAction.DeleteStaticRate(rate)) }) {
-                        Icon(
-                            imageVector = Icons.Outlined.Delete,
-                            contentDescription = stringResource(R.string.exchange_method_delete_pair),
-                        )
-                    }
+                    EmIconButton(
+                        icon = Icons.Outlined.Delete,
+                        contentDescription = stringResource(R.string.exchange_method_delete_pair),
+                        onClick = { onAction(ExchangeMethodAction.DeleteStaticRate(rate)) },
+                    )
                 }
             }
-            TextButton(
-                modifier = Modifier.padding(horizontal = 8.dp),
+            EmButton(
+                text = stringResource(R.string.exchange_method_add_pair),
                 onClick = { onAction(ExchangeMethodAction.AddStaticRate) },
-            ) {
-                Text(stringResource(R.string.exchange_method_add_pair))
-            }
+                modifier = Modifier.padding(horizontal = EmTheme.spacing.sm),
+                variant = EmButtonVariant.Tertiary,
+            )
         }
     }
 }
 
 @Composable
-private fun StaticRateEditorDialog(
+private fun StaticRateEditorSheet(
     editor: StaticRateEditorState,
     currencyCodes: List<String>,
     onAction: (ExchangeMethodAction) -> Unit,
 ) {
-    AlertDialog(
+    EmBottomSheet(
         onDismissRequest = { onAction(ExchangeMethodAction.DismissEditor) },
-        title = {
-            Text(
-                stringResource(
-                    if (editor.original != null) {
-                        R.string.exchange_method_edit_pair
-                    } else {
-                        R.string.exchange_method_add_pair
-                    },
-                ),
+        title = stringResource(
+            if (editor.original != null) {
+                R.string.exchange_method_edit_pair
+            } else {
+                R.string.exchange_method_add_pair
+            },
+        ),
+        actions = {
+            EmButton(
+                text = stringResource(R.string.exchange_method_cancel),
+                onClick = { onAction(ExchangeMethodAction.DismissEditor) },
+                modifier = Modifier.weight(1f),
+                variant = EmButtonVariant.Secondary,
+            )
+            EmButton(
+                text = stringResource(R.string.exchange_method_save),
+                onClick = { onAction(ExchangeMethodAction.SaveEditor) },
+                modifier = Modifier.weight(1f),
             )
         },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CurrencyCodeField(
-                    label = stringResource(R.string.exchange_method_base_currency),
-                    code = editor.baseCode,
-                    currencyCodes = currencyCodes,
-                    onChange = { onAction(ExchangeMethodAction.ChangeEditorBase(it)) },
-                )
-                CurrencyCodeField(
-                    label = stringResource(R.string.exchange_method_quote_currency),
-                    code = editor.quoteCode,
-                    currencyCodes = currencyCodes,
-                    onChange = { onAction(ExchangeMethodAction.ChangeEditorQuote(it)) },
-                )
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
-                    value = editor.buyText,
-                    onValueChange = { onAction(ExchangeMethodAction.ChangeEditorBuy(it)) },
-                    label = {
-                        Text(
-                            stringResource(
-                                R.string.exchange_method_buy_label,
-                                editor.baseCode,
-                                editor.quoteCode,
-                            ),
-                        )
-                    },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
-                    value = editor.sellText,
-                    onValueChange = { onAction(ExchangeMethodAction.ChangeEditorSell(it)) },
-                    label = {
-                        Text(
-                            stringResource(
-                                R.string.exchange_method_sell_label,
-                                editor.baseCode,
-                                editor.quoteCode,
-                            ),
-                        )
-                    },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
-                editor.errorMessage?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onAction(ExchangeMethodAction.SaveEditor) }) {
-                Text(stringResource(R.string.exchange_method_save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = { onAction(ExchangeMethodAction.DismissEditor) }) {
-                Text(stringResource(R.string.exchange_method_cancel))
-            }
-        },
-    )
+    ) {
+        CurrencyCodeField(
+            label = stringResource(R.string.exchange_method_base_currency),
+            code = editor.baseCode,
+            currencyCodes = currencyCodes,
+            onChange = { onAction(ExchangeMethodAction.ChangeEditorBase(it)) },
+        )
+        CurrencyCodeField(
+            label = stringResource(R.string.exchange_method_quote_currency),
+            code = editor.quoteCode,
+            currencyCodes = currencyCodes,
+            onChange = { onAction(ExchangeMethodAction.ChangeEditorQuote(it)) },
+        )
+        EmAmountField(
+            modifier = Modifier.fillMaxWidth(),
+            value = editor.buyText,
+            onValueChange = { onAction(ExchangeMethodAction.ChangeEditorBuy(it)) },
+            label = stringResource(R.string.exchange_method_buy_label, editor.baseCode, editor.quoteCode),
+        )
+        EmAmountField(
+            modifier = Modifier.fillMaxWidth(),
+            value = editor.sellText,
+            onValueChange = { onAction(ExchangeMethodAction.ChangeEditorSell(it)) },
+            label = stringResource(R.string.exchange_method_sell_label, editor.baseCode, editor.quoteCode),
+        )
+        editor.errorMessage?.let {
+            EmText(text = it, role = EmTextRole.Supporting, color = EmTextColor.Error)
+        }
+    }
 }
 
 /** A currency code: typed freely, or picked from the currencies the app already uses. */
@@ -344,19 +310,18 @@ private fun CurrencyCodeField(
     onChange: (String) -> Unit,
 ) {
     Column {
-        OutlinedTextField(
+        EmTextField(
             modifier = Modifier.fillMaxWidth(),
             value = code,
             onValueChange = { onChange(it.take(3).uppercase()) },
-            label = { Text(label) },
-            singleLine = true,
+            label = label,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
             currencyCodes.forEach { option ->
-                FilterChip(
+                EmChip(
+                    label = option,
                     selected = option == code,
                     onClick = { onChange(option) },
-                    label = { Text(option) },
                 )
             }
         }

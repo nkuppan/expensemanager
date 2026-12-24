@@ -62,9 +62,13 @@
     <string name="home_share_text">Uso Expense Manager per tenere traccia delle spese. È gratis e i miei dati restano sul telefono: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Personalizza la home</string>
-    <string name="customise_hint">Tieni premuto e trascina per riordinare le sezioni della home</string>
+    <string name="customise_hint">Tieni premuto e trascina per riordinare le sezioni della home, o tocca l’occhio per nasconderne una</string>
     <string name="customise_save">Salva</string>
     <string name="customise_reset">Ripristina</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Nascosta nella home</string>
+    <string name="customise_hide_section">Nascondi %1$s</string>
+    <string name="customise_show_section">Mostra %1$s</string>
     <string name="section_summary">Riepilogo entrate e spese</string>
     <string name="section_accounts">Conti</string>
     <string name="section_categories">Categorie</string>
@@ -79,6 +83,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mostra altro (%1$d)</string>
     <string name="notification_see_less">Mostra meno</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Nascondi le sezioni della home che non usi: tocca l’occhio accanto a una sezione in Personalizza la home</item>
+        <item>Tocca un allegato di una transazione per vederlo a schermo intero</item>
+        <item>Persone e debiti: cerca per nome, filtra per chi ti deve o a chi devi e scegli la persona dai contatti</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>Il widget della schermata Home ora mostra l’icona di ogni categoria invece di un portafoglio</item>
+        <item>I nuovi utenti vedono una breve introduzione e l’elenco «Per iniziare» nella Home</item>
+        <item>Titoli, pulsanti ed etichette sono ora più nitidi e marcati</item>
+        <item>Scegli le categorie predefinite nella schermata Categorie</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>La domenica, “Questa settimana” ora mostra la settimana in corso, oggi compreso</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Gli importi usano i separatori corretti appena cambi la lingua dell\'app</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Novità: Persone e debiti. Registra denaro prestato o preso in prestito, rimborsi parziali e scadenze, e invia un promemoria (Impostazioni → Persone e debiti)</item>
         <item>I budget non appaiono più in rosso finché sei entro il limite</item>
@@ -121,4 +142,7 @@
     <string name="reminder_banner_body_with_time">Ricevi un promemoria quotidiano a quell’ora, così non ti sfugge nulla.</string>
     <string name="reminder_banner_turn_on_at">Ricordamelo alle %1$s</string>
     <string name="home_debts_title">Persone e debiti</string>
+    <string name="converted_at_fixed_rates">Gli importi in altre valute sono convertiti ai tuoi tassi fissi.</string>
+    <string name="currencies_not_converted">La conversione di valuta è disattivata: ogni valuta è sommata separatamente.</string>
+    <string name="converted_at_current_rates">Gli importi in altre valute sono convertiti ai tassi di oggi, non a quelli del giorno in cui sono avvenuti.</string>
 </resources>

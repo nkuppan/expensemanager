@@ -57,6 +57,7 @@ import com.naveenapps.expensemanager.feature.debt.list.DebtListScreen
 import com.naveenapps.expensemanager.feature.debt.person.DebtPersonScreen
 import com.naveenapps.expensemanager.feature.export.ExportScreen
 import com.naveenapps.expensemanager.feature.onboarding.OnboardingScreen
+import com.naveenapps.expensemanager.feature.onboarding.flow.OnboardingFlowScreen
 import com.naveenapps.expensemanager.feature.reminder.ReminderScreen
 import com.naveenapps.expensemanager.feature.settings.SettingsScreen
 import com.naveenapps.expensemanager.feature.settings.advanced.AdvancedSettingsScreen
@@ -64,12 +65,17 @@ import com.naveenapps.expensemanager.feature.settings.autobackup.AutoBackupScree
 import com.naveenapps.expensemanager.feature.settings.currencyapi.CurrencyApiProfileScreen
 import com.naveenapps.expensemanager.feature.settings.exchangemethod.ExchangeMethodScreen
 import com.naveenapps.expensemanager.feature.settings.restore.RestoreScreen
-import com.naveenapps.expensemanager.feature.transaction.R as TransactionR
 import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateScreen
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditScreen
+import com.naveenapps.expensemanager.feature.transaction.resources.Res as TransactionRes
+import com.naveenapps.expensemanager.feature.transaction.resources.add_transaction
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+
+/** New installs get the guided flow; false brings back the single setup screen. */
+private const val USE_GUIDED_ONBOARDING = true
 
 @Composable
 fun HomePageNavHostContainer(
@@ -89,7 +95,11 @@ fun NavGraphBuilder.expenseManagerNavigation(
     componentProvider: ActivityComponentProvider,
 ) {
     composable<ExpenseManagerScreens.Onboarding> {
-        OnboardingScreen(componentProvider.getShareRepository())
+        if (USE_GUIDED_ONBOARDING) {
+            OnboardingFlowScreen(componentProvider.getShareRepository())
+        } else {
+            OnboardingScreen(componentProvider.getShareRepository())
+        }
     }
     composable<ExpenseManagerScreens.Home> {
         HomeScreen()
@@ -286,7 +296,7 @@ fun HomeScreen(
             if (homeScreenBottomBarItems != HomeScreenBottomBarItems.Analysis) {
                 EmFab(
                     icon = Icons.Rounded.Add,
-                    contentDescription = stringResource(TransactionR.string.add_transaction),
+                    contentDescription = stringResource(TransactionRes.string.add_transaction),
                     onClick = viewModel::openAddTransaction,
                 )
             }

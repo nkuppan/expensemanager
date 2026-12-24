@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_one">1</string>
+    <string name="number_two">2</string>
+    <string name="number_three">3</string>
+    <string name="number_four">4</string>
+    <string name="number_five">5</string>
+    <string name="number_six">6</string>
+    <string name="number_seven">7</string>
+    <string name="number_eight">8</string>
+    <string name="number_nine">9</string>
+    <string name="double_zero">00</string>
+
+    <string name="divide">/</string>
+    <string name="multiply">*</string>
+    <string name="minus">-</string>
+    <string name="dot">.</string>
+    <string name="zero">0</string>
+    <string name="plus">+</string>
+
+    <string name="unable_to_add_transaction">Nie można dodać transakcji</string>
+    <string name="unable_to_find_transaction">Nie można znaleźć transakcji</string>
+    <string name="transaction_delete_error_message">Nie można usunąć tej transakcji</string>
+
+    <string name="no_transactions_available">Brak transakcji w wybranym okresie.\nDotknij przycisku +, aby zapisać swoje transakcje</string>
+    <string name="date">Data</string>
+    <string name="notes">Notatki</string>
+    <string name="expense">Wydatek</string>
+    <string name="income">Przychód</string>
+    <string name="transfer">Przelew</string>
+
+    <string name="select_different_account">Wybierz inne konto. Konto źródłowe i docelowe nie mogą być takie same.</string>
+    <string name="amount_error_message">Wprowadź prawidłową kwotę</string>
+    <string name="amount_should_greater_than_zero">Kwota musi być większa niż zero</string>
+    <string name="transaction_create_success">Transakcja utworzona/zaktualizowana pomyślnie</string>
+    <string name="optional_details">Dodatkowe informacje (opcjonalnie)</string>
+    <string name="select_account">Wybierz konto</string>
+    <string name="select_category">Wybierz kategorię</string>
+    <string name="select_date">Wybierz datę</string>
+    <string name="select_time">Wybierz godzinę</string>
+
+    <string name="transaction">Transakcja</string>
+    <string name="clear">Wyczyść</string>
+    <string name="cancel">Anuluj</string>
+    <string name="ok">OK</string>
+    <string name="amount">Kwota</string>
+    <string name="from_account">Z konta</string>
+    <string name="to_account">Na konto</string>
+    <string name="attachments">Załączniki</string>
+
+    <string name="edit_transaction">Edytuj transakcję</string>
+    <string name="create_transaction">Nowa transakcja</string>
+    <string name="date_and_time">Data i godzina</string>
+    <string name="delete">Usuń</string>
+    <string name="save">Zapisz</string>
+    <string name="transaction_type">Typ transakcji</string>
+    <string name="details">Szczegóły</string>
+
+    <string name="done">Gotowe</string>
+    <string name="backspace">Backspace</string>
+    <string name="add_transaction">Dodaj transakcję</string>
+    <string name="repeat">Powtarzaj</string>
+    <string name="repeat_never">Nie powtarza się</string>
+    <string name="repeat_daily">Codziennie</string>
+    <string name="repeat_weekly">Co tydzień</string>
+    <string name="repeat_monthly">Co miesiąc</string>
+    <string name="repeat_yearly">Co rok</string>
+    <string name="repeat_next">Następna kopia zostanie zapisana %1$s</string>
+    <string name="recurring_transactions">Transakcje cykliczne</string>
+    <string name="recurring_schedule">%1$s · następna %2$s</string>
+    <string name="recurring_stop">Zatrzymaj</string>
+    <string name="recurring_stop_title">Zatrzymać powtarzanie?</string>
+    <string name="recurring_stop_message">Nie będą zapisywane kolejne kopie. Już zapisane transakcje zostaną.</string>
+    <string name="recurring_empty_title">Nic się jeszcze nie powtarza</string>
+    <string name="recurring_empty_message">Dodając transakcję, wybierz w Powtarzaj: Codziennie, Co tydzień, Co miesiąc lub Co rok, a będzie zapisywana za Ciebie.</string>
+    <string name="edit">Edytuj</string>
+    <string name="search_transactions_hint">Szukaj w notatkach, kategoriach, kontach, kwotach</string>
+    <string name="search_spent">Wydano %1$s</string>
+    <string name="search_earned">Otrzymano %1$s</string>
+    <string name="search_all_time">Cały okres</string>
+    <plurals name="search_result_count">
+        <item quantity="one">%1$d wynik</item>
+        <item quantity="few">%1$d wyniki</item>
+        <item quantity="many">%1$d wyników</item>
+        <item quantity="other">%1$d wyniku</item>
+    </plurals>
+    <string name="clear_search">Wyczyść wyszukiwanie</string>
+    <string name="no_matching_transactions">Brak transakcji pasujących do wyszukiwania</string>
+    <string name="transaction_deleted">Transakcja usunięta</string>
+    <string name="undo">Cofnij</string>
+    <string name="search_transactions">Szukaj transakcji</string>
+    <string name="discard_changes_title">Odrzucić zmiany?</string>
+    <string name="discard_changes_message">Zmiany w tej transakcji nie zostały zapisane.</string>
+    <string name="discard">Odrzuć</string>
+    <string name="keep_editing">Edytuj dalej</string>
+    <string name="search_recurring">Szukaj transakcji cyklicznych</string>
+    <string name="search_recurring_hint">Szukaj notatek, kategorii, kont, kwot</string>
+    <string name="recurring_no_matches">Brak transakcji cyklicznych pasujących do wyszukiwania</string>
+    <string name="recurring_more_options">Więcej opcji</string>
+    <string name="recurring_edit">Edytuj</string>
+    <string name="edit_recurring_transaction">Edytuj transakcję cykliczną</string>
+    <string name="recurring_next_date">Następna data</string>
+    <string name="recurring_schedule_change_hint">Po zapisaniu nowy harmonogram zacznie się od %1$s.</string>
+    <string name="recurring_edit_future_only">Zmiany dotyczą tylko przyszłych transakcji. Już zapisane pozostają bez zmian.</string>
+    <string name="recurring_next_date_in_past">Wybierz następną datę od dzisiaj.</string>
+    <string name="recurring_part_of_series">Część serii cyklicznej</string>
+    <string name="recurring_edit_series">Edytuj serię, aby zmienić przyszłe transakcje</string>
+    <string name="add_recurring_transaction">Dodaj transakcję cykliczną</string>
+    <!-- Label above the one-tap chips of frequent entries on the add screen. -->
+    <string name="quick_picks">Częste</string>
+    <!-- Repeat on a later date: only the plan is saved; the first entry is added on that day. -->
+    <string name="repeat_planned">Zaplanowano: pierwszy wpis %1$s. Do tego czasu nic nie zostanie zapisane.</string>
+    <string name="receipt_amount_not_found">Nie udało się odczytać kwoty z tego potwierdzenia. Wpisz ją poniżej.</string>
+    <string name="scan_receipt">Skanuj paragon</string>
+    <string name="reading_receipt">Odczytywanie paragonu…</string>
+    <string name="suggested_categories">Sugerowane</string>
+    <string name="receipt_scanner_unavailable">Skaner paragonów nie jest dostępny na tym urządzeniu</string>
+    <string name="receipt_scanner_preparing">Usługi Google Play pobierają skaner paragonów. Otworzy się, gdy będzie gotowy.</string>
+    <string name="debt_row_lent">Pożyczone dla: %1$s</string>
+    <string name="debt_row_borrowed">Pożyczone od: %1$s</string>
+    <string name="debt_row_received">Odzyskane od: %1$s</string>
+    <string name="debt_row_paid">Oddane dla: %1$s</string>
+    <string name="amount_filter_active">Filtr kwoty: %1$s</string>
+    <string name="amount_filter_title">Filtruj według kwoty</string>
+    <string name="amount_filter_min">Minimum</string>
+    <string name="amount_filter_max">Maksimum</string>
+    <string name="amount_filter_help">Zostaw pole puste, aby nie ustawiać limitu.</string>
+    <string name="amount_filter_range_error">Minimum nie może być większe niż maksimum</string>
+    <string name="amount_filter_apply">Zastosuj</string>
+    <string name="amount_filter_at_least">%1$s lub więcej</string>
+    <string name="amount_filter_up_to">Do %1$s</string>
+    <string name="no_transactions_in_amount_range">Brak transakcji w tym zakresie kwot</string>
+
+    <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
+         make-transaction-form-multiplatform, design D2). -->
+    <string name="error_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
+    <string name="error_delete_failed">Nie udało się usunąć. Spróbuj ponownie.</string>
+
+    <string name="exchange_rate">Kurs wymiany</string>
+    <string name="exchange_rate_required">Wpisz kurs większy niż 0</string>
+    <string name="exchange_rate_loading">Pobieranie dzisiejszego kursu…</string>
+    <string name="exchange_rate_fetched_from">Pobrano z %1$s o %2$s. Możesz zmienić go na kurs, który faktycznie uzyskano.</string>
+    <string name="exchange_rate_entered_by_you">Wprowadzony przez Ciebie</string>
+    <string name="exchange_rate_received">Konto docelowe otrzymuje %1$s</string>
+    <string name="exchange_rate_use_fetched">Użyj pobranego kursu</string>
+    <string name="exchange_rate_fixed">Twój stały kurs dla tej pary. Możesz zmienić go na kurs, który faktycznie uzyskano.</string>
+    <string name="exchange_rate_use_fixed">Użyj swojego stałego kursu</string>
+</resources>

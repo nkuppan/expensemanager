@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Kapatırsan yalnızca borç kaydedilir, hesap bakiyesi değişmez.</string>
     <string name="debt_person">Kişi</string>
     <string name="debt_person_hint">Ad</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Tümü</string>
+    <string name="debt_filter_owes_you">Size borçlu</string>
+    <string name="debt_filter_you_owe">Siz borçlusunuz</string>
+    <string name="debt_search_people">Kişi ara</string>
+    <string name="debt_pick_contact">Rehberden seç</string>
+    <string name="debt_contact_failed">Kişi okunamadı. Adı elle yazın.</string>
+    <string name="debt_contact_unavailable">Rehber uygulaması bulunamadı. Adı elle yazın.</string>
     <string name="debt_person_error">Bir ad gir</string>
     <string name="debt_amount">Tutar</string>
     <string name="debt_amount_error">Bir tutar gir</string>

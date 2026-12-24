@@ -8,8 +8,10 @@ import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtLedger
 import com.naveenapps.expensemanager.core.domain.usecase.debt.SaveDebtEntryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.foundation.withTime
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
+import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.DebtPerson
 import com.naveenapps.expensemanager.core.model.Resource
@@ -23,17 +25,20 @@ import com.naveenapps.expensemanager.core.navigation.ExpenseManagerArgsNames
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
+import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
 import com.naveenapps.expensemanager.feature.debt.R
-import java.util.Date
 import kotlin.math.abs
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -45,6 +50,8 @@ data class DebtEntryState(
     val isLoaded: Boolean = false,
     val isEditing: Boolean = false,
     val kind: DebtEntryKind = DebtEntryKind.LENT,
+    /** The currency amounts are entered in: its symbol shows in the amount field and on the keypad. */
+    val currency: Currency = Currency(symbol = "", name = ""),
     /** Fixed when opened for a person or editing; otherwise the user types or picks one. */
     val fixedPersonName: String? = null,
     val personName: TextFieldValue<String>,
@@ -54,20 +61,32 @@ data class DebtEntryState(
     val linkAccount: Boolean = true,
     val accounts: List<AccountUiModel> = emptyList(),
     val selectedAccount: AccountUiModel? = null,
-    val date: Date = Date(),
-    val dueDate: Date? = null,
+    val date: Instant = Clock.System.now(),
+    val dueDate: Instant? = null,
     val showNumberPad: Boolean = false,
     val numberPadInitialAmount: Double? = null,
     val showAccountSelection: Boolean = false,
     val showDateSelection: Boolean = false,
     val showDueDateSelection: Boolean = false,
     val showDeleteDialog: Boolean = false,
+    val showTimeSelection: Boolean = false,
+    val showDiscardDialog: Boolean = false,
 )
 
 sealed class DebtEntryAction {
     data object ClosePage : DebtEntryAction()
+    data object ConfirmDiscard : DebtEntryAction()
+    data object DismissDiscardDialog : DebtEntryAction()
+    data object ShowTimeSelection : DebtEntryAction()
+    data class SelectTime(val hour: Int, val minute: Int) : DebtEntryAction()
     data class SelectKind(val kind: DebtEntryKind) : DebtEntryAction()
     data class PickPerson(val person: DebtPerson) : DebtEntryAction()
+
+    /** The system contact picker returned [contactUri] (its result Uri as a string). */
+    data class ContactPicked(val contactUri: String) : DebtEntryAction()
+
+    /** The device has no app that can pick a contact. */
+    data object ContactPickerUnavailable : DebtEntryAction()
     data object ShowNumberPad : DebtEntryAction()
     data class SetNumberPadValue(val amount: String?) : DebtEntryAction()
     data class SetLinkAccount(val link: Boolean) : DebtEntryAction()
@@ -77,8 +96,8 @@ sealed class DebtEntryAction {
     data object ShowDateSelection : DebtEntryAction()
     data object ShowDueDateSelection : DebtEntryAction()
     data object DismissDateSelection : DebtEntryAction()
-    data class SelectDate(val date: Date) : DebtEntryAction()
-    data class SelectDueDate(val date: Date) : DebtEntryAction()
+    data class SelectDate(val date: Instant) : DebtEntryAction()
+    data class SelectDueDate(val date: Instant) : DebtEntryAction()
     data object ClearDueDate : DebtEntryAction()
     data object Save : DebtEntryAction()
     data object ShowDelete : DebtEntryAction()
@@ -106,6 +125,7 @@ class DebtEntryViewModel(
     private val settingsRepository: SettingsRepository,
     private val appComposeNavigator: AppComposeNavigator,
     private val analyticsRepository: AnalyticsRepository,
+    private val contactRepository: ContactRepository,
 ) : ViewModel() {
 
     private val entryId: String? = savedStateHandle.get<String>(ExpenseManagerArgsNames.ID)
@@ -117,6 +137,9 @@ class DebtEntryViewModel(
 
     // The account stored on the entry being edited, picked once the account list loads.
     private var storedAccountId: String? = null
+
+    // The form as it first appeared, to tell whether closing would throw edits away.
+    private var initial: DebtEntryState? = null
 
     private val _state = MutableStateFlow(
         DebtEntryState(
@@ -133,6 +156,7 @@ class DebtEntryViewModel(
 
     init {
         viewModelScope.launch { load() }
+        viewModelScope.launch { initial = _state.first { it.isLoaded } }
 
         combine(getAllAccountsUseCase(), getCurrencyUseCase()) { accounts, currency ->
             accounts.map { account ->
@@ -155,6 +179,10 @@ class DebtEntryViewModel(
                 )
             }
         }.launchIn(viewModelScope)
+
+        getCurrencyUseCase()
+            .onEach { currency -> _state.update { it.copy(currency = currency) } }
+            .launchIn(viewModelScope)
 
         debtRepository.getPeople()
             .onEach { people -> _state.update { it.copy(people = people) } }
@@ -231,17 +259,39 @@ class DebtEntryViewModel(
 
     fun processAction(action: DebtEntryAction) {
         when (action) {
-            DebtEntryAction.ClosePage -> appComposeNavigator.popBackStack()
+            DebtEntryAction.ClosePage ->
+                if (hasUnsavedChanges()) {
+                    _state.update { it.copy(showDiscardDialog = true) }
+                } else {
+                    appComposeNavigator.popBackStack()
+                }
+
+            DebtEntryAction.ConfirmDiscard -> {
+                _state.update { it.copy(showDiscardDialog = false) }
+                appComposeNavigator.popBackStack()
+            }
+
+            DebtEntryAction.DismissDiscardDialog -> _state.update { it.copy(showDiscardDialog = false) }
+
+            DebtEntryAction.ShowTimeSelection -> _state.update { it.copy(showTimeSelection = true) }
+
+            is DebtEntryAction.SelectTime -> _state.update {
+                it.copy(
+                    date = it.date.withTime(action.hour, action.minute, resetSeconds = false),
+                    showTimeSelection = false,
+                )
+            }
 
             is DebtEntryAction.SelectKind -> _state.update {
                 it.copy(kind = action.kind, dueDate = it.dueDate.takeIf { action.kind.isNewDebt })
             }
 
-            is DebtEntryAction.PickPerson -> {
-                personId = action.person.id
-                _state.update {
-                    it.copy(personName = it.personName.copy(value = action.person.name, valueError = false))
-                }
+            is DebtEntryAction.PickPerson -> pickPerson(action.person)
+
+            is DebtEntryAction.ContactPicked -> onContactPicked(action.contactUri)
+
+            DebtEntryAction.ContactPickerUnavailable -> viewModelScope.launch {
+                _event.send(DebtEntryEvent.ShowMessage(R.string.debt_contact_unavailable))
             }
 
             DebtEntryAction.ShowNumberPad -> _state.update {
@@ -271,7 +321,7 @@ class DebtEntryViewModel(
             DebtEntryAction.ShowDueDateSelection -> _state.update { it.copy(showDueDateSelection = true) }
 
             DebtEntryAction.DismissDateSelection -> _state.update {
-                it.copy(showDateSelection = false, showDueDateSelection = false)
+                it.copy(showDateSelection = false, showDueDateSelection = false, showTimeSelection = false)
             }
 
             is DebtEntryAction.SelectDate -> _state.update { it.copy(date = action.date, showDateSelection = false) }
@@ -289,6 +339,47 @@ class DebtEntryViewModel(
             DebtEntryAction.DismissDelete -> _state.update { it.copy(showDeleteDialog = false) }
 
             DebtEntryAction.ConfirmDelete -> delete()
+        }
+    }
+
+    /** True when the form differs from how it opened (the account is picked later, so it is left out). */
+    private fun hasUnsavedChanges(): Boolean {
+        val start = initial ?: return false
+        val now = _state.value
+        return now.kind != start.kind ||
+            now.personName.value != start.personName.value ||
+            now.amount.value != start.amount.value ||
+            now.note.value != start.note.value ||
+            now.linkAccount != start.linkAccount ||
+            now.date.toEpochMilliseconds() != start.date.toEpochMilliseconds() ||
+            now.dueDate?.toEpochMilliseconds() != start.dueDate?.toEpochMilliseconds()
+    }
+
+    private fun pickPerson(person: DebtPerson) {
+        personId = person.id
+        _state.update {
+            it.copy(personName = it.personName.copy(value = person.name, valueError = false))
+        }
+    }
+
+    /**
+     * Fills the name from the picked contact. Someone already in the ledger with that name is
+     * that person (no duplicate); otherwise the name is used like a typed one.
+     */
+    private fun onContactPicked(contactUri: String) {
+        if (_state.value.fixedPersonName != null) return
+        viewModelScope.launch {
+            val name = contactRepository.displayName(contactUri)
+            if (name == null) {
+                _event.send(DebtEntryEvent.ShowMessage(R.string.debt_contact_failed))
+                return@launch
+            }
+            val existing = _state.value.people.find { it.name.equals(name, ignoreCase = true) }
+            if (existing != null) {
+                pickPerson(existing)
+            } else {
+                setPersonName(name)
+            }
         }
     }
 

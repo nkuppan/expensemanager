@@ -1,0 +1,78 @@
+name: GitHub - Attach APK to Release
+
+# Downloads the universal APK that Google Play generated for a released version and signed with
+# the app signing key (the same signature as an install from Play, so users can move between Play
+# and GitHub without uninstalling), and attaches it with its SHA-256 to that version's GitHub
+# release. "Play Store - Release to Beta" runs it after creating the tag; run it by hand to attach
+# or replace the APK of an existing release (the version must have been uploaded to Play).
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: 'Version name, which is also the release tag (e.g. 1.4.33)'
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version name, which is also the release tag (e.g. 1.4.33)'
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  attach-apk:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    env:
+      VERSION: ${{ inputs.version }}
+      PACKAGE: com.naveenapps.expensemanager
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Google auth
+        run: pip install "google-auth>=2,<3" "requests>=2,<3"
+
+      # Same rule as AppVersion.kt: 1.4.33 -> 1004033.
+      - name: Version code
+        id: code
+        run: |
+          if ! [[ "$VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Version \"$VERSION\" isn't MAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          code=$(( 10#${BASH_REMATCH[1]} * 1000000 + 10#${BASH_REMATCH[2]} * 1000 + 10#${BASH_REMATCH[3]} ))
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "apk=expense-manager-$VERSION.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Download Play-signed universal APK
+        env:
+          PLAY_KEY: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_BASE64 }}
+        run: |
+          echo "$PLAY_KEY" | base64 -d > "$RUNNER_TEMP/play_publish.json"
+          python3 .github/scripts/download_universal_apk.py \
+            --package "$PACKAGE" \
+            --version-code "${{ steps.code.outputs.code }}" \
+            --credentials "$RUNNER_TEMP/play_publish.json" \
+            --output "${{ steps.code.outputs.apk }}"
+          rm -f "$RUNNER_TEMP/play_publish.json"
+
+      - name: Attach to the release
+        run: |
+          gh release upload "$VERSION" \
+            "${{ steps.code.outputs.apk }}" \
+            "${{ steps.code.outputs.apk }}.sha256" \
+            --clobber
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}

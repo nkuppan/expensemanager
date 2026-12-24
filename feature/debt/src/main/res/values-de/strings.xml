@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Ausschalten, um nur die Schuld zu erfassen, ohne einen Kontostand zu ändern.</string>
     <string name="debt_person">Person</string>
     <string name="debt_person_hint">Name</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Alle</string>
+    <string name="debt_filter_owes_you">Schuldet dir</string>
+    <string name="debt_filter_you_owe">Du schuldest</string>
+    <string name="debt_search_people">Personen suchen</string>
+    <string name="debt_pick_contact">Aus Kontakten wählen</string>
+    <string name="debt_contact_failed">Der Kontakt konnte nicht gelesen werden. Gib den Namen stattdessen ein.</string>
+    <string name="debt_contact_unavailable">Keine Kontakte-App gefunden. Gib den Namen stattdessen ein.</string>
     <string name="debt_person_error">Gib einen Namen ein</string>
     <string name="debt_amount">Betrag</string>
     <string name="debt_amount_error">Gib einen Betrag ein</string>

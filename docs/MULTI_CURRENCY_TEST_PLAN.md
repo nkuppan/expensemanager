@@ -47,7 +47,7 @@ Note: Frankfurter has no SYP rate. No provider URLs or keys for SYP market-rate 
 
 ## Database (schema 11)
 
-- **8 → 10 migration** (`Migration8To10`): v8 was single-currency, so every existing account, transaction (both sides) and budget is stamped with that one currency inside the migration. The code comes from the saved currency's name + symbol matched against the country list (repairing a stale saved code), or from the currency the user confirmed when restoring a backup. Tables are altered in place, never rebuilt, so ON DELETE CASCADE children survive.
+- **13 → 14 migration** (`Migration13To14`): v13 was single-currency, so every existing account, transaction (both sides) and budget is stamped with that one currency inside the migration. The code comes from the saved currency's name + symbol matched against the country list (repairing a stale saved code), or from the currency the user confirmed when restoring a backup. Tables are altered in place, never rebuilt, so ON DELETE CASCADE children survive.
 - **v9 is dropped**: it only existed in unreleased development builds. A v9 database is wiped and recreated; the app then re-seeds the default accounts and runs onboarding again.
 - New tables: `exchange_rate_snapshot` (permanent, linked from `transaction.rate_snapshot_id`), `exchange_rates` (temporary cache, per provider).
 - **10 → 11 migration** (`MIGRATION_10_11`): adds `static_exchange_rate` (`base_code`, `quote_code`, `buy`, `sell`, `updated_on`; one row per pair). Additive only, so the fixed rates travel inside backups.

@@ -24,9 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.designsystem.em.EmCardPosition
@@ -34,6 +34,7 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyState
 import com.naveenapps.expensemanager.core.designsystem.em.EmFab
 import com.naveenapps.expensemanager.core.designsystem.em.EmIcon
 import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
+import com.naveenapps.expensemanager.core.designsystem.em.EmRadio
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.em.EmTabs
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
@@ -41,16 +42,20 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_category
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItem
+import com.naveenapps.expensemanager.core.designsystem.selection.CategoryItemDefaults
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.ItemSpecModifier
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.feature.category.R
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItem
-import com.naveenapps.expensemanager.feature.category.selection.CategoryItemDefaults
-import java.util.Date
+import kotlin.time.Clock
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 enum class CategoryTabItems(
@@ -84,11 +89,13 @@ private fun CategoryListScreenContentView(
                     title = stringResource(R.string.category),
                     navigation = EmTopBarNavigation.Back,
                     onNavigationClick = { onAction.invoke(CategoryListAction.ClosePage) },
+                    onCardSurface = true,
                 )
                 EmTabs(
                     tabs = state.tabs.map { stringResource(id = it.labelResourceID) },
                     selectedIndex = state.selectedTab.index,
                     onSelect = { onAction.invoke(CategoryListAction.ChangeCategory(state.tabs[it])) },
+                    onCardSurface = true,
                 )
             }
         },
@@ -109,6 +116,9 @@ private fun CategoryListScreenContentView(
             onItemClick = {
                 onAction.invoke(CategoryListAction.Edit(it))
             },
+            onDefaultSelected = {
+                onAction.invoke(CategoryListAction.SelectDefault(it))
+            },
         )
     }
 }
@@ -117,6 +127,7 @@ private fun CategoryListScreenContentView(
 private fun CategoryListScreenContent(
     state: CategoryListState,
     onItemClick: ((Category) -> Unit),
+    onDefaultSelected: (Category) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier) {
@@ -130,7 +141,7 @@ private fun CategoryListScreenContent(
         ) { isEmpty ->
             if (isEmpty) {
                 EmEmptyState(
-                    illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_category),
+                    illustration = painterResource(Res.drawable.ic_no_category),
                     title = stringResource(id = R.string.no_category_available),
                     modifier = Modifier
                         .fillMaxSize()
@@ -152,10 +163,12 @@ private fun CategoryListScreenContent(
                             tint = EmTheme.colors.scheme.onSurfaceVariant,
                         )
                         EmText(
-                            text = pluralStringResource(
-                                id = R.plurals.category_count,
-                                count = state.filteredCategories.size,
-                                state.filteredCategories.size,
+                            text = stringResource(
+                                if (state.selectedTab == CategoryTabItems.Expense) {
+                                    R.string.category_default_expense_help
+                                } else {
+                                    R.string.category_default_income_help
+                                },
                             ),
                             role = EmTextRole.Supporting,
                             color = EmTextColor.Supporting,
@@ -177,8 +190,7 @@ private fun CategoryListScreenContent(
                             key = { _, item -> item.id },
                         ) { index, category ->
                             CategoryItem(
-                                name = category.titleResId?.let { stringResource(it) }
-                                    ?: category.name,
+                                name = category.displayName(),
                                 icon = category.storedIcon.name,
                                 iconBackgroundColor = category.storedIcon.backgroundColor,
                                 customImagePath = category.storedIcon.customImagePath,
@@ -188,7 +200,28 @@ private fun CategoryListScreenContent(
                                     .animateItem(),
                                 onClick = { onItemClick.invoke(category) },
                                 trailingContent = {
-                                    CategoryItemDefaults.ChevronTrailing()
+                                    val isDefault = category.id == state.defaultCategory?.id
+                                    val radioLabel = stringResource(
+                                        if (state.selectedTab == CategoryTabItems.Expense) {
+                                            R.string.category_default_expense
+                                        } else {
+                                            R.string.category_default_income
+                                        },
+                                    )
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        if (isDefault) {
+                                            EmText(
+                                                text = stringResource(R.string.category_default_badge),
+                                                role = EmTextRole.Label,
+                                                color = EmTextColor.Primary,
+                                            )
+                                        }
+                                        EmRadio(
+                                            selected = isDefault,
+                                            onClick = { onDefaultSelected(category) },
+                                            modifier = Modifier.semantics { contentDescription = radioLabel },
+                                        )
+                                    }
                                 },
                             )
                         }
@@ -210,8 +243,8 @@ fun getCategoryData(
         "account_balance",
         "#000000",
     ),
-    createdOn = Date(),
-    updatedOn = Date(),
+    createdOn = Clock.System.now(),
+    updatedOn = Clock.System.now(),
 )
 
 fun getRandomCategoryData(totalCount: Int = 10): List<Category> = buildList {
@@ -276,6 +309,7 @@ private fun CategoryListItemSuccessStatePreview() {
                 filteredCategories = getRandomCategoryData(),
                 selectedTab = CategoryTabItems.Expense,
                 tabs = CategoryTabItems.entries,
+                defaultCategory = getCategoryData(1, CategoryType.EXPENSE),
             ),
             onAction = {},
         )

@@ -18,6 +18,18 @@
             android:taskAffinity="com.naveenapps.expensemanager.demo"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
+        <!-- Google Drive backup spike (claude/gdrive-backup-plan.md): its own launcher icon. -->
+        <activity
+            android:name="com.naveenapps.expensemanager.demo.DriveSpikeActivity"
+            android:exported="true"
+            android:label="Drive spike"
+            android:taskAffinity="com.naveenapps.expensemanager.drivespike">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

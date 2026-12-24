@@ -1,5 +1,3 @@
-• Mới: Người và khoản nợ. Ghi lại tiền cho vay hoặc đi vay, trả một phần và hạn trả, rồi gửi lời nhắc (Cài đặt → Người và khoản nợ)
-• Ngân sách không còn hiển thị màu đỏ khi bạn vẫn trong hạn mức
-• Xuất dữ liệu hoạt động trên mọi điện thoại: nếu không có trình chọn tệp, tệp sẽ mở trong menu chia sẻ
-• Nút Hủy trong bộ lọc ngày không còn thay đổi khoảng thời gian đã chọn
-• Giao diện gọn gàng và nhất quán hơn
+• Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ
+• Nhấn vào tệp đính kèm của giao dịch để xem toàn màn hình
+• Người & khoản nợ: tìm theo tên, lọc theo người nợ bạn hoặc người bạn nợ, và chọn người từ danh bạ

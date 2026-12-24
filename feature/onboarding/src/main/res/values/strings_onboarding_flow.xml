@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guided onboarding (version 2). English only for now: translate before release, then drop
+     the tools:ignore. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="flow_next">Next</string>
+    <string name="flow_skip">Skip</string>
+    <string name="flow_back">Back</string>
+    <string name="flow_continue">Continue</string>
+    <string name="flow_step_of">Step %1$d of %2$d</string>
+
+    <string name="flow_welcome_title">Know where your money goes</string>
+    <string name="flow_welcome_body">Expense Manager is a simple place to log what you spend and earn. No account, no ads. Your records stay on your phone.</string>
+    <string name="flow_privacy">By continuing, you agree to our %1$s.</string>
+    <string name="flow_sample_today">Today</string>
+    <string name="flow_sample_food">Food</string>
+    <string name="flow_sample_transport">Transportation</string>
+    <string name="flow_sample_salary">Salary</string>
+    <string name="flow_sample_cash">Cash</string>
+    <string name="flow_sample_bank">Bank Account</string>
+    <string name="flow_sample_spent">spent</string>
+
+    <string name="flow_help_title">What we help you with</string>
+    <string name="flow_help_body">The everyday money jobs, in one app.</string>
+    <string name="flow_help_budget_title">Stick to a budget</string>
+    <string name="flow_help_budget_body">Monthly or yearly budgets with alerts</string>
+    <string name="flow_help_budget_alert">Almost there</string>
+    <string name="flow_help_bills_title">Remember regular bills</string>
+    <string name="flow_help_bills_body">Repeats are added on the day, with a heads-up</string>
+    <string name="flow_help_bills_added">Rent added</string>
+    <string name="flow_help_debts_title">Track lent and borrowed</string>
+    <string name="flow_help_debts_body">Per person, with part payments and due dates</string>
+    <string name="flow_help_debts_you">You</string>
+    <string name="flow_help_debts_part">Part paid</string>
+    <string name="flow_help_debts_settled">Settled</string>
+    <string name="flow_help_charts_title">See your spending patterns</string>
+    <string name="flow_help_charts_body">Charts by category and period</string>
+
+    <string name="flow_benefits_title">What you get</string>
+    <string name="flow_benefits_body">All free, and it works offline.</string>
+    <string name="flow_benefit_reminder_title">Daily reminder</string>
+    <string name="flow_benefit_reminder_body">A nudge at your time</string>
+    <string name="flow_benefit_widget_title">Home widget</string>
+    <string name="flow_benefit_widget_body">Add without opening</string>
+    <string name="flow_benefit_widget_added">Added</string>
+    <string name="flow_benefit_share_title">Share a payment</string>
+    <string name="flow_benefit_share_body">Screenshot fills the form</string>
+    <string name="flow_benefit_export_title">CSV and PDF</string>
+    <string name="flow_benefit_export_body">Take your data out</string>
+    <string name="flow_benefit_backup_title">Backups</string>
+    <string name="flow_benefit_backup_body">Protect with a passphrase</string>
+    <string name="flow_benefit_lock_title">App lock</string>
+    <string name="flow_benefit_lock_body">Fingerprint to open</string>
+    <string name="flow_benefits_action">Set up my app</string>
+
+    <string name="flow_goals_title">What do you want to get done?</string>
+    <string name="flow_goals_body">Pick any. We arrange your Home and first steps around them.</string>
+    <string name="flow_goal_track">Track my daily spending</string>
+    <string name="flow_goal_budget">Stick to a budget</string>
+    <string name="flow_goal_bills">Never miss a bill</string>
+    <string name="flow_goal_debts">Keep track of lent and borrowed</string>
+    <string name="flow_goal_backup">Keep my records safe</string>
+
+    <string name="flow_setup_title">Make it yours</string>
+    <string name="flow_setup_body">Already filled in. Change anything now or later in Settings.</string>
+    <string name="flow_setup_currency">Currency</string>
+    <string name="flow_setup_accounts">Accounts</string>
+    <string name="flow_setup_accounts_hint">Tap to rename, add or remove</string>
+
+    <string name="flow_notify_title">Don\'t let a day slip</string>
+    <string name="flow_notify_body">Allow notifications for the things worth knowing. You can switch them off later.</string>
+    <string name="flow_notify_daily_sample_title">Logged today\'s spending?</string>
+    <string name="flow_notify_daily_sample_body">It only takes a few seconds.</string>
+    <string name="flow_notify_weekly_sample_title">Your week in money</string>
+    <string name="flow_notify_weekly_sample_body">You spent %1$s this week, 12%% less than last week.</string>
+    <string name="flow_notify_budget_sample_title">Monthly budget is at 80%</string>
+    <string name="flow_notify_budget_sample_body">You have spent %1$s of %2$s.</string>
+    <string name="flow_notify_upcoming_sample_title">Tomorrow: Rent</string>
+    <string name="flow_notify_upcoming_sample_body">Rent will be added automatically.</string>
+    <string name="flow_notify_time">Daily reminder at</string>
+    <string name="flow_notify_change">Change</string>
+    <string name="flow_notify_allow">Allow notifications</string>
+</resources>

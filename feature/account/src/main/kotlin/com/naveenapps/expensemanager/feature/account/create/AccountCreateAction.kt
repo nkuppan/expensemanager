@@ -1,6 +1,5 @@
 package com.naveenapps.expensemanager.feature.account.create
 
-import android.net.Uri
 import com.naveenapps.expensemanager.core.model.Country
 
 sealed class AccountCreateAction {
@@ -23,7 +22,7 @@ sealed class AccountCreateAction {
 
     data object Archive : AccountCreateAction()
 
-    data class ImagePicked(val uri: Uri) : AccountCreateAction()
+    data class ImagePicked(val uri: String) : AccountCreateAction()
 
     data object RemoveImage : AccountCreateAction()
 }

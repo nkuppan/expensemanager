@@ -23,6 +23,14 @@
     <string name="debt_move_money_message">Disattiva per registrare solo il debito senza cambiare il saldo di un conto.</string>
     <string name="debt_person">Persona</string>
     <string name="debt_person_hint">Nome</string>
+    <!-- People list: name search and filter; entry form: pick the person from contacts. -->
+    <string name="debt_filter_all">Tutti</string>
+    <string name="debt_filter_owes_you">Ti deve</string>
+    <string name="debt_filter_you_owe">Devi</string>
+    <string name="debt_search_people">Cerca persone</string>
+    <string name="debt_pick_contact">Scegli dai contatti</string>
+    <string name="debt_contact_failed">Impossibile leggere il contatto. Scrivi il nome.</string>
+    <string name="debt_contact_unavailable">Nessuna app Contatti trovata. Scrivi il nome.</string>
     <string name="debt_person_error">Inserisci un nome</string>
     <string name="debt_amount">Importo</string>
     <string name="debt_amount_error">Inserisci un importo</string>

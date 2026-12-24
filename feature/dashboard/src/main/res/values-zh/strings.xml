@@ -58,9 +58,13 @@
     <string name="home_share_text">我用 Expense Manager 记录支出。免费，而且数据只保存在我的手机上：%1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">自定义首页</string>
-    <string name="customise_hint">长按并拖动以调整首页各部分的顺序</string>
+    <string name="customise_hint">长按并拖动以调整首页各部分的顺序，或点按眼睛图标隐藏某个部分</string>
     <string name="customise_save">保存</string>
     <string name="customise_reset">重置</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">已在首页隐藏</string>
+    <string name="customise_hide_section">隐藏%1$s</string>
+    <string name="customise_show_section">显示%1$s</string>
     <string name="section_summary">收支概览</string>
     <string name="section_accounts">账户</string>
     <string name="section_categories">分类</string>
@@ -75,6 +79,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">查看更多（%1$d）</string>
     <string name="notification_see_less">收起</string>
+    <string-array name="whats_new_1_4_39">
+        <item>可隐藏首页上不用的部分：在“自定义首页”中点按某个部分旁的眼睛图标</item>
+        <item>点按交易的附件即可全屏查看</item>
+        <item>借贷：可按姓名搜索，按“欠你的”或“你欠的”筛选，并可从通讯录选择联系人</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>主屏幕小部件现在会显示每个类别自己的图标，而不再是钱包图标</item>
+        <item>新用户可看到简短介绍，首页还有“开始使用”清单</item>
+        <item>标题、按钮和标签现在更清晰、更醒目</item>
+        <item>在分类页面即可设置默认支出和收入分类</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>周日时，“本周”现在会显示包含今天在内的本周</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>更改应用语言后，金额会立即使用正确的分隔符</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>新功能：借贷记录。记录借出和借入的钱、部分还款和到期日，还能发送提醒（设置 → 借贷记录）</item>
         <item>预算未超支时不再显示为红色</item>
@@ -117,4 +138,7 @@
     <string name="reminder_banner_body_with_time">每天在那个时间提醒你，不再漏记。</string>
     <string name="reminder_banner_turn_on_at">在 %1$s 提醒我</string>
     <string name="home_debts_title">借贷记录</string>
+    <string name="converted_at_fixed_rates">其他货币的金额按你设置的固定汇率换算。</string>
+    <string name="currencies_not_converted">货币换算已关闭：每种货币分别合计。</string>
+    <string name="converted_at_current_rates">其他货币的金额按今日汇率换算，而非发生当天的汇率。</string>
 </resources>

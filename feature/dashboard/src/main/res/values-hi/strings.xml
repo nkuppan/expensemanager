@@ -60,9 +60,13 @@
     <string name="home_share_text">मैं अपने खर्च ट्रैक करने के लिए Expense Manager इस्तेमाल करता हूँ। यह मुफ़्त है और मेरा डेटा मेरे फ़ोन पर रहता है: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">डैशबोर्ड बदलें</string>
-    <string name="customise_hint">होम के सेक्शन का क्रम बदलने के लिए दबाकर खींचें</string>
+    <string name="customise_hint">होम के सेक्शन का क्रम बदलने के लिए दबाकर खींचें, या किसी सेक्शन को छिपाने के लिए आंख पर टैप करें</string>
     <string name="customise_save">सहेजें</string>
     <string name="customise_reset">रीसेट करें</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">होम पर छिपा है</string>
+    <string name="customise_hide_section">%1$s छिपाएं</string>
+    <string name="customise_show_section">%1$s दिखाएं</string>
     <string name="section_summary">आय और खर्च का सारांश</string>
     <string name="section_accounts">खाते</string>
     <string name="section_categories">श्रेणियाँ</string>
@@ -77,6 +81,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">और देखें (%1$d)</string>
     <string name="notification_see_less">कम देखें</string>
+    <string-array name="whats_new_1_4_39">
+        <item>होम के जो सेक्शन आप इस्तेमाल नहीं करते, उन्हें छिपाएं: डैशबोर्ड बदलें में सेक्शन के पास आंख पर टैप करें</item>
+        <item>लेन-देन के अटैचमेंट पर टैप करके उसे फ़ुल स्क्रीन में देखें</item>
+        <item>लोग और उधार: नाम से खोजें, कौन आपका देनदार है या आप किसके देनदार हैं के हिसाब से फ़िल्टर करें, और संपर्कों से व्यक्ति चुनें</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>होम स्क्रीन विजेट अब बटुए की जगह हर श्रेणी का अपना आइकन दिखाता है</item>
+        <item>नए उपयोगकर्ताओं को छोटा परिचय और होम पर “शुरू करें” सूची मिलती है</item>
+        <item>शीर्षक, बटन और लेबल अब ज़्यादा साफ़ और गहरे दिखते हैं</item>
+        <item>श्रेणियाँ स्क्रीन पर ही डिफ़ॉल्ट खर्च और आय श्रेणी चुनें</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>रविवार को “इस हफ्ते” अब आज समेत चालू हफ्ता दिखाता है</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>ऐप की भाषा बदलते ही राशियाँ सही विभाजक दिखाती हैं</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>नया: लोग और उधार। दिए या लिए गए उधार, आंशिक भुगतान और देय तारीख़ें दर्ज करें, और याद दिलाने का संदेश भेजें (सेटिंग्स → लोग और उधार)</item>
         <item>बजट की सीमा में रहते हुए अब बजट लाल नहीं दिखता</item>
@@ -119,4 +140,7 @@
     <string name="reminder_banner_body_with_time">उसी समय रोज़ एक रिमाइंडर पाएं ताकि कुछ न छूटे।</string>
     <string name="reminder_banner_turn_on_at">%1$s पर याद दिलाएं</string>
     <string name="home_debts_title">लोग और उधार</string>
+    <string name="converted_at_fixed_rates">अन्य मुद्राओं की राशियाँ आपकी निश्चित दरों पर बदली जाती हैं।</string>
+    <string name="currencies_not_converted">मुद्रा रूपांतरण बंद है: हर मुद्रा का योग अलग से किया जाता है।</string>
+    <string name="converted_at_current_rates">अन्य मुद्राओं की राशियाँ आज की दरों पर बदली जाती हैं, लेन-देन के दिन की दरों पर नहीं।</string>
 </resources>

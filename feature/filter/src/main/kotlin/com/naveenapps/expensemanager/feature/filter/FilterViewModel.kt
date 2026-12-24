@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.feature.filter
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.core.common.utils.DateRangeText
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account.GetSelectedAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account.UpdateSelectedAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.category.GetSelectedCategoriesUseCase
@@ -84,11 +85,8 @@ class FilterViewModel(
         getDateRangeUseCase.invoke().onEach {
             val dateRangeType = it.type
 
-            val date = if (it.type == DateRangeType.ALL) {
-                it.name
-            } else {
-                it.description
-            }
+            // "" for all time: the screen shows the name then (it needs a Context).
+            val date = DateRangeText.description(it)
             var showForward = false
             var showBackward = false
 

@@ -58,9 +58,13 @@
     <string name="home_share_text">Mình dùng Expense Manager để theo dõi chi tiêu. Miễn phí và dữ liệu nằm trên điện thoại của mình: %1$s</string>
     <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
     <string name="customise_dashboard">Tùy chỉnh trang chủ</string>
-    <string name="customise_hint">Nhấn giữ và kéo để sắp xếp lại các mục trên trang chủ</string>
+    <string name="customise_hint">Nhấn giữ và kéo để sắp xếp lại các mục trên trang chủ, hoặc nhấn vào biểu tượng con mắt để ẩn một mục</string>
     <string name="customise_save">Lưu</string>
     <string name="customise_reset">Đặt lại</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Đã ẩn khỏi trang chủ</string>
+    <string name="customise_hide_section">Ẩn %1$s</string>
+    <string name="customise_show_section">Hiện %1$s</string>
     <string name="section_summary">Tóm tắt thu chi</string>
     <string name="section_accounts">Tài khoản</string>
     <string name="section_categories">Danh mục</string>
@@ -75,6 +79,23 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Xem thêm (%1$d)</string>
     <string name="notification_see_less">Thu gọn</string>
+    <string-array name="whats_new_1_4_39">
+        <item>Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ</item>
+        <item>Nhấn vào tệp đính kèm của giao dịch để xem toàn màn hình</item>
+        <item>Người &amp; khoản nợ: tìm theo tên, lọc theo người nợ bạn hoặc người bạn nợ, và chọn người từ danh bạ</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>Tiện ích màn hình chính giờ hiển thị biểu tượng riêng của từng danh mục thay vì chiếc ví</item>
+        <item>Người dùng mới có phần giới thiệu ngắn và danh sách “Bắt đầu” trên Trang chủ</item>
+        <item>Tiêu đề, nút và nhãn giờ hiển thị rõ và đậm hơn</item>
+        <item>Chọn danh mục mặc định ngay trên màn hình Danh mục</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>Vào Chủ nhật, “Tuần này” giờ hiển thị tuần hiện tại, bao gồm cả hôm nay</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Số tiền dùng đúng dấu phân cách ngay khi bạn đổi ngôn ngữ ứng dụng</item>
+    </string-array>
     <string-array name="whats_new_1_4_31">
         <item>Mới: Người và khoản nợ. Ghi lại tiền cho vay hoặc đi vay, trả một phần và hạn trả, rồi gửi lời nhắc (Cài đặt → Người và khoản nợ)</item>
         <item>Ngân sách không còn hiển thị màu đỏ khi bạn vẫn trong hạn mức</item>
@@ -117,4 +138,7 @@
     <string name="reminder_banner_body_with_time">Nhận lời nhắc hằng ngày lúc đó để không bỏ sót khoản nào.</string>
     <string name="reminder_banner_turn_on_at">Nhắc tôi lúc %1$s</string>
     <string name="home_debts_title">Người và khoản nợ</string>
+    <string name="converted_at_fixed_rates">Số tiền bằng tiền tệ khác được quy đổi theo tỷ giá cố định của bạn.</string>
+    <string name="currencies_not_converted">Quy đổi tiền tệ đang tắt: mỗi loại tiền tệ được cộng riêng.</string>
+    <string name="converted_at_current_rates">Số tiền bằng tiền tệ khác được quy đổi theo tỷ giá hôm nay, không phải tỷ giá vào ngày phát sinh.</string>
 </resources>

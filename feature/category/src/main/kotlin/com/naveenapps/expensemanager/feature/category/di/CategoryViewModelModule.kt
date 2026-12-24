@@ -30,6 +30,8 @@ val CategoryViewModelModule = module {
         CategoryListViewModel(
             getAllCategoryUseCase = get(),
             appComposeNavigator = get(),
+            settingsRepository = get(),
+            analyticsRepository = get(),
         )
     }
     viewModel {

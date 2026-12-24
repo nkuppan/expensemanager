@@ -42,4 +42,17 @@ class DashboardSectionOrderTest {
 
         assertThat(DashboardSection.fromStored(saved.map { it.name })).isEqualTo(saved + DEBTS)
     }
+
+    @Test
+    fun `nothing saved hides nothing`() {
+        assertThat(DashboardSection.hiddenFromStored(null)).isEmpty()
+        assertThat(DashboardSection.hiddenFromStored(emptyList())).isEmpty()
+    }
+
+    @Test
+    fun `saved hidden sections are read back and unknown names dropped`() {
+        val stored = listOf("BUDGETS", "OLD_SECTION", "DEBTS", "BUDGETS")
+
+        assertThat(DashboardSection.hiddenFromStored(stored)).containsExactly(BUDGETS, DEBTS)
+    }
 }

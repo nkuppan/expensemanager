@@ -17,6 +17,7 @@ val SettingsViewModelModule = module {
             getCurrentThemeUseCase = get(),
             getCurrentLocaleUseCase = get(),
             settingsRepository = get(),
+            dateTimeFormatSettingRepository = get(),
             appComposeNavigator = get(),
             analyticsRepository = get(),
             // Only bound in debug builds.
@@ -27,6 +28,7 @@ val SettingsViewModelModule = module {
         AutoBackupViewModel(
             autoBackupRepository = get(),
             autoBackupScheduler = get(),
+            cloudBackupRepository = get(),
             appComposeNavigator = get(),
             analyticsRepository = get(),
         )

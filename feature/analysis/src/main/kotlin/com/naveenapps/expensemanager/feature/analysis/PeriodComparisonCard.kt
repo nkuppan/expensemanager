@@ -34,12 +34,13 @@ import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
 import com.naveenapps.expensemanager.core.designsystem.ui.components.SmallIconAndBackgroundView
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.getExpenseColor
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.getIncomeColor
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.StoredIcon
-import java.util.Date
+import kotlin.time.Clock
 
 /**
  * The categories whose spending moved most since the previous period (income and expense
@@ -83,7 +84,7 @@ private fun CategoryChangeRow(
     color: Color,
     onClick: () -> Unit,
 ) {
-    val name = change.category.titleResId?.let { stringResource(it) } ?: change.category.name
+    val name = change.category.displayName()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -149,8 +150,8 @@ private fun PeriodComparisonCardPreview() {
         name = "Food",
         type = CategoryType.EXPENSE,
         storedIcon = StoredIcon(name = "restaurant", backgroundColor = "#F44336"),
-        createdOn = Date(),
-        updatedOn = Date(),
+        createdOn = Clock.System.now(),
+        updatedOn = Clock.System.now(),
     )
     ExpenseManagerPreviewTheme(padding = 16.dp) {
         PeriodComparisonCard(

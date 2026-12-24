@@ -24,12 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -46,11 +44,15 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_transaction
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
 import com.naveenapps.expensemanager.core.designsystem.ui.components.IconAndBackgroundView
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.categoryDisplayName
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.displayName
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.getColorValue
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.CategoryTransaction
@@ -61,7 +63,8 @@ import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.feature.category.R
 import com.naveenapps.expensemanager.feature.filter.type.getCategory
 import java.text.NumberFormat
-import java.util.Date
+import kotlin.time.Clock
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -85,7 +88,7 @@ private fun CategoryDetailsContent(
 ) {
     val categoryTransaction = state.categoryTransaction
     val categoryName = categoryTransaction?.category?.let { category ->
-        category.titleResId?.let { stringResource(it) } ?: category.name
+        category.displayName()
     }
 
     EmScaffold(
@@ -143,7 +146,7 @@ private fun CategoryDetailsContent(
             if (state.transactions.isEmpty()) {
                 item(key = "empty") {
                     EmEmptyState(
-                        illustration = painterResource(id = DesignSystemR.drawable.ic_no_transaction),
+                        illustration = painterResource(Res.drawable.ic_no_transaction),
                         title = stringResource(id = R.string.no_transactions_available),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -167,7 +170,7 @@ private fun CategoryDetailsContent(
                     ) {
                         TransactionItem(
                             modifier = Modifier.fillMaxWidth(),
-                            categoryName = item.categoryTitleResId?.let { stringResource(it) } ?: item.categoryName,
+                            categoryName = item.categoryDisplayName(),
                             categoryColor = item.categoryIcon.backgroundColor,
                             categoryIcon = item.categoryIcon.name,
                             amount = item.amount,
@@ -295,7 +298,7 @@ fun getTransactionItem(id: String) = TransactionUiItem(
         name = "account_balance",
         backgroundColor = "#000000",
     ),
-    date = Date().toCompleteDateWithDate(),
+    date = Clock.System.now().toCompleteDateWithDate(),
 )
 
 @EmPreviews

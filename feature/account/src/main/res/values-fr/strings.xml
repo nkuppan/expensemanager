@@ -57,4 +57,12 @@
     <string name="account_delete_last_title">C\'est votre seul compte</string>
     <string name="account_delete_last_message">Chaque transaction nécessite un compte. Créez d\'abord un autre compte, puis vous pourrez supprimer celui-ci.</string>
     <string name="search_accounts">Rechercher des comptes</string>
+    <string name="currency">Devise</string>
+    <string name="currency_not_set">Non définie — appuyez pour choisir</string>
+    <string name="currency_error">Choisissez une devise pour ce compte avant d’enregistrer</string>
+    <string name="archive_account">Archiver le compte</string>
+    <string name="fixed_details">Informations fixes</string>
+    <string name="fixed_details_hint">Le nom, le type, la devise et le solde d’un compte ne peuvent pas être modifiés après sa création. Le solde ne change qu’avec les transactions.</string>
+    <string name="archived_accounts">Archivés</string>
+    <string name="unarchive">Désarchiver</string>
 </resources>

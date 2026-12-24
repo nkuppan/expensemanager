@@ -10,6 +10,8 @@ android {
 }
 
 dependencies {
+    // Google's authorization dialog for the optional Drive backup (an Activity-bound consent flow).
+    implementation(libs.google.play.services.auth)
     implementation(project(":feature:export"))
     implementation(project(":feature:filter"))
     implementation(project(":feature:reminder"))

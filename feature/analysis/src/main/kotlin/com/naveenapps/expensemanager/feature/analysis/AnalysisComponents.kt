@@ -29,7 +29,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.naveenapps.expensemanager.core.designsystem.R as DesignSystemR
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountText
 import com.naveenapps.expensemanager.core.designsystem.em.EmCard
@@ -39,6 +38,10 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmSegmented
 import com.naveenapps.expensemanager.core.designsystem.em.EmText
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextColor
 import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.balance
+import com.naveenapps.expensemanager.core.designsystem.resources.expense
+import com.naveenapps.expensemanager.core.designsystem.resources.income
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.tint
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.getExpenseColor
@@ -47,6 +50,7 @@ import com.naveenapps.expensemanager.core.model.ExpenseFlowState
 import com.naveenapps.expensemanager.core.model.WholeAverageData
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
 
 /** Corner size shared by every card on the Analysis screen. */
 internal val AnalysisCardCorner = 20.dp
@@ -70,7 +74,7 @@ internal fun OverviewCard(
     EmCard(modifier = modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(EmTheme.spacing.lg)) {
             EmText(
-                text = stringResource(DesignSystemR.string.balance),
+                text = stringResource(Res.string.balance),
                 role = EmTextRole.Overline,
                 color = EmTextColor.Supporting,
             )
@@ -95,7 +99,7 @@ internal fun OverviewCard(
                 horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
             ) {
                 FlowTile(
-                    label = stringResource(DesignSystemR.string.income),
+                    label = stringResource(Res.string.income),
                     amount = flow.income,
                     color = incomeColor,
                     change = comparison?.income,
@@ -105,7 +109,7 @@ internal fun OverviewCard(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
                 FlowTile(
-                    label = stringResource(DesignSystemR.string.expense),
+                    label = stringResource(Res.string.expense),
                     amount = flow.expense,
                     color = expenseColor,
                     change = comparison?.expense,
@@ -118,8 +122,8 @@ internal fun OverviewCard(
             if (chart != null) {
                 Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
                 Row(horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.lg)) {
-                    LegendItem(stringResource(DesignSystemR.string.expense), expenseColor)
-                    LegendItem(stringResource(DesignSystemR.string.income), incomeColor)
+                    LegendItem(stringResource(Res.string.expense), expenseColor)
+                    LegendItem(stringResource(Res.string.income), incomeColor)
                 }
                 Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
                 ChartScreen(chart = chart, isDarkTheme = isDarkTheme)
@@ -258,8 +262,8 @@ internal fun AveragesCard(
             )
             Spacer(modifier = Modifier.height(EmTheme.spacing.md))
             Row(horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm)) {
-                AverageTile(stringResource(DesignSystemR.string.income), income, incomeColor, Modifier.weight(1f))
-                AverageTile(stringResource(DesignSystemR.string.expense), expense, expenseColor, Modifier.weight(1f))
+                AverageTile(stringResource(Res.string.income), income, incomeColor, Modifier.weight(1f))
+                AverageTile(stringResource(Res.string.expense), expense, expenseColor, Modifier.weight(1f))
             }
         }
     }

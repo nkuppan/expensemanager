@@ -55,4 +55,10 @@
         <item quantity="other">%d элемента выбрано</item>
     </plurals>
     <string name="search_categories">Поиск категорий</string>
+
+    <string name="category_default_expense">Категория расходов по умолчанию</string>
+    <string name="category_default_income">Категория доходов по умолчанию</string>
+    <string name="category_default_badge">По умолчанию</string>
+    <string name="category_default_expense_help">Нажмите на кружок, чтобы выбрать категорию для новых расходов</string>
+    <string name="category_default_income_help">Нажмите на кружок, чтобы выбрать категорию для новых доходов</string>
 </resources>

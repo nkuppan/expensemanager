@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,6 +58,10 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmTextRole
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBar
 import com.naveenapps.expensemanager.core.designsystem.em.EmTopBarNavigation
 import com.naveenapps.expensemanager.core.designsystem.em.emColorOf
+import com.naveenapps.expensemanager.core.designsystem.resources.Res
+import com.naveenapps.expensemanager.core.designsystem.resources.ic_no_accounts
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountItem
+import com.naveenapps.expensemanager.core.designsystem.selection.AccountItemDefaults
 import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.IconOrCustomImage
@@ -66,13 +69,13 @@ import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
+import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.toAccountUiModel
 import com.naveenapps.expensemanager.feature.account.R
-import com.naveenapps.expensemanager.feature.account.selection.AccountItem
-import com.naveenapps.expensemanager.feature.account.selection.AccountItemDefaults
-import java.util.Date
 import java.util.Random
+import kotlin.time.Clock
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -149,7 +152,7 @@ private fun AccountListScreenContent(
     Box(modifier = modifier) {
         if (state.accounts.isEmpty() && state.archivedAccounts.isEmpty()) {
             EmEmptyState(
-                illustration = painterResource(id = com.naveenapps.expensemanager.core.designsystem.R.drawable.ic_no_accounts),
+                illustration = painterResource(Res.drawable.ic_no_accounts),
                 title = stringResource(id = R.string.no_account_available),
                 modifier = Modifier
                     .fillMaxSize()
@@ -192,7 +195,7 @@ private fun AccountListScreenContent(
                         iconBackgroundColor = account.storedIcon.backgroundColor,
                         amount = account.amount.amountString,
                         subtitle = account.availableCreditLimit?.amountString,
-                        amountTextColor = account.amountTextColor,
+                        amountTone = account.amountTone,
                         customImagePath = account.storedIcon.customImagePath,
                         position = EmCardPosition.of(index, state.accounts),
                         trailingContent = {
@@ -221,7 +224,7 @@ private fun AccountListScreenContent(
                             icon = account.storedIcon.name,
                             iconBackgroundColor = account.storedIcon.backgroundColor,
                             amount = account.amount.amountString,
-                            amountTextColor = account.amountTextColor,
+                            amountTone = account.amountTone,
                             customImagePath = account.storedIcon.customImagePath,
                             position = EmCardPosition.of(index, state.archivedAccounts),
                             trailingContent = {
@@ -425,8 +428,8 @@ fun getAccountData(
     ),
     amount = amount,
     creditLimit = creditLimit,
-    createdOn = Date(),
-    updatedOn = Date(),
+    createdOn = Clock.System.now(),
+    updatedOn = Clock.System.now(),
     currencyCode = "USD",
 )
 
@@ -487,7 +490,7 @@ private fun AccountItemPreview() {
             iconBackgroundColor = "#000000",
             amount = "$100.00",
             subtitle = "Available limit ₹ 5,14,000.00",
-            amountTextColor = com.naveenapps.expensemanager.core.common.R.color.green_500,
+            amountTone = AmountTone.POSITIVE,
         )
     }
 }
