@@ -1,3 +1,1 @@
-• Blende Bereiche der Startseite aus, die du nicht nutzt: Tippe in „Startseite anpassen“ auf das Auge neben einem Bereich
-• Tippe auf einen Anhang einer Buchung, um ihn im Vollbild zu sehen
-• Personen & Schulden: nach Namen suchen, nach „schuldet dir“ oder „du schuldest“ filtern und Personen aus den Kontakten wählen
+• Budget-Hinweise zeigen wieder den Namen deines Budgets statt eines Codes wie „ThisMonth“

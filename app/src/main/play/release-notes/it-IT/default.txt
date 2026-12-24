@@ -1,3 +1,1 @@
-• Nascondi le sezioni della home che non usi: tocca l’occhio accanto a una sezione in Personalizza la home
-• Tocca un allegato di una transazione per vederlo a schermo intero
-• Persone e debiti: cerca per nome, filtra per chi ti deve o a chi devi e scegli la persona dai contatti
+• Gli avvisi del budget mostrano di nuovo il nome del tuo budget invece di un codice come «ThisMonth»
