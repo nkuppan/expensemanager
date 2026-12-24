@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="budgets">Bütçeler</string>
+    <string name="active_budgets">Aktif Bütçeler</string>
+    <string name="no_budget_available">Hiç bütçe yok\nYeni bütçe oluşturmak için + düğmesine dokunun</string>
+    <string name="no_budget_available_short">Hiç bütçe yok</string>
+    <string name="budget_name">Bütçe Adı</string>
+    <string name="budget_delete_error_message">Bütçe güncellemesi başarısız oldu</string>
+    <string name="budget_name_error">Ad boş olamaz</string>
+    <string name="budget_create_error">Bütçe oluşturulamıyor/güncellenemiyor</string>
+    <string name="budget_create_success">Bütçe başarıyla oluşturuldu/güncellendi</string>
+    <string name="budget_amount">Bütçe Tutarı</string>
+    <string name="budget_amount_error">Bütçe tutarı boş veya sıfır olamaz</string>
+
+    <string name="select_date">Tarih Seç</string>
+    <string name="select_account">Hesap Seç</string>
+    <string name="clear_all">Tümünü Temizle</string>
+    <string name="select">Seç</string>
+    <string name="select_category">Kategori Seç</string>
+
+    <string name="all">Tümü</string>
+
+    <string name="edit_budget">Bütçeyi Düzenle</string>
+    <string name="create_budget">Bütçe Oluştur</string>
+    <string name="period">Dönem</string>
+    <string name="budget_scope">Bütçe Kapsamı</string>
+    <string name="details">Detaylar</string>
+    <string name="appearance">Görünüm</string>
+    <string name="select_month">Ay Seç</string>
+    <string name="select_year">Yıl Seç</string>
+    <string name="monthly">Aylık</string>
+    <string name="annual">Yıllık</string>
+    <string name="budget_for">Bütçe:</string>
+    <string name="what_is_your_budget_limit">Toplam bütçe limitiniz nedir</string>
+    <string name="budget_title_this_month">Bu ayın bütçesi</string>
+    <string name="budget_title_this_year">Bu yılın bütçesi</string>
+    <string name="budget_title_period">%1$s bütçesi</string>
+    <string name="budget_name_optional">Ad (isteğe bağlı)</string>
+    <string name="budget_remaining">Kalan</string>
+    <string name="budget_over">Bütçe aşıldı</string>
+    <string name="budget_spent">Harcanan</string>
+    <string name="budget_limit">Limit</string>
+    <string name="budget_per_day">%1$s/gün</string>
+    <string name="budget_safe_to_spend">Güvenle harcanabilir: %2$s sonuna kadar %1$s</string>
+    <string name="a11y_edit_budget">Bütçeyi düzenle</string>
+    <string name="budget_percent_used">%%%1$d kullanıldı</string>
+    <string name="budget_over_hint">Bu bütçenin izin verdiğinden fazla harcadınız.</string>
+    <string name="budget_spending_by_category">Kategoriye göre harcama</string>
+    <string name="budget_transactions">İşlemler</string>
+    <string name="budget_show_all_transactions">Tüm işlemleri göster</string>
+    <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
+</resources>

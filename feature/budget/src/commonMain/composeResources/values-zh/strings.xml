@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="budgets">预算</string>
+    <string name="active_budgets">当前预算</string>
+    <string name="no_budget_available">暂无可用预算\n点击 + 按钮创建新预算</string>
+    <string name="no_budget_available_short">暂无可用预算</string>
+    <string name="budget_name">预算名称</string>
+    <string name="budget_delete_error_message">预算更新失败</string>
+    <string name="budget_name_error">名称不能为空</string>
+    <string name="budget_create_error">无法创建/更新预算</string>
+    <string name="budget_create_success">预算创建/更新成功</string>
+    <string name="budget_amount">预算金额</string>
+    <string name="budget_amount_error">预算金额不能为空或为零</string>
+
+    <string name="select_date">选择日期</string>
+    <string name="select_account">选择账户</string>
+    <string name="clear_all">清除全部</string>
+    <string name="select">选择</string>
+    <string name="select_category">选择分类</string>
+
+    <string name="all">全部</string>
+
+    <string name="edit_budget">编辑预算</string>
+    <string name="create_budget">创建预算</string>
+    <string name="period">周期</string>
+    <string name="budget_scope">预算范围</string>
+    <string name="details">详情</string>
+    <string name="appearance">外观</string>
+    <string name="select_month">选择月份</string>
+    <string name="select_year">选择年份</string>
+    <string name="monthly">每月</string>
+    <string name="annual">每年</string>
+    <string name="budget_for">预算适用于</string>
+    <string name="what_is_your_budget_limit">您的总预算限额是多少</string>
+    <string name="budget_title_this_month">本月预算</string>
+    <string name="budget_title_this_year">本年预算</string>
+    <string name="budget_title_period">%1$s预算</string>
+    <string name="budget_name_optional">名称（可选）</string>
+    <string name="budget_remaining">剩余</string>
+    <string name="budget_over">超出预算</string>
+    <string name="budget_spent">已支出</string>
+    <string name="budget_limit">限额</string>
+    <string name="budget_per_day">%1$s/天</string>
+    <string name="budget_safe_to_spend">可安心支出：%2$s剩余时间每天%1$s</string>
+    <string name="a11y_edit_budget">编辑预算</string>
+    <string name="budget_percent_used">已使用 %1$d%%</string>
+    <string name="budget_over_hint">你的支出已超过此预算。</string>
+    <string name="budget_spending_by_category">按类别支出</string>
+    <string name="budget_transactions">交易</string>
+    <string name="budget_show_all_transactions">显示所有交易</string>
+    <string name="error_save_failed">无法保存，请重试。</string>
+    <string name="error_delete_failed">无法删除，请重试。</string>
+</resources>

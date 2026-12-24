@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="budgets">Budżety</string>
+    <string name="active_budgets">Aktywne budżety</string>
+    <string name="no_budget_available">Brak dostępnych budżetów\nDotknij przycisku +, aby utworzyć nowy budżet</string>
+    <string name="no_budget_available_short">Brak dostępnych budżetów</string>
+    <string name="budget_name">Nazwa budżetu</string>
+    <string name="budget_delete_error_message">Aktualizacja budżetu nie powiodła się</string>
+    <string name="budget_name_error">Nazwa nie może być pusta</string>
+    <string name="budget_create_error">Nie można utworzyć/zaktualizować budżetu</string>
+    <string name="budget_create_success">Budżet utworzony/zaktualizowany pomyślnie</string>
+    <string name="budget_amount">Kwota budżetu</string>
+    <string name="budget_amount_error">Kwota budżetu nie może być pusta ani równa zero</string>
+
+    <string name="select_date">Wybierz datę</string>
+    <string name="select_account">Wybierz konto</string>
+    <string name="clear_all">Wyczyść wszystko</string>
+    <string name="select">Wybierz</string>
+    <string name="select_category">Wybierz kategorię</string>
+
+    <string name="all">Wszystkie</string>
+
+    <string name="edit_budget">Edytuj budżet</string>
+    <string name="create_budget">Utwórz budżet</string>
+    <string name="period">Okres</string>
+    <string name="budget_scope">Zakres budżetu</string>
+    <string name="details">Szczegóły</string>
+    <string name="appearance">Wygląd</string>
+    <string name="select_month">Wybierz miesiąc</string>
+    <string name="select_year">Wybierz rok</string>
+    <string name="monthly">Miesięczny</string>
+    <string name="annual">Roczny</string>
+    <string name="budget_for">Budżet na</string>
+    <string name="what_is_your_budget_limit">Jaki jest Twój łączny limit budżetu</string>
+    <string name="budget_title_this_month">Budżet na ten miesiąc</string>
+    <string name="budget_title_this_year">Budżet na ten rok</string>
+    <string name="budget_title_period">Budżet: %1$s</string>
+    <string name="budget_name_optional">Nazwa (opcjonalnie)</string>
+    <string name="budget_remaining">Pozostało</string>
+    <string name="budget_over">Przekroczono budżet</string>
+    <string name="budget_spent">Wydano</string>
+    <string name="budget_limit">Limit</string>
+    <string name="budget_per_day">%1$s/dzień</string>
+    <string name="budget_safe_to_spend">Bezpiecznie wydasz: %1$s przez resztę okresu %2$s</string>
+    <string name="a11y_edit_budget">Edytuj budżet</string>
+    <string name="budget_percent_used">Wykorzystano %1$d%%</string>
+    <string name="budget_over_hint">Wydano więcej, niż pozwala ten budżet.</string>
+    <string name="budget_spending_by_category">Wydatki według kategorii</string>
+    <string name="budget_transactions">Transakcje</string>
+    <string name="budget_show_all_transactions">Pokaż wszystkie transakcje</string>
+    <string name="error_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
+    <string name="error_delete_failed">Nie udało się usunąć. Spróbuj ponownie.</string>
+</resources>
