@@ -110,3 +110,9 @@ firebase_distribution_service_account.json
 iosApp/*.xcodeproj/
 iosApp/build/
 openspec/changes/archive/.openspec-archive.lock
+
+# Local build and test logs (redirected Gradle/Xcode output)
+build-log.txt
+test-log.txt
+xcode-log.txt
+iosApp/build-log.txt
