@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.core.data.repository.export
 import com.naveenapps.expensemanager.core.model.ExportFileType
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.model.netExpense
 import kotlin.time.Clock
 import kotlin.time.Instant
 
@@ -41,9 +42,7 @@ class ExportReportBuilder(private val text: ExportText) {
         val totalIncome = transactions
             .filter { it.type == TransactionType.INCOME }
             .sumOf { it.amount.amount }
-        val totalExpense = transactions
-            .filter { it.type == TransactionType.EXPENSE }
-            .sumOf { it.amount.amount }
+        val totalExpense = transactions.netExpense()
 
         val summary = listOf(
             text.label(ExportLabel.EXPORTED_ON) to "${text.date(now)} ${text.time(now)}",

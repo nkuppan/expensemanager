@@ -94,6 +94,7 @@ import com.naveenapps.expensemanager.feature.transaction.resources.recurring_sch
 import com.naveenapps.expensemanager.feature.transaction.resources.recurring_stop
 import com.naveenapps.expensemanager.feature.transaction.resources.recurring_stop_message
 import com.naveenapps.expensemanager.feature.transaction.resources.recurring_stop_title
+import com.naveenapps.expensemanager.feature.transaction.resources.refund
 import com.naveenapps.expensemanager.feature.transaction.resources.repeat
 import com.naveenapps.expensemanager.feature.transaction.resources.save
 import com.naveenapps.expensemanager.feature.transaction.resources.select_account
@@ -462,4 +463,5 @@ private fun TransactionType.labelRes(): StringResource = when (this) {
     TransactionType.INCOME -> TransactionRes.string.income
     TransactionType.EXPENSE -> TransactionRes.string.expense
     TransactionType.TRANSFER -> TransactionRes.string.transfer
+    TransactionType.REFUND -> TransactionRes.string.refund
 }

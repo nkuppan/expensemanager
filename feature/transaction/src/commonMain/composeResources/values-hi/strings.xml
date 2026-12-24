@@ -29,6 +29,8 @@
     <string name="income">आय</string>
     <string name="transfer">ट्रांसफर</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">अलग खाता चुनें। From और To खाता एक जैसा नहीं होना चाहिए।</string>
     <string name="amount_error_message">कृपया मान्य राशि दर्ज करें</string>
     <string name="amount_should_greater_than_zero">राशि शून्य से अधिक होनी चाहिए</string>
@@ -38,6 +40,10 @@
     <string name="select_category">श्रेणी चुनें</string>
     <string name="select_date">तारीख चुनें</string>
     <string name="select_time">समय चुनें</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">लेन-देन</string>
     <string name="clear">साफ़ करें</string>

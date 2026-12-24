@@ -229,6 +229,7 @@ private fun TransactionType.label(): String = when (this) {
     TransactionType.INCOME -> stringResource(Res.string.income)
     TransactionType.EXPENSE -> stringResource(Res.string.expense)
     TransactionType.TRANSFER -> stringResource(R.string.filter_type_transfer)
+    TransactionType.REFUND -> stringResource(R.string.filter_type_refund)
 }
 
 @Composable

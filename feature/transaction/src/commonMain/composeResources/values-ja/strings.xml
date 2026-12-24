@@ -29,6 +29,8 @@
     <string name="income">収入</string>
     <string name="transfer">振替</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">別のアカウントを選択してください。振替元と振替先のアカウントは同じにできません。</string>
     <string name="amount_error_message">有効な金額を入力してください</string>
     <string name="amount_should_greater_than_zero">金額は0より大きくしてください</string>
@@ -38,6 +40,10 @@
     <string name="select_category">カテゴリを選択</string>
     <string name="select_date">日付を選択</string>
     <string name="select_time">時間を選択</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">取引</string>
     <string name="clear">クリア</string>

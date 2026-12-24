@@ -29,6 +29,8 @@
     <string name="income">Revenu</string>
     <string name="transfer">Virement</string>
 
+    <string name="refund">Refund</string>
+
     <string name="select_different_account">Sélectionnez un compte différent. Les comptes source et de destination ne doivent pas être identiques.</string>
     <string name="amount_error_message">Veuillez saisir un montant valide</string>
     <string name="amount_should_greater_than_zero">Le montant doit être supérieur à zéro</string>
@@ -38,6 +40,10 @@
     <string name="select_category">Sélectionner une catégorie</string>
     <string name="select_date">Sélectionner une date</string>
     <string name="select_time">Sélectionner une heure</string>
+    <string name="select_original_transaction">Select Original Transaction</string>
+    <string name="original_transaction">Original Transaction</string>
+    <string name="refund_of">Refund of %1$s</string>
+    <string name="no_original_transactions_available">No expense or income transactions on this account yet</string>
 
     <string name="transaction">Transaction</string>
     <string name="clear">Effacer</string>

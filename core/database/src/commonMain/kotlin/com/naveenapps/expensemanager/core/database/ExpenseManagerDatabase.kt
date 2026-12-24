@@ -34,7 +34,7 @@ import com.naveenapps.expensemanager.core.database.utils.TransactionTypeConverte
  */
 
 const val DATABASE_NAME = "expense_manager_database.db"
-const val DATABASE_VERSION = 13
+const val DATABASE_VERSION = 14
 
 @Database(
     entities = [
