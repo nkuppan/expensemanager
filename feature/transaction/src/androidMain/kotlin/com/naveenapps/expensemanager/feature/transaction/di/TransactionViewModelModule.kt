@@ -2,64 +2,16 @@ package com.naveenapps.expensemanager.feature.transaction.di
 
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.MlKitReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
-import com.naveenapps.expensemanager.feature.transaction.list.TransactionListViewModel
-import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsViewModel
-import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditViewModel
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
 import com.naveenapps.expensemanager.feature.transaction.search.LocalizedCategoryDisplayNames
 import org.koin.android.ext.koin.androidContext
-import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val TransactionViewModelModule = module {
     // The form and the number pad (shared with iOS, OpenSpec change make-transaction-form-multiplatform, D7).
-    includes(TransactionFormViewModelModule)
+    includes(TransactionFormViewModelModule, TransactionListViewModelModule, RecurringTransactionsViewModelModule)
 
     // Category names as shown in the app's language, so search matches translated names.
     factory<CategoryDisplayNames> { LocalizedCategoryDisplayNames(androidContext(), get()) }
     factory<ReceiptTextReader> { MlKitReceiptTextReader(androidContext()) }
-    viewModel {
-        TransactionListViewModel(
-            getCurrencyUseCase = get(),
-            getFormattedAmountUseCase = get(),
-            getTransactionWithFilterUseCase = get(),
-            appCoroutineDispatchers = get(),
-            appComposeNavigator = get(),
-            deleteTransactionUseCase = get(),
-            addTransactionUseCase = get(),
-            imageStorageRepository = get(),
-            analyticsRepository = get(),
-            getDebtActivityUseCase = get(),
-            getTransactionListAmountRangeUseCase = get(),
-            updateTransactionListAmountRangeUseCase = get(),
-            numberFormatRepository = get(),
-            categoryDisplayNames = get(),
-        )
-    }
-    viewModel {
-        RecurringTransactionsViewModel(
-            getRecurringTransactionsUseCase = get(),
-            getCurrencyUseCase = get(),
-            getFormattedAmountUseCase = get(),
-            deleteRecurringTransactionUseCase = get(),
-            appComposeNavigator = get(),
-            analyticsRepository = get(),
-            categoryDisplayNames = get(),
-        )
-    }
-    viewModel {
-        RecurringTransactionEditViewModel(
-            savedStateHandle = get(),
-            findRecurringTransactionByIdUseCase = get(),
-            updateRecurringTransactionUseCase = get(),
-            deleteRecurringTransactionUseCase = get(),
-            getCurrencyUseCase = get(),
-            getAllAccountsUseCase = get(),
-            getAllCategoryUseCase = get(),
-            getFormattedAmountUseCase = get(),
-            numberFormatRepository = get(),
-            appComposeNavigator = get(),
-            analyticsRepository = get(),
-        )
-    }
 }

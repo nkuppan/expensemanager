@@ -1,6 +1,5 @@
 package com.naveenapps.expensemanager.feature.transaction.list
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,14 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.naveenapps.expensemanager.core.common.utils.fromCompleteDate
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
-import com.naveenapps.expensemanager.core.common.utils.toDate
-import com.naveenapps.expensemanager.core.common.utils.toDay
-import com.naveenapps.expensemanager.core.common.utils.toMonthYear
 import com.naveenapps.expensemanager.core.designsystem.em.EmAmountField
 import com.naveenapps.expensemanager.core.designsystem.em.EmBadge
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomSheet
@@ -46,7 +39,6 @@ import com.naveenapps.expensemanager.core.designsystem.em.EmEmptyState
 import com.naveenapps.expensemanager.core.designsystem.em.EmFab
 import com.naveenapps.expensemanager.core.designsystem.em.EmIconButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmLoading
-import com.naveenapps.expensemanager.core.designsystem.em.EmPreviews
 import com.naveenapps.expensemanager.core.designsystem.em.EmScaffold
 import com.naveenapps.expensemanager.core.designsystem.em.EmSearchField
 import com.naveenapps.expensemanager.core.designsystem.em.EmSnackbarDuration
@@ -63,7 +55,10 @@ import com.naveenapps.expensemanager.core.designsystem.theme.EmTheme
 import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerPreviewTheme
 import com.naveenapps.expensemanager.core.designsystem.ui.components.TransactionItem
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.categoryDisplayName
+import com.naveenapps.expensemanager.core.designsystem.utils.BackHandler
 import com.naveenapps.expensemanager.core.designsystem.utils.ObserveAsEvents
+import com.naveenapps.expensemanager.core.foundation.toDayKey
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.AmountTone
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
@@ -155,7 +150,7 @@ fun TransactionListScreen(
 }
 
 @Composable
-private fun TransactionListScreenContent(
+internal fun TransactionListScreenContent(
     showBackNavigationIcon: Boolean,
     showAddButton: Boolean = true,
     state: TransactionListState,
@@ -244,7 +239,7 @@ private fun TransactionListScreenContent(
 // ─────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun TransactionListScreen(
+internal fun TransactionListScreen(
     state: TransactionListState,
     modifier: Modifier = Modifier,
     onDelete: ((TransactionUiItem) -> Unit)? = null,
@@ -444,7 +439,7 @@ private fun AmountFilterButton(
 }
 
 @Composable
-private fun AmountFilterLabel.text(): String = when {
+internal fun AmountFilterLabel.text(): String = when {
     min != null && max != null -> stringResource(TransactionRes.string.amount_filter_between, min, max)
     min != null -> stringResource(TransactionRes.string.amount_filter_at_least, min)
     else -> stringResource(TransactionRes.string.amount_filter_up_to, max.orEmpty())
@@ -568,7 +563,8 @@ fun TransactionHeaderItem(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            EmText(text = date.fromCompleteDate().toDate(), role = EmTextRole.Display)
+            val day = remember(date) { date.dayKeyToLocalDate() }
+            EmText(text = day.day.toString().padStart(2, '0'), role = EmTextRole.Display)
 
             Spacer(Modifier.width(EmTheme.spacing.md))
 
@@ -576,12 +572,12 @@ fun TransactionHeaderItem(
                 modifier = Modifier.weight(1f),
             ) {
                 EmText(
-                    text = date.fromCompleteDate().toMonthYear(),
+                    text = remember(day) { formatListMonthYear(day) },
                     role = EmTextRole.Label,
                     color = EmTextColor.Supporting,
                 )
                 EmText(
-                    text = date.fromCompleteDate().toDay(),
+                    text = remember(day) { formatListWeekday(day) },
                     role = EmTextRole.Supporting,
                     color = EmTextColor.Supporting,
                 )
@@ -589,17 +585,6 @@ fun TransactionHeaderItem(
 
             EmText(text = totalAmount, role = EmTextRole.SectionTitle, color = emColorOf(tone))
         }
-    }
-}
-
-@Preview
-@Composable
-fun TransactionListItemEmptyStatePreview() {
-    ExpenseManagerPreviewTheme(padding = 0.dp) {
-        TransactionListScreen(
-            state = TransactionListState(emptyList()),
-            modifier = Modifier.fillMaxSize(),
-        )
     }
 }
 
@@ -624,7 +609,7 @@ fun getTransactionItem(id: String) = TransactionUiItem(
         name = "account_balance",
         backgroundColor = "#000000",
     ),
-    date = Clock.System.now().toCompleteDateWithDate(),
+    date = Clock.System.now().toLocalDateIn().toDayKey(),
 )
 
 private fun getTransactionUiState(date: String) = TransactionGroup(
@@ -637,33 +622,6 @@ private fun getTransactionUiState(date: String) = TransactionGroup(
         }
     },
 )
-
-@EmPreviews
-@Composable
-fun TransactionListItemSuccessStatePreview() {
-    ExpenseManagerPreviewTheme(padding = 0.dp) {
-        TransactionListScreenContent(
-            state = TransactionListState(DUMMY_DATA.convertGroupToTransactionListItems()),
-            showBackNavigationIcon = true,
-            onAction = {},
-        )
-    }
-}
-
-@EmPreviews
-@Composable
-fun TransactionListAmountFilterPreview() {
-    ExpenseManagerPreviewTheme(padding = 0.dp) {
-        TransactionListScreenContent(
-            state = TransactionListState(
-                transactionListItem = DUMMY_DATA.convertGroupToTransactionListItems(),
-                amountFilter = AmountFilterLabel(min = "₹100.00", max = "₹500.00"),
-            ),
-            showBackNavigationIcon = true,
-            onAction = {},
-        )
-    }
-}
 
 /** Row title of a debt entry listed among transactions, e.g. "Lent to %1$s". */
 private fun DebtEntryKind.rowTitleRes(): StringResource = when (this) {

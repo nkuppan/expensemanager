@@ -34,6 +34,8 @@ kotlin {
             implementation(project(":core:navigation"))
             implementation(project(":core:settings"))
             implementation(project(":core:foundation"))
+            // The transaction list's filter bar (FilterView), shared since move-transaction-list-to-common.
+            implementation(project(":feature:filter"))
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.compose.mp.lifecycle.runtimeCompose)
             implementation(libs.compose.mp.lifecycle.viewmodelCompose)
@@ -46,8 +48,6 @@ kotlin {
             // What naveenapps.plugin.android.feature gave the Android library.
             implementation(project(":core:common"))
             implementation(libs.kotlinx.coroutines.android)
-            // The transaction list's filter bar (FilterView); the list stays Android (design D1).
-            implementation(project(":feature:filter"))
 
             // On-device OCR for receipts. The model comes from Google Play services (shared, ~260 KB in
             // the app instead of ~11 MB of bundled native code); it still runs on the phone, offline.

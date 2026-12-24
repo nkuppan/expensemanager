@@ -125,11 +125,3 @@ internal fun RecurringItemUi.matches(
         rule.toAccount?.name,
     ) + amountSearchFields(rule.amount, amount),
 )
-
-val RecurringFrequency.label: StringResource
-    get() = when (this) {
-        RecurringFrequency.DAILY -> Res.string.repeat_daily
-        RecurringFrequency.WEEKLY -> Res.string.repeat_weekly
-        RecurringFrequency.MONTHLY -> Res.string.repeat_monthly
-        RecurringFrequency.YEARLY -> Res.string.repeat_yearly
-    }

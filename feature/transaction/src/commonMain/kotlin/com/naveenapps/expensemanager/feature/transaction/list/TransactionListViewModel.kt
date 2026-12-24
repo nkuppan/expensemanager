@@ -2,7 +2,6 @@ package com.naveenapps.expensemanager.feature.transaction.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
 import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
@@ -14,6 +13,8 @@ import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTrans
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.GetTransactionWithFilterUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.toTransactionUIModel
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.foundation.toDayKey
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.AmountRange
 import com.naveenapps.expensemanager.core.model.AmountTone
@@ -181,7 +182,7 @@ class TransactionListViewModel(
                 )
             }
             val groupedItem = rows.sortedByDescending { it.date }.groupBy {
-                it.date.toCompleteDateWithDate()
+                it.date.toLocalDateIn().toDayKey()
             }.map {
                 // The day's total is the money that moved that day: transactions (transfers count
                 // zero) plus debt entries, so the total matches the rows shown under it.
@@ -403,7 +404,7 @@ private fun DebtActivity.toTransactionUiItem(amount: Amount): TransactionUiItem 
     categoryName = personName,
     transactionType = if (entry.kind.accountSign < 0) TransactionType.EXPENSE else TransactionType.INCOME,
     categoryIcon = StoredIcon(name = DEBT_ROW_ICON, backgroundColor = DEBT_ROW_COLOR),
-    date = entry.date.toCompleteDateWithDate(),
+    date = entry.date.toLocalDateIn().toDayKey(),
     fromAccountName = account.name,
     fromAccountIcon = account.storedIcon,
     debtKind = entry.kind,
