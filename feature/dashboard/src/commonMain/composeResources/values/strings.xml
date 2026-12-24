@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transaction_summary">Transaction Summary</string>
+    <string name="expense">Expense</string>
+    <string name="income">Income</string>
+    <string name="total">Total</string>
+    <string name="balance">Balance</string>
+    <string name="categories">Categories</string>
+    <string name="hello">Hello!</string>
+    <string name="guest">Guest</string>
+    <string name="settings">Settings</string>
+    <string name="transaction">Transaction</string>
+    <string name="no_transactions_available">No transactions available for the selected period.\nTap + button to note your transactions</string>
+    <string name="home">Home</string>
+    <string name="transaction_create_message">"Add your expenses, incomes and transfers here. "</string>
+    <string name="help"><![CDATA[Help &amp; info]]></string>
+    <string name="ok">OK</string>
+    <string name="tap_to_set_spending_limit">Tap to set a spending limit</string>
+    <string name="first_expense_action">Add expense</string>
+    <string name="getting_started_title">Get started</string>
+    <string name="getting_started_progress">%1$d of %2$d</string>
+    <string name="getting_started_hide">Hide</string>
+    <string name="step_expense_title">Log your first expense</string>
+    <string name="step_budget_title">Create a monthly budget</string>
+    <string name="step_budget_action">Create budget</string>
+    <string name="auto_backup_warning_title">Automatic backup isn't working</string>
+    <string name="auto_backup_warning_folder">The backup folder can't be reached. Choose it again to keep your data safe.</string>
+    <string name="auto_backup_warning_write">Recent backups failed. Check your backup settings to keep your data safe.</string>
+    <string name="auto_backup_warning_later">Later</string>
+    <string name="auto_backup_warning_fix">Fix</string>
+    <string name="home_budget_none">No budget for %1$s yet</string>
+    <string name="home_budget_create">Set a budget</string>
+    <string name="home_budget_page">Budget %1$d of %2$d</string>
+    <string name="home_categories_none_expense">No expenses in this period yet</string>
+    <string name="home_categories_none_income">No income in this period yet</string>
+    <string name="home_categories_add">Add a transaction</string>
+    <string name="home_categories_show_income">Show income</string>
+    <string name="home_categories_show_expense">Show expenses</string>
+    <!-- Home's "Upcoming" card: planned recurring entries (HomeUpcomingCard.kt). -->
+    <string name="upcoming">Upcoming</string>
+    <string name="upcoming_spend">Expenses</string>
+    <string name="upcoming_income">Income</string>
+    <string name="upcoming_today">Today</string>
+    <string name="upcoming_tomorrow">Tomorrow</string>
+    <string name="upcoming_empty_title">Nothing planned yet</string>
+    <string name="upcoming_empty_description">Set rent, bills or salary to repeat. They're added on their day, and you'll see them here first.</string>
+    <string name="upcoming_plan">Plan a payment</string>
+    <plurals name="upcoming_window">
+        <item quantity="one">Next %1$d day</item>
+        <item quantity="other">Next %1$d days</item>
+    </plurals>
+    <plurals name="upcoming_in_days">
+        <item quantity="one">In %1$d day</item>
+        <item quantity="other">In %1$d days</item>
+    </plurals>
+    <!-- Home's share banner (HomeShareBanner.kt); the message mirrors Settings' "Share the app". -->
+    <string name="home_share_title">Know someone who tracks money?</string>
+    <string name="home_share_description">Share Expense Manager. It's free, has no ads, and their data stays on their phone.</string>
+    <string name="home_share_button">Share the app</string>
+    <string name="home_share_text">I use Expense Manager to track my spending. It is free and keeps my data on my phone: %1$s</string>
+    <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
+    <string name="customise_dashboard">Customise dashboard</string>
+    <string name="customise_hint">Hold and drag to reorder the sections on Home, or tap the eye to hide one</string>
+    <string name="customise_save">Save</string>
+    <string name="customise_reset">Reset</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">Hidden on Home</string>
+    <string name="customise_hide_section">Hide %1$s</string>
+    <string name="customise_show_section">Show %1$s</string>
+    <string name="section_summary">Income &amp; expense summary</string>
+    <string name="section_accounts">Accounts</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_budgets">Budgets</string>
+    <string name="section_transactions">Recent transactions</string>
+    <string name="section_upcoming">Upcoming payments</string>
+    <!-- Home's bell → notification centre (notifications/). One whats_new_<version> array per
+         release, listed in WhatsNewReleases.kt; usually the same lines as the Play release notes. -->
+    <string name="notification_centre_title">Notifications</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="notification_new">New</string>
+    <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
+    <string name="notification_see_more">See more (%1$d)</string>
+    <string name="notification_see_less">See less</string>
+    <string-array name="whats_new_1_4_41">
+        <item>Budget alerts show your budget’s name again, instead of a code like “ThisMonth”</item>
+    </string-array>
+    <string-array name="whats_new_1_4_39">
+        <item>Hide the Home sections you don’t use: tap the eye next to a section in Customise dashboard</item>
+        <item>Tap an attachment on a transaction to see it full screen</item>
+        <item>People &amp; debts: search by name, filter by who owes you or who you owe, and pick a person from your contacts</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>The home screen widget now shows each category’s own icon instead of a wallet</item>
+        <item>New users get a short introduction and a “Get started” list on Home</item>
+        <item>Headings, buttons and labels now show in a clearer, bolder weight</item>
+        <item>Pick your default expense and income category on the Categories screen</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>On Sundays, “This Week” now shows the current week, including today</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>Amounts use the right separators as soon as you change the app language</item>
+    </string-array>
+    <string-array name="whats_new_1_4_31">
+        <item>New: People &amp; debts. Record money you lent or borrowed, partial repayments and due dates, and send a friendly reminder (Settings → People &amp; debts)</item>
+        <item>Budgets no longer show red while you're still under budget</item>
+        <item>Export works on every phone: if yours has no file picker, the file opens in the share sheet</item>
+        <item>Cancel in the date filter no longer changes the selected period</item>
+        <item>A cleaner, more consistent look</item>
+    </string-array>
+    <string-array name="whats_new_1_4_30">
+        <item>Log your most frequent expense straight from the daily reminder with one tap, with Undo if you tap by mistake</item>
+        <item>Daily reminders arrive on time more reliably, and the Reminder screen shows how to fix it if your phone blocks them</item>
+        <item>Turning on reminders from Home now suggests a time based on when you usually log</item>
+        <item>Filters: the Apply button stays visible even with many categories, and transaction types are now translated</item>
+    </string-array>
+    <string-array name="whats_new_1_4_29">
+        <item>A simpler Settings screen: four short groups, with everything you set once in Preferences and backup and restore in one place</item>
+        <item>Smoother, redesigned charts in Analysis and Categories</item>
+        <item>The receipt scanner now gets ready by itself when Google Play services needs to download it</item>
+        <item>A new searchable open source licences screen, and crash fixes</item>
+    </string-array>
+    <string-array name="whats_new_1_4_28">
+        <item>Share a UPI payment message or screenshot to Expense Manager and it's filled in for you: amount, payee, date and category</item>
+        <item>Scan a shop receipt with your camera from the Add screen. The account and category are suggested from the receipt and your past entries</item>
+        <item>Screenshots are read on your phone, nothing is uploaded, and the image is saved with the transaction</item>
+        <item>A reminder on Home when daily reminders are off, so you can turn them back on in one tap</item>
+    </string-array>
+    <string-array name="whats_new_1_4_26">
+        <item>Plan ahead: set rent, bills or salary to repeat from a future date, and see what's coming in the new Upcoming card on Home</item>
+        <item>A heads-up the evening before a weekly, monthly or yearly payment is added</item>
+        <item>One-tap repeats: your frequent entries appear as chips when you add a transaction</item>
+        <item>Search all your transactions, with totals for what matches</item>
+        <item>Reorder the Home screen and choose which tab the app opens on</item>
+        <item>A simpler Get started card, and many small fixes</item>
+    </string-array>
+    <!-- Home's "Daily reminders are off" banner (HomeReminderBanner.kt). -->
+    <string name="reminder_banner_title">Daily reminders are off</string>
+    <string name="reminder_banner_body">A gentle nudge each evening helps you keep your spending up to date.</string>
+    <string name="reminder_banner_turn_on">Turn on</string>
+    <string name="reminder_banner_not_now">Not now</string>
+    <string name="reminder_banner_title_with_time">You usually log around %1$s</string>
+    <string name="reminder_banner_body_with_time">Get a daily reminder then, so nothing slips through.</string>
+    <string name="reminder_banner_turn_on_at">Remind me at %1$s</string>
+    <string name="home_debts_title">People &amp; debts</string>
+</resources>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transaction_summary">交易摘要</string>
+    <string name="expense">支出</string>
+    <string name="income">收入</string>
+    <string name="total">总计</string>
+    <string name="balance">余额</string>
+    <string name="categories">分类</string>
+    <string name="hello">你好！</string>
+    <string name="guest">访客</string>
+    <string name="settings">设置</string>
+    <string name="transaction">交易</string>
+    <string name="no_transactions_available">所选期间内暂无交易记录。\n点击 + 按钮记录您的交易</string>
+    <string name="home">首页</string>
+    <string name="transaction_create_message">"在此记录您的支出、收入和转账。 "</string>
+    <string name="help"><![CDATA[帮助与信息]]></string>
+    <string name="ok">确定</string>
+    <string name="tap_to_set_spending_limit">点击设置消费限额</string>
+    <string name="first_expense_action">添加支出</string>
+    <string name="getting_started_title">开始使用</string>
+    <string name="getting_started_progress">%1$d / %2$d</string>
+    <string name="getting_started_hide">隐藏</string>
+    <string name="step_expense_title">记录第一笔支出</string>
+    <string name="step_budget_title">创建月度预算</string>
+    <string name="step_budget_action">创建预算</string>
+    <string name="auto_backup_warning_title">自动备份未正常运行</string>
+    <string name="auto_backup_warning_folder">无法访问备份文件夹。请重新选择，以确保数据安全。</string>
+    <string name="auto_backup_warning_write">最近的备份失败了。请检查备份设置，以确保数据安全。</string>
+    <string name="auto_backup_warning_later">稍后</string>
+    <string name="auto_backup_warning_fix">修复</string>
+    <string name="home_budget_none">%1$s 还没有预算</string>
+    <string name="home_budget_create">设置预算</string>
+    <string name="home_budget_page">第 %1$d 个预算，共 %2$d 个</string>
+    <string name="home_categories_none_expense">此期间暂无支出</string>
+    <string name="home_categories_none_income">此期间暂无收入</string>
+    <string name="home_categories_add">添加交易</string>
+    <string name="home_categories_show_income">显示收入</string>
+    <string name="home_categories_show_expense">显示支出</string>
+    <!-- Home's "Upcoming" card: planned recurring entries (HomeUpcomingCard.kt). -->
+    <string name="upcoming">即将到来</string>
+    <string name="upcoming_spend">支出</string>
+    <string name="upcoming_income">收入</string>
+    <string name="upcoming_today">今天</string>
+    <string name="upcoming_tomorrow">明天</string>
+    <string name="upcoming_empty_title">还没有计划</string>
+    <string name="upcoming_empty_description">将房租、账单或工资设为重复。到期当天会自动添加，你会提前在这里看到。</string>
+    <string name="upcoming_plan">计划一笔付款</string>
+    <plurals name="upcoming_window">
+        <item quantity="other">未来 %1$d 天</item>
+    </plurals>
+    <plurals name="upcoming_in_days">
+        <item quantity="other">%1$d 天后</item>
+    </plurals>
+    <!-- Home's share banner (HomeShareBanner.kt); the message mirrors Settings' "Share the app". -->
+    <string name="home_share_title">身边有人在记账吗？</string>
+    <string name="home_share_description">分享 Expense Manager。免费、无广告，数据只保存在手机上。</string>
+    <string name="home_share_button">分享应用</string>
+    <string name="home_share_text">我用 Expense Manager 记录支出。免费，而且数据只保存在我的手机上：%1$s</string>
+    <!-- Customise dashboard: reorder Home's sections (customise/DashboardReOrderScreen.kt). -->
+    <string name="customise_dashboard">自定义首页</string>
+    <string name="customise_hint">长按并拖动以调整首页各部分的顺序，或点按眼睛图标隐藏某个部分</string>
+    <string name="customise_save">保存</string>
+    <string name="customise_reset">重置</string>
+    <!-- Customise dashboard: a hidden section's label, and the eye button (%1$s = section name). -->
+    <string name="customise_hidden">已在首页隐藏</string>
+    <string name="customise_hide_section">隐藏%1$s</string>
+    <string name="customise_show_section">显示%1$s</string>
+    <string name="section_summary">收支概览</string>
+    <string name="section_accounts">账户</string>
+    <string name="section_categories">分类</string>
+    <string name="section_budgets">预算</string>
+    <string name="section_transactions">最近交易</string>
+    <string name="section_upcoming">即将到来的付款</string>
+    <!-- Home's bell → notification centre (notifications/). One whats_new_<version> array per
+         release, listed in WhatsNewReleases.kt; usually the same lines as the Play release notes. -->
+    <string name="notification_centre_title">通知</string>
+    <string name="whats_new_version">版本 %1$s</string>
+    <string name="notification_new">新</string>
+    <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
+    <string name="notification_see_more">查看更多（%1$d）</string>
+    <string name="notification_see_less">收起</string>
+    <string-array name="whats_new_1_4_41">
+        <item>预算提醒重新显示你的预算名称，而不是“ThisMonth”这样的代码</item>
+    </string-array>
+    <string-array name="whats_new_1_4_39">
+        <item>可隐藏首页上不用的部分：在“自定义首页”中点按某个部分旁的眼睛图标</item>
+        <item>点按交易的附件即可全屏查看</item>
+        <item>借贷：可按姓名搜索，按“欠你的”或“你欠的”筛选，并可从通讯录选择联系人</item>
+    </string-array>
+    <string-array name="whats_new_1_4_36">
+        <item>主屏幕小部件现在会显示每个类别自己的图标，而不再是钱包图标</item>
+        <item>新用户可看到简短介绍，首页还有“开始使用”清单</item>
+        <item>标题、按钮和标签现在更清晰、更醒目</item>
+        <item>在分类页面即可设置默认支出和收入分类</item>
+    </string-array>
+    <string-array name="whats_new_1_4_35">
+        <item>周日时，“本周”现在会显示包含今天在内的本周</item>
+    </string-array>
+    <string-array name="whats_new_1_4_34">
+        <item>更改应用语言后，金额会立即使用正确的分隔符</item>
+    </string-array>
+    <string-array name="whats_new_1_4_31">
+        <item>新功能：借贷记录。记录借出和借入的钱、部分还款和到期日，还能发送提醒（设置 → 借贷记录）</item>
+        <item>预算未超支时不再显示为红色</item>
+        <item>导出在所有手机上都可用：没有文件选择器时，文件会在分享菜单中打开</item>
+        <item>日期筛选中的“取消”不再更改所选时间段</item>
+        <item>更简洁、统一的界面</item>
+    </string-array>
+    <string-array name="whats_new_1_4_30">
+        <item>在每日提醒中一键记录你最常用的支出，点错了还能撤销</item>
+        <item>每日提醒更可靠地准时送达；如果手机拦截了提醒，提醒页面会告诉你如何解决</item>
+        <item>在首页开启提醒时，会根据你平时记账的时间推荐提醒时间</item>
+        <item>筛选：即使类别很多，“应用”按钮也始终可见，交易类型现已翻译</item>
+    </string-array>
+    <string-array name="whats_new_1_4_29">
+        <item>更简洁的设置：四个简短分组，一次性设置放在偏好设置中，备份与恢复合并在一处</item>
+        <item>分析和类别中的图表重新设计，更加流畅</item>
+        <item>当 Google Play 服务需要下载时，收据扫描会自动准备好</item>
+        <item>可搜索的全新开源许可证页面，以及崩溃修复</item>
+    </string-array>
+    <string-array name="whats_new_1_4_28">
+        <item>将 UPI 付款消息或截图分享到 Expense Manager，金额、收款方、日期和类别会自动填好</item>
+        <item>在添加页面用相机扫描购物小票，账户和类别会根据小票和你以往的记录推荐</item>
+        <item>截图在手机上本地识别，不会上传任何内容，图片会随交易一起保存</item>
+        <item>每日提醒关闭时，首页会显示提示，一键即可重新开启</item>
+    </string-array>
+    <string-array name="whats_new_1_4_26">
+        <item>提前计划：可将房租、账单或工资设为从未来日期开始重复，并在首页新的\"即将到来\"卡片中查看</item>
+        <item>每周、每月或每年的付款添加前一晚提醒你</item>
+        <item>一键重复：常用记录在添加时以快捷选项显示</item>
+        <item>搜索全部交易并显示合计</item>
+        <item>调整首页顺序，并选择打开应用时的标签页</item>
+        <item>多项小改进</item>
+    </string-array>
+    <!-- Home's "Daily reminders are off" banner (HomeReminderBanner.kt). -->
+    <string name="reminder_banner_title">每日提醒已关闭</string>
+    <string name="reminder_banner_body">每晚一个小提醒，帮你及时记录支出。</string>
+    <string name="reminder_banner_turn_on">开启</string>
+    <string name="reminder_banner_not_now">以后再说</string>
+    <string name="reminder_banner_title_with_time">你通常在 %1$s 左右记账</string>
+    <string name="reminder_banner_body_with_time">每天在那个时间提醒你，不再漏记。</string>
+    <string name="reminder_banner_turn_on_at">在 %1$s 提醒我</string>
+    <string name="home_debts_title">借贷记录</string>
+</resources>
