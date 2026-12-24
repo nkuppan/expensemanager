@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_language">Chọn ngôn ngữ</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="system_default">Mặc định hệ thống</string>
+</resources>

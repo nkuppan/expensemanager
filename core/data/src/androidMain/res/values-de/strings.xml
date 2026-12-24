@@ -20,9 +20,5 @@
     <string name="total_expense">Ausgaben gesamt</string>
     <string name="net_balance">Nettosaldo</string>
 
-    <string name="light">Hell</string>
-    <string name="dark">Dunkel</string>
-    <string name="set_by_battery_saver">Durch Energiesparmodus festgelegt</string>
-    <string name="system_default">Systemstandard</string>
 
 </resources>

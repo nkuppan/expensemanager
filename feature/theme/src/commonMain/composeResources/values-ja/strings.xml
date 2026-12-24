@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">テーマを選択</string>
+    <string name="light">ライト</string>
+    <string name="dark">ダーク</string>
+    <string name="set_by_battery_saver">バッテリーセーバーによる設定</string>
+    <string name="system_default">システムのデフォルト</string>
+</resources>

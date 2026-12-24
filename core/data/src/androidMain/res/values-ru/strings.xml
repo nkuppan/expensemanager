@@ -20,9 +20,5 @@
     <string name="total_expense">Общий расход</string>
     <string name="net_balance">Чистый баланс</string>
 
-    <string name="light">Светлая</string>
-    <string name="dark">Тёмная</string>
-    <string name="set_by_battery_saver">Определяется режимом энергосбережения</string>
-    <string name="system_default">Системная по умолчанию</string>
 
 </resources>

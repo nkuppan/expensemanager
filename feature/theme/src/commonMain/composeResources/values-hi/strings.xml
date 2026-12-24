@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">थीम चुनें</string>
+    <string name="light">लाइट</string>
+    <string name="dark">डार्क</string>
+    <string name="set_by_battery_saver">बैटरी सेवर द्वारा सेट किया गया</string>
+    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">테마 선택</string>
+    <string name="light">라이트</string>
+    <string name="dark">다크</string>
+    <string name="set_by_battery_saver">배터리 절약 모드에 따라 설정됨</string>
+    <string name="system_default">시스템 기본값</string>
+</resources>

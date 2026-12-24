@@ -20,9 +20,5 @@
     <string name="total_expense">कुल खर्च</string>
     <string name="net_balance">कुल शेष राशि</string>
 
-    <string name="light">लाइट</string>
-    <string name="dark">डार्क</string>
-    <string name="set_by_battery_saver">बैटरी सेवर द्वारा सेट किया गया</string>
-    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
 
 </resources>

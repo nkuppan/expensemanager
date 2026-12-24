@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_language">选择语言</string>
+    <string name="language">语言</string>
+    <string name="system_default">系统默认</string>
+</resources>

@@ -20,9 +20,5 @@
     <string name="total_expense">Total de despesas</string>
     <string name="net_balance">Saldo líquido</string>
 
-    <string name="light">Claro</string>
-    <string name="dark">Escuro</string>
-    <string name="set_by_battery_saver">Definido pela poupança de bateria</string>
-    <string name="system_default">Padrão do sistema</string>
 
 </resources>

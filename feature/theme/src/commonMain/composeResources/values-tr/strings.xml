@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">Tema Seç</string>
+    <string name="light">Açık</string>
+    <string name="dark">Koyu</string>
+    <string name="set_by_battery_saver">Pil tasarrufu tarafından ayarlandı</string>
+    <string name="system_default">Sistem varsayılanı</string>
+</resources>

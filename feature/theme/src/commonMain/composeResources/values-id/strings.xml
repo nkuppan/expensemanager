@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">Pilih Tema</string>
+    <string name="light">Terang</string>
+    <string name="dark">Gelap</string>
+    <string name="set_by_battery_saver">Diatur oleh penghemat baterai</string>
+    <string name="system_default">Default sistem</string>
+</resources>

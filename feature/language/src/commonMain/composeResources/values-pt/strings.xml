@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_language">Escolher idioma</string>
+    <string name="language">Idioma</string>
+    <string name="system_default">Padrão do sistema</string>
+</resources>

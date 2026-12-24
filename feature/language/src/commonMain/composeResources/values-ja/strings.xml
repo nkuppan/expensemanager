@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_language">言語を選択</string>
+    <string name="language">言語</string>
+    <string name="system_default">システムのデフォルト</string>
+</resources>

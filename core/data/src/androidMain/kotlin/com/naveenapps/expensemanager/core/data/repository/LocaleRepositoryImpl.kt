@@ -4,7 +4,6 @@ import android.content.res.Resources
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
-import com.naveenapps.expensemanager.core.data.R
 import com.naveenapps.expensemanager.core.datastore.LocaleDataStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.AppLocale
@@ -13,13 +12,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-
-const val SYSTEM_DEFAULT_LOCALE_TAG = ""
-
-val defaultLocale = AppLocale(
-    SYSTEM_DEFAULT_LOCALE_TAG,
-    R.string.system_default,
-)
 
 class LocaleRepositoryImpl(
     private val dataStore: LocaleDataStore,
@@ -60,31 +52,8 @@ class LocaleRepositoryImpl(
     }
 
     override fun getLocales(): List<AppLocale> {
-        // Ordered by actual on-device/app language usage rather than raw speaker counts. These
-        // diverge in populous markets where a large share of smartphone users default to English
-        // for apps despite it not being the majority spoken language (India, Nigeria, Philippines,
-        // Pakistan), versus markets like Indonesia, Brazil, and Japan where the local language is
-        // used on-device almost universally. System default and English stay first since one is a
-        // meta-option and the other is the app's base/fallback language.
-        return listOf(
-            defaultLocale,
-            AppLocale("en", R.string.language_english),
-            AppLocale("zh", R.string.language_chinese),
-            AppLocale("es", R.string.language_spanish),
-            AppLocale("id", R.string.language_indonesian),
-            AppLocale("pt", R.string.language_portuguese),
-            AppLocale("hi", R.string.language_hindi),
-            AppLocale("ar", R.string.language_arabic),
-            AppLocale("ru", R.string.language_russian),
-            AppLocale("fr", R.string.language_french),
-            AppLocale("ja", R.string.language_japanese),
-            AppLocale("vi", R.string.language_vietnamese),
-            AppLocale("tr", R.string.language_turkish),
-            AppLocale("de", R.string.language_german),
-            AppLocale("ko", R.string.language_korean),
-            AppLocale("it", R.string.language_italian),
-            AppLocale("pl", R.string.language_polish),
-        ).withDeviceLocaleFirst()
+        // The shared list (AppLocales.kt), with the phone's own language moved up.
+        return APP_LOCALES.withDeviceLocaleFirst()
     }
 
     /**

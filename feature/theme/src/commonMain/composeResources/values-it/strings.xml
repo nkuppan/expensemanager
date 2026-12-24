@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">Scegli tema</string>
+    <string name="light">Chiaro</string>
+    <string name="dark">Scuro</string>
+    <string name="set_by_battery_saver">Impostato dal risparmio energetico</string>
+    <string name="system_default">Predefinito di sistema</string>
+</resources>

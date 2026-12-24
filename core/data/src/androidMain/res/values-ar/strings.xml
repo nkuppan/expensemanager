@@ -20,9 +20,5 @@
     <string name="total_expense">إجمالي المصروفات</string>
     <string name="net_balance">صافي الرصيد</string>
 
-    <string name="light">فاتح</string>
-    <string name="dark">داكن</string>
-    <string name="set_by_battery_saver">يُحدَّد بواسطة توفير البطارية</string>
-    <string name="system_default">افتراضي النظام</string>
 
 </resources>

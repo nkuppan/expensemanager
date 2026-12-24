@@ -12,6 +12,7 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.naveenapps.expensemanager.core.datastore.ThemeDataStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.model.ThemeMode
 import com.naveenapps.expensemanager.core.repository.ThemeRepository
 import com.naveenapps.expensemanager.core.repository.VersionCheckerRepository
 import com.naveenapps.expensemanager.core.testing.BaseCoroutineTest
@@ -50,7 +51,7 @@ class ThemeRepositoryImplTest : BaseCoroutineTest() {
     @Test
     fun saveThemeShouldReturnTrue() = runTest {
         val response = repository.saveTheme(
-            defaultTheme.copy(mode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM),
+            defaultTheme.copy(mode = ThemeMode.SYSTEM),
         )
 
         Truth.assertThat(response).isNotNull()
@@ -64,7 +65,7 @@ class ThemeRepositoryImplTest : BaseCoroutineTest() {
             Truth.assertThat(theme).isNotNull()
             Truth.assertThat(theme).isEqualTo(defaultTheme)
 
-            val modifiedTheme = defaultTheme.copy(mode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+            val modifiedTheme = defaultTheme.copy(mode = ThemeMode.SYSTEM)
             repository.saveTheme(modifiedTheme)
 
             val updatedTheme = awaitItem()
@@ -100,7 +101,7 @@ class ThemeRepositoryImplTest : BaseCoroutineTest() {
 
     @Test
     fun applyThemeShouldReuseTheSavedThemeInsteadOfForcingDark() = runTest {
-        repository.saveTheme(defaultTheme.copy(mode = AppCompatDelegate.MODE_NIGHT_NO))
+        repository.saveTheme(defaultTheme.copy(mode = ThemeMode.LIGHT))
 
         repository.applyTheme()
 

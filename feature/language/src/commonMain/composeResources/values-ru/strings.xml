@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_language">Выбрать язык</string>
+    <string name="language">Язык</string>
+    <string name="system_default">Системная по умолчанию</string>
+</resources>

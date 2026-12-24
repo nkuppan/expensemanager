@@ -20,9 +20,5 @@
     <string name="total_expense">Tổng chi tiêu</string>
     <string name="net_balance">Số dư ròng</string>
 
-    <string name="light">Sáng</string>
-    <string name="dark">Tối</string>
-    <string name="set_by_battery_saver">Đặt theo chế độ tiết kiệm pin</string>
-    <string name="system_default">Mặc định hệ thống</string>
 
 </resources>

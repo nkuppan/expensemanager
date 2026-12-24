@@ -20,9 +20,5 @@
     <string name="total_expense">总支出</string>
     <string name="net_balance">净余额</string>
 
-    <string name="light">浅色</string>
-    <string name="dark">深色</string>
-    <string name="set_by_battery_saver">由省电模式设置</string>
-    <string name="system_default">系统默认</string>
 
 </resources>

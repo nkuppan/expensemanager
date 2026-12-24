@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="choose_theme">اختيار السمة</string>
+    <string name="light">فاتح</string>
+    <string name="dark">داكن</string>
+    <string name="set_by_battery_saver">يُحدَّد بواسطة توفير البطارية</string>
+    <string name="system_default">افتراضي النظام</string>
+</resources>

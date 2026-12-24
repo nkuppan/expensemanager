@@ -20,9 +20,5 @@
     <string name="total_expense">총 지출</string>
     <string name="net_balance">순 잔액</string>
 
-    <string name="light">라이트</string>
-    <string name="dark">다크</string>
-    <string name="set_by_battery_saver">배터리 절약 모드에 따라 설정됨</string>
-    <string name="system_default">시스템 기본값</string>
 
 </resources>

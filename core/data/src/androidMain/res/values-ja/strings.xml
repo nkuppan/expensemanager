@@ -20,9 +20,5 @@
     <string name="total_expense">支出合計</string>
     <string name="net_balance">純残高</string>
 
-    <string name="light">ライト</string>
-    <string name="dark">ダーク</string>
-    <string name="set_by_battery_saver">バッテリーセーバーによる設定</string>
-    <string name="system_default">システムのデフォルト</string>
 
 </resources>

@@ -20,9 +20,5 @@
     <string name="total_expense">Gastos totales</string>
     <string name="net_balance">Saldo neto</string>
 
-    <string name="light">Claro</string>
-    <string name="dark">Oscuro</string>
-    <string name="set_by_battery_saver">Definido por el ahorro de batería</string>
-    <string name="system_default">Predeterminado del sistema</string>
 
 </resources>
