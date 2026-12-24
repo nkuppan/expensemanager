@@ -2,10 +2,12 @@ package com.naveenapps.expensemanager.core.data.repository
 
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.foundation.endOfDayMillis
 import com.naveenapps.expensemanager.core.foundation.getThisMonthRange
 import com.naveenapps.expensemanager.core.foundation.getThisWeekRange
 import com.naveenapps.expensemanager.core.foundation.getThisYearRange
 import com.naveenapps.expensemanager.core.foundation.getTodayRange
+import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.DateRangeModel
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.GroupType
@@ -82,10 +84,32 @@ class DateRangeFilterRepositoryImpl(
     }
 
     private suspend fun getOriginalDateRangeValues(dateRangeType: DateRangeType): List<Long> {
-        if (!isNavigated && dateRangeType != DateRangeType.ALL && dateRangeType != DateRangeType.CUSTOM) {
-            return getCurrentDateRanges(dateRangeType)
+        val stored = if (!isNavigated && dateRangeType != DateRangeType.ALL && dateRangeType != DateRangeType.CUSTOM) {
+            null
+        } else {
+            getDateRange()
         }
-        return getDateRange() ?: getCurrentDateRanges(dateRangeType)
+        val values = stored ?: getCurrentDateRanges(dateRangeType)
+        return if (dateRangeType == DateRangeType.CUSTOM && stored != null) {
+            values.withInclusiveEndDay()
+        } else {
+            values
+        }
+    }
+
+    /**
+     * The custom range picker stores both bounds at the start of the picked day, but the user
+     * picked the whole day. Extend the end bound to the last millisecond of that day (same
+     * inclusive-end convention as the budget period bounds) so BETWEEN queries keep the end day
+     * inside the range — otherwise every custom range silently loses its last day and a
+     * single-day range matches nothing. Normalized on read, so previously saved ranges are
+     * repaired too; built-in ranges already end at the start of their next period.
+     */
+    private fun List<Long>.withInclusiveEndDay(): List<Long> = if (size == 2) {
+        val zone = timeZone()
+        listOf(this[0], Instant.fromEpochMilliseconds(this[1]).toLocalDateIn(zone).endOfDayMillis(zone))
+    } else {
+        this
     }
 
     private fun getCurrentDateRanges(dateRangeType: DateRangeType): List<Long> = when (dateRangeType) {
