@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="analysis">Analysis</string>
+    <string name="select_currency">Select currency</string>
+    <string name="reminder_notification">Notification</string>
+    <string name="info">Info</string>
+    <string name="about_the_app_information">About app information</string>
+    <string name="rate_us_message">It will help us to grow better</string>
+    <string name="currency">Currency Customise</string>
+    <string name="selected_daily_reminder_time">We will remind you to add your expense at every on time</string>
+    <string name="rate_us">Rate Us</string>
+    <string name="choose_web_browser">Choose web browser</string>
+
+    <string name="export">Export</string>
+    <string name="export_message">Export your data and analyse in your preferred format</string>
+
+    <string name="filter">Filter</string>
+    <string name="filter_message">Can select the date filter to view expenses</string>
+
+    <string name="developed_by">Developed by Naveen Kumar Kuppan</string>
+    <string name="system_default">System Default</string>
+    <string name="app_version">Version: %1$s</string>
+    <string name="advanced">Advanced</string>
+    <string name="advanced_config_message">Manage advanced configurations for the app</string>
+    <string name="default_account">Default Account</string>
+    <string name="default_expense_category">Default Expense Category</string>
+    <string name="default_income_category">Default Income Category</string>
+    <string name="accounts_re_order">Accounts Re-Order</string>
+    <string name="accounts_re_order_message">Can change the order of the accounts list on the dashboard.</string>
+    <string name="restore">Restore</string>
+    <string name="defaults">Defaults</string>
+    <string name="others">Other Settings</string>
+
+    <string name="personalization">Personalization</string>
+    <string name="notifications">Notifications</string>
+    <string name="data_and_backup"><![CDATA[Data & Backup]]></string>
+    <string name="security">Security</string>
+    <string name="support">Support</string>
+
+    <string name="compact_summary">Compact Summary</string>
+    <string name="compact_summary_message">Show a smaller summary widget on the home screen</string>
+
+    <string name="app_lock">App Lock</string>
+    <string name="app_lock_message">Require biometric or device credentials when opening the app</string>
+    <string name="block_screenshots">Block screenshots</string>
+    <string name="block_screenshots_message">Stop screenshots and screen recording, and hide the app in recent apps</string>
+    <string name="share_app">Share the app</string>
+    <string name="share_app_message">Tell a friend about Expense Manager</string>
+    <string name="share_app_text">I use Expense Manager to track my spending. It is free and keeps my data on my phone: %1$s</string>
+
+    <string name="backup_success">Backup saved</string>
+    <string name="backup_failed">Couldn't create the backup. Please try again.</string>
+    <string name="restore_failed">Couldn't restore the backup. Please try again.</string>
+    <string name="restore_invalid_file">This file isn't an Expense Manager backup.</string>
+    <string name="restore_newer_version">This backup is from a newer version of the app. Update the app and try again.</string>
+    <string name="restore_confirm_title">Restore this backup?</string>
+    <string name="restore_confirm_action">Restore</string>
+    <string name="no_file_picker">No file manager found on this device.</string>
+    <string name="recurring_transactions_setting">Recurring transactions</string>
+    <string name="recurring_transactions_setting_message">Rent, subscriptions and salary logged for you</string>
+    <string name="restore_passphrase_title">Enter the backup passphrase</string>
+    <string name="restore_passphrase_message">This backup is protected with a passphrase.</string>
+    <string name="passphrase_label">Passphrase</string>
+    <string name="restore_wrong_passphrase">Wrong passphrase. Please try again.</string>
+    <!-- Developer section: debug builds only, so these aren't translated. -->
+    <string name="developer" translatable="false">Developer</string>
+    <string name="demo_data" translatable="false">Load demo data</string>
+    <string name="demo_data_message" translatable="false">Replace everything with 3 months of sample data, including lent, borrowed and recurring entries (uses your current currency and language)</string>
+    <string name="demo_data_loading" translatable="false">Loading demo data…</string>
+    <string name="demo_data_confirm_title" translatable="false">Replace all data?</string>
+    <string name="demo_data_confirm_message" translatable="false">This deletes every account, transaction, budget, lent or borrowed record and recurring rule in this debug app and adds sample data instead. Set the currency and app language you want first.</string>
+    <string name="demo_data_confirm_action" translatable="false">Replace</string>
+    <string name="demo_data_loaded" translatable="false">Demo data loaded</string>
+    <string name="demo_data_failed" translatable="false">Couldn't load demo data — see Logcat (tag DemoData)</string>
+    <string name="transaction_entry">Transaction entry</string>
+    <string name="auto_open_calculator">Open calculator automatically</string>
+    <string name="auto_open_calculator_message">Show the calculator as soon as you add a new transaction</string>
+    <string name="auto_backup">Automatic backup</string>
+    <string name="auto_backup_folder">Backup folder</string>
+    <string name="auto_backup_daily">Daily</string>
+    <string name="auto_backup_weekly">Weekly</string>
+    <string name="auto_backup_now">Back up now</string>
+    <string name="auto_backup_folder_unavailable">Can't reach the backup folder. Choose it again.</string>
+    <string name="auto_backup_write_failed">The last backup failed. It will be tried again.</string>
+    <string name="auto_backup_folder_error">Couldn't get access to that folder. Try another one.</string>
+    <string name="backup">Backup</string>
+    <string name="backup_setting_message">Back up now, auto backup and recent backups</string>
+    <string name="restore_setting_message">Bring your data back from a backup</string>
+    <string name="backup_status_ok">Your data is backed up</string>
+    <string name="backup_status_none">No backup yet</string>
+    <string name="backup_status_none_message">Back up now to keep a copy of your data</string>
+    <string name="backup_status_failed">Last backup failed</string>
+    <string name="backup_last">Last backup: %1$s</string>
+    <string name="backup_folder_inside_app">Inside the app (removed if you uninstall it)</string>
+    <string name="backup_folder_change">Change</string>
+    <string name="backup_folder_choose">Choose</string>
+    <string name="auto_backup_subtitle">Back up all your data automatically</string>
+    <string name="auto_backup_monthly">Monthly</string>
+    <string name="auto_backup_next">Next auto backup: %1$s</string>
+    <string name="auto_backup_next_soon">The first auto backup runs shortly</string>
+    <string name="recent_backups">Recent backups</string>
+    <string name="no_backups_yet">No backups yet</string>
+    <string name="backup_kind_manual">Manual</string>
+    <string name="backup_kind_auto">Auto</string>
+    <string name="backup_inside_app">Inside the app</string>
+    <string name="share_backup">Share backup</string>
+    <string name="share_backup_message">Add a passphrase to encrypt the shared copy. You'll need it to restore, and it can't be recovered if you forget it. Leave it empty to share the backup as it is.</string>
+    <string name="share_action">Share</string>
+    <string name="share_backup_failed">Couldn't prepare the backup to share.</string>
+    <string name="restore_warning_title">Restoring replaces your data</string>
+    <string name="restore_warning_message">Everything in the app now is replaced by the backup you choose. Back up first if you want to keep it.</string>
+    <string name="restore_choose_file">Choose a backup file</string>
+    <string name="restore_choose_file_message">From Files, Drive, email or another app</string>
+    <string name="backups_on_device">Backups on this device</string>
+    <string name="restore_confirm_backup_message">Your current data will be replaced with the backup from %1$s, and the app will restart.</string>
+    <string name="auto_backup_info">The newest %1$d auto backups are kept and older ones are deleted; manual backups are never deleted. Backups inside the app are removed if you uninstall it, so choose a folder to keep them safe. Backups use the app's built-in key; share one with a passphrase for extra protection.</string>
+    <!-- Settings → Defaults: the bottom-bar tab the app opens on. -->
+    <string name="landing_page">Open the app on</string>
+    <string name="landing_home">Home</string>
+    <string name="landing_analysis">Analysis</string>
+    <string name="landing_transactions">Transactions</string>
+    <string name="landing_categories">Categories</string>
+    <!-- Settings main screen (General / Your data / Security / More) and Preferences. -->
+    <string name="general">General</string>
+    <string name="reminders">Reminders</string>
+    <string name="your_data">Your data</string>
+    <string name="backup_and_restore">Backup &amp; restore</string>
+    <string name="more">More</string>
+    <string name="preferences">Preferences</string>
+    <string name="preferences_message">Defaults for new entries, Home and more</string>
+    <string name="debts_setting">People &amp; debts</string>
+    <string name="debts_setting_message">Money you lent or borrowed</string>
+    <string name="date_format">Date format</string>
+    <string name="time_format">Time format</string>
+    <string name="time_format_12_hour">12-hour</string>
+    <string name="time_format_24_hour">24-hour</string>
+</resources>

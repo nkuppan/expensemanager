@@ -1,21 +1,68 @@
 plugins {
-    id("naveenapps.plugin.android.feature")
-    id("naveenapps.plugin.kotlin.basic")
-    id("naveenapps.plugin.compose")
-    id("naveenapps.plugin.di")
+    // Kotlin Multiplatform with Compose Multiplatform (OpenSpec change
+    // make-settings-multiplatform). The view models, state, Koin module, the Settings and
+    // Preferences screens are commonMain; Backup & restore (folder and file pickers, Google Drive
+    // authorization, restart) stay in androidMain.
+    id("naveenapps.plugin.kmp.library")
+    id("naveenapps.plugin.kmp.compose")
+    // AGP's KMP plugin has no lint task for the main sources; com.android.lint adds `lint` for
+    // them, so the design-system rules keep covering this feature (as feature:transaction).
+    id("com.android.lint")
 }
 
-android {
-    namespace = "com.naveenapps.expensemanager.feature.settings"
+// CI and the verify commands run the root `lintDebug`, which only reaches modules that have that
+// task: route it to this module's lint.
+tasks.register("lintDebug") {
+    group = "verification"
+    description = "Runs Android lint (with the design-system checks) on feature:settings."
+    dependsOn("lint")
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            implementation(project(":core:domain"))
+            implementation(project(":core:designsystem"))
+            implementation(project(":core:repository"))
+            implementation(project(":core:navigation"))
+            implementation(project(":core:foundation"))
+            implementation(project(":core:settings"))
+            implementation(project(":feature:filter"))
+            implementation(project(":feature:theme"))
+            implementation(project(":feature:language"))
+            implementation(project(":feature:about"))
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.compose.mp.lifecycle.runtimeCompose)
+            implementation(libs.compose.mp.lifecycle.viewmodelCompose)
+            implementation(libs.compose.mp.lifecycle.viewmodelSavedstate)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose.viewmodel)
+        }
+        getByName("androidMain").dependencies {
+            // What naveenapps.plugin.android.feature, .compose and .di gave the Android library.
+            implementation(libs.kotlinx.coroutines.android)
+            implementation(project.dependencies.platform(libs.androidx.compose.bom))
+            implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.koin.android)
+            implementation(libs.koin.android.compose)
+            // Backup & restore: pickers, share sheet, restart, and the app's share link.
+            implementation(project(":core:common"))
+            implementation(libs.androidx.activity.compose)
+            // Google's authorization dialog for the optional Drive backup (an Activity-bound consent flow).
+            implementation(libs.google.play.services.auth)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(project(":core:testing"))
+        }
+    }
 }
 
 dependencies {
-    // Google's authorization dialog for the optional Drive backup (an Activity-bound consent flow).
-    implementation(libs.google.play.services.auth)
-    implementation(project(":feature:export"))
-    implementation(project(":feature:filter"))
-    implementation(project(":feature:reminder"))
-    implementation(project(":feature:theme"))
-    implementation(project(":feature:language"))
-    implementation(project(":feature:about"))
+    // Design system lint checks (see CLAUDE.md "Design system"), as every feature module.
+    add("lintChecks", project(":lint-rules"))
+    // Android Studio's preview renderer, kept off the published dependencies (as core:designsystem).
+    add("androidRuntimeClasspath", platform(libs.androidx.compose.bom))
+    add("androidRuntimeClasspath", libs.androidx.compose.ui.tooling)
 }
