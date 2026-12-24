@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories">Categories</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="no_category_available">No category available\nTap + button to create your categories</string>
+    <string name="no_transactions_available">No transactions available for the selected period.\nTap + button to note your transactions</string>
+    <string name="category_selection_message">Should select at least one category to proceed</string>
+    <string name="select_account">Select Account</string>
+    <string name="clear_all">Clear All</string>
+    <string name="select">Select</string>
+    <string name="select_category">Select Category</string>
+
+    <string name="delete_item_message">Do you really want to delete this item?</string>
+    <string name="cancel">Cancel</string>
+    <string name="category">Category</string>
+    <string name="category_name">Category Name</string>
+
+    <string name="category_create_error">Unknown error occurred while inserting category</string>
+    <string name="category_name_error">Name shouldn't be null</string>
+    <string name="category_create_success">Category created/modified successfully</string>
+    <string name="category_delete_error_message">Unable to delete this category</string>
+    <string name="category_delete_message">Deleting this category will also delete all of its transactions and remove it from any budgets it's part of. This can't be undone.</string>
+    <string name="default_category_name_locked_message">This is a default category, so its name follows your selected app language and can't be renamed.</string>
+    <string name="edit">Edit</string>
+    <string name="add_new">Add New</string>
+
+    <string name="edit_category">Edit Category</string>
+    <string name="create_category">Create Category</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="preview">Preview</string>
+    <string name="details">Details</string>
+    <string name="appearance">Appearance</string>
+    <string name="category_type">Category Type</string>
+    <string name="category_name_placeholder">Category Name</string>
+
+    <string name="add_category">Add Category</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="category_transactions">Transactions</string>
+    <string name="category_share_of_total">%1$s of total</string>
+    <string name="tap_chart_to_switch_to">"Tap chart to switch to "</string>
+
+    <plurals name="category_count">
+        <item quantity="one">%1$d category</item>
+        <item quantity="other">%1$d categories</item>
+    </plurals>
+
+    <plurals name="items_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="search_categories">Search categories</string>
+
+    <string name="category_default_expense">Default expense category</string>
+    <string name="category_default_income">Default income category</string>
+    <string name="category_default_badge">Default</string>
+    <string name="category_default_expense_help">Tap a circle to set the default for new expenses</string>
+    <string name="category_default_income_help">Tap a circle to set the default for new income</string>
+    <string name="error_save_failed">Couldn't save. Please try again.</string>
+    <string name="error_delete_failed">Couldn't delete. Please try again.</string>
+</resources>

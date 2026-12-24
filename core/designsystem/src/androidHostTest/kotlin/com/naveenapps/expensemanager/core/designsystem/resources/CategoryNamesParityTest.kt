@@ -41,13 +41,13 @@ class CategoryNamesParityTest {
 
     @Test
     fun accountSheetStringsMatchFeatureAccount() = assertSame(
-        "../../feature/account/src/main/res",
+        "../../feature/account/src/commonMain/composeResources",
         listOf("select_account", "search_accounts", "available_limit"),
     )
 
     @Test
     fun categorySheetStringsMatchFeatureCategory() = assertSame(
-        "../../feature/category/src/main/res",
+        "../../feature/category/src/commonMain/composeResources",
         listOf("select_category", "search_categories"),
     )
 }
