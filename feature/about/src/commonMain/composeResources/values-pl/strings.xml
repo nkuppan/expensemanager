@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="developed_by">Opracowane przez Naveen Kumar Kuppan</string>
+    <string name="system_default">Domyślne systemowe</string>
+    <string name="app_version">Wersja: %1$s</string>
+    <string name="about_us">O nas</string>
+    <string name="privacy_policy">Polityka prywatności</string>
+    <string name="terms_and_conditions">Warunki korzystania</string>
+    <string name="licenses">Licencje open source</string>
+    <string name="search_libraries">Szukaj bibliotek</string>
+    <string name="open_license">Otwórz licencję</string>
+    <string name="licenses_unavailable">Licencje nie są dołączone do tej wersji.</string>
+    <string name="about_email">E-mail</string>
+</resources>

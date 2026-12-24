@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="developed_by">नवीन कुमार कुप्पन द्वारा बनाया गया</string>
+    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="app_version">वर्शन: %1$s</string>
+    <string name="about_us">हमारे बारे में</string>
+    <string name="privacy_policy">प्राइवेसी पॉलिसी</string>
+    <string name="terms_and_conditions">नियम और शर्तें</string>
+    <string name="licenses">ओपन सोर्स लाइसेंस</string>
+    <string name="search_libraries">लाइब्रेरी खोजें</string>
+    <string name="open_license">लाइसेंस खोलें</string>
+    <string name="licenses_unavailable">इस बिल्ड में लाइसेंस शामिल नहीं हैं।</string>
+    <string name="about_email">ईमेल</string>
+</resources>
