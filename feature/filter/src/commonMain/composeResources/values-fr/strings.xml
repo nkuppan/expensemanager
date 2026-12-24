@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="date_filter">Filtrer par date</string>
+    <string name="from_date">Date de début</string>
+    <string name="to_date">Date de fin</string>
+    <string name="cancel">Annuler</string>
+    <string name="select">Sélectionner</string>
+    <string name="transaction_type">Type de transaction</string>
+    <string name="accounts">Comptes</string>
+    <string name="categories">Catégories</string>
+    <string name="apply">Appliquer</string>
+    <string name="filtered_by">Filtré par</string>
+    <string name="custom">Personnalisé</string>
+
+    <string name="filters">Filtres</string>
+    <string name="clear_all">Tout effacer</string>
+    <plurals name="filters_selected">
+        <item quantity="one">%1$d filtre sélectionné</item>
+        <item quantity="other">%1$d filtres sélectionnés</item>
+    </plurals>
+    <string name="filter_type_transfer">Virement</string>
+    <string name="date_range_today">Aujourd'hui</string>
+    <string name="date_range_this_week">Cette semaine</string>
+    <string name="date_range_this_month">Ce mois-ci</string>
+    <string name="date_range_this_year">Cette année</string>
+    <string name="date_range_all_time">Toute la période</string>
+</resources>

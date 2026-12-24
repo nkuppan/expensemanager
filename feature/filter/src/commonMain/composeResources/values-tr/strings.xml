@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="date_filter">Tarihe Göre Filtrele</string>
+    <string name="from_date">Başlangıç tarihi</string>
+    <string name="to_date">Bitiş tarihi</string>
+    <string name="cancel">İptal</string>
+    <string name="select">Seç</string>
+    <string name="transaction_type">İşlem Türü</string>
+    <string name="accounts">Hesaplar</string>
+    <string name="categories">Kategoriler</string>
+    <string name="apply">Uygula</string>
+    <string name="filtered_by">Şuna göre filtrelendi</string>
+    <string name="custom">Özel</string>
+
+    <string name="filters">Filtreler</string>
+    <string name="clear_all">Tümünü temizle</string>
+    <plurals name="filters_selected">
+        <item quantity="one">%1$d filtre seçildi</item>
+        <item quantity="other">%1$d filtre seçildi</item>
+    </plurals>
+    <string name="filter_type_transfer">Transfer</string>
+    <string name="date_range_today">Bugün</string>
+    <string name="date_range_this_week">Bu Hafta</string>
+    <string name="date_range_this_month">Bu Ay</string>
+    <string name="date_range_this_year">Bu Yıl</string>
+    <string name="date_range_all_time">Tüm zamanlar</string>
+</resources>
