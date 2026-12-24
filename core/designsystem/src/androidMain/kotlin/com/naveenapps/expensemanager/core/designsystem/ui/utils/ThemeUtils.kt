@@ -13,12 +13,6 @@ fun getColorValue(colorValue: String?): Int = runCatching {
 }.getOrNull() ?: Color.BLACK
 
 @Composable
-fun getIncomeColor() = LocalExpenseManagerColors.current.income
-
-@Composable
-fun getExpenseColor() = LocalExpenseManagerColors.current.expense
-
-@Composable
 fun getBalanceColor() = colorResource(id = R.color.black_100)
 
 @Composable

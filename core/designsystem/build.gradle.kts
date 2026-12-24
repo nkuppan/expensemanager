@@ -50,6 +50,9 @@ kotlin {
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
+            // Category donut (PieChartView). Vico 3's compose artifact is Compose Multiplatform
+            // (OpenSpec change move-category-transactions-to-common).
+            implementation(libs.vico.compose)
         }
         // BackHandler's iOS actual (OpenSpec change move-remaining-designsystem-components-to-common,
         // design D5). Android keeps the activity's OnBackPressedDispatcher, so it isn't added there.
@@ -63,8 +66,6 @@ kotlin {
         getByName("androidMain").dependencies {
             implementation(project(":core:common"))
             api(libs.accompanist.permissions)
-            // Category donut (PieChartView); Vico replaced MPAndroidChart.
-            implementation(libs.vico.compose)
             implementation(libs.coil.compose)
             // What com.naveenapps:designsystem exported to every module that uses this one, before
             // its theme moved here (make-designsystem-resources-multiplatform, design D4).
