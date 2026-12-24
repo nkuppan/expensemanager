@@ -7,7 +7,6 @@
 
     <string name="select">اختيار</string>
 
-    <string name="title_home">الرئيسية</string>
     <string name="view_all">عرض الكل</string>
     <string name="accounts">حساب</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">اختيار الأيقونة</string>
 
 
-    <string name="categories">الفئات</string>
     <string name="total">الإجمالي</string>
     <string name="transaction_summary">الملخص</string>
     <string name="clear_all">مسح الكل</string>
@@ -37,18 +35,11 @@
     <string name="cancel">إلغاء</string>
     <string name="ok">موافق</string>
     <string name="settings">الإعدادات</string>
-    <string name="analysis">التحليل</string>
-    <string name="transaction">معاملة</string>
 
     <string name="app_lock_title">فتح قفل مدير المصروفات</string>
     <string name="app_lock_description">تحقق من هويتك للمتابعة</string>
     <string name="app_lock_unlock">فتح القفل</string>
 
-    <string name="reminder_primer_title">لا تفوّت أي مصروف</string>
-    <string name="reminder_primer_description">احصل على تذكير لطيف واحد يوميًا لتسجيل ما أنفقته. يستغرق ذلك ثوانٍ ويحافظ على دقة ميزانياتك.</string>
-    <string name="reminder_primer_turn_on">تفعيل التذكير اليومي</string>
-    <string name="reminder_primer_not_now">ليس الآن</string>
-    <string name="reminder_primer_footnote">يمكنك تغيير الوقت أو إيقاف التذكير في أي وقت من الإعدادات.</string>
     <string name="shortcut_add_expense_short">إضافة مصروف</string>
     <string name="shortcut_add_expense_long">إضافة مصروف جديد</string>
 

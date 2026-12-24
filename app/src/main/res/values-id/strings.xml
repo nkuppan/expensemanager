@@ -7,7 +7,6 @@
 
     <string name="select">Pilih</string>
 
-    <string name="title_home">Beranda</string>
     <string name="view_all">Lihat semua</string>
     <string name="accounts">Akun</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">Pilih Ikon</string>
 
 
-    <string name="categories">Kategori</string>
     <string name="total">Total</string>
     <string name="transaction_summary">Ringkasan</string>
     <string name="clear_all">Hapus Semua</string>
@@ -37,18 +35,11 @@
     <string name="cancel">Batal</string>
     <string name="ok">OK</string>
     <string name="settings">Pengaturan</string>
-    <string name="analysis">Analisis</string>
-    <string name="transaction">Transaksi</string>
 
     <string name="app_lock_title">Buka Kunci Expense Manager</string>
     <string name="app_lock_description">Verifikasi identitas Anda untuk melanjutkan</string>
     <string name="app_lock_unlock">Buka Kunci</string>
 
-    <string name="reminder_primer_title">Jangan lewatkan satu pun pengeluaran</string>
-    <string name="reminder_primer_description">Dapatkan satu pengingat setiap hari untuk mencatat pengeluaran Anda. Hanya butuh beberapa detik dan anggaran Anda tetap akurat.</string>
-    <string name="reminder_primer_turn_on">Aktifkan pengingat harian</string>
-    <string name="reminder_primer_not_now">Nanti saja</string>
-    <string name="reminder_primer_footnote">Anda dapat mengubah waktunya atau mematikannya kapan saja di Pengaturan.</string>
     <string name="shortcut_add_expense_short">Tambah pengeluaran</string>
     <string name="shortcut_add_expense_long">Tambah pengeluaran baru</string>
 

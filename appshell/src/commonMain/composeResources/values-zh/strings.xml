@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">首页</string>
+    <string name="home_tab_analysis">分析</string>
+    <string name="home_tab_transactions">交易</string>
+    <string name="home_tab_categories">分类</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">不再漏记任何一笔支出</string>
+    <string name="reminder_primer_description">每天收到一次温和的提醒来记录您的支出。只需几秒钟，就能让预算保持准确。</string>
+    <string name="reminder_primer_turn_on">开启每日提醒</string>
+    <string name="reminder_primer_not_now">暂不</string>
+    <string name="reminder_primer_footnote">您可以随时在设置中更改时间或关闭提醒。</string>
+</resources>

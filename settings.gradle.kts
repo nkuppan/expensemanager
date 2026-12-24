@@ -74,6 +74,7 @@ include(":feature:settings")
 include(":feature:theme")
 include(":feature:transaction")
 include(":feature:about")
+include(":appshell")
 include(":core:settings")
 
 include(":lint-rules")

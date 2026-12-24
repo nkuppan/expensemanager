@@ -7,7 +7,6 @@
 
     <string name="select">Seleccionar</string>
 
-    <string name="title_home">Inicio</string>
     <string name="view_all">Ver todo</string>
     <string name="accounts">Cuenta</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">Elegir ícono</string>
 
 
-    <string name="categories">Categorías</string>
     <string name="total">Total</string>
     <string name="transaction_summary">Resumen</string>
     <string name="clear_all">Borrar todo</string>
@@ -37,18 +35,11 @@
     <string name="cancel">Cancelar</string>
     <string name="ok">Aceptar</string>
     <string name="settings">Ajustes</string>
-    <string name="analysis">Análisis</string>
-    <string name="transaction">Transacción</string>
 
     <string name="app_lock_title">Desbloquear Expense Manager</string>
     <string name="app_lock_description">Verifica tu identidad para continuar</string>
     <string name="app_lock_unlock">Desbloquear</string>
 
-    <string name="reminder_primer_title">No olvides ningún gasto</string>
-    <string name="reminder_primer_description">Recibe un recordatorio diario para registrar lo que gastaste. Toma segundos y mantiene tus presupuestos precisos.</string>
-    <string name="reminder_primer_turn_on">Activar recordatorio diario</string>
-    <string name="reminder_primer_not_now">Ahora no</string>
-    <string name="reminder_primer_footnote">Puedes cambiar la hora o desactivarlo cuando quieras en Ajustes.</string>
     <string name="shortcut_add_expense_short">Añadir gasto</string>
     <string name="shortcut_add_expense_long">Añadir un nuevo gasto</string>
 

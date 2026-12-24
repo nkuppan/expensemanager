@@ -16,6 +16,13 @@ targets:
       - ExpenseManagerSmoke
     # A shared scheme, so `xcodebuild -scheme ExpenseManagerSmoke` works without opening Xcode first.
     scheme: {}
+    # The app's languages, so iOS offers them in Settings → the app → Language (per-app language;
+    # OpenSpec change add-ios-theme-and-language). Merged with the generated Info.plist keys.
+    info:
+      path: ExpenseManagerSmoke/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, zh, es, id, pt, hi, ar, ru, fr, ja, vi, tr, de, ko, it, pl]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.naveenapps.expensemanager.smoke

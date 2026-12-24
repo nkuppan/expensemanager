@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">홈</string>
+    <string name="home_tab_analysis">분석</string>
+    <string name="home_tab_transactions">거래</string>
+    <string name="home_tab_categories">카테고리</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">지출을 놓치지 마세요</string>
+    <string name="reminder_primer_description">하루 한 번 지출을 기록하도록 알려 드려요. 몇 초면 충분하고 예산을 정확하게 유지할 수 있어요.</string>
+    <string name="reminder_primer_turn_on">매일 알림 켜기</string>
+    <string name="reminder_primer_not_now">나중에</string>
+    <string name="reminder_primer_footnote">설정에서 언제든지 시간을 변경하거나 알림을 끌 수 있어요.</string>
+</resources>

@@ -18,6 +18,9 @@ struct ExpenseManagerSmokeApp: App {
                     .tabItem { Label("Receipt", systemImage: "doc.text.viewfinder") }
                 DataView()
                     .tabItem { Label("Data", systemImage: "tray.full") }
+                SharedAppView()
+                    .ignoresSafeArea(.keyboard)
+                    .tabItem { Label("App", systemImage: "square.grid.2x2") }
             }
         }
     }

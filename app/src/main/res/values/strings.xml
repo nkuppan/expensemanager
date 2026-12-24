@@ -7,7 +7,6 @@
 
     <string name="select">Select</string>
 
-    <string name="title_home">Home</string>
     <string name="view_all">View all</string>
     <string name="accounts">Account</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">Choose Icon</string>
 
 
-    <string name="categories">Categories</string>
     <string name="total">Total</string>
     <string name="transaction_summary">Summary</string>
     <string name="clear_all">Clear All</string>
@@ -37,18 +35,11 @@
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
     <string name="settings">Settings</string>
-    <string name="analysis">Analysis</string>
-    <string name="transaction">Transaction</string>
 
     <string name="app_lock_title">Unlock Expense Manager</string>
     <string name="app_lock_description">Verify your identity to continue</string>
     <string name="app_lock_unlock">Unlock</string>
 
-    <string name="reminder_primer_title">Never miss an expense</string>
-    <string name="reminder_primer_description">Get one gentle reminder a day to log what you spent. It takes seconds and keeps your budgets accurate.</string>
-    <string name="reminder_primer_turn_on">Turn on daily reminder</string>
-    <string name="reminder_primer_not_now">Not now</string>
-    <string name="reminder_primer_footnote">You can change the time or turn it off anytime in Settings.</string>
     <string name="shortcut_add_expense_short">Add expense</string>
     <string name="shortcut_add_expense_long">Add a new expense</string>
 

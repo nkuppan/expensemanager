@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">ホーム</string>
+    <string name="home_tab_analysis">分析</string>
+    <string name="home_tab_transactions">取引</string>
+    <string name="home_tab_categories">カテゴリ</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">支出の記録を忘れずに</string>
+    <string name="reminder_primer_description">1日1回、支出を記録するためのリマインダーを受け取りましょう。数秒で終わり、予算を正確に保てます。</string>
+    <string name="reminder_primer_turn_on">毎日のリマインダーをオンにする</string>
+    <string name="reminder_primer_not_now">今はしない</string>
+    <string name="reminder_primer_footnote">時刻の変更やオフはいつでも設定から行えます。</string>
+</resources>

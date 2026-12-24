@@ -3,6 +3,20 @@ plugins {
     id("naveenapps.plugin.kmp.library")
     // The shared transaction form in the smoke app (OpenSpec change make-transaction-form-multiplatform, D8).
     id("naveenapps.plugin.kmp.compose")
+    // The iOS app's open-source licences: collects this framework's dependencies (OpenSpec change
+    // add-ios-open-source-licences). Exported by hand when dependencies change:
+    // ./gradlew :shared:exportLibraryDefinitions
+    // Unfiltered (decided 23 Dec): the plugin finds no iOS-only variant here, so the list is every
+    // target's libraries, a few Android-only ones included.
+    alias(libs.plugins.aboutlibraries)
+}
+
+aboutLibraries {
+    export {
+        // Read by feature:about on iOS (IosLicensesRepository); Android keeps Google's oss-licenses.
+        outputFile = rootProject.file("feature/about/src/iosMain/composeResources/files/aboutlibraries.json")
+        prettyPrint = true
+    }
 }
 
 // The one framework the iOS app links. It holds only Swift-facing entry points that delegate to
@@ -44,9 +58,29 @@ kotlin {
             // TransactionFormController: the shared form, its theme and the navigator it closes on
             // (OpenSpec change make-transaction-form-multiplatform, design D8).
             implementation(project(":feature:transaction"))
+            // The country and currency pickers' view models (OpenSpec change make-country-and-currency-multiplatform).
+            implementation(project(":feature:country"))
+            implementation(project(":feature:currency"))
             implementation(project(":core:navigation"))
+            implementation(project(":core:notification"))
             implementation(project(":core:designsystem"))
             implementation(libs.koin.compose.viewmodel)
+            // The shared app shell and the view models of its screens (OpenSpec change
+            // add-shared-app-shell, D7).
+            implementation(project(":appshell"))
+            implementation(project(":feature:about"))
+            implementation(project(":feature:account"))
+            implementation(project(":feature:analysis"))
+            implementation(project(":feature:budget"))
+            implementation(project(":feature:category"))
+            implementation(project(":feature:dashboard"))
+            implementation(project(":feature:debt"))
+            implementation(project(":feature:filter"))
+            implementation(project(":feature:language"))
+            implementation(project(":feature:settings"))
+            implementation(project(":feature:theme"))
+            implementation(project(":feature:reminder"))
+            implementation(project(":feature:onboarding"))
         }
         iosTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)

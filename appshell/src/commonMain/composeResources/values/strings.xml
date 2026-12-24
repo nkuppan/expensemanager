@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">Home</string>
+    <string name="home_tab_analysis">Analysis</string>
+    <string name="home_tab_transactions">Transaction</string>
+    <string name="home_tab_categories">Categories</string>
+    <string name="not_available_yet_title">Not available yet</string>
+    <string name="not_available_yet_body">This screen comes to iPhone in a later version.</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">Never miss an expense</string>
+    <string name="reminder_primer_description">Get one gentle reminder a day to log what you spent. It takes seconds and keeps your budgets accurate.</string>
+    <string name="reminder_primer_turn_on">Turn on daily reminder</string>
+    <string name="reminder_primer_not_now">Not now</string>
+    <string name="reminder_primer_footnote">You can change the time or turn it off anytime in Settings.</string>
+</resources>

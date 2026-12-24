@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">Accueil</string>
+    <string name="home_tab_analysis">Analyse</string>
+    <string name="home_tab_transactions">Transaction</string>
+    <string name="home_tab_categories">Catégories</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">Ne ratez plus aucune dépense</string>
+    <string name="reminder_primer_description">Recevez un rappel par jour pour noter vos dépenses. Cela prend quelques secondes et garde vos budgets précis.</string>
+    <string name="reminder_primer_turn_on">Activer le rappel quotidien</string>
+    <string name="reminder_primer_not_now">Plus tard</string>
+    <string name="reminder_primer_footnote">Vous pouvez changer l'heure ou le désactiver à tout moment dans les Paramètres.</string>
+</resources>

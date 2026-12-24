@@ -1,7 +1,7 @@
 plugins {
     // Kotlin Multiplatform: Android + iOS (OpenSpec change make-navigation-interface-multiplatform).
-    // The navigator, its commands and the routes are shared; applying commands to a NavController
-    // is androidMain (NavControllerCommands.kt).
+    // The navigator, its commands, the routes and applying commands to a NavController
+    // (NavControllerCommands.kt) are shared (add-shared-app-shell, D4).
     id("naveenapps.plugin.kmp.library")
     kotlin("plugin.serialization")
 }
@@ -15,14 +15,13 @@ kotlin {
             api(libs.kotlinx.coroutines.core)
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
+            // JetBrains multiplatform Navigation 2 (androidx navigation 2.10.0 on Android).
+            // NavController is part of this module's API (handleNavigationCommands); features
+            // and the app shell get it from here.
+            api(libs.compose.mp.navigation.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
-        }
-        getByName("androidMain").dependencies {
-            // Came through com.naveenapps:designsystem until 1.4.36; NavController is part of this
-            // module's Android API (handleNavigationCommands), and features get it from here.
-            api(libs.androidx.navigation.compose)
         }
     }
 }

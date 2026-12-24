@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">الرئيسية</string>
+    <string name="home_tab_analysis">التحليل</string>
+    <string name="home_tab_transactions">معاملة</string>
+    <string name="home_tab_categories">الفئات</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">لا تفوّت أي مصروف</string>
+    <string name="reminder_primer_description">احصل على تذكير لطيف واحد يوميًا لتسجيل ما أنفقته. يستغرق ذلك ثوانٍ ويحافظ على دقة ميزانياتك.</string>
+    <string name="reminder_primer_turn_on">تفعيل التذكير اليومي</string>
+    <string name="reminder_primer_not_now">ليس الآن</string>
+    <string name="reminder_primer_footnote">يمكنك تغيير الوقت أو إيقاف التذكير في أي وقت من الإعدادات.</string>
+</resources>

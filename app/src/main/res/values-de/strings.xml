@@ -7,7 +7,6 @@
 
     <string name="select">Auswählen</string>
 
-    <string name="title_home">Start</string>
     <string name="view_all">Alle anzeigen</string>
     <string name="accounts">Konto</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">Symbol auswählen</string>
 
 
-    <string name="categories">Kategorien</string>
     <string name="total">Gesamt</string>
     <string name="transaction_summary">Zusammenfassung</string>
     <string name="clear_all">Alle löschen</string>
@@ -37,18 +35,11 @@
     <string name="cancel">Abbrechen</string>
     <string name="ok">OK</string>
     <string name="settings">Einstellungen</string>
-    <string name="analysis">Analyse</string>
-    <string name="transaction">Transaktion</string>
 
     <string name="app_lock_title">Expense Manager entsperren</string>
     <string name="app_lock_description">Bestätige deine Identität, um fortzufahren</string>
     <string name="app_lock_unlock">Entsperren</string>
 
-    <string name="reminder_primer_title">Keine Ausgabe mehr vergessen</string>
-    <string name="reminder_primer_description">Erhalte täglich eine kurze Erinnerung, deine Ausgaben einzutragen. Das dauert nur Sekunden und hält deine Budgets genau.</string>
-    <string name="reminder_primer_turn_on">Tägliche Erinnerung aktivieren</string>
-    <string name="reminder_primer_not_now">Nicht jetzt</string>
-    <string name="reminder_primer_footnote">Du kannst die Uhrzeit jederzeit in den Einstellungen ändern oder die Erinnerung ausschalten.</string>
     <string name="shortcut_add_expense_short">Ausgabe hinzufügen</string>
     <string name="shortcut_add_expense_long">Neue Ausgabe hinzufügen</string>
 

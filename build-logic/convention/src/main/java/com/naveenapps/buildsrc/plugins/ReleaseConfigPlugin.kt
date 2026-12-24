@@ -21,10 +21,10 @@ class ReleaseConfigPlugin : Plugin<Project> {
                 group = "release"
                 description = "Warns when the current version has no what's-new or Play release notes."
                 this.versionFile.set(versionFile)
-                whatsNewStrings.set(layout.projectDirectory.file("feature/dashboard/src/main/res/values/strings.xml"))
+                whatsNewStrings.set(layout.projectDirectory.file("feature/dashboard/src/commonMain/composeResources/values/strings.xml"))
                 whatsNewReleases.set(
                     layout.projectDirectory.file(
-                        "feature/dashboard/src/main/kotlin/com/naveenapps/expensemanager/feature/dashboard/" +
+                        "feature/dashboard/src/commonMain/kotlin/com/naveenapps/expensemanager/feature/dashboard/" +
                             "notifications/WhatsNewReleases.kt",
                     ),
                 )

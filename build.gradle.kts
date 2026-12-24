@@ -19,6 +19,7 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.ksp) apply false
+    alias(libs.plugins.aboutlibraries) apply false
     alias(libs.plugins.room3) apply false
     alias(libs.plugins.benchmark) apply false
     alias(libs.plugins.play.publish) apply false

@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.di
 
 import com.naveenapps.expensemanager.MainViewModel
+import com.naveenapps.expensemanager.appshell.di.AppShellViewModelModule
 import com.naveenapps.expensemanager.core.designsystem.components.CommonViewModelModule
 import com.naveenapps.expensemanager.core.settings.di.CoreSettingsModule
 import com.naveenapps.expensemanager.feature.about.di.AboutViewModelModule
@@ -20,7 +21,6 @@ import com.naveenapps.expensemanager.feature.reminder.di.ReminderViewModelModule
 import com.naveenapps.expensemanager.feature.settings.di.SettingsViewModelModule
 import com.naveenapps.expensemanager.feature.theme.di.ThemeViewModelModule
 import com.naveenapps.expensemanager.feature.transaction.di.TransactionViewModelModule
-import com.naveenapps.expensemanager.ui.HomeViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -33,22 +33,12 @@ val MainViewModelModule = module {
             analyticsRepository = get(),
         )
     }
-    viewModel {
-        HomeViewModel(
-            updateReminderStatusUseCase = get(),
-            notificationScheduler = get(),
-            analyticsRepository = get(),
-            reminderTimeRepository = get(),
-            feedbackRepository = get(),
-            appComposeNavigator = get(),
-            settingsRepository = get(),
-        )
-    }
 }
 
 val ViewModelModule = module {
     includes(
         MainViewModelModule,
+        AppShellViewModelModule,
         AccountViewModelModule,
         AnalysisViewModelModule,
         BudgetViewModelModule,

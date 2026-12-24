@@ -74,7 +74,7 @@ class UserPropertiesTracker(
             .launchIn(scope)
 
         themeRepository.getSelectedTheme()
-            .map { themeName(it.mode) }
+            .map { themeName(it.mode.storedValue) }
             .distinctUntilChanged()
             .onEach { set(APP_THEME, it) }
             .catch { Log.w(TAG, "app_theme", it) }

@@ -1,6 +1,9 @@
 package com.naveenapps.expensemanager.shared
 
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelStore
+import com.naveenapps.expensemanager.appshell.HomeViewModel
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.CheckAccountValidationUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.DeleteAccountUseCase
@@ -84,6 +87,8 @@ import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
+import com.naveenapps.expensemanager.feature.country.CountryListViewModel
+import com.naveenapps.expensemanager.feature.currency.CurrencyViewModel
 import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateViewModel
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.numberpad.NumberPadViewModel
@@ -103,8 +108,12 @@ import org.koin.core.context.loadKoinModules
 import org.koin.core.parameter.parametersOf
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
+import platform.Foundation.NSDate
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSRunLoop
 import platform.Foundation.NSTemporaryDirectory
+import platform.Foundation.dateWithTimeIntervalSinceNow
+import platform.Foundation.runUntilDate
 
 /**
  * The iOS Koin graph on the simulator (OpenSpec change wire-koin-for-ios, design D7): what iOS must
@@ -146,8 +155,55 @@ class IosKoinGraphTest {
 
         // As koinViewModel() does: the form reads its arguments from a SavedStateHandle (empty: a
         // new transaction). OpenSpec change make-transaction-form-multiplatform, task 4.1.
-        koin.get<TransactionCreateViewModel> { parametersOf(SavedStateHandle()) }
-        koin.get<NumberPadViewModel>()
+        val store = ViewModelStore()
+        store.put("form", koin.get<TransactionCreateViewModel> { parametersOf(SavedStateHandle()) })
+        store.put("numberPad", koin.get<NumberPadViewModel>())
+        // The pickers (OpenSpec change make-country-and-currency-multiplatform).
+        store.put("countries", koin.get<CountryListViewModel>())
+        store.put("currencies", koin.get<CurrencyViewModel>())
+        // Cleared here, not left for a later test: their work on the main queue would otherwise run
+        // when a later test runs the main loop, against this test's closed database.
+        settleAndClear(store)
+    }
+
+    /** Lets the view models' main-queue work run, then cancels it and lets that finish too. */
+    private fun settleAndClear(store: ViewModelStore) {
+        NSRunLoop.mainRunLoop.runUntilDate(NSDate.dateWithTimeIntervalSinceNow(1.0))
+        store.clear()
+        NSRunLoop.mainRunLoop.runUntilDate(NSDate.dateWithTimeIntervalSinceNow(1.0))
+    }
+
+    @OptIn(KoinInternalApi::class)
+    @Test
+    fun theAppShellResolves() {
+        SharedApp.startIn(directory)
+        val koin = KoinPlatform.getKoin()
+
+        // Informational: the shared screens whose view models can't be built on iOS yet; opening
+        // them fails until their repositories exist (Phase 4).
+        // Every view model built here starts collecting the database; they are cleared (their
+        // scopes cancelled) and given a moment to stop before stopAndClean closes the database,
+        // which otherwise crashes the test process (a query on a closed SQLite connection).
+        val store = ViewModelStore()
+        // Home must resolve (OpenSpec change add-shared-app-shell, D7).
+        store.put("home", koin.get<HomeViewModel>())
+        val missing = koin.instanceRegistry.instances.values
+            .map { it.beanDefinition.primaryType }
+            .filter { it.simpleName.orEmpty().endsWith("ViewModel") }
+            .distinct()
+            .filter { type ->
+                runCatching { koin.get<Any>(type) { parametersOf(SavedStateHandle()) } }
+                    .onSuccess { (it as? ViewModel)?.let { viewModel -> store.put(type.qualifiedName.orEmpty(), viewModel) } }
+                    .isFailure
+            }
+            .mapNotNull { it.simpleName }
+            .sorted()
+        // View models start on Dispatchers.Main.immediate, and DataStore runs a write's edit in the
+        // caller's context: a write a view model started needs the main queue to finish. A blocked
+        // main thread (runBlocking) would leave it, and stopAndClean's DataStore join, waiting
+        // forever; running the main run loop lets that work finish first.
+        settleAndClear(store)
+        println("VIEW_MODELS_NOT_ON_IOS_YET ${missing.size} $missing")
     }
 
     @OptIn(KoinInternalApi::class)

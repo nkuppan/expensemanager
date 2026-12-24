@@ -148,7 +148,7 @@ internal class MainActivity :
                 val pendingQuickAdd by viewModel.pendingQuickAdd.collectAsStateWithLifecycle()
                 val pendingOpenAutoBackup by viewModel.pendingOpenAutoBackup.collectAsStateWithLifecycle()
                 val pendingSharedReceipt by viewModel.pendingSharedReceipt.collectAsStateWithLifecycle()
-                val isDarkTheme = shouldUseDarkTheme(theme = currentTheme.mode)
+                val isDarkTheme = shouldUseDarkTheme(theme = currentTheme.mode.storedValue)
 
                 if (onBoardingStatus != null) {
                     val showLock = onBoardingStatus == true && isAppLockEnabled && !isAuthenticated

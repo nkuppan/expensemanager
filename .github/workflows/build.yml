@@ -199,6 +199,29 @@ jobs:
           :shared:allTests
           :shared:linkDebugFrameworkIosSimulatorArm64
 
+      - name: Feature modules compile for iOS
+        # Every feature module is multiplatform (20 Dec); only feature:transaction is linked into the framework, so
+        # compile their iOS code here to keep commonMain/iosMain free of Android-only calls.
+        run: >-
+          ./gradlew
+          :feature:country:compileKotlinIosSimulatorArm64
+          :feature:currency:compileKotlinIosSimulatorArm64
+          :feature:theme:compileKotlinIosSimulatorArm64
+          :feature:language:compileKotlinIosSimulatorArm64
+          :feature:about:compileKotlinIosSimulatorArm64
+          :feature:reminder:compileKotlinIosSimulatorArm64
+          :feature:filter:compileKotlinIosSimulatorArm64
+          :feature:account:compileKotlinIosSimulatorArm64
+          :feature:export:compileKotlinIosSimulatorArm64
+          :feature:category:compileKotlinIosSimulatorArm64
+          :feature:budget:compileKotlinIosSimulatorArm64
+          :feature:analysis:compileKotlinIosSimulatorArm64
+          :feature:debt:compileKotlinIosSimulatorArm64
+          :feature:dashboard:compileKotlinIosSimulatorArm64
+          :feature:settings:compileKotlinIosSimulatorArm64
+          :feature:onboarding:compileKotlinIosSimulatorArm64
+          :feature:transaction:compileKotlinIosSimulatorArm64
+
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4

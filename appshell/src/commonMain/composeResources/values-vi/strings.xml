@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">Trang chủ</string>
+    <string name="home_tab_analysis">Phân tích</string>
+    <string name="home_tab_transactions">Giao dịch</string>
+    <string name="home_tab_categories">Danh mục</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">Đừng bỏ lỡ khoản chi nào</string>
+    <string name="reminder_primer_description">Nhận một lời nhắc mỗi ngày để ghi lại những gì bạn đã chi. Chỉ mất vài giây và giúp ngân sách luôn chính xác.</string>
+    <string name="reminder_primer_turn_on">Bật nhắc nhở hằng ngày</string>
+    <string name="reminder_primer_not_now">Để sau</string>
+    <string name="reminder_primer_footnote">Bạn có thể đổi giờ hoặc tắt nhắc nhở bất cứ lúc nào trong Cài đặt.</string>
+</resources>

@@ -7,7 +7,6 @@
 
     <string name="select">Seç</string>
 
-    <string name="title_home">Ana Sayfa</string>
     <string name="view_all">Tümünü gör</string>
     <string name="accounts">Hesap</string>
 
@@ -23,7 +22,6 @@
     <string name="choose_icon">Simge Seç</string>
 
 
-    <string name="categories">Kategoriler</string>
     <string name="total">Toplam</string>
     <string name="transaction_summary">Özet</string>
     <string name="clear_all">Tümünü Temizle</string>
@@ -37,18 +35,11 @@
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
     <string name="settings">Ayarlar</string>
-    <string name="analysis">Analiz</string>
-    <string name="transaction">İşlem</string>
 
     <string name="app_lock_title">Expense Manager Kilidini Aç</string>
     <string name="app_lock_description">Devam etmek için kimliğinizi doğrulayın</string>
     <string name="app_lock_unlock">Kilidi Aç</string>
 
-    <string name="reminder_primer_title">Hiçbir harcamayı kaçırmayın</string>
-    <string name="reminder_primer_description">Harcamalarınızı kaydetmeniz için günde bir hatırlatma alın. Birkaç saniye sürer ve bütçelerinizi doğru tutar.</string>
-    <string name="reminder_primer_turn_on">Günlük hatırlatmayı aç</string>
-    <string name="reminder_primer_not_now">Şimdi değil</string>
-    <string name="reminder_primer_footnote">Saati istediğiniz zaman Ayarlar\'dan değiştirebilir veya kapatabilirsiniz.</string>
     <string name="shortcut_add_expense_short">Harcama ekle</string>
     <string name="shortcut_add_expense_long">Yeni harcama ekle</string>
 

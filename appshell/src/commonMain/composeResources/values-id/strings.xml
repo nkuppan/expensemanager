@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">Beranda</string>
+    <string name="home_tab_analysis">Analisis</string>
+    <string name="home_tab_transactions">Transaksi</string>
+    <string name="home_tab_categories">Kategori</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">Jangan lewatkan satu pun pengeluaran</string>
+    <string name="reminder_primer_description">Dapatkan satu pengingat setiap hari untuk mencatat pengeluaran Anda. Hanya butuh beberapa detik dan anggaran Anda tetap akurat.</string>
+    <string name="reminder_primer_turn_on">Aktifkan pengingat harian</string>
+    <string name="reminder_primer_not_now">Nanti saja</string>
+    <string name="reminder_primer_footnote">Anda dapat mengubah waktunya atau mematikannya kapan saja di Pengaturan.</string>
+</resources>

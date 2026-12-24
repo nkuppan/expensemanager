@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tab_home">Главная</string>
+    <string name="home_tab_analysis">Анализ</string>
+    <string name="home_tab_transactions">Операция</string>
+    <string name="home_tab_categories">Категории</string>
+
+    <!-- The reminder primer after the first saved transaction (moved from :app). -->
+    <string name="reminder_primer_title">Не пропускайте ни одного расхода</string>
+    <string name="reminder_primer_description">Получайте одно напоминание в день, чтобы записать траты. Это занимает пару секунд и помогает держать бюджет точным.</string>
+    <string name="reminder_primer_turn_on">Включить ежедневное напоминание</string>
+    <string name="reminder_primer_not_now">Не сейчас</string>
+    <string name="reminder_primer_footnote">Время можно изменить или отключить напоминание в любой момент в настройках.</string>
+</resources>

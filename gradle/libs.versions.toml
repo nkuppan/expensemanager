@@ -1,4 +1,5 @@
 [versions]
+aboutLibraries = "15.3.0"  # iOS open-source licences (OpenSpec change add-ios-open-source-licences); Android keeps oss-licenses
 accompanist = "0.37.3"
 androidGradlePlugin = "9.3.3"  # 9.5.x needs Gradle 9.6+; upgrade both together
 androidxActivity = "1.13.0"
@@ -15,7 +16,7 @@ androidxLifecycle = "2.11.1"
 androidxMacroBenchmark = "1.5.0"
 benchmark = "1.5.0"
 androidxMetrics = "1.0.0"
-androidxNavigation = "2.9.7"  # what com.naveenapps:designsystem 1.0.7 resolved it to; upgrade on purpose
+androidxNavigation = "2.10.0"  # what JetBrains navigation 2.10.0-rc01 maps to on Android (add-shared-app-shell); move both together
 androidxProfileinstaller = "1.4.1"
 androidxSplashScreen = "1.2.0"
 androidxStartup = "1.2.0"
@@ -67,7 +68,6 @@ vico = "3.3.1"
 play-publish = "4.1.2"
 google-services = "4.6.0"
 dependency-analysis = "3.20.4"
-lottieCompose = "6.7.1"
 opencsv = "5.12.0"
 coil = "3.6.3"
 # Compose Multiplatform (UI shared with iOS): resources and runtime for KMP modules, through the
@@ -83,12 +83,14 @@ composeMultiplatformMaterial3 = "1.12.0-alpha03"
 composeMultiplatformLifecycle = "2.11.0"
 # Back handling on iOS (BackHandler.ios.kt): the Navigation Event version CMP 1.12.2 lists.
 composeMultiplatformNavigationEvent = "1.1.0"
+composeMultiplatformNavigation = "2.10.0-rc01"  # paired with composeMultiplatform 1.12.2; Android resolves androidx navigation 2.10.0
 koin-bom = "4.2.2"
 androidxGlance = "1.2.0"
 naveenapps-settings = "1.0.4"
 runtimeAnnotation = "1.12.1"
 
 [libraries]
+aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
 accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanist" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivity" }
 androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "androidxBiometric" }
@@ -149,7 +151,6 @@ google-play-services-auth = { group = "com.google.android.gms", name = "play-ser
 google-play-services-base = { group = "com.google.android.gms", name = "play-services-base", version.ref = "playServicesBase" }
 google-mlkit-document-scanner = { group = "com.google.android.gms", name = "play-services-mlkit-document-scanner", version.ref = "mlkitDocumentScanner" }
 google-oss-licenses-plugin = { group = "com.google.android.gms", name = "oss-licenses-plugin", version.ref = "googleOssPlugin" }
-lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 org-jacoco-core = { module = "org.jacoco:org.jacoco.core", version.ref = "jacoco" }
 spotless = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
 junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
@@ -172,6 +173,7 @@ compose-mp-lifecycle-viewmodelCompose = { group = "org.jetbrains.androidx.lifecy
 # SavedStateHandle in commonMain (feature:transaction's form ViewModel, OpenSpec change make-transaction-form-multiplatform, D4).
 compose-mp-lifecycle-viewmodelSavedstate = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-savedstate", version.ref = "composeMultiplatformLifecycle" }
 compose-mp-navigationevent-compose = { group = "org.jetbrains.androidx.navigationevent", name = "navigationevent-compose", version.ref = "composeMultiplatformNavigationEvent" }
+compose-mp-navigation-compose = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "composeMultiplatformNavigation" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 cryptography-core = { group = "dev.whyoleg.cryptography", name = "cryptography-core", version.ref = "cryptography" }
 cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cryptography-provider-optimal", version.ref = "cryptography" }
@@ -218,6 +220,7 @@ compose-multiplatform-gradlePlugin = { group = "org.jetbrains.compose", name = "
 app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version = "2.1.0" }
 
 [plugins]
+aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 android-test = { id = "com.android.test", version.ref = "androidGradlePlugin" }
