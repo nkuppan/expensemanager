@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copies of src/androidMain/res, kept identical by NotificationStringsParityTest (OpenSpec
+         change add-ios-notifications): Android's notifications still read the Android ones. -->
+    <string name="notification_description">अपने खर्च दर्ज करना न भूलें</string>
+    <string name="notification_title">लेन-देन जोड़ें</string>
+    <string name="notification_channel_description">रिमाइंडर के लिए इस्तेमाल किया जाता है</string>
+    <string name="reminder_notification_title">आज का खर्च दर्ज किया?</string>
+    <string name="reminder_notification_body">बस कुछ सेकंड लगते हैं। खर्च जोड़ने के लिए टैप करें।</string>
+    <string name="reminder_action_add">खर्च जोड़ें</string>
+    <string name="reminder_action_no_spend">आज कुछ खर्च नहीं किया</string>
+    <string name="reminder_quick_logged">✓ %1$s जोड़ा गया</string>
+    <string name="reminder_quick_logged_body">आज के खर्चों में जोड़ दिया गया।</string>
+    <string name="reminder_action_undo">पूर्ववत करें</string>
+    <string name="reminder_quick_log_failed">जोड़ा नहीं जा सका</string>
+    <string name="reminder_quick_log_failed_body">ऐप में जोड़ने के लिए टैप करें।</string>
+    <string name="weekly_summary_title">आपका हफ़्ता, पैसों में</string>
+    <string name="weekly_summary_less">इस हफ़्ते आपने %1$s खर्च किए, पिछले हफ़्ते से %2$d%% कम। बहुत बढ़िया!</string>
+    <string name="weekly_summary_more">इस हफ़्ते आपने %1$s खर्च किए, पिछले हफ़्ते से %2$d%% ज़्यादा।</string>
+    <string name="weekly_summary_same">इस हफ़्ते आपने %1$s खर्च किए, लगभग पिछले हफ़्ते जितना।</string>
+    <string name="weekly_summary_first">इस हफ़्ते आपने %1$s खर्च किए। अगले हफ़्ते से तुलना के लिए दर्ज करते रहें।</string>
+    <string name="budget_alert_warning_title">%1$s 80%% पर है</string>
+    <string name="budget_alert_warning_body">आपने %2$s में से %1$s खर्च कर दिए हैं। थोड़ा धीमा करने का समय है।</string>
+    <string name="budget_alert_over_title">%1$s बजट से ज़्यादा हो गया</string>
+    <string name="budget_alert_over_body">आपने अपने %2$s के बजट में से %1$s खर्च कर दिए हैं।</string>
+    <string name="auto_backup_failed_title">स्वचालित बैकअप विफल रहा</string>
+    <string name="auto_backup_failed_folder_body">आपके बैकअप फ़ोल्डर तक नहीं पहुँच पा रहे। फिर से चुनने के लिए टैप करें।</string>
+    <string name="auto_backup_failed_write_body">आपके डेटा का बैकअप नहीं हो सका। बैकअप सेटिंग जाँचने के लिए टैप करें।</string>
+    <string name="auto_backup_failed_action">ठीक करें</string>
+    <!-- Evening heads-up before weekly / monthly / yearly recurring entries (UpcomingRecurringWorker). -->
+    <string name="upcoming_channel_name">आने वाले भुगतान</string>
+    <string name="upcoming_channel_description">साप्ताहिक, मासिक या वार्षिक आवर्ती प्रविष्टि जुड़ने से एक शाम पहले सूचना।</string>
+    <string name="upcoming_alert_title_one">कल: %1$s</string>
+    <string name="upcoming_alert_body_one">%1$s अपने आप जुड़ जाएगा।</string>
+    <string name="upcoming_alert_body_many">ये अपने आप जुड़ जाएँगी।</string>
+    <plurals name="upcoming_alert_title_many">
+        <item quantity="one">कल %1$d आवर्ती प्रविष्टि</item>
+        <item quantity="other">कल %1$d आवर्ती प्रविष्टियाँ</item>
+    </plurals>
+    <string name="debt_due_title_one">आज देय: %1$s</string>
+    <string name="debt_due_title_many">आज %1$d उधार देय हैं</string>
+    <string name="debt_due_owes_you">%1$s को आपको %2$s देने हैं</string>
+    <string name="debt_due_you_owe">आपको %1$s को %2$s देने हैं</string>
+
+    <!-- A budget's automatic name in its alerts (copies of feature:budget's budget_title_*). -->
+    <string name="budget_alert_name_this_month">इस महीने का बजट</string>
+    <string name="budget_alert_name_this_year">इस साल का बजट</string>
+    <string name="budget_alert_name_period">%1$s का बजट</string>
+</resources>

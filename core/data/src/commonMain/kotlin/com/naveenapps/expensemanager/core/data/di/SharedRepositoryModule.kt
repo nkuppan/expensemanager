@@ -6,6 +6,7 @@ import com.naveenapps.expensemanager.core.data.repository.CategoryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CurrencyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DateRangeFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DebtRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.FeedbackRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.OnboardingRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.RecurringTransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ReminderTimeRepositoryImpl
@@ -18,6 +19,7 @@ import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
+import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.OnboardingRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
@@ -38,6 +40,7 @@ val SharedRepositoryModule = module {
         )
     }
     single<DebtRepository> { DebtRepositoryImpl(dao = get(), dispatchers = get()) }
+    single<FeedbackRepository> { FeedbackRepositoryImpl(feedbackDataStore = get(), appInstallInfo = get()) }
     single<RecurringTransactionRepository> {
         RecurringTransactionRepositoryImpl(
             dao = get(),

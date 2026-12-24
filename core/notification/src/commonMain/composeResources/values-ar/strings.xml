@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Copies of src/androidMain/res, kept identical by NotificationStringsParityTest (OpenSpec
+         change add-ios-notifications): Android's notifications still read the Android ones. -->
+    <string name="notification_description">لا تنس تسجيل مصروفاتك</string>
+    <string name="notification_title">إضافة معاملة</string>
+    <string name="notification_channel_description">يُستخدم للتذكيرات</string>
+    <string name="reminder_notification_title">هل سجّلت مصروفات اليوم؟</string>
+    <string name="reminder_notification_body">يستغرق الأمر ثوانٍ فقط. اضغط لإضافة مصروف.</string>
+    <string name="reminder_action_add">إضافة مصروف</string>
+    <string name="reminder_action_no_spend">لم أنفق شيئًا اليوم</string>
+    <string name="reminder_quick_logged">✓ تم تسجيل %1$s</string>
+    <string name="reminder_quick_logged_body">أُضيف إلى مصاريف اليوم.</string>
+    <string name="reminder_action_undo">تراجع</string>
+    <string name="reminder_quick_log_failed">تعذّر التسجيل</string>
+    <string name="reminder_quick_log_failed_body">اضغط لإضافته في التطبيق.</string>
+    <string name="weekly_summary_title">أسبوعك المالي</string>
+    <string name="weekly_summary_less">أنفقت %1$s هذا الأسبوع، أقل بنسبة %2$d%% من الأسبوع الماضي. أحسنت!</string>
+    <string name="weekly_summary_more">أنفقت %1$s هذا الأسبوع، أكثر بنسبة %2$d%% من الأسبوع الماضي.</string>
+    <string name="weekly_summary_same">أنفقت %1$s هذا الأسبوع، تقريبًا مثل الأسبوع الماضي.</string>
+    <string name="weekly_summary_first">أنفقت %1$s هذا الأسبوع. واصل التسجيل للمقارنة مع الأسبوع القادم.</string>
+    <string name="budget_alert_warning_title">%1$s وصلت إلى 80%%</string>
+    <string name="budget_alert_warning_body">أنفقت %1$s من %2$s. حان وقت التمهّل قليلًا.</string>
+    <string name="budget_alert_over_title">%1$s تجاوزت الميزانية</string>
+    <string name="budget_alert_over_body">أنفقت %1$s من ميزانيتك البالغة %2$s.</string>
+    <string name="auto_backup_failed_title">فشل النسخ الاحتياطي التلقائي</string>
+    <string name="auto_backup_failed_folder_body">تعذّر الوصول إلى مجلد النسخ الاحتياطي. اضغط لاختياره مرة أخرى.</string>
+    <string name="auto_backup_failed_write_body">تعذّر نسخ بياناتك احتياطيًا. اضغط للتحقق من إعدادات النسخ الاحتياطي.</string>
+    <string name="auto_backup_failed_action">إصلاح</string>
+    <!-- Evening heads-up before weekly / monthly / yearly recurring entries (UpcomingRecurringWorker). -->
+    <string name="upcoming_channel_name">المدفوعات القادمة</string>
+    <string name="upcoming_channel_description">تنبيه مساء اليوم السابق لإضافة قيد متكرر أسبوعي أو شهري أو سنوي.</string>
+    <string name="upcoming_alert_title_one">غدًا: %1$s</string>
+    <string name="upcoming_alert_body_one">ستتم إضافة %1$s تلقائيًا.</string>
+    <string name="upcoming_alert_body_many">ستتم إضافتها تلقائيًا.</string>
+    <plurals name="upcoming_alert_title_many">
+        <item quantity="zero">%1$d قيود متكررة غدًا</item>
+        <item quantity="one">%1$d قيود متكررة غدًا</item>
+        <item quantity="two">%1$d قيود متكررة غدًا</item>
+        <item quantity="few">%1$d قيود متكررة غدًا</item>
+        <item quantity="many">%1$d قيود متكررة غدًا</item>
+        <item quantity="other">%1$d قيود متكررة غدًا</item>
+    </plurals>
+    <string name="debt_due_title_one">مستحق اليوم: %1$s</string>
+    <string name="debt_due_title_many">%1$d ديون مستحقة اليوم</string>
+    <string name="debt_due_owes_you">%1$s مدين لك بـ %2$s</string>
+    <string name="debt_due_you_owe">أنت مدين لـ %1$s بـ %2$s</string>
+
+    <!-- A budget's automatic name in its alerts (copies of feature:budget's budget_title_*). -->
+    <string name="budget_alert_name_this_month">ميزانية هذا الشهر</string>
+    <string name="budget_alert_name_this_year">ميزانية هذا العام</string>
+    <string name="budget_alert_name_period">ميزانية %1$s</string>
+</resources>

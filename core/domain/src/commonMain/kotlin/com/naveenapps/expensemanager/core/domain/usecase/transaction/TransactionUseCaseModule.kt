@@ -3,7 +3,17 @@ package com.naveenapps.expensemanager.core.domain.usecase.transaction
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import org.koin.core.qualifier.Qualifier
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
+import org.koin.dsl.onClose
+
+/**
+ * The scope of the shared period query ([GetTransactionWithFilterUseCase]). Declared before the
+ * module: `module { }` runs its declarations at once, so a qualifier below it would still be null.
+ */
+val TransactionSharingScope: Qualifier = named("TransactionSharingScope")
 
 val TransactionUseCaseModule = module {
     single {
@@ -77,6 +87,11 @@ val TransactionUseCaseModule = module {
             appCoroutineDispatchers = get(),
         )
     }
+    // Lives as long as the app: the shared period query outlives any one screen. Named, so a graph
+    // that stops (iOS tests) can stop the query before the database closes.
+    single<CoroutineScope>(TransactionSharingScope) {
+        CoroutineScope(SupervisorJob() + get<AppCoroutineDispatchers>().io)
+    } onClose { it?.cancel() }
     single {
         GetTransactionWithFilterUseCase(
             accountRepository = get(),
@@ -84,8 +99,7 @@ val TransactionUseCaseModule = module {
             settingsRepository = get(),
             getDateRangeUseCase = get(),
             transactionRepository = get(),
-            // Lives as long as the app: the shared period query outlives any one screen.
-            sharingScope = CoroutineScope(SupervisorJob() + get<AppCoroutineDispatchers>().io),
+            sharingScope = get(TransactionSharingScope),
         )
     }
     single { UpdateTransactionUseCase(get()) }

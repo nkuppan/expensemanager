@@ -1,6 +1,8 @@
 package com.naveenapps.expensemanager.core.data.di
 
 import com.naveenapps.expensemanager.core.data.repository.AnalyticsRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.AndroidAppInstallInfo
+import com.naveenapps.expensemanager.core.data.repository.AppInstallInfo
 import com.naveenapps.expensemanager.core.data.repository.AutoBackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BackupRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
@@ -9,7 +11,6 @@ import com.naveenapps.expensemanager.core.data.repository.ContactRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DevicePropertyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ExportRepositoryImpl
-import com.naveenapps.expensemanager.core.data.repository.FeedbackRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.FirebaseSettingsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ImageStorageRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.LocaleRepositoryImpl
@@ -30,7 +31,6 @@ import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
 import com.naveenapps.expensemanager.core.repository.ExportRepository
-import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.FirebaseSettingsRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.repository.LocaleRepository
@@ -95,13 +95,7 @@ val RepositoryModule = module {
         )
     }
     single<DevicePropertyRepository> { DevicePropertyRepositoryImpl(androidContext()) }
-    single<FeedbackRepository> {
-        FeedbackRepositoryImpl(
-            context = androidContext(),
-            feedbackDataStore = get(),
-            firebaseCrashlytics = get(),
-        )
-    }
+    single<AppInstallInfo> { AndroidAppInstallInfo(context = androidContext(), firebaseCrashlytics = get()) }
     single<FirebaseSettingsRepository> { FirebaseSettingsRepositoryImpl(firebaseRemoteConfig = get()) }
     single<ImageStorageRepository> { ImageStorageRepositoryImpl(context = androidContext()) }
     single<ContactRepository> { ContactRepositoryImpl(context = androidContext()) }

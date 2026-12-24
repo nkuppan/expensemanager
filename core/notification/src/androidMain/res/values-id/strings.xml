@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_description">Jangan lupa mencatat pengeluaran Anda</string>
+    <string name="notification_title">Tambah transaksi</string>
+    <string name="notification_channel_description">Digunakan untuk pengingat</string>
+    <string name="reminder_notification_title">Sudah catat pengeluaran hari ini?</string>
+    <string name="reminder_notification_body">Hanya butuh beberapa detik. Ketuk untuk menambah pengeluaran.</string>
+    <string name="reminder_action_add">Tambah pengeluaran</string>
+    <string name="reminder_action_no_spend">Tidak ada pengeluaran hari ini</string>
+    <string name="reminder_quick_logged">✓ %1$s dicatat</string>
+    <string name="reminder_quick_logged_body">Ditambahkan ke pengeluaran hari ini.</string>
+    <string name="reminder_action_undo">Urungkan</string>
+    <string name="reminder_quick_log_failed">Tidak dapat mencatat</string>
+    <string name="reminder_quick_log_failed_body">Ketuk untuk menambahkannya di aplikasi.</string>
+    <string name="weekly_summary_title">Minggu Anda dalam angka</string>
+    <string name="weekly_summary_less">Anda menghabiskan %1$s minggu ini, %2$d%% lebih sedikit dari minggu lalu. Bagus!</string>
+    <string name="weekly_summary_more">Anda menghabiskan %1$s minggu ini, %2$d%% lebih banyak dari minggu lalu.</string>
+    <string name="weekly_summary_same">Anda menghabiskan %1$s minggu ini, hampir sama dengan minggu lalu.</string>
+    <string name="weekly_summary_first">Anda menghabiskan %1$s minggu ini. Terus catat untuk membandingkan minggu depan.</string>
+    <string name="budget_alert_warning_title">%1$s mencapai 80%%</string>
+    <string name="budget_alert_warning_body">Anda sudah menghabiskan %1$s dari %2$s. Saatnya sedikit berhemat.</string>
+    <string name="budget_alert_over_title">%1$s melebihi anggaran</string>
+    <string name="budget_alert_over_body">Anda sudah menghabiskan %1$s dari anggaran %2$s.</string>
+    <string name="auto_backup_failed_title">Cadangan otomatis gagal</string>
+    <string name="auto_backup_failed_folder_body">Folder cadangan tidak dapat diakses. Ketuk untuk memilihnya lagi.</string>
+    <string name="auto_backup_failed_write_body">Data Anda tidak dapat dicadangkan. Ketuk untuk memeriksa setelan cadangan.</string>
+    <string name="auto_backup_failed_action">Perbaiki</string>
+    <!-- Evening heads-up before weekly / monthly / yearly recurring entries (UpcomingRecurringWorker). -->
+    <string name="upcoming_channel_name">Pembayaran mendatang</string>
+    <string name="upcoming_channel_description">Pengingat malam sebelum entri berulang mingguan, bulanan, atau tahunan ditambahkan.</string>
+    <string name="upcoming_alert_title_one">Besok: %1$s</string>
+    <string name="upcoming_alert_body_one">%1$s akan ditambahkan otomatis.</string>
+    <string name="upcoming_alert_body_many">Semuanya akan ditambahkan otomatis.</string>
+    <plurals name="upcoming_alert_title_many">
+        <item quantity="other">%d entri berulang besok</item>
+    </plurals>
+    <string name="debt_due_title_one">Jatuh tempo hari ini: %1$s</string>
+    <string name="debt_due_title_many">%1$d utang jatuh tempo hari ini</string>
+    <string name="debt_due_owes_you">%1$s berutang %2$s kepada Anda</string>
+    <string name="debt_due_you_owe">Anda berutang %2$s kepada %1$s</string>
+
+    <!-- A budget's automatic name in its alerts (as feature:budget's budget_title_*). -->
+    <string name="budget_alert_name_this_month">Anggaran bulan ini</string>
+    <string name="budget_alert_name_this_year">Anggaran tahun ini</string>
+    <string name="budget_alert_name_period">Anggaran %1$s</string>
+</resources>

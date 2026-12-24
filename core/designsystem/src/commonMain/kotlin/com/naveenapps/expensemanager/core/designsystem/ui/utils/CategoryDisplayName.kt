@@ -17,6 +17,7 @@ import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.PieChartData
 import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -37,7 +38,10 @@ fun TransactionUiItem.categoryDisplayName(): String = categoryName(categoryDefau
 fun PieChartData.displayName(): String = categoryName(categoryDefaultKey, name)
 
 @Composable
-private fun categoryName(defaultKey: String?, name: String): String = defaultCategoryTitle(defaultKey)?.let { stringResource(it) } ?: name
+fun categoryName(defaultKey: String?, name: String): String = defaultCategoryTitle(defaultKey)?.let { stringResource(it) } ?: name
+
+/** [categoryName] outside Compose (iOS's notifications), in the app's current language. */
+suspend fun categoryNameText(defaultKey: String?, name: String): String = defaultCategoryTitle(defaultKey)?.let { getString(it) } ?: name
 
 /** Same keys as core:common's `defaultCategoryTitleRes`; null for user-created categories and unknown keys. */
 private fun defaultCategoryTitle(defaultKey: String?): StringResource? = when (defaultKey) {

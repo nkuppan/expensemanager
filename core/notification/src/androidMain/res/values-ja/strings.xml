@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_description">経費の記録を忘れずに</string>
+    <string name="notification_title">取引を追加</string>
+    <string name="notification_channel_description">リマインダーに使用</string>
+    <string name="reminder_notification_title">今日の支出を記録しましたか？</string>
+    <string name="reminder_notification_body">数秒で完了します。タップして支出を追加しましょう。</string>
+    <string name="reminder_action_add">支出を追加</string>
+    <string name="reminder_action_no_spend">今日は支出なし</string>
+    <string name="reminder_quick_logged">✓ %1$s を記録しました</string>
+    <string name="reminder_quick_logged_body">今日の支出に追加しました。</string>
+    <string name="reminder_action_undo">元に戻す</string>
+    <string name="reminder_quick_log_failed">記録できませんでした</string>
+    <string name="reminder_quick_log_failed_body">タップしてアプリで追加してください。</string>
+    <string name="weekly_summary_title">今週のお金のまとめ</string>
+    <string name="weekly_summary_less">今週は%1$sを使いました。先週より%2$d%%少なくなっています。いい調子です！</string>
+    <string name="weekly_summary_more">今週は%1$sを使いました。先週より%2$d%%多くなっています。</string>
+    <string name="weekly_summary_same">今週は%1$sを使いました。先週とほぼ同じです。</string>
+    <string name="weekly_summary_first">今週は%1$sを使いました。記録を続けて来週と比べましょう。</string>
+    <string name="budget_alert_warning_title">%1$sが80%%に達しました</string>
+    <string name="budget_alert_warning_body">%2$sのうち%1$sを使いました。少しペースを落としましょう。</string>
+    <string name="budget_alert_over_title">%1$sが予算を超えました</string>
+    <string name="budget_alert_over_body">%2$sの予算のうち%1$sを使いました。</string>
+    <string name="auto_backup_failed_title">自動バックアップに失敗しました</string>
+    <string name="auto_backup_failed_folder_body">バックアップフォルダにアクセスできません。タップして選び直してください。</string>
+    <string name="auto_backup_failed_write_body">データをバックアップできませんでした。タップして設定を確認してください。</string>
+    <string name="auto_backup_failed_action">修正</string>
+    <!-- Evening heads-up before weekly / monthly / yearly recurring entries (UpcomingRecurringWorker). -->
+    <string name="upcoming_channel_name">今後の支払い</string>
+    <string name="upcoming_channel_description">毎週・毎月・毎年の定期項目が追加される前日の夕方にお知らせします。</string>
+    <string name="upcoming_alert_title_one">明日: %1$s</string>
+    <string name="upcoming_alert_body_one">%1$s が自動で追加されます。</string>
+    <string name="upcoming_alert_body_many">自動で追加されます。</string>
+    <plurals name="upcoming_alert_title_many">
+        <item quantity="other">明日の定期項目 %d 件</item>
+    </plurals>
+    <string name="debt_due_title_one">今日が期限：%1$s</string>
+    <string name="debt_due_title_many">今日が期限の貸し借り %1$d 件</string>
+    <string name="debt_due_owes_you">%1$sさんへの貸し %2$s</string>
+    <string name="debt_due_you_owe">%1$sさんからの借り %2$s</string>
+
+    <!-- A budget's automatic name in its alerts (as feature:budget's budget_title_*). -->
+    <string name="budget_alert_name_this_month">今月の予算</string>
+    <string name="budget_alert_name_this_year">今年の予算</string>
+    <string name="budget_alert_name_period">%1$sの予算</string>
+</resources>

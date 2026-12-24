@@ -1,23 +1,29 @@
 package com.naveenapps.expensemanager.core.data.di
 
+import com.naveenapps.expensemanager.core.data.repository.AppInstallInfo
 import com.naveenapps.expensemanager.core.data.repository.COUNTRIES_JSON
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.IosAnalyticsRepository
-import com.naveenapps.expensemanager.core.data.repository.IosBudgetAlertTrigger
+import com.naveenapps.expensemanager.core.data.repository.IosAppInstallInfo
+import com.naveenapps.expensemanager.core.data.repository.IosAutoBackupRepository
+import com.naveenapps.expensemanager.core.data.repository.IosContactRepository
 import com.naveenapps.expensemanager.core.data.repository.IosDevicePropertyRepository
-import com.naveenapps.expensemanager.core.data.repository.IosFeedbackRepository
 import com.naveenapps.expensemanager.core.data.repository.IosImageStorageRepository
+import com.naveenapps.expensemanager.core.data.repository.IosLocaleRepository
 import com.naveenapps.expensemanager.core.data.repository.IosSharedReceiptRepository
+import com.naveenapps.expensemanager.core.data.repository.IosThemeRepository
 import com.naveenapps.expensemanager.core.data.repository.iosWeekRules
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
-import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
+import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
+import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
-import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
+import com.naveenapps.expensemanager.core.repository.LocaleRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
+import com.naveenapps.expensemanager.core.repository.ThemeRepository
 import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 
@@ -42,8 +48,11 @@ val IosRepositoryModule = module {
     // Placeholders until Phase 4 (OpenSpec change make-transaction-form-multiplatform, design D6),
     // so the shared transaction form resolves.
     single<AnalyticsRepository> { IosAnalyticsRepository() }
-    single<FeedbackRepository> { IosFeedbackRepository() }
-    single<BudgetAlertTrigger> { IosBudgetAlertTrigger() }
+    single<AppInstallInfo> { IosAppInstallInfo() }
     single<SharedReceiptRepository> { IosSharedReceiptRepository() }
     single<ImageStorageRepository> { IosImageStorageRepository() }
+    single<AutoBackupRepository> { IosAutoBackupRepository() }
+    single<ThemeRepository> { IosThemeRepository(get()) }
+    single<LocaleRepository> { IosLocaleRepository(get()) }
+    single<ContactRepository> { IosContactRepository() }
 }
