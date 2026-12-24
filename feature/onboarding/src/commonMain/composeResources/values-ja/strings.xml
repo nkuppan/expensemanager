@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">プライバシーポリシー</string>
+    <string name="currency">通貨</string>
+    <string name="add_new">新規追加</string>
+    <string name="create_new">新規作成</string>
+
+    <string name="tap_to_change">タップして変更</string>
+    <string name="setup_currency">通貨を設定</string>
+
+</resources>

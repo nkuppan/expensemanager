@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">politique de confidentialité</string>
+    <string name="currency">Devise</string>
+    <string name="add_new">Ajouter</string>
+    <string name="create_new">Créer</string>
+
+    <string name="tap_to_change">Appuyez pour modifier</string>
+    <string name="setup_currency">Configurer la devise</string>
+
+</resources>

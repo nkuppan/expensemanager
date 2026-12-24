@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">chính sách bảo mật</string>
+    <string name="currency">Tiền tệ</string>
+    <string name="add_new">Thêm mới</string>
+    <string name="create_new">Tạo mới</string>
+
+    <string name="tap_to_change">Nhấn để thay đổi</string>
+    <string name="setup_currency">Thiết lập tiền tệ</string>
+
+</resources>

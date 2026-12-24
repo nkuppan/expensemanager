@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">kebijakan privasi</string>
+    <string name="currency">Mata Uang</string>
+    <string name="add_new">Tambah Baru</string>
+    <string name="create_new">Buat Baru</string>
+
+    <string name="tap_to_change">Ketuk untuk mengubah</string>
+    <string name="setup_currency">Atur mata uang</string>
+
+</resources>

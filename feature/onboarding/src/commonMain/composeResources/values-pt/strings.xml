@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">política de privacidade</string>
+    <string name="currency">Moeda</string>
+    <string name="add_new">Adicionar novo</string>
+    <string name="create_new">Criar novo</string>
+
+    <string name="tap_to_change">Toque para alterar</string>
+    <string name="setup_currency">Configurar a moeda</string>
+
+</resources>

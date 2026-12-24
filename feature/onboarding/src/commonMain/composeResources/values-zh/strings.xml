@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">隐私政策</string>
+    <string name="currency">货币</string>
+    <string name="add_new">新增</string>
+    <string name="create_new">新建</string>
+
+    <string name="tap_to_change">点击更改</string>
+    <string name="setup_currency">设置货币</string>
+
+</resources>

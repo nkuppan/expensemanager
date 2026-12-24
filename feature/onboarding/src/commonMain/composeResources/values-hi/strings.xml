@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_policy_link">प्राइवेसी पॉलिसी</string>
+    <string name="currency">मुद्रा</string>
+    <string name="add_new">नया जोड़ें</string>
+    <string name="create_new">नया बनाएं</string>
+
+    <string name="tap_to_change">बदलने के लिए टैप करें</string>
+    <string name="setup_currency">मुद्रा सेट करें</string>
+
+</resources>
