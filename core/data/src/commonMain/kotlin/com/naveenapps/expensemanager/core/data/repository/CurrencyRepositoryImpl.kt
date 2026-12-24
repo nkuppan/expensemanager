@@ -83,11 +83,7 @@ class CurrencyRepositoryImpl(
         // the digits to its left in both positions. A left-to-right mark at the start keeps the
         // line LTR, and one between symbol and number stops the digits joining the RTL run, so
         // prefix really shows before the number and suffix after it.
-        val isRtlSymbol = currency.symbol.any {
-            val direction = Character.getDirectionality(it)
-            direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT ||
-                direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
-        }
+        val isRtlSymbol = currency.symbol.any { it.isRightToLeftLetter() }
         val mark = if (isRtlSymbol) LEFT_TO_RIGHT_MARK else ""
 
         return when (currency.position) {
@@ -107,3 +103,6 @@ class CurrencyRepositoryImpl(
         }
     }
 }
+
+/** Hebrew, Arabic and related scripts, with their presentation forms (no java.lang.Character in shared code). */
+private fun Char.isRightToLeftLetter(): Boolean = isLetter() && (this in '\u0590'..'\u08FF' || this in '\uFB1D'..'\uFDFF' || this in '\uFE70'..'\uFEFF')
