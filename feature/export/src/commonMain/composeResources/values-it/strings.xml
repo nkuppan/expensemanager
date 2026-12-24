@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="export_error_message">Si è verificato un errore sconosciuto durante l\'esportazione del file</string>
+    <string name="export_error_message">Si è verificato un errore sconosciuto durante l'esportazione del file</string>
     <string name="export_success_message">File esportato con successo</string>
     <string name="csv">CSV</string>
     <string name="pdf">PDF</string>

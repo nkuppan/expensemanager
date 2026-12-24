@@ -1,11 +1,7 @@
 package com.naveenapps.expensemanager.feature.export
 
-import android.net.Uri
-import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.naveenapps.expensemanager.core.common.utils.DateRangeText
-import com.naveenapps.expensemanager.core.designsystem.ui.utils.UiText
 import com.naveenapps.expensemanager.core.domain.usecase.settings.export.ExportFileUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
 import com.naveenapps.expensemanager.core.model.AccountUiModel
@@ -17,6 +13,7 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.logFailure
+import com.naveenapps.expensemanager.feature.filter.dateRangeDescription
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,9 +37,8 @@ class ExportViewModel(
         ExportState(
             isLoading = true,
             selectedDateRange = DateRangeType.TODAY,
-            selectedDateRangeText = UiText.StringResource(R.string.today),
+            selectedDateRangeDescription = "",
             fileType = ExportFileType.CSV,
-            accountCount = UiText.StringResource(R.string.all),
             isAllAccountSelected = true,
             selectedAccounts = emptyList(),
             showAccountSelection = false,
@@ -52,15 +48,11 @@ class ExportViewModel(
 
     init {
         getDateRangeUseCase.invoke().map { dateRange ->
-            val description = DateRangeText.description(dateRange)
+            val description = dateRangeDescription(dateRange)
             _state.update {
                 it.copy(
                     selectedDateRange = dateRange.type,
-                    selectedDateRangeText = if (description.isBlank()) {
-                        UiText.StringResource(R.string.all)
-                    } else {
-                        UiText.DynamicString(description)
-                    },
+                    selectedDateRangeDescription = description,
                 )
             }
         }.launchIn(viewModelScope)
@@ -77,21 +69,16 @@ class ExportViewModel(
             it.copy(
                 selectedAccounts = selectedAccounts,
                 isAllAccountSelected = isAllSelected,
-                accountCount = if (isAllSelected) {
-                    UiText.StringResource(R.string.all)
-                } else {
-                    UiText.DynamicString(selectedAccounts.size.toString())
-                },
                 showAccountSelection = false,
             )
         }
     }
 
-    fun export(uri: Uri?) {
+    fun export(uri: String?) {
         viewModelScope.launch {
             val response = exportFileUseCase.invoke(
                 _state.value.fileType,
-                uri?.toString(),
+                uri,
                 _state.value.selectedDateRange,
                 _state.value.selectedAccounts,
                 _state.value.isAllAccountSelected,
@@ -102,11 +89,7 @@ class ExportViewModel(
                         "export_${_state.value.fileType.name.lowercase()}",
                         response.exception,
                     )
-                    _event.send(
-                        ExportEvent.Error(
-                            UiText.StringResource(R.string.export_error_message),
-                        ),
-                    )
+                    _event.send(ExportEvent.Error)
                 }
 
                 is Resource.Success -> {
@@ -115,10 +98,7 @@ class ExportViewModel(
                         mapOf(AnalyticsParams.FILE_TYPE to _state.value.fileType.name.lowercase()),
                     )
                     _event.send(
-                        ExportEvent.FileExported(
-                            message = UiText.StringResource(R.string.export_success_message),
-                            exportData = response.data,
-                        ),
+                        ExportEvent.FileExported(exportData = response.data),
                     )
                 }
             }
@@ -134,7 +114,7 @@ class ExportViewModel(
             ExportAction.ClosePage -> closePage()
 
             is ExportAction.StartExport -> {
-                export(action.uri?.toUri())
+                export(action.uri)
             }
 
             ExportAction.CloseAccountSelection -> {

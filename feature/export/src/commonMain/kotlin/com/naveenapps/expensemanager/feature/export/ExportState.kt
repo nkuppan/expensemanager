@@ -1,7 +1,6 @@
 package com.naveenapps.expensemanager.feature.export
 
 import androidx.compose.runtime.Stable
-import com.naveenapps.expensemanager.core.designsystem.ui.utils.UiText
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.ExportFileType
@@ -10,10 +9,10 @@ import com.naveenapps.expensemanager.core.model.ExportFileType
 data class ExportState(
     val isLoading: Boolean,
     val selectedDateRange: DateRangeType,
-    val selectedDateRangeText: UiText,
+    // The period's dates ("November 2026"); blank for all time, which the screen shows as "All".
+    val selectedDateRangeDescription: String,
     val selectedAccounts: List<AccountUiModel>,
     val fileType: ExportFileType,
-    val accountCount: UiText,
     val isAllAccountSelected: Boolean,
     val showAccountSelection: Boolean,
 )
