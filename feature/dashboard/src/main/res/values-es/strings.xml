@@ -142,4 +142,7 @@
     <string name="reminder_banner_body_with_time">Recibe un recordatorio diario a esa hora para que no se te escape nada.</string>
     <string name="reminder_banner_turn_on_at">Recordarme a las %1$s</string>
     <string name="home_debts_title">Personas y deudas</string>
+    <string name="converted_at_fixed_rates">Los importes en otras monedas se convierten con tus tipos fijos.</string>
+    <string name="currencies_not_converted">La conversión de moneda está desactivada: cada moneda se suma por separado.</string>
+    <string name="converted_at_current_rates">Los importes en otras monedas se convierten con los tipos de hoy, no con los del día en que ocurrieron.</string>
 </resources>

@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">カテゴリ別の支出</string>
     <string name="budget_transactions">取引</string>
     <string name="budget_show_all_transactions">すべての取引を表示</string>
+    <string name="budget_currency">予算の通貨</string>
+    <string name="budget_currency_locked">%1$s · 作成後は変更不可</string>
+    <string name="budget_other_currencies_excluded">通貨換算がオフです。他の通貨での支出は計算に含まれません。</string>
 </resources>

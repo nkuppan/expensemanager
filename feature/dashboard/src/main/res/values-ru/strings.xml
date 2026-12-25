@@ -144,4 +144,7 @@
     <string name="reminder_banner_body_with_time">Получайте ежедневное напоминание в это время, чтобы ничего не упустить.</string>
     <string name="reminder_banner_turn_on_at">Напоминать в %1$s</string>
     <string name="home_debts_title">Люди и долги</string>
+    <string name="converted_at_fixed_rates">Суммы в других валютах пересчитываются по вашим фиксированным курсам.</string>
+    <string name="currencies_not_converted">Конвертация валют отключена: итоги по каждой валюте считаются отдельно.</string>
+    <string name="converted_at_current_rates">Суммы в других валютах пересчитываются по сегодняшним курсам, а не по курсам на день операции.</string>
 </resources>

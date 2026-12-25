@@ -55,4 +55,12 @@
     <string name="account_delete_last_title">这是您唯一的账户</string>
     <string name="account_delete_last_message">每笔交易都需要一个账户。请先创建另一个账户，然后才能删除此账户。</string>
     <string name="search_accounts">搜索账户</string>
+    <string name="currency">货币</string>
+    <string name="currency_not_set">未设置 — 点按选择</string>
+    <string name="currency_error">保存前请为此账户选择货币</string>
+    <string name="archive_account">归档账户</string>
+    <string name="fixed_details">固定信息</string>
+    <string name="fixed_details_hint">账户的名称、类型、货币和余额在创建后无法更改。余额只会通过交易变动。</string>
+    <string name="archived_accounts">已归档</string>
+    <string name="unarchive">取消归档</string>
 </resources>

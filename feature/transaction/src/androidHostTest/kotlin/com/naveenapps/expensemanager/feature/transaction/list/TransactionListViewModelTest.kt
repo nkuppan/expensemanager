@@ -4,8 +4,11 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.FormatAmountInCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.ConvertAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.ConvertedTotal
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
@@ -32,6 +35,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -51,6 +55,8 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
     private val deleteTransactionUseCase: DeleteTransactionUseCase = mock()
     private val addTransactionUseCase: AddTransactionUseCase = mock()
     private val imageStorageRepository: ImageStorageRepository = mock()
+    private val convertAmountUseCase: ConvertAmountUseCase = mock()
+    private val formatAmountInCurrencyUseCase: FormatAmountInCurrencyUseCase = mock()
     private val navigator: AppComposeNavigator = mock()
 
     // The saved amount range, in memory.
@@ -92,13 +98,20 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
         debts: List<DebtActivity> = emptyList(),
     ): TransactionListViewModel {
         whenever(getCurrencyUseCase.invoke()).thenReturn(flowOf(Currency("$", "USD")))
-        whenever(getFormattedAmountUseCase.invoke(any(), any())).thenReturn(Amount(0.0, "$0"))
+        whenever(getFormattedAmountUseCase.invoke(any<Double>(), any<Currency>())).thenReturn(Amount(0.0, "$0"))
+        whenever(getFormattedAmountUseCase.invoke(any<ConvertedTotal>(), any<Currency>())).thenReturn(Amount(0.0, "$0"))
+        runBlocking {
+            whenever(convertAmountUseCase.total(any(), any())).thenReturn(ConvertedTotal(value = 0.0))
+            whenever(formatAmountInCurrencyUseCase.invoke(any(), any())).thenReturn(Amount(0.0, "$0"))
+        }
         whenever(getTransactionWithFilterUseCase.invoke()).thenReturn(flowOf(transactions))
         // Search reads all dates by default.
         whenever(getTransactionWithFilterUseCase.allTime()).thenReturn(flowOf(transactions))
         return TransactionListViewModel(
             getCurrencyUseCase = getCurrencyUseCase,
             getFormattedAmountUseCase = getFormattedAmountUseCase,
+            convertAmountUseCase = convertAmountUseCase,
+            formatAmountInCurrencyUseCase = formatAmountInCurrencyUseCase,
             getTransactionWithFilterUseCase = getTransactionWithFilterUseCase,
             appCoroutineDispatchers = AppCoroutineDispatchers(
                 testCoroutineDispatcher.dispatcher,
@@ -156,8 +169,9 @@ class TransactionListViewModelTest : BaseCoroutineTest() {
         viewModel(debts = listOf(lent))
         advanceUntilIdle()
 
-        // Money out: −45 − 1200 − 50.
-        verify(getFormattedAmountUseCase).invoke(eq(-1295.0), any())
+        // Money out: −45 − 1200 − 50, each in its account's currency, converted together.
+        val code = FAKE_ACCOUNT.currencyCode
+        verify(convertAmountUseCase).total(eq(listOf(-45.0 to code, -1200.0 to code, -50.0 to code)), any())
     }
 
     @Test

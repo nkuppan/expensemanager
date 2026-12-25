@@ -36,6 +36,11 @@ class NavigatorCommandsTest {
     }
 
     @Test
+    fun replaceCurrentIsOneCommand() = assertCommands(listOf(NavigationCommand.ReplaceCurrent(ExpenseManagerScreens.Settings))) {
+        it.replaceCurrent(ExpenseManagerScreens.Settings)
+    }
+
+    @Test
     fun resetBackStackKeepsTheOrder() {
         val routes = listOf(ExpenseManagerScreens.Home, ExpenseManagerScreens.TransactionCreate(id = null))
         assertCommands(listOf(NavigationCommand.ResetBackStack(routes))) { it.resetBackStackTo(routes) }

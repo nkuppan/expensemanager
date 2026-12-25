@@ -179,3 +179,33 @@ CREATE INDEX IF NOT EXISTS `index_budget_account_relation_budget_id` ON `budget_
 ;;
 CREATE INDEX IF NOT EXISTS `index_budget_account_relation_account_id` ON `budget_account_relation` (`account_id`)
 ;;
+=== 13 -> 14
+ALTER TABLE `account` ADD COLUMN `currency_code` TEXT NOT NULL DEFAULT ''
+;;
+ALTER TABLE `account` ADD COLUMN `is_archived` INTEGER NOT NULL DEFAULT 0
+;;
+UPDATE `account` SET `currency_code` = ?
+BIND: USD
+;;
+CREATE TABLE IF NOT EXISTS `exchange_rate_snapshot` (`id` TEXT NOT NULL, `source` INTEGER NOT NULL, `provider` TEXT, `base_code` TEXT NOT NULL, `quote_code` TEXT NOT NULL, `rate` REAL NOT NULL, `captured_at` INTEGER NOT NULL, PRIMARY KEY(`id`))
+;;
+ALTER TABLE `transaction` ADD COLUMN `from_currency_code` TEXT NOT NULL DEFAULT ''
+;;
+ALTER TABLE `transaction` ADD COLUMN `to_currency_code` TEXT NOT NULL DEFAULT ''
+;;
+ALTER TABLE `transaction` ADD COLUMN `rate_snapshot_id` TEXT DEFAULT NULL REFERENCES `exchange_rate_snapshot`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION
+;;
+CREATE INDEX IF NOT EXISTS `index_transaction_rate_snapshot_id` ON `transaction` (`rate_snapshot_id`)
+;;
+UPDATE `transaction` SET `from_currency_code` = ?, `to_currency_code` = ?
+BIND: USD, USD
+;;
+ALTER TABLE `budget` ADD COLUMN `currency_code` TEXT NOT NULL DEFAULT ''
+;;
+UPDATE `budget` SET `currency_code` = ?
+BIND: USD
+;;
+CREATE TABLE IF NOT EXISTS `exchange_rates` (`provider` TEXT NOT NULL, `base_code` TEXT NOT NULL, `target_code` TEXT NOT NULL, `rate` REAL NOT NULL, `fetched_at` INTEGER NOT NULL, PRIMARY KEY(`provider`, `base_code`, `target_code`))
+;;
+CREATE TABLE IF NOT EXISTS `static_exchange_rate` (`base_code` TEXT NOT NULL, `quote_code` TEXT NOT NULL, `buy` REAL NOT NULL, `sell` REAL NOT NULL, `updated_on` INTEGER NOT NULL, PRIMARY KEY(`base_code`, `quote_code`))
+;;

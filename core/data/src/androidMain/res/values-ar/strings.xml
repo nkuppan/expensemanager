@@ -24,5 +24,8 @@
     <string name="dark">داكن</string>
     <string name="set_by_battery_saver">يُحدَّد بواسطة توفير البطارية</string>
     <string name="system_default">افتراضي النظام</string>
-
+    <string name="currency">العملة</string>
+    <string name="received_amount">المبلغ المستلَم</string>
+    <string name="received_currency">عملة الاستلام</string>
+    <string name="exchange_rate">سعر الصرف</string>
 </resources>

@@ -44,6 +44,7 @@ class RecurringSearchTest {
                 storedIcon = StoredIcon(name = "ic", backgroundColor = "#000000"),
                 createdOn = Clock.System.now(),
                 updatedOn = Clock.System.now(),
+                currencyCode = "USD",
             ),
         ),
         amount = "$1,200.00",

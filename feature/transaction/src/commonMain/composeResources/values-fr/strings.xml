@@ -134,4 +134,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Impossible d'enregistrer. Veuillez réessayer.</string>
     <string name="error_delete_failed">Impossible de supprimer. Veuillez réessayer.</string>
+
+    <string name="exchange_rate">Taux de change</string>
+    <string name="exchange_rate_required">Saisissez un taux supérieur à 0</string>
+    <string name="exchange_rate_loading">Récupération du taux du jour…</string>
+    <string name="exchange_rate_fetched_from">Récupéré auprès de %1$s à %2$s. Vous pouvez le remplacer par le taux réellement obtenu.</string>
+    <string name="exchange_rate_entered_by_you">Saisi par vous</string>
+    <string name="exchange_rate_received">Le compte de destination reçoit %1$s</string>
+    <string name="exchange_rate_use_fetched">Utiliser le taux récupéré</string>
+    <string name="exchange_rate_fixed">Votre taux fixe pour cette paire. Vous pouvez le remplacer par le taux réellement obtenu.</string>
+    <string name="exchange_rate_use_fixed">Utiliser votre taux fixe</string>
 </resources>

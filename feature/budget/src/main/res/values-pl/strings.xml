@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">Wydatki według kategorii</string>
     <string name="budget_transactions">Transakcje</string>
     <string name="budget_show_all_transactions">Pokaż wszystkie transakcje</string>
+    <string name="budget_currency">Waluta budżetu</string>
+    <string name="budget_currency_locked">%1$s · stała po utworzeniu</string>
+    <string name="budget_other_currencies_excluded">Przeliczanie walut jest wyłączone: wydatki w innych walutach nie są liczone.</string>
 </resources>

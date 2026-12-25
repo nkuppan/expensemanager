@@ -5,8 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.naveenapps.expensemanager.core.common.utils.toCompleteDateWithDate
 import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtActivity
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.FormatAmountInCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.ConvertAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.ConvertedTotal
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.GetTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.amount.UpdateTransactionListAmountRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
@@ -64,6 +67,8 @@ import kotlinx.coroutines.launch
 class TransactionListViewModel(
     getCurrencyUseCase: GetCurrencyUseCase,
     getFormattedAmountUseCase: GetFormattedAmountUseCase,
+    convertAmountUseCase: ConvertAmountUseCase,
+    formatAmountInCurrencyUseCase: FormatAmountInCurrencyUseCase,
     getTransactionWithFilterUseCase: GetTransactionWithFilterUseCase,
     appCoroutineDispatchers: AppCoroutineDispatchers,
     private val appComposeNavigator: AppComposeNavigator,
@@ -128,9 +133,10 @@ class TransactionListViewModel(
         ) { currency, transactions, query, displayName, (debtActivity, range) ->
             amountRange = range
 
+            // Each row is in its own currency (a debt entry: its account's).
             // Formatted once here: the search matches the amount as shown, and the rows reuse it.
             val matchingWithAmount = transactions.orEmpty()
-                .map { it to getFormattedAmountUseCase.invoke(it.amount.amount, currency) }
+                .map { it to formatAmountInCurrencyUseCase(it.amount.amount, it.fromCurrencyCode) }
                 .filter { (transaction, amount) ->
                     transaction.amount.amount.toMilli() in range &&
                         transaction.matches(query, displayName, amount.amountString)
@@ -138,7 +144,7 @@ class TransactionListViewModel(
             val matching = matchingWithAmount.map { it.first }
             visibleTransactions = matching.associateBy { it.id }
             val matchingDebts = debtActivity
-                .map { it to getFormattedAmountUseCase.invoke(it.entry.amountMilli.milliToDouble(), currency) }
+                .map { it to formatAmountInCurrencyUseCase(it.entry.amountMilli.milliToDouble(), it.account.currencyCode) }
                 .filter { (activity, amount) ->
                     activity.entry.amountMilli in range &&
                         matchesSearch(
@@ -153,11 +159,11 @@ class TransactionListViewModel(
                 null
             } else {
                 // A total that's zero isn't shown (e.g. no income among the results).
-                fun totalOf(type: TransactionType): String? = matching
-                    .filter { it.type == type }
-                    .sumOf { it.amount.amount }
-                    .takeIf { it > 0.0 }
-                    ?.let { getFormattedAmountUseCase.invoke(it, currency).amountString }
+                suspend fun totalOf(type: TransactionType): String? = matching
+                    .filter { it.type == type && it.amount.amount > 0.0 }
+                    .map { it.amount.amount to it.fromCurrencyCode }
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { getFormattedAmountUseCase(convertAmountUseCase.total(it, currency.code), currency).amountString }
                 SearchSummary(
                     count = matching.size,
                     spent = totalOf(TransactionType.EXPENSE),
@@ -177,20 +183,25 @@ class TransactionListViewModel(
                     date = activity.entry.date,
                     transaction = null,
                     item = activity.toTransactionUiItem(amount),
-                    debtFlow = activity.entry.kind.accountSign * activity.entry.amountMilli.milliToDouble(),
+                    debtFlow = activity.entry.kind.accountSign * activity.entry.amountMilli.milliToDouble() to
+                        activity.account.currencyCode,
                 )
             }
             val groupedItem = rows.sortedByDescending { it.date }.groupBy {
                 it.date.toCompleteDateWithDate()
             }.map {
                 // The day's total is the money that moved that day: transactions (transfers count
-                // zero) plus debt entries, so the total matches the rows shown under it.
-                val totalAmount = it.value.mapNotNull { row -> row.transaction }.toTransactionSum() +
-                    it.value.sumOf { row -> row.debtFlow }
+                // zero) plus debt entries, so the total matches the rows shown under it. It is
+                // converted into the display currency; rows keep their own.
+                val totalAmount = convertAmountUseCase.total(
+                    it.value.mapNotNull { row -> row.transaction }.toSignedAmounts() +
+                        it.value.mapNotNull { row -> row.debtFlow },
+                    currency.code,
+                )
                 TransactionGroup(
                     date = it.key,
-                    amountTone = AmountTone.of(totalAmount),
-                    totalAmount = getFormattedAmountUseCase.invoke(totalAmount, currency),
+                    amountTone = AmountTone.of(totalAmount.colorSign()),
+                    totalAmount = getFormattedAmountUseCase(totalAmount, currency),
                     transactions = it.value.map { row -> row.item },
                 )
             }
@@ -389,7 +400,7 @@ private data class ListRow(
     val transaction: Transaction?,
     val item: TransactionUiItem,
     /** A debt entry's effect on the day's total: + money in, − money out; 0 for a transaction. */
-    val debtFlow: Double = 0.0,
+    val debtFlow: Pair<Double, String>? = null,
 )
 
 /**
@@ -437,19 +448,12 @@ internal fun Transaction.matches(
         amountSearchFields(amount.amount, formattedAmount),
 )
 
-fun List<Transaction>.toTransactionSum() = this.sumOf {
+/** (signed amount, currency) per income/expense; transfers don't change the net. */
+fun List<Transaction>.toSignedAmounts(): List<Pair<Double, String>> = this.mapNotNull {
     when (it.type) {
-        TransactionType.INCOME -> {
-            it.amount.amount
-        }
-
-        TransactionType.EXPENSE -> {
-            it.amount.amount * -1
-        }
-
-        TransactionType.TRANSFER -> {
-            0.0
-        }
+        TransactionType.INCOME -> it.amount.amount to it.fromCurrencyCode
+        TransactionType.EXPENSE -> -it.amount.amount to it.fromCurrencyCode
+        TransactionType.TRANSFER -> null
     }
 }
 

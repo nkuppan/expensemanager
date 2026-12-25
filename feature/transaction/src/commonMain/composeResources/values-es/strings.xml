@@ -134,4 +134,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">No se pudo guardar. Inténtalo de nuevo.</string>
     <string name="error_delete_failed">No se pudo eliminar. Inténtalo de nuevo.</string>
+
+    <string name="exchange_rate">Tipo de cambio</string>
+    <string name="exchange_rate_required">Introduce un tipo mayor que 0</string>
+    <string name="exchange_rate_loading">Obteniendo el tipo de hoy…</string>
+    <string name="exchange_rate_fetched_from">Obtenido de %1$s a las %2$s. Puedes cambiarlo por el tipo que realmente obtuviste.</string>
+    <string name="exchange_rate_entered_by_you">Introducido por ti</string>
+    <string name="exchange_rate_received">La cuenta de destino recibe %1$s</string>
+    <string name="exchange_rate_use_fetched">Usar el tipo obtenido</string>
+    <string name="exchange_rate_fixed">Tu tipo fijo para este par. Puedes cambiarlo por el tipo que realmente obtuviste.</string>
+    <string name="exchange_rate_use_fixed">Usar tu tipo fijo</string>
 </resources>

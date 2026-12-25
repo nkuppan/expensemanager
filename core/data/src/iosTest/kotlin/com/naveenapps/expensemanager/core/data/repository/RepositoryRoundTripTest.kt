@@ -46,8 +46,8 @@ class RepositoryRoundTripTest {
     private val created = Instant.fromEpochMilliseconds(1_764_000_000_123)
     private val updated = Instant.fromEpochMilliseconds(1_764_086_400_456)
 
-    private val wallet = Account("wallet", "Wallet", AccountType.REGULAR, StoredIcon("payments", "#43A546"), created, updated, sequence = 0, amount = 100.0)
-    private val card = Account("card", "Card", AccountType.CREDIT, StoredIcon("credit_card", "#2196F3"), created, updated, sequence = 1, amount = -20.0, creditLimit = 500.0)
+    private val wallet = Account("wallet", "Wallet", AccountType.REGULAR, StoredIcon("payments", "#43A546"), created, updated, sequence = 0, amount = 100.0, currencyCode = "USD")
+    private val card = Account("card", "Card", AccountType.CREDIT, StoredIcon("credit_card", "#2196F3"), created, updated, sequence = 1, amount = -20.0, creditLimit = 500.0, currencyCode = "USD")
     private val food = Category("food", "Food", CategoryType.EXPENSE, StoredIcon("restaurant", "#F44336"), created, updated)
     private val salary = Category("salary", "Salary", CategoryType.INCOME, StoredIcon("work", "#4CAF50"), created, updated, defaultKey = "salary")
     private val lunch = Transaction(
@@ -61,11 +61,13 @@ class RepositoryRoundTripTest {
         type = TransactionType.EXPENSE,
         createdOn = created,
         updatedOn = updated,
+        fromCurrencyCode = "USD",
+        toCurrencyCode = "USD",
     )
 
     @BeforeTest
     fun openDatabase() {
-        database = createExpenseManagerDatabase(directory)
+        database = createExpenseManagerDatabase({ "USD" }, directory)
     }
 
     @AfterTest
@@ -143,6 +145,7 @@ class RepositoryRoundTripTest {
             isAllCategoriesSelected = false,
             createdOn = created,
             updatedOn = updated,
+            currencyCode = "USD",
         )
 
         assertEquals(true, budgets.addBudget(budget).data())

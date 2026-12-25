@@ -140,4 +140,7 @@
     <string name="reminder_banner_body_with_time">उसी समय रोज़ एक रिमाइंडर पाएं ताकि कुछ न छूटे।</string>
     <string name="reminder_banner_turn_on_at">%1$s पर याद दिलाएं</string>
     <string name="home_debts_title">लोग और उधार</string>
+    <string name="converted_at_fixed_rates">अन्य मुद्राओं की राशियाँ आपकी निश्चित दरों पर बदली जाती हैं।</string>
+    <string name="currencies_not_converted">मुद्रा रूपांतरण बंद है: हर मुद्रा का योग अलग से किया जाता है।</string>
+    <string name="converted_at_current_rates">अन्य मुद्राओं की राशियाँ आज की दरों पर बदली जाती हैं, लेन-देन के दिन की दरों पर नहीं।</string>
 </resources>

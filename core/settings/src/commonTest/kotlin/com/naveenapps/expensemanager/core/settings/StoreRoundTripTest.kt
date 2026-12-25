@@ -29,10 +29,10 @@ class StoreRoundTripTest {
     )
 
     @Test
-    fun anEmptyFileReadsWithoutAnySeparator() = runTest {
+    fun anEmptyFileReadsWithCommaSeparators() = runTest {
         val store = NumberFormatSettingsDatastore(testDataStore())
 
-        assertEquals(NumberFormatType.WITHOUT_ANY_SEPARATOR, store.getNumberFormatType().first())
+        assertEquals(NumberFormatType.WITH_COMMA_SEPARATOR, store.getNumberFormatType().first())
     }
 
     @Test

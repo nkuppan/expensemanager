@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">Gasto por categoría</string>
     <string name="budget_transactions">Movimientos</string>
     <string name="budget_show_all_transactions">Mostrar todos los movimientos</string>
+    <string name="budget_currency">Moneda del presupuesto</string>
+    <string name="budget_currency_locked">%1$s · fija tras la creación</string>
+    <string name="budget_other_currencies_excluded">La conversión de moneda está desactivada: los gastos en otras monedas no se cuentan.</string>
 </resources>

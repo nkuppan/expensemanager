@@ -140,4 +140,7 @@
     <string name="reminder_banner_body_with_time">O saatte günlük bir hatırlatma alın, hiçbir şey kaçmasın.</string>
     <string name="reminder_banner_turn_on_at">%1$s saatinde hatırlat</string>
     <string name="home_debts_title">Kişiler ve borçlar</string>
+    <string name="converted_at_fixed_rates">Diğer para birimlerindeki tutarlar sabit kurlarınızla dönüştürülür.</string>
+    <string name="currencies_not_converted">Para birimi dönüştürme kapalı: her para birimi kendi içinde toplanır.</string>
+    <string name="converted_at_current_rates">Diğer para birimlerindeki tutarlar, işlem günündeki kurlarla değil bugünün kurlarıyla dönüştürülür.</string>
 </resources>

@@ -138,4 +138,7 @@
     <string name="reminder_banner_body_with_time">每天在那个时间提醒你，不再漏记。</string>
     <string name="reminder_banner_turn_on_at">在 %1$s 提醒我</string>
     <string name="home_debts_title">借贷记录</string>
+    <string name="converted_at_fixed_rates">其他货币的金额按你设置的固定汇率换算。</string>
+    <string name="currencies_not_converted">货币换算已关闭：每种货币分别合计。</string>
+    <string name="converted_at_current_rates">其他货币的金额按今日汇率换算，而非发生当天的汇率。</string>
 </resources>

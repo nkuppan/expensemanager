@@ -4,6 +4,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.coroutines.test.runTest
 
+/** The app's list, with a fixed currency for rows from before multi-currency. */
+internal val ALL_MIGRATIONS = allMigrations { "USD" }
+
 /**
  * The SQL every migration runs, pinned in `src/commonTest/resources/migration-sql.golden.txt`
  * (OpenSpec changes move-database-to-sqlite-driver, design D2, and make-core-database-multiplatform,

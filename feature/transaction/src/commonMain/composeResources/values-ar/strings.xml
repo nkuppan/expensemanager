@@ -137,4 +137,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">تعذّر الحفظ. يُرجى المحاولة مرة أخرى.</string>
     <string name="error_delete_failed">تعذّر الحذف. يُرجى المحاولة مرة أخرى.</string>
+
+    <string name="exchange_rate">سعر الصرف</string>
+    <string name="exchange_rate_required">أدخل سعرًا أكبر من 0</string>
+    <string name="exchange_rate_loading">جارٍ جلب سعر اليوم…</string>
+    <string name="exchange_rate_fetched_from">تم الجلب من %1$s في %2$s. يمكنك تغييره إلى السعر الذي حصلت عليه فعلًا.</string>
+    <string name="exchange_rate_entered_by_you">أدخلته أنت</string>
+    <string name="exchange_rate_received">يستلم حساب الوجهة %1$s</string>
+    <string name="exchange_rate_use_fetched">استخدام السعر المجلوب</string>
+    <string name="exchange_rate_fixed">سعرك الثابت لهذا الزوج. يمكنك تغييره إلى السعر الذي حصلت عليه فعلًا.</string>
+    <string name="exchange_rate_use_fixed">استخدام سعرك الثابت</string>
 </resources>

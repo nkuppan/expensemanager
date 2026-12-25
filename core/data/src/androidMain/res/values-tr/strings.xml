@@ -24,5 +24,8 @@
     <string name="dark">Koyu</string>
     <string name="set_by_battery_saver">Pil tasarrufu tarafından ayarlandı</string>
     <string name="system_default">Sistem varsayılanı</string>
-
+    <string name="currency">Para birimi</string>
+    <string name="received_amount">Alınan tutar</string>
+    <string name="received_currency">Alınan para birimi</string>
+    <string name="exchange_rate">Döviz kuru</string>
 </resources>

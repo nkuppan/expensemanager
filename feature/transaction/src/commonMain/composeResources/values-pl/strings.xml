@@ -135,4 +135,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
     <string name="error_delete_failed">Nie udało się usunąć. Spróbuj ponownie.</string>
+
+    <string name="exchange_rate">Kurs wymiany</string>
+    <string name="exchange_rate_required">Wpisz kurs większy niż 0</string>
+    <string name="exchange_rate_loading">Pobieranie dzisiejszego kursu…</string>
+    <string name="exchange_rate_fetched_from">Pobrano z %1$s o %2$s. Możesz zmienić go na kurs, który faktycznie uzyskano.</string>
+    <string name="exchange_rate_entered_by_you">Wprowadzony przez Ciebie</string>
+    <string name="exchange_rate_received">Konto docelowe otrzymuje %1$s</string>
+    <string name="exchange_rate_use_fetched">Użyj pobranego kursu</string>
+    <string name="exchange_rate_fixed">Twój stały kurs dla tej pary. Możesz zmienić go na kurs, który faktycznie uzyskano.</string>
+    <string name="exchange_rate_use_fixed">Użyj swojego stałego kursu</string>
 </resources>

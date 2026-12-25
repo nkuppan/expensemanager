@@ -146,6 +146,7 @@ val BASE_CATEGORY_LIST = listOf(
     ),
 )
 
+/** The accounts a new install starts with; PreloadDefaultDataUseCase gives them the display currency. */
 val BASE_ACCOUNT_LIST = listOf(
     Account(
         "1",
@@ -157,6 +158,7 @@ val BASE_ACCOUNT_LIST = listOf(
         ),
         Clock.System.now(),
         Clock.System.now(),
+        currencyCode = "",
     ),
     Account(
         "2",
@@ -168,6 +170,7 @@ val BASE_ACCOUNT_LIST = listOf(
         ),
         Clock.System.now(),
         Clock.System.now(),
+        currencyCode = "",
     ),
     Account(
         "3",
@@ -179,5 +182,6 @@ val BASE_ACCOUNT_LIST = listOf(
         ),
         Clock.System.now(),
         Clock.System.now(),
+        currencyCode = "",
     ),
 )

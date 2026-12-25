@@ -24,5 +24,8 @@
     <string name="dark">Scuro</string>
     <string name="set_by_battery_saver">Impostato dal risparmio energetico</string>
     <string name="system_default">Predefinito di sistema</string>
-
+    <string name="currency">Valuta</string>
+    <string name="received_amount">Importo ricevuto</string>
+    <string name="received_currency">Valuta ricevuta</string>
+    <string name="exchange_rate">Tasso di cambio</string>
 </resources>

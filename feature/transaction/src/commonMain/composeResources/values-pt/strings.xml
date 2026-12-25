@@ -134,4 +134,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Não foi possível guardar. Tente novamente.</string>
     <string name="error_delete_failed">Não foi possível eliminar. Tente novamente.</string>
+
+    <string name="exchange_rate">Taxa de câmbio</string>
+    <string name="exchange_rate_required">Insira uma taxa maior que 0</string>
+    <string name="exchange_rate_loading">Buscando a taxa de hoje…</string>
+    <string name="exchange_rate_fetched_from">Obtida de %1$s às %2$s. Você pode alterá-la para a taxa que realmente obteve.</string>
+    <string name="exchange_rate_entered_by_you">Inserida por você</string>
+    <string name="exchange_rate_received">A conta de destino recebe %1$s</string>
+    <string name="exchange_rate_use_fetched">Usar a taxa obtida</string>
+    <string name="exchange_rate_fixed">Sua taxa fixa para este par. Você pode alterá-la para a taxa que realmente obteve.</string>
+    <string name="exchange_rate_use_fixed">Usar sua taxa fixa</string>
 </resources>

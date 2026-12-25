@@ -246,10 +246,96 @@ internal val MIGRATION_12_13 = object : Migration(12, 13) {
 }
 
 /**
+ * Supplies the currency every pre-multi-currency (v13) row was implicitly in: the app's single
+ * selected currency. Implemented outside this module (it lives in DataStore, not Room).
+ */
+fun interface LegacyCurrencyCodeProvider {
+    /** A non-blank ISO 4217 code. */
+    suspend fun legacyCurrencyCode(): String
+}
+
+/** Runs [sql] with [args] bound to its `?` placeholders, in order. */
+private fun SQLiteConnection.execSQL(sql: String, vararg args: String) {
+    prepare(sql).use { statement ->
+        args.forEachIndexed { index, arg -> statement.bindText(index + 1, arg) }
+        statement.step()
+    }
+}
+
+/**
+ * Multi-currency support.
+ *
+ * Every v13 row was in the app's one selected currency, so that code is stamped on all accounts,
+ * transactions (both sides) and budgets here, inside the migration: no row is ever left without
+ * a currency. v13 transfers were same-currency by definition, so they need no rate snapshot.
+ *
+ * `account`, `transaction` and `budget` are altered in place, not rebuilt: dropping them would
+ * fire their ON DELETE CASCADE children (attachments, budget links, recurring transactions). The
+ * added NOT NULL columns carry a DEFAULT only because SQLite requires one for ALTER TABLE ADD
+ * COLUMN; the entities declare none, and the use-case validation rejects blank codes.
+ */
+internal class Migration13To14(
+    private val legacyCurrencyCodeProvider: LegacyCurrencyCodeProvider,
+) : Migration(13, 14) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        val code = legacyCurrencyCodeProvider.legacyCurrencyCode()
+        require(code.isNotBlank()) { "Legacy currency code must not be blank" }
+
+        connection.execSQL("ALTER TABLE `account` ADD COLUMN `currency_code` TEXT NOT NULL DEFAULT ''")
+        connection.execSQL("ALTER TABLE `account` ADD COLUMN `is_archived` INTEGER NOT NULL DEFAULT 0")
+        connection.execSQL("UPDATE `account` SET `currency_code` = ?", code)
+
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `exchange_rate_snapshot` (" +
+                "`id` TEXT NOT NULL, `source` INTEGER NOT NULL, `provider` TEXT, " +
+                "`base_code` TEXT NOT NULL, `quote_code` TEXT NOT NULL, `rate` REAL NOT NULL, " +
+                "`captured_at` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        )
+
+        connection.execSQL(
+            "ALTER TABLE `transaction` ADD COLUMN `from_currency_code` TEXT NOT NULL DEFAULT ''",
+        )
+        connection.execSQL(
+            "ALTER TABLE `transaction` ADD COLUMN `to_currency_code` TEXT NOT NULL DEFAULT ''",
+        )
+        connection.execSQL(
+            "ALTER TABLE `transaction` ADD COLUMN `rate_snapshot_id` TEXT DEFAULT NULL " +
+                "REFERENCES `exchange_rate_snapshot`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION",
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_transaction_rate_snapshot_id` " +
+                "ON `transaction` (`rate_snapshot_id`)",
+        )
+        connection.execSQL(
+            "UPDATE `transaction` SET `from_currency_code` = ?, `to_currency_code` = ?",
+            code,
+            code,
+        )
+
+        connection.execSQL("ALTER TABLE `budget` ADD COLUMN `currency_code` TEXT NOT NULL DEFAULT ''")
+        connection.execSQL("UPDATE `budget` SET `currency_code` = ?", code)
+
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `exchange_rates` (" +
+                "`provider` TEXT NOT NULL, `base_code` TEXT NOT NULL, `target_code` TEXT NOT NULL, " +
+                "`rate` REAL NOT NULL, `fetched_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`provider`, `base_code`, `target_code`))",
+        )
+
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `static_exchange_rate` (" +
+                "`base_code` TEXT NOT NULL, `quote_code` TEXT NOT NULL, " +
+                "`buy` REAL NOT NULL, `sell` REAL NOT NULL, `updated_on` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`base_code`, `quote_code`))",
+        )
+    }
+}
+
+/**
  * Every migration, oldest first. The database builder and the migration tests both use this list,
  * so a new migration can't be registered in one place and forgotten in the other.
  */
-internal val ALL_MIGRATIONS = arrayOf(
+internal fun allMigrations(legacyCurrencyCodeProvider: LegacyCurrencyCodeProvider) = arrayOf(
     MIGRATION_1_2,
     MIGRATION_2_3,
     MIGRATION_3_4,
@@ -262,4 +348,5 @@ internal val ALL_MIGRATIONS = arrayOf(
     MIGRATION_10_11,
     MIGRATION_11_12,
     MIGRATION_12_13,
+    Migration13To14(legacyCurrencyCodeProvider),
 )

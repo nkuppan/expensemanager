@@ -55,4 +55,12 @@
     <string name="account_delete_last_title">Ini satu-satunya akun Anda</string>
     <string name="account_delete_last_message">Setiap transaksi memerlukan akun. Buat akun lain terlebih dahulu, lalu Anda dapat menghapus akun ini.</string>
     <string name="search_accounts">Cari akun</string>
+    <string name="currency">Mata uang</string>
+    <string name="currency_not_set">Belum diatur — ketuk untuk memilih</string>
+    <string name="currency_error">Pilih mata uang untuk rekening ini sebelum menyimpan</string>
+    <string name="archive_account">Arsipkan rekening</string>
+    <string name="fixed_details">Detail tetap</string>
+    <string name="fixed_details_hint">Nama, jenis, mata uang, dan saldo rekening tidak dapat diubah setelah dibuat. Saldo hanya berubah melalui transaksi.</string>
+    <string name="archived_accounts">Diarsipkan</string>
+    <string name="unarchive">Batalkan arsip</string>
 </resources>

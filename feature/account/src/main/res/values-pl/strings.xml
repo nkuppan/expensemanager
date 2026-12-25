@@ -61,4 +61,12 @@
     <string name="account_delete_last_title">To jest Twoje jedyne konto</string>
     <string name="account_delete_last_message">Każda transakcja wymaga konta. Najpierw utwórz inne konto, a potem możesz usunąć to.</string>
     <string name="search_accounts">Szukaj kont</string>
+    <string name="currency">Waluta</string>
+    <string name="currency_not_set">Nie ustawiono — dotknij, aby wybrać</string>
+    <string name="currency_error">Przed zapisaniem wybierz walutę tego konta</string>
+    <string name="archive_account">Archiwizuj konto</string>
+    <string name="fixed_details">Stałe dane</string>
+    <string name="fixed_details_hint">Nazwy, typu, waluty i salda konta nie można zmienić po utworzeniu. Saldo zmienia się tylko przez transakcje.</string>
+    <string name="archived_accounts">Zarchiwizowane</string>
+    <string name="unarchive">Przywróć z archiwum</string>
 </resources>

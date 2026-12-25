@@ -10,6 +10,7 @@ import com.naveenapps.expensemanager.core.database.di.DatabaseModule
 import com.naveenapps.expensemanager.core.datastore.di.DatastoreModule
 import com.naveenapps.expensemanager.core.domain.usecase.di.UseCaseModule
 import com.naveenapps.expensemanager.core.navigation.NavigationModule
+import com.naveenapps.expensemanager.core.network.di.NetworkModule
 import com.naveenapps.expensemanager.core.notification.NotificationModule
 import com.naveenapps.expensemanager.di.AnalyticsModule
 import com.naveenapps.expensemanager.di.ViewModelModule
@@ -25,6 +26,7 @@ internal val appKoinModules: List<Module> = listOf(
     ActivityModule,
     DispatcherModule,
     DatastoreModule,
+    NetworkModule,
     RepositoryModule,
     UseCaseModule,
     DatabaseModule,

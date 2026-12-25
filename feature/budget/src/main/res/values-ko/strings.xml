@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">카테고리별 지출</string>
     <string name="budget_transactions">거래</string>
     <string name="budget_show_all_transactions">모든 거래 보기</string>
+    <string name="budget_currency">예산 통화</string>
+    <string name="budget_currency_locked">%1$s · 만든 후 고정</string>
+    <string name="budget_other_currencies_excluded">통화 환산이 꺼져 있습니다. 다른 통화로 지출한 금액은 계산되지 않습니다.</string>
 </resources>

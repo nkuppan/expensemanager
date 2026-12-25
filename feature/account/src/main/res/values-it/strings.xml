@@ -57,4 +57,12 @@
     <string name="account_delete_last_title">Questo è il tuo unico conto</string>
     <string name="account_delete_last_message">Ogni transazione richiede un conto. Crea prima un altro conto, poi potrai eliminare questo.</string>
     <string name="search_accounts">Cerca conti</string>
+    <string name="currency">Valuta</string>
+    <string name="currency_not_set">Non impostata — tocca per scegliere</string>
+    <string name="currency_error">Scegli una valuta per questo conto prima di salvare</string>
+    <string name="archive_account">Archivia conto</string>
+    <string name="fixed_details">Dettagli fissi</string>
+    <string name="fixed_details_hint">Nome, tipo, valuta e saldo di un conto non possono essere modificati dopo la creazione. Il saldo cambia solo tramite le transazioni.</string>
+    <string name="archived_accounts">Archiviati</string>
+    <string name="unarchive">Ripristina</string>
 </resources>

@@ -138,4 +138,7 @@
     <string name="reminder_banner_body_with_time">Dapatkan pengingat harian saat itu agar tidak ada yang terlewat.</string>
     <string name="reminder_banner_turn_on_at">Ingatkan pukul %1$s</string>
     <string name="home_debts_title">Orang &amp; utang</string>
+    <string name="converted_at_fixed_rates">Jumlah dalam mata uang lain dikonversi dengan kurs tetap Anda.</string>
+    <string name="currencies_not_converted">Konversi mata uang nonaktif: setiap mata uang dijumlahkan sendiri-sendiri.</string>
+    <string name="converted_at_current_rates">Jumlah dalam mata uang lain dikonversi dengan kurs hari ini, bukan kurs pada hari terjadinya.</string>
 </resources>

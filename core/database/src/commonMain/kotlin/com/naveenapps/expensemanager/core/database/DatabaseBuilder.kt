@@ -11,7 +11,10 @@ import kotlinx.coroutines.IO
  * I/O dispatcher, and every hand-written migration. Only the builder (where the file lives) and
  * the driver differ per platform, so the configuration can't drift between them.
  */
-fun RoomDatabase.Builder<ExpenseManagerDatabase>.configure(driver: SQLiteDriver): ExpenseManagerDatabase = setDriver(driver)
+fun RoomDatabase.Builder<ExpenseManagerDatabase>.configure(
+    driver: SQLiteDriver,
+    legacyCurrencyCodeProvider: LegacyCurrencyCodeProvider,
+): ExpenseManagerDatabase = setDriver(driver)
     .setQueryCoroutineContext(Dispatchers.IO)
-    .addMigrations(*ALL_MIGRATIONS)
+    .addMigrations(*allMigrations(legacyCurrencyCodeProvider))
     .build()

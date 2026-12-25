@@ -132,4 +132,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
     <string name="error_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
+
+    <string name="exchange_rate">Kurs</string>
+    <string name="exchange_rate_required">Masukkan kurs lebih dari 0</string>
+    <string name="exchange_rate_loading">Mengambil kurs hari ini…</string>
+    <string name="exchange_rate_fetched_from">Diambil dari %1$s pukul %2$s. Anda dapat mengubahnya ke kurs yang benar-benar Anda dapatkan.</string>
+    <string name="exchange_rate_entered_by_you">Dimasukkan oleh Anda</string>
+    <string name="exchange_rate_received">Rekening tujuan menerima %1$s</string>
+    <string name="exchange_rate_use_fetched">Gunakan kurs yang diambil</string>
+    <string name="exchange_rate_fixed">Kurs tetap Anda untuk pasangan ini. Anda dapat mengubahnya ke kurs yang benar-benar Anda dapatkan.</string>
+    <string name="exchange_rate_use_fixed">Gunakan kurs tetap Anda</string>
 </resources>

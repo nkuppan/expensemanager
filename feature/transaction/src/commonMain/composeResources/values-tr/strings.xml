@@ -133,4 +133,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
     <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
+
+    <string name="exchange_rate">Döviz kuru</string>
+    <string name="exchange_rate_required">0'dan büyük bir kur girin</string>
+    <string name="exchange_rate_loading">Bugünün kuru alınıyor…</string>
+    <string name="exchange_rate_fetched_from">%1$s kaynağından saat %2$s itibarıyla alındı. Gerçekte aldığınız kurla değiştirebilirsiniz.</string>
+    <string name="exchange_rate_entered_by_you">Sizin girdiğiniz</string>
+    <string name="exchange_rate_received">Hedef hesaba geçecek tutar: %1$s</string>
+    <string name="exchange_rate_use_fetched">Alınan kuru kullan</string>
+    <string name="exchange_rate_fixed">Bu çift için sabit kurunuz. Gerçekte aldığınız kurla değiştirebilirsiniz.</string>
+    <string name="exchange_rate_use_fixed">Sabit kurunuzu kullanın</string>
 </resources>

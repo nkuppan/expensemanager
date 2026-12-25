@@ -132,4 +132,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">저장하지 못했습니다. 다시 시도해 주세요.</string>
     <string name="error_delete_failed">삭제하지 못했습니다. 다시 시도해 주세요.</string>
+
+    <string name="exchange_rate">환율</string>
+    <string name="exchange_rate_required">0보다 큰 환율을 입력하세요</string>
+    <string name="exchange_rate_loading">오늘의 환율을 가져오는 중…</string>
+    <string name="exchange_rate_fetched_from">%2$s에 %1$s에서 가져왔습니다. 실제로 적용된 환율로 변경할 수 있습니다.</string>
+    <string name="exchange_rate_entered_by_you">직접 입력함</string>
+    <string name="exchange_rate_received">받는 계좌 입금액: %1$s</string>
+    <string name="exchange_rate_use_fetched">가져온 환율 사용</string>
+    <string name="exchange_rate_fixed">이 통화쌍에 대한 고정 환율입니다. 실제로 적용된 환율로 변경할 수 있습니다.</string>
+    <string name="exchange_rate_use_fixed">고정 환율 사용</string>
 </resources>

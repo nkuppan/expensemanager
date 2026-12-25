@@ -3,7 +3,10 @@ package com.naveenapps.expensemanager.core.data.repository.export
 import com.naveenapps.expensemanager.core.model.Category
 import kotlin.time.Instant
 
-/** The texts of an export, in the order they appear: the summary labels, then the columns. */
+/**
+ * The texts of an export, in the order they appear: the summary labels, then the columns. The
+ * four currency columns come after the amount, only when more than one currency is involved.
+ */
 enum class ExportLabel {
     EXPORTED_ON,
     TOTAL_TRANSACTIONS,
@@ -19,6 +22,10 @@ enum class ExportLabel {
     ACCOUNT_TYPE,
     TO_ACCOUNT,
     AMOUNT,
+    CURRENCY,
+    RECEIVED_AMOUNT,
+    RECEIVED_CURRENCY,
+    EXCHANGE_RATE,
     NOTES,
 }
 

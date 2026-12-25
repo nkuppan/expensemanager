@@ -2,14 +2,17 @@ package com.naveenapps.expensemanager.shared
 
 import androidx.lifecycle.SavedStateHandle
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.account.ArchiveAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.CheckAccountValidationUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.DeleteAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.FindAccountByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAccountDeleteImpactUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.account.GetAccountUiModelUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.UpdateAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.UpdateAllAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.budget.CalculateBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.DeleteBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.FindBudgetByIdUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.GetBudgetDetailUseCase
@@ -25,11 +28,19 @@ import com.naveenapps.expensemanager.core.domain.usecase.category.GetCategoryByN
 import com.naveenapps.expensemanager.core.domain.usecase.category.UpdateCategoryUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.country.GetCountriesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.debt.GetDebtActivityUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.FormatAmountInCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.PreselectCountryCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SaveCurrencyUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SetRestoreCurrencyUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.ConvertAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.FetchLatestExchangeRatesUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.GetCurrencyApiProfileUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.GetCurrentExchangeRateUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.SaveCurrencyApiProfileUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.SaveStaticExchangeRateUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetAllDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeByTypeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
@@ -69,10 +80,13 @@ import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
+import com.naveenapps.expensemanager.core.repository.CurrencyApiRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
+import com.naveenapps.expensemanager.core.repository.ExchangeRateApi
+import com.naveenapps.expensemanager.core.repository.ExchangeRateRepository
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.repository.OnboardingRepository
@@ -341,6 +355,21 @@ class IosKoinGraphTest {
             ImageStorageRepository::class,
             AppComposeNavigator::class,
             ReceiptTextReader::class,
+            // Accounts, transfers and budgets in several currencies.
+            ArchiveAccountUseCase::class,
+            GetAccountUiModelUseCase::class,
+            CalculateBudgetUseCase::class,
+            FormatAmountInCurrencyUseCase::class,
+            SetRestoreCurrencyUseCase::class,
+            ConvertAmountUseCase::class,
+            FetchLatestExchangeRatesUseCase::class,
+            GetCurrencyApiProfileUseCase::class,
+            GetCurrentExchangeRateUseCase::class,
+            SaveCurrencyApiProfileUseCase::class,
+            SaveStaticExchangeRateUseCase::class,
+            CurrencyApiRepository::class,
+            ExchangeRateApi::class,
+            ExchangeRateRepository::class,
         )
     }
 }

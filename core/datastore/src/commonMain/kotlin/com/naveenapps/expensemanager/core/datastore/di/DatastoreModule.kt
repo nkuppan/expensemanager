@@ -3,9 +3,11 @@ package com.naveenapps.expensemanager.core.datastore.di
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.naveenapps.expensemanager.core.datastore.AutoBackupDataStore
+import com.naveenapps.expensemanager.core.datastore.CurrencyApiDataStore
 import com.naveenapps.expensemanager.core.datastore.CurrencyDataStore
 import com.naveenapps.expensemanager.core.datastore.DateRangeDataStore
 import com.naveenapps.expensemanager.core.datastore.DeviceLocalDataStore
+import com.naveenapps.expensemanager.core.datastore.ExchangeMethodDataStore
 import com.naveenapps.expensemanager.core.datastore.FeedbackDataStore
 import com.naveenapps.expensemanager.core.datastore.LocaleDataStore
 import com.naveenapps.expensemanager.core.datastore.OnboardingDataStore
@@ -44,6 +46,8 @@ val DatastoreModule = module {
     single { ThemeDataStore(get(AppStore)) }
     single { LocaleDataStore(get(AppStore)) }
     single { CurrencyDataStore(get(AppStore)) }
+    single { CurrencyApiDataStore(get(AppStore)) }
+    single { ExchangeMethodDataStore(get(AppStore)) }
     single { ReminderTimeDataStore(get(AppStore)) }
     single { SettingsDataStore(get(AppStore)) }
     single { OnboardingDataStore(get(AppStore)) }

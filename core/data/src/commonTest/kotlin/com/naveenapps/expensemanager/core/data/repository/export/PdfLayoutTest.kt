@@ -40,6 +40,7 @@ class PdfLayoutTest {
     @Test
     fun columnsAddUpToTheContentWidth() {
         assertEquals(PdfLayout.CONTENT_WIDTH, PdfLayout.COLUMN_WIDTHS.sum())
+        assertEquals(PdfLayout.CONTENT_WIDTH, PdfLayout.MULTI_CURRENCY_COLUMN_WIDTHS.sum())
         assertEquals(220f, PdfLayout.COLUMN_WIDTHS.last())
     }
 

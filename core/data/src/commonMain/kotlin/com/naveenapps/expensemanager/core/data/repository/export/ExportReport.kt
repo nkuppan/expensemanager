@@ -6,19 +6,30 @@ import com.naveenapps.expensemanager.core.model.TransactionType
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-/** What an export contains, as text; CSV and PDF both render it. */
+/**
+ * What an export contains, as text; CSV and PDF both render it. [currencyColumns] is empty while
+ * everything is in one currency; otherwise it heads each row's [ExportRow.currencyCells].
+ */
 class ExportReport(
     val title: String,
     val summary: List<Pair<String, String>>,
     val columns: List<String>,
     val rows: List<ExportRow>,
+    val currencyColumns: List<String> = emptyList(),
 )
 
 /**
  * One transaction. [cells] follow [ExportColumns]; [signedAmount] is the amount with expenses
- * negative, which the PDF uses for the amount's colour.
+ * negative, which the PDF uses for the amount's colour. When more than one currency is involved,
+ * [currencyCells] are the CSV's extra cells after the amount, and [amountWithCurrency] is the
+ * PDF's amount, e.g. `-100.00 USD → 92.00 EUR`.
  */
-class ExportRow(val cells: List<String>, val signedAmount: Double)
+class ExportRow(
+    val cells: List<String>,
+    val signedAmount: Double,
+    val currencyCells: List<String> = emptyList(),
+    val amountWithCurrency: String = cells[ExportColumns.AMOUNT],
+)
 
 object ExportColumns {
     const val COUNT = 10
@@ -37,21 +48,12 @@ const val EXPORT_TITLE = "Expense Manager"
 class ExportReportBuilder(private val text: ExportText) {
 
     fun build(transactions: List<Transaction>, now: Instant): ExportReport {
-        // Double sums in transaction order, as before, so the totals round the same way.
-        val totalIncome = transactions
-            .filter { it.type == TransactionType.INCOME }
-            .sumOf { it.amount.amount }
-        val totalExpense = transactions
-            .filter { it.type == TransactionType.EXPENSE }
-            .sumOf { it.amount.amount }
+        val multiCurrency = transactions.involveSeveralCurrencies()
 
         val summary = listOf(
             text.label(ExportLabel.EXPORTED_ON) to "${text.date(now)} ${text.time(now)}",
             text.label(ExportLabel.TOTAL_TRANSACTIONS) to transactions.size.toString(),
-            text.label(ExportLabel.TOTAL_INCOME) to text.amount(totalIncome),
-            text.label(ExportLabel.TOTAL_EXPENSE) to text.amount(totalExpense),
-            text.label(ExportLabel.NET_BALANCE) to text.amount(totalIncome - totalExpense),
-        )
+        ) + totals(transactions, multiCurrency)
         val columns = listOf(
             ExportLabel.DATE,
             ExportLabel.TIME,
@@ -69,15 +71,40 @@ class ExportReportBuilder(private val text: ExportText) {
             title = EXPORT_TITLE,
             summary = summary,
             columns = columns,
-            rows = transactions.map(::row),
+            rows = transactions.map { row(it, multiCurrency) },
+            currencyColumns = if (multiCurrency) {
+                listOf(
+                    ExportLabel.CURRENCY,
+                    ExportLabel.RECEIVED_AMOUNT,
+                    ExportLabel.RECEIVED_CURRENCY,
+                    ExportLabel.EXCHANGE_RATE,
+                ).map(text::label)
+            } else {
+                emptyList()
+            },
         )
     }
 
-    private fun row(transaction: Transaction): ExportRow {
+    /** Income, expense and net: once without a code for one currency, else per currency, never added up. */
+    private fun totals(transactions: List<Transaction>, multiCurrency: Boolean): List<Pair<String, String>> {
+        val totals = transactions.totalsByCurrency().ifEmpty { listOf(CurrencyTotals("", income = 0.0, expense = 0.0)) }
+        return totals.flatMap { total ->
+            val suffix = if (multiCurrency) " (${total.currencyCode})" else ""
+            listOf(
+                text.label(ExportLabel.TOTAL_INCOME) + suffix to text.amount(total.income),
+                text.label(ExportLabel.TOTAL_EXPENSE) + suffix to text.amount(total.expense),
+                text.label(ExportLabel.NET_BALANCE) + suffix to text.amount(total.net),
+            )
+        }
+    }
+
+    private fun row(transaction: Transaction, multiCurrency: Boolean): ExportRow {
         val signedAmount = when (transaction.type) {
             TransactionType.EXPENSE -> -transaction.amount.amount
             else -> transaction.amount.amount
         }
+        val amount = text.amount(signedAmount)
+        val received = transaction.receivedAmount()?.let(text::amount)
         return ExportRow(
             cells = listOf(
                 text.date(transaction.createdOn),
@@ -88,10 +115,25 @@ class ExportReportBuilder(private val text: ExportText) {
                 transaction.fromAccount.name,
                 text.enumName(transaction.fromAccount.type),
                 transaction.toAccount?.name ?: "",
-                text.amount(signedAmount),
+                amount,
                 transaction.notes,
             ),
             signedAmount = signedAmount,
+            currencyCells = if (multiCurrency) {
+                listOf(
+                    transaction.fromCurrencyCode,
+                    received.orEmpty(),
+                    if (received != null) transaction.toCurrencyCode else "",
+                    transaction.rateSnapshot?.rate?.toString().orEmpty(),
+                )
+            } else {
+                emptyList()
+            },
+            amountWithCurrency = when {
+                !multiCurrency -> amount
+                received == null -> "$amount ${transaction.fromCurrencyCode}"
+                else -> "$amount ${transaction.fromCurrencyCode} → $received ${transaction.toCurrencyCode}"
+            },
         )
     }
 }

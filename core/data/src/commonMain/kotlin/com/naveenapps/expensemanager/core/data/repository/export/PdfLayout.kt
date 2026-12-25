@@ -47,6 +47,7 @@ fun interface PdfTextMeasurer {
 class PdfLayout(private val measure: PdfTextMeasurer) {
 
     fun layout(report: ExportReport): List<PdfPage> {
+        val widths = if (report.currencyColumns.isEmpty()) COLUMN_WIDTHS else MULTI_CURRENCY_COLUMN_WIDTHS
         val pages = mutableListOf<PdfPage>()
         var ops = mutableListOf<PdfOp>()
         var y = MARGIN
@@ -64,7 +65,7 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
         ops += PdfOp.Line(MARGIN, y, MARGIN + CONTENT_WIDTH, y)
         y += 10f
 
-        ops.columnHeaders(report.columns, y)
+        ops.columnHeaders(report.columns, y, widths)
         y += HEADER_ROW_HEIGHT
 
         var pageRowIndex = 0
@@ -73,11 +74,11 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
                 pages += PdfPage(ops)
                 ops = mutableListOf()
                 y = MARGIN
-                ops.columnHeaders(report.columns, y)
+                ops.columnHeaders(report.columns, y, widths)
                 y += HEADER_ROW_HEIGHT
                 pageRowIndex = 0
             }
-            ops.dataRow(row, pageRowIndex++, y)
+            ops.dataRow(row, pageRowIndex++, y, widths)
             y += ROW_HEIGHT
         }
 
@@ -85,16 +86,16 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
         return pages
     }
 
-    private fun MutableList<PdfOp>.columnHeaders(columns: List<String>, yTop: Float) {
+    private fun MutableList<PdfOp>.columnHeaders(columns: List<String>, yTop: Float, widths: FloatArray) {
         this += PdfOp.Rect(MARGIN, yTop, MARGIN + CONTENT_WIDTH, yTop + HEADER_ROW_HEIGHT, PdfFill.HEADER)
         var x = MARGIN + 4f
         columns.forEachIndexed { i, label ->
-            this += PdfOp.Text(clip(label, COLUMN_WIDTHS[i] - 6f, PdfStyle.HEADER_TEXT), x, yTop + 15f, PdfStyle.HEADER_TEXT)
-            x += COLUMN_WIDTHS[i]
+            this += PdfOp.Text(clip(label, widths[i] - 6f, PdfStyle.HEADER_TEXT), x, yTop + 15f, PdfStyle.HEADER_TEXT)
+            x += widths[i]
         }
     }
 
-    private fun MutableList<PdfOp>.dataRow(row: ExportRow, rowIndex: Int, yTop: Float) {
+    private fun MutableList<PdfOp>.dataRow(row: ExportRow, rowIndex: Int, yTop: Float, widths: FloatArray) {
         if (rowIndex % 2 == 1) {
             this += PdfOp.Rect(MARGIN, yTop, MARGIN + CONTENT_WIDTH, yTop + ROW_HEIGHT, PdfFill.ALT_ROW)
         }
@@ -105,8 +106,8 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
             } else {
                 PdfStyle.CELL
             }
-            this += PdfOp.Text(clip(cell, COLUMN_WIDTHS[i] - 6f, style), x, yTop + ROW_HEIGHT - 5f, style)
-            x += COLUMN_WIDTHS[i]
+            this += PdfOp.Text(clip(if (i == ExportColumns.AMOUNT) row.amountWithCurrency else cell, widths[i] - 6f, style), x, yTop + ROW_HEIGHT - 5f, style)
+            x += widths[i]
         }
         this += PdfOp.Line(MARGIN, yTop + ROW_HEIGHT, MARGIN + CONTENT_WIDTH, yTop + ROW_HEIGHT)
     }
@@ -136,5 +137,13 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
 
         /** The nine fixed columns, then notes taking the rest of the line. */
         val COLUMN_WIDTHS: FloatArray = FIXED_WIDTHS + floatArrayOf(CONTENT_WIDTH - FIXED_WIDTHS.sum())
+
+        private const val MULTI_CURRENCY_EXTRA = 85f
+
+        /** With several currencies the amount also names them, so it takes some of the notes' width. */
+        val MULTI_CURRENCY_COLUMN_WIDTHS: FloatArray = COLUMN_WIDTHS.copyOf().also {
+            it[ExportColumns.AMOUNT] += MULTI_CURRENCY_EXTRA
+            it[ExportColumns.NOTES] -= MULTI_CURRENCY_EXTRA
+        }
     }
 }

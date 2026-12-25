@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">Dépenses par catégorie</string>
     <string name="budget_transactions">Transactions</string>
     <string name="budget_show_all_transactions">Afficher toutes les transactions</string>
+    <string name="budget_currency">Devise du budget</string>
+    <string name="budget_currency_locked">%1$s · fixe après la création</string>
+    <string name="budget_other_currencies_excluded">La conversion de devises est désactivée : les dépenses dans d’autres devises ne sont pas comptées.</string>
 </resources>

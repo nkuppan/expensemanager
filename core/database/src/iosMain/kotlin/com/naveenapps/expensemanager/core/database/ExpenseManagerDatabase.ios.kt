@@ -16,9 +16,13 @@ import platform.Foundation.NSUserDomainMask
  * keep the instance (Koin, later in Phase 2).
  */
 @OptIn(ExperimentalForeignApi::class)
-fun createExpenseManagerDatabase(directory: String = defaultDatabaseDirectory()): ExpenseManagerDatabase {
+fun createExpenseManagerDatabase(
+    legacyCurrencyCodeProvider: LegacyCurrencyCodeProvider,
+    directory: String = defaultDatabaseDirectory(),
+): ExpenseManagerDatabase {
     NSFileManager.defaultManager.createDirectoryAtPath(directory, withIntermediateDirectories = true, attributes = null, error = null)
-    return Room.databaseBuilder<ExpenseManagerDatabase>(name = "$directory/$DATABASE_NAME").configure(NativeSQLiteDriver())
+    return Room.databaseBuilder<ExpenseManagerDatabase>(name = "$directory/$DATABASE_NAME")
+        .configure(NativeSQLiteDriver(), legacyCurrencyCodeProvider)
 }
 
 @OptIn(ExperimentalForeignApi::class)

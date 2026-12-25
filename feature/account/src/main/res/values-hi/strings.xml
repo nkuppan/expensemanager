@@ -57,4 +57,12 @@
     <string name="account_delete_last_title">यह आपका एकमात्र खाता है</string>
     <string name="account_delete_last_message">हर लेन-देन के लिए एक खाता ज़रूरी है। पहले एक और खाता बनाएं, फिर आप इसे हटा सकते हैं।</string>
     <string name="search_accounts">खाते खोजें</string>
+    <string name="currency">मुद्रा</string>
+    <string name="currency_not_set">सेट नहीं है — चुनने के लिए टैप करें</string>
+    <string name="currency_error">सहेजने से पहले इस खाते के लिए मुद्रा चुनें</string>
+    <string name="archive_account">खाता संग्रहित करें</string>
+    <string name="fixed_details">निश्चित विवरण</string>
+    <string name="fixed_details_hint">खाते का नाम, प्रकार, मुद्रा और शेष राशि बनाने के बाद बदली नहीं जा सकती। शेष राशि केवल लेन-देन से बदलती है।</string>
+    <string name="archived_accounts">संग्रहित</string>
+    <string name="unarchive">संग्रह से हटाएँ</string>
 </resources>

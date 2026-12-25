@@ -13,6 +13,9 @@ sealed class NavigationCommand {
      */
     data class ResetBackStack(val routes: List<Any>) : NavigationCommand()
 
+    /** Pops the current screen and pushes [route] as one command, for the same reason. */
+    data class ReplaceCurrent(val route: Any) : NavigationCommand()
+
     /**
      * Navigates to [route]; with [clearBackStack] the back stack is emptied first (Android:
      * `popUpTo(0)`). A flag rather than Android's NavOptions so commands are shared code

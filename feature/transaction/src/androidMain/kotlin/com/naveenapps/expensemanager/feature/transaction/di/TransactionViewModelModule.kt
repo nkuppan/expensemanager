@@ -22,6 +22,8 @@ val TransactionViewModelModule = module {
         TransactionListViewModel(
             getCurrencyUseCase = get(),
             getFormattedAmountUseCase = get(),
+            convertAmountUseCase = get(),
+            formatAmountInCurrencyUseCase = get(),
             getTransactionWithFilterUseCase = get(),
             appCoroutineDispatchers = get(),
             appComposeNavigator = get(),

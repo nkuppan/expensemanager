@@ -24,5 +24,8 @@
     <string name="dark">ダーク</string>
     <string name="set_by_battery_saver">バッテリーセーバーによる設定</string>
     <string name="system_default">システムのデフォルト</string>
-
+    <string name="currency">通貨</string>
+    <string name="received_amount">受取金額</string>
+    <string name="received_currency">受取通貨</string>
+    <string name="exchange_rate">為替レート</string>
 </resources>

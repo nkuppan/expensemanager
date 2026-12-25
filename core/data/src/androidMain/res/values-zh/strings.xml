@@ -24,5 +24,8 @@
     <string name="dark">深色</string>
     <string name="set_by_battery_saver">由省电模式设置</string>
     <string name="system_default">系统默认</string>
-
+    <string name="currency">货币</string>
+    <string name="received_amount">收到的金额</string>
+    <string name="received_currency">收到的货币</string>
+    <string name="exchange_rate">汇率</string>
 </resources>

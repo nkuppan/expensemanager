@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.EditCalendar
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Paid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -63,11 +64,14 @@ import com.naveenapps.expensemanager.core.foundation.yearKeyToLocalDate
 import com.naveenapps.expensemanager.core.model.BudgetPeriod
 import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.TextFieldValue
+import com.naveenapps.expensemanager.core.model.toDisplayValue
 import com.naveenapps.expensemanager.feature.account.selection.MultipleAccountSelectionScreen
 import com.naveenapps.expensemanager.feature.budget.R
 import com.naveenapps.expensemanager.feature.budget.label
 import com.naveenapps.expensemanager.feature.budget.text
 import com.naveenapps.expensemanager.feature.category.selection.MultipleCategoriesSelectionScreen
+import com.naveenapps.expensemanager.feature.country.CountryCurrencySelectionBottomSheet
+import com.naveenapps.expensemanager.feature.country.CountrySelectionEvent
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
@@ -142,6 +146,20 @@ private fun BudgetCreateScreenContentView(
                 onClose = { onAction.invoke(BudgetCreateAction.CloseCategorySelectionDialog) },
             )
         }
+    }
+
+    if (state.showCurrencySelection) {
+        CountryCurrencySelectionBottomSheet(
+            onEvent = { event ->
+                when (event) {
+                    CountrySelectionEvent.Dismiss ->
+                        onAction.invoke(BudgetCreateAction.DismissCurrencySelection)
+
+                    is CountrySelectionEvent.CountrySelected ->
+                        onAction.invoke(BudgetCreateAction.SelectCurrency(event.country))
+                }
+            },
+        )
     }
 
     if (state.showMonthSelection) {
@@ -232,6 +250,8 @@ private fun BudgetCreateScreenContentView(
             nameField = state.name,
             amountField = state.amount,
             currencyIconField = state.currency.symbol,
+            currencyLabel = state.currency.toDisplayValue(),
+            isCurrencyLocked = state.isCurrencyLocked,
             selectedDate = state.month,
             periodType = state.periodType,
             accountCount = if (state.isAllAccountSelected) {
@@ -255,6 +275,8 @@ fun BudgetCreateScreen(
     nameField: TextFieldValue<String>,
     currencyIconField: String,
     selectedDate: TextFieldValue<Instant>,
+    currencyLabel: String = "",
+    isCurrencyLocked: Boolean = false,
     accountCount: String,
     categoriesCount: String,
     onAction: (BudgetCreateAction) -> Unit,
@@ -267,6 +289,18 @@ fun BudgetCreateScreen(
         modifier = modifier.padding(horizontal = EmTheme.spacing.lg),
         verticalArrangement = Arrangement.spacedBy(EmTheme.spacing.lg),
     ) {
+        // The limit is always in the budget's own currency; it's fixed once the budget exists.
+        EmSettingItem(
+            icon = Icons.Outlined.Paid,
+            title = stringResource(id = R.string.budget_currency),
+            supporting = if (isCurrencyLocked) {
+                stringResource(id = R.string.budget_currency_locked, currencyLabel)
+            } else {
+                currencyLabel
+            },
+            onClick = { onAction.invoke(BudgetCreateAction.OpenCurrencySelection) },
+            enabled = !isCurrencyLocked,
+        )
         EmSection(
             title = stringResource(R.string.budget_for),
             modifier = Modifier.padding(top = EmTheme.spacing.sm),

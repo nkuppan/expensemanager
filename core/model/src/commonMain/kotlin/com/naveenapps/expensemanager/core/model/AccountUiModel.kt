@@ -11,6 +11,7 @@ data class AccountUiModel(
     val amountTone: AmountTone,
     val type: AccountType = AccountType.REGULAR,
     val availableCreditLimit: Amount? = null,
+    val currencyCode: String = "",
 )
 
 fun Account.toAccountUiModel(
@@ -24,4 +25,5 @@ fun Account.toAccountUiModel(
     type = this.type,
     amountTone = AmountTone.of(this.amount),
     availableCreditLimit = availableCreditLimit,
+    currencyCode = this.currencyCode,
 )

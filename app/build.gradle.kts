@@ -207,6 +207,9 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:database"))
+    // ExpenseManagerDatabase extends RoomDatabase: needed to open it at startup.
+    implementation(libs.room3.runtime)
+    implementation(project(":core:network"))
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:datastore"))

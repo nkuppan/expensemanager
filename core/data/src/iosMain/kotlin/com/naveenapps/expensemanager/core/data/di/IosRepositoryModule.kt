@@ -6,6 +6,7 @@ import com.naveenapps.expensemanager.core.data.repository.CountryRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.IosAnalyticsRepository
 import com.naveenapps.expensemanager.core.data.repository.IosBudgetAlertTrigger
 import com.naveenapps.expensemanager.core.data.repository.IosDevicePropertyRepository
+import com.naveenapps.expensemanager.core.data.repository.IosExchangeRateApi
 import com.naveenapps.expensemanager.core.data.repository.IosFeedbackRepository
 import com.naveenapps.expensemanager.core.data.repository.IosImageStorageRepository
 import com.naveenapps.expensemanager.core.data.repository.IosSharedReceiptRepository
@@ -15,6 +16,7 @@ import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
 import com.naveenapps.expensemanager.core.repository.CalendarWeeksRepository
 import com.naveenapps.expensemanager.core.repository.CountryRepository
 import com.naveenapps.expensemanager.core.repository.DevicePropertyRepository
+import com.naveenapps.expensemanager.core.repository.ExchangeRateApi
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
@@ -43,6 +45,7 @@ val IosRepositoryModule = module {
     // so the shared transaction form resolves.
     single<AnalyticsRepository> { IosAnalyticsRepository() }
     single<FeedbackRepository> { IosFeedbackRepository() }
+    single<ExchangeRateApi> { IosExchangeRateApi() }
     single<BudgetAlertTrigger> { IosBudgetAlertTrigger() }
     single<SharedReceiptRepository> { IosSharedReceiptRepository() }
     single<ImageStorageRepository> { IosImageStorageRepository() }

@@ -24,5 +24,8 @@
     <string name="dark">Ciemny</string>
     <string name="set_by_battery_saver">Ustawiane przez oszczędzanie baterii</string>
     <string name="system_default">Domyślne systemowe</string>
-
+    <string name="currency">Waluta</string>
+    <string name="received_amount">Otrzymana kwota</string>
+    <string name="received_currency">Otrzymana waluta</string>
+    <string name="exchange_rate">Kurs wymiany</string>
 </resources>

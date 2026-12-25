@@ -48,4 +48,7 @@
     <string name="budget_spending_by_category">श्रेणी के अनुसार खर्च</string>
     <string name="budget_transactions">लेन-देन</string>
     <string name="budget_show_all_transactions">सभी लेन-देन दिखाएँ</string>
+    <string name="budget_currency">बजट की मुद्रा</string>
+    <string name="budget_currency_locked">%1$s · बनाने के बाद निश्चित</string>
+    <string name="budget_other_currencies_excluded">मुद्रा रूपांतरण बंद है: अन्य मुद्राओं में किया गया खर्च नहीं गिना जाता।</string>
 </resources>

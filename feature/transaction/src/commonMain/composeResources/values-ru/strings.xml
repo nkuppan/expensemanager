@@ -135,4 +135,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
     <string name="error_delete_failed">Не удалось удалить. Попробуйте ещё раз.</string>
+
+    <string name="exchange_rate">Обменный курс</string>
+    <string name="exchange_rate_required">Введите курс больше 0</string>
+    <string name="exchange_rate_loading">Загрузка сегодняшнего курса…</string>
+    <string name="exchange_rate_fetched_from">Получено от %1$s в %2$s. Вы можете изменить его на фактический курс.</string>
+    <string name="exchange_rate_entered_by_you">Введён вами</string>
+    <string name="exchange_rate_received">На счёт назначения поступит %1$s</string>
+    <string name="exchange_rate_use_fetched">Использовать полученный курс</string>
+    <string name="exchange_rate_fixed">Ваш фиксированный курс для этой пары. Вы можете изменить его на фактический курс.</string>
+    <string name="exchange_rate_use_fixed">Использовать ваш фиксированный курс</string>
 </resources>

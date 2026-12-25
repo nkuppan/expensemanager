@@ -148,4 +148,7 @@
     <string name="reminder_banner_body_with_time">احصل على تذكير يومي في هذا الوقت حتى لا يفوتك شيء.</string>
     <string name="reminder_banner_turn_on_at">ذكّرني في %1$s</string>
     <string name="home_debts_title">الأشخاص والديون</string>
+    <string name="converted_at_fixed_rates">تُحوَّل المبالغ بالعملات الأخرى بأسعارك الثابتة.</string>
+    <string name="currencies_not_converted">تحويل العملات متوقف: يُحسب مجموع كل عملة على حدة.</string>
+    <string name="converted_at_current_rates">تُحوَّل المبالغ بالعملات الأخرى بأسعار اليوم، وليس بأسعار يوم حدوثها.</string>
 </resources>

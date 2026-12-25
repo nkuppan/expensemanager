@@ -24,5 +24,8 @@
     <string name="dark">Oscuro</string>
     <string name="set_by_battery_saver">Definido por el ahorro de batería</string>
     <string name="system_default">Predeterminado del sistema</string>
-
+    <string name="currency">Moneda</string>
+    <string name="received_amount">Importe recibido</string>
+    <string name="received_currency">Moneda recibida</string>
+    <string name="exchange_rate">Tipo de cambio</string>
 </resources>

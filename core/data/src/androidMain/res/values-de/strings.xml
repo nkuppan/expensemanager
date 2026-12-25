@@ -24,5 +24,8 @@
     <string name="dark">Dunkel</string>
     <string name="set_by_battery_saver">Durch Energiesparmodus festgelegt</string>
     <string name="system_default">Systemstandard</string>
-
+    <string name="currency">Währung</string>
+    <string name="received_amount">Erhaltener Betrag</string>
+    <string name="received_currency">Erhaltene Währung</string>
+    <string name="exchange_rate">Wechselkurs</string>
 </resources>

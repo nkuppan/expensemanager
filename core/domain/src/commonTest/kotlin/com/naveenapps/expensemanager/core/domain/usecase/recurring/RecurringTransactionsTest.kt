@@ -2,12 +2,18 @@ package com.naveenapps.expensemanager.core.domain.usecase.recurring
 
 import com.naveenapps.expensemanager.core.domain.assertContainsExactly
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.transaction.CheckTransactionValidationUseCase
+import com.naveenapps.expensemanager.core.model.Account
+import com.naveenapps.expensemanager.core.model.AccountDeleteImpact
+import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.FrequentTransaction
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.RecurringTransaction
 import com.naveenapps.expensemanager.core.model.Resource
+import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
+import com.naveenapps.expensemanager.core.repository.AccountRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import kotlin.test.Test
@@ -59,6 +65,19 @@ class RecurringTransactionsTest {
 
     // region processing
 
+    // Every account exists, is active and is in USD, so occurrences pass the normal validation.
+    private val accounts = FakeAccountRepository()
+
+    private fun processUseCase(
+        rules: RecurringTransactionRepository,
+        transactions: TransactionRepository,
+    ) = ProcessRecurringTransactionsUseCase(
+        rules,
+        transactions,
+        accounts,
+        AddTransactionUseCase(transactions, CheckTransactionValidationUseCase(accounts)),
+    )
+
     private fun rule(start: Instant, frequency: RecurringFrequency = RecurringFrequency.MONTHLY) = RecurringTransaction(
         id = "rule",
         notes = "Rent",
@@ -79,7 +98,7 @@ class RecurringTransactionsTest {
     fun `missed occurrences are caught up and the rule moves past now`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 7, 1)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         val created = process(now = date(2026, 10, 3))
 
@@ -88,6 +107,8 @@ class RecurringTransactionsTest {
         assertEquals(listOf("2026-08-01", "2026-09-01", "2026-10-01"), transactions.added.map { it.createdOn.local().date.toString() })
         assertEquals(3, transactions.added.map { it.id }.toSet().size)
         assertTrue(transactions.added.all { it.amount.amount == 1000.0 && it.notes == "Rent" })
+        // Occurrences carry their account's currency, as every saved transaction must.
+        assertTrue(transactions.added.all { it.fromCurrencyCode == "USD" && it.toCurrencyCode == "USD" })
         val updated = rules.rules.value.single()
         assertEquals(4, updated.nextOccurrence)
         assertEquals("2026-11-01", updated.nextDueDate.local().date.toString())
@@ -97,7 +118,7 @@ class RecurringTransactionsTest {
     fun `running again creates nothing new`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 9, 1)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         process(now = date(2026, 10, 3))
         val second = process(now = date(2026, 10, 3))
@@ -111,7 +132,7 @@ class RecurringTransactionsTest {
         val original = rule(date(2026, 7, 1))
         val rules = FakeRecurringRepository(original)
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         process(now = date(2026, 8, 15))
         // Simulate the process dying after the Aug 1 transaction was saved but before the
@@ -128,7 +149,7 @@ class RecurringTransactionsTest {
     fun `progress is saved after every occurrence`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 7, 1)))
         val transactions = FakeTransactionRepository(failAfter = 1)
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         assertEquals(1, process(now = date(2026, 10, 3)))
         // Aug 1 was saved, Sep 1 failed: the rule now points at Sep 1, not back at Aug 1.
@@ -139,7 +160,7 @@ class RecurringTransactionsTest {
     fun `a failed save stops that rule without skipping the occurrence`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 8, 1)))
         val transactions = FakeTransactionRepository(fail = true)
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         assertEquals(0, process(now = date(2026, 10, 3)))
         assertEquals(1, rules.rules.value.single().nextOccurrence)
@@ -150,7 +171,7 @@ class RecurringTransactionsTest {
         // Rent was first added on Sep 1 at 6 pm; on Oct 1 the user opens the app in the morning.
         val rules = FakeRecurringRepository(rule(date(2026, 9, 1, h = 18)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         val created = process(now = date(2026, 10, 1, h = 9))
 
@@ -164,7 +185,7 @@ class RecurringTransactionsTest {
     fun `nothing is logged the day before it is due`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 9, 1, h = 6)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         val created = process(now = date(2026, 9, 30, h = 23))
 
@@ -176,7 +197,7 @@ class RecurringTransactionsTest {
     fun `a template edit made while the processor runs is not overwritten`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 9, 1)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
         // The user saves a new amount after the processor has read the due rules.
         rules.afterGetDue = {
             rules.rules.value = rules.rules.value.map { it.copy(amount = 1500.0, notes = "New rent") }
@@ -195,7 +216,7 @@ class RecurringTransactionsTest {
 
     // region editing
 
-    private fun updateUseCase(rules: FakeRecurringRepository, transactions: FakeTransactionRepository = FakeTransactionRepository()) = UpdateRecurringTransactionUseCase(rules, ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions)))
+    private fun updateUseCase(rules: FakeRecurringRepository, transactions: FakeTransactionRepository = FakeTransactionRepository()) = UpdateRecurringTransactionUseCase(rules, processUseCase(rules, transactions))
 
     @Test
     fun `a new rule dated in the past fills in the missed months straight away`() = runTest {
@@ -203,7 +224,7 @@ class RecurringTransactionsTest {
         // was just saved by the create screen.
         val rules = FakeRecurringRepository()
         val transactions = FakeTransactionRepository()
-        val create = CreateRecurringTransactionUseCase(rules, ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions)))
+        val create = CreateRecurringTransactionUseCase(rules, processUseCase(rules, transactions))
         val first = Transaction(
             id = "first",
             notes = "Rent",
@@ -215,6 +236,8 @@ class RecurringTransactionsTest {
             imagePath = "",
             createdOn = instant(2026, 7, 1),
             updatedOn = instant(2026, 7, 1),
+            fromCurrencyCode = "USD",
+            toCurrencyCode = "USD",
         )
 
         create(first, RecurringFrequency.MONTHLY, now = date(2026, 10, 3))
@@ -236,13 +259,15 @@ class RecurringTransactionsTest {
         imagePath = "",
         createdOn = date,
         updatedOn = date,
+        fromCurrencyCode = "USD",
+        toCurrencyCode = "USD",
     )
 
     @Test
     fun `a planned rule logs nothing before its start day and its first entry on that day`() = runTest {
         val rules = FakeRecurringRepository()
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
 
         val plan = PlanRecurringTransactionUseCase(rules)
         plan(rentDated(date(2026, 12, 5)), RecurringFrequency.MONTHLY, now = date(2026, 11, 3))
@@ -387,7 +412,7 @@ class RecurringTransactionsTest {
     fun `edited template is used for the next occurrence but past ones are untouched`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 8, 1)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
         process(now = date(2026, 9, 15)) // logs Sep 1 at 1000
 
         updateUseCase(rules, transactions)(
@@ -404,7 +429,7 @@ class RecurringTransactionsTest {
     fun `schedule change starts a new series that never reuses an occurrence id`() = runTest {
         val rules = FakeRecurringRepository(rule(date(2026, 8, 1)))
         val transactions = FakeTransactionRepository()
-        val process = ProcessRecurringTransactionsUseCase(rules, transactions, AddTransactionUseCase(transactions))
+        val process = processUseCase(rules, transactions)
         process(now = date(2026, 9, 15)) // logs Sep 1 as occurrence 1
 
         val result = updateUseCase(rules, transactions)(
@@ -485,6 +510,29 @@ class RecurringTransactionsTest {
         override suspend fun delete(id: String) {
             rules.value = rules.value.filterNot { it.id == id }
         }
+    }
+
+    /** Every id is an active USD account. */
+    private class FakeAccountRepository : AccountRepository {
+        override fun getAccounts(): Flow<List<Account>> = error("unused")
+        override suspend fun findAccount(accountId: String): Resource<Account> = Resource.Success(
+            Account(
+                id = accountId,
+                name = accountId,
+                type = AccountType.REGULAR,
+                storedIcon = StoredIcon(name = "savings", backgroundColor = "#FFFFFF"),
+                createdOn = Instant.fromEpochMilliseconds(0),
+                updatedOn = Instant.fromEpochMilliseconds(0),
+                currencyCode = "USD",
+            ),
+        )
+        override suspend fun addAccount(account: Account): Resource<Boolean> = error("unused")
+        override suspend fun updateAccount(account: Account): Resource<Boolean> = error("unused")
+        override suspend fun updateAllAccount(accounts: List<Account>): Resource<Boolean> = error("unused")
+        override suspend fun setAccountArchived(accountId: String, archived: Boolean): Resource<Boolean> = error("unused")
+        override suspend fun hasTransactions(accountId: String): Boolean = error("unused")
+        override suspend fun deleteAccount(account: Account): Resource<Boolean> = error("unused")
+        override suspend fun getAccountDeleteImpact(accountId: String): Resource<AccountDeleteImpact> = error("unused")
     }
 
     private class FakeTransactionRepository(

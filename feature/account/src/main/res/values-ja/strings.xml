@@ -55,4 +55,12 @@
     <string name="account_delete_last_title">これが唯一のアカウントです</string>
     <string name="account_delete_last_message">取引にはアカウントが必要です。先に別のアカウントを作成してから、このアカウントを削除してください。</string>
     <string name="search_accounts">口座を検索</string>
+    <string name="currency">通貨</string>
+    <string name="currency_not_set">未設定 — タップして選択</string>
+    <string name="currency_error">保存する前にこの口座の通貨を選択してください</string>
+    <string name="archive_account">口座をアーカイブ</string>
+    <string name="fixed_details">固定の詳細</string>
+    <string name="fixed_details_hint">口座の名前、種類、通貨、残高は作成後に変更できません。残高は取引によってのみ変わります。</string>
+    <string name="archived_accounts">アーカイブ済み</string>
+    <string name="unarchive">アーカイブを解除</string>
 </resources>

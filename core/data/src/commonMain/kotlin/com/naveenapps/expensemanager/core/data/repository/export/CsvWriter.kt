@@ -11,16 +11,19 @@ object CsvWriter {
         val out = StringBuilder()
         report.summary.forEach { (label, value) -> out.appendRow(listOf(label, value)) }
         out.appendRow(emptyList())
-        out.appendRow(report.columns)
+        out.appendRow(report.columns.withCurrencyCells(report.currencyColumns))
         report.rows.forEach { row ->
             out.appendRow(
                 row.cells.mapIndexed { index, cell ->
                     if (index in ExportColumns.FREE_TEXT) cell.toCsvSafeText() else cell
-                },
+                }.withCurrencyCells(row.currencyCells),
             )
         }
         return out.toString().encodeToByteArray()
     }
+
+    /** The currency cells go right after the amount, before the notes. */
+    private fun List<String>.withCurrencyCells(cells: List<String>): List<String> = take(ExportColumns.AMOUNT + 1) + cells + drop(ExportColumns.AMOUNT + 1)
 
     private fun StringBuilder.appendRow(fields: List<String>) {
         fields.forEachIndexed { index, field ->

@@ -15,6 +15,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+/** The app's list, with a fixed currency for rows from before multi-currency (v13 and older). */
+private val ALL_MIGRATIONS = allMigrations { "USD" }
+
 private const val TEST_DB = "migration_chain_test"
 
 /**
@@ -28,7 +31,7 @@ class MigrationFullChainTest {
 
     // Pinned on purpose, not DATABASE_VERSION: a schema bump has to update this (and so look at
     // this test) together with its migration.
-    private val latestVersion = 13
+    private val latestVersion = 14
 
     @get:Rule
     val helper = MigrationTestHelper(

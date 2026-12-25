@@ -133,4 +133,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">सेव नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <string name="error_delete_failed">हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
+
+    <string name="exchange_rate">विनिमय दर</string>
+    <string name="exchange_rate_required">0 से अधिक दर दर्ज करें</string>
+    <string name="exchange_rate_loading">आज की दर लाई जा रही है…</string>
+    <string name="exchange_rate_fetched_from">%1$s से %2$s पर ली गई। आप इसे उस दर में बदल सकते हैं जो आपको वास्तव में मिली।</string>
+    <string name="exchange_rate_entered_by_you">आपके द्वारा दर्ज</string>
+    <string name="exchange_rate_received">गंतव्य खाते को %1$s मिलेंगे</string>
+    <string name="exchange_rate_use_fetched">लाई गई दर का उपयोग करें</string>
+    <string name="exchange_rate_fixed">इस जोड़ी के लिए आपकी निश्चित दर। आप इसे उस दर में बदल सकते हैं जो आपको वास्तव में मिली।</string>
+    <string name="exchange_rate_use_fixed">अपनी निश्चित दर का उपयोग करें</string>
 </resources>

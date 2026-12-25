@@ -65,4 +65,12 @@
     <string name="account_delete_last_title">هذا هو حسابك الوحيد</string>
     <string name="account_delete_last_message">تحتاج كل معاملة إلى حساب. أنشئ حسابًا آخر أولاً، ثم يمكنك حذف هذا الحساب.</string>
     <string name="search_accounts">البحث في الحسابات</string>
+    <string name="currency">العملة</string>
+    <string name="currency_not_set">غير محددة — اضغط للاختيار</string>
+    <string name="currency_error">اختر عملة لهذا الحساب قبل الحفظ</string>
+    <string name="archive_account">أرشفة الحساب</string>
+    <string name="fixed_details">تفاصيل ثابتة</string>
+    <string name="fixed_details_hint">لا يمكن تغيير اسم الحساب ونوعه وعملته ورصيده بعد إنشائه. يتغير الرصيد من خلال المعاملات فقط.</string>
+    <string name="archived_accounts">المؤرشفة</string>
+    <string name="unarchive">إلغاء الأرشفة</string>
 </resources>

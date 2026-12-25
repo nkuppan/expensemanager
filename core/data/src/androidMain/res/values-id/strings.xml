@@ -24,5 +24,8 @@
     <string name="dark">Gelap</string>
     <string name="set_by_battery_saver">Diatur oleh penghemat baterai</string>
     <string name="system_default">Default sistem</string>
-
+    <string name="currency">Mata uang</string>
+    <string name="received_amount">Jumlah diterima</string>
+    <string name="received_currency">Mata uang diterima</string>
+    <string name="exchange_rate">Kurs</string>
 </resources>

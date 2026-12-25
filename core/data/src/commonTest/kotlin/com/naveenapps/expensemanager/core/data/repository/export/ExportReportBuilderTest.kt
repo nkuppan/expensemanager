@@ -75,6 +75,54 @@ class ExportReportBuilderTest {
         assertTrue(report.rows.isEmpty())
     }
 
+    private fun severalCurrencies() = ExportTestData.category("Salary", CategoryType.INCOME).let { salary ->
+        val dollars = ExportTestData.account("Bank", currencyCode = "USD")
+        val euros = ExportTestData.account("Euros", currencyCode = "EUR")
+        listOf(
+            ExportTestData.transaction(TransactionType.INCOME, 100.0, salary, dollars, notes = "pay"),
+            ExportTestData.transaction(TransactionType.EXPENSE, 30.0, salary, euros, notes = "=food"),
+            ExportTestData.transaction(TransactionType.TRANSFER, 50.0, salary, dollars, to = euros, rate = 0.5),
+        )
+    }
+
+    @Test
+    fun severalCurrenciesAreNeverAddedUp() {
+        val report = builder.build(severalCurrencies(), NOW)
+
+        assertEquals(
+            listOf(
+                "TOTAL_INCOME (EUR)" to "0.00",
+                "TOTAL_EXPENSE (EUR)" to "30.00",
+                "NET_BALANCE (EUR)" to "-30.00",
+                "TOTAL_INCOME (USD)" to "100.00",
+                "TOTAL_EXPENSE (USD)" to "0.00",
+                "NET_BALANCE (USD)" to "100.00",
+            ),
+            report.summary.drop(2),
+        )
+        assertEquals(listOf("CURRENCY", "RECEIVED_AMOUNT", "RECEIVED_CURRENCY", "EXCHANGE_RATE"), report.currencyColumns)
+        assertEquals(listOf("USD", "", "", ""), report.rows[0].currencyCells)
+        assertEquals(listOf("USD", "25.00", "EUR", "0.5"), report.rows[2].currencyCells)
+        assertEquals("-30.00 EUR", report.rows[1].amountWithCurrency)
+        assertEquals("50.00 USD → 25.00 EUR", report.rows[2].amountWithCurrency)
+    }
+
+    @Test
+    fun csvPutsTheCurrencyCellsAfterTheAmountAndStillGuardsNotes() {
+        val lines = CsvWriter.encode(builder.build(severalCurrencies(), NOW)).decodeToString().lines()
+
+        assertTrue(lines.any { it.endsWith("\"AMOUNT\",\"CURRENCY\",\"RECEIVED_AMOUNT\",\"RECEIVED_CURRENCY\",\"EXCHANGE_RATE\",\"NOTES\"") })
+        assertTrue(lines.any { it.endsWith("\"-30.00\",\"EUR\",\"\",\"\",\"\",\"'=food\"") })
+    }
+
+    @Test
+    fun oneCurrencyLooksAsBefore() {
+        val report = builder.build(ExportTestData.many(3), NOW)
+
+        assertTrue(report.currencyColumns.isEmpty())
+        assertTrue(report.rows.all { it.currencyCells.isEmpty() && it.amountWithCurrency == it.cells[ExportColumns.AMOUNT] })
+    }
+
     @Test
     fun fileNameUsesTheClock() {
         assertEquals("expense_manager_${NOW.toEpochMilliseconds()}.csv", exportFileName(ExportFileType.CSV, ExportTestData.fixedClock))

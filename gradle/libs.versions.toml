@@ -68,6 +68,9 @@ play-publish = "4.1.2"
 google-services = "4.6.0"
 dependency-analysis = "3.20.4"
 lottieCompose = "6.7.1"
+okhttp = "5.5.1"
+retrofit = "3.0.0"
+retrofitKotlinxSerializationJson = "1.0.0"
 opencsv = "5.12.0"
 coil = "3.6.3"
 # Compose Multiplatform (UI shared with iOS): resources and runtime for KMP modules, through the
@@ -179,6 +182,9 @@ cryptography-provider-optimal = { group = "dev.whyoleg.cryptography", name = "cr
 org-json = { group = "org.json", name = "json", version.ref = "orgJson" }
 lint-api = { group = "com.android.tools.lint", name = "lint-api", version.ref = "lint" }
 lint-tests = { group = "com.android.tools.lint", name = "lint-tests", version.ref = "lint" }
+okhttp-core = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+retrofit-core = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-kotlin-serialization = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version.ref = "retrofitKotlinxSerializationJson" }
 opencsv = { module = "com.opencsv:opencsv", version.ref = "opencsv" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 robolectric-shadows = { group = "org.robolectric", name = "shadows-framework", version.ref = "robolectric" }

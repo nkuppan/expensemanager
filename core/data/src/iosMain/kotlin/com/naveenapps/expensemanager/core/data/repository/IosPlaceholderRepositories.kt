@@ -1,9 +1,11 @@
 package com.naveenapps.expensemanager.core.data.repository
 
+import com.naveenapps.expensemanager.core.model.CurrencyApiProfile
 import com.naveenapps.expensemanager.core.model.Insight
 import com.naveenapps.expensemanager.core.model.InsightKind
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.BudgetAlertTrigger
+import com.naveenapps.expensemanager.core.repository.ExchangeRateApi
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ImageStorageRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceipt
@@ -29,6 +31,14 @@ internal class IosAnalyticsRepository : AnalyticsRepository {
     override fun setUserProperties() = Unit
 
     override fun setUserProperty(name: String, value: String?) = Unit
+}
+
+/** No rates are fetched on iOS yet: callers treat the failure as "no rate available". Fixed rates work. */
+internal class IosExchangeRateApi : ExchangeRateApi {
+    override suspend fun getLatestRates(
+        profile: CurrencyApiProfile,
+        baseCurrencyCode: String,
+    ): Map<String, Double> = throw UnsupportedOperationException("No exchange-rate API on iOS yet")
 }
 
 /** No budget alerts on iOS yet (they need notifications). */

@@ -140,4 +140,7 @@
     <string name="reminder_banner_body_with_time">Lass dich dann täglich erinnern, damit nichts verloren geht.</string>
     <string name="reminder_banner_turn_on_at">Um %1$s erinnern</string>
     <string name="home_debts_title">Personen &amp; Schulden</string>
+    <string name="converted_at_fixed_rates">Beträge in anderen Währungen werden zu deinen festen Kursen umgerechnet.</string>
+    <string name="currencies_not_converted">Die Währungsumrechnung ist aus: Jede Währung wird für sich summiert.</string>
+    <string name="converted_at_current_rates">Beträge in anderen Währungen werden zu heutigen Kursen umgerechnet, nicht zu den Kursen des jeweiligen Tages.</string>
 </resources>

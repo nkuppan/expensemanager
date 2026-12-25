@@ -25,4 +25,9 @@ data class TransactionRelation(
         entityColumns = ["transaction_id"],
     )
     val attachmentEntities: List<TransactionAttachmentEntity>,
+    @Relation(
+        parentColumns = ["rate_snapshot_id"],
+        entityColumns = ["id"],
+    )
+    val rateSnapshotEntity: ExchangeRateSnapshotEntity?,
 )

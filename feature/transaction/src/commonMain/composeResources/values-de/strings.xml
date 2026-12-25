@@ -133,4 +133,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Speichern fehlgeschlagen. Bitte versuche es erneut.</string>
     <string name="error_delete_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
+
+    <string name="exchange_rate">Wechselkurs</string>
+    <string name="exchange_rate_required">Gib einen Kurs größer als 0 ein</string>
+    <string name="exchange_rate_loading">Heutiger Kurs wird abgerufen…</string>
+    <string name="exchange_rate_fetched_from">Abgerufen von %1$s um %2$s. Du kannst ihn auf den Kurs ändern, den du tatsächlich erhalten hast.</string>
+    <string name="exchange_rate_entered_by_you">Von dir eingegeben</string>
+    <string name="exchange_rate_received">Das Zielkonto erhält %1$s</string>
+    <string name="exchange_rate_use_fetched">Abgerufenen Kurs verwenden</string>
+    <string name="exchange_rate_fixed">Dein fester Kurs für dieses Währungspaar. Du kannst ihn auf den Kurs ändern, den du tatsächlich erhalten hast.</string>
+    <string name="exchange_rate_use_fixed">Deinen festen Kurs verwenden</string>
 </resources>

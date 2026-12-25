@@ -142,4 +142,7 @@
     <string name="reminder_banner_body_with_time">Ricevi un promemoria quotidiano a quell’ora, così non ti sfugge nulla.</string>
     <string name="reminder_banner_turn_on_at">Ricordamelo alle %1$s</string>
     <string name="home_debts_title">Persone e debiti</string>
+    <string name="converted_at_fixed_rates">Gli importi in altre valute sono convertiti ai tuoi tassi fissi.</string>
+    <string name="currencies_not_converted">La conversione di valuta è disattivata: ogni valuta è sommata separatamente.</string>
+    <string name="converted_at_current_rates">Gli importi in altre valute sono convertiti ai tassi di oggi, non a quelli del giorno in cui sono avvenuti.</string>
 </resources>

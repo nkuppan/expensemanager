@@ -144,4 +144,7 @@
     <string name="reminder_banner_body_with_time">Otrzymuj wtedy codzienne przypomnienie, aby nic nie umknęło.</string>
     <string name="reminder_banner_turn_on_at">Przypomnij o %1$s</string>
     <string name="home_debts_title">Osoby i długi</string>
+    <string name="converted_at_fixed_rates">Kwoty w innych walutach są przeliczane według Twoich stałych kursów.</string>
+    <string name="currencies_not_converted">Przeliczanie walut jest wyłączone: każda waluta jest sumowana osobno.</string>
+    <string name="converted_at_current_rates">Kwoty w innych walutach są przeliczane według dzisiejszych kursów, a nie kursów z dnia transakcji.</string>
 </resources>

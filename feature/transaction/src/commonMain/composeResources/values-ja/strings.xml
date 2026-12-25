@@ -132,4 +132,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">保存できませんでした。もう一度お試しください。</string>
     <string name="error_delete_failed">削除できませんでした。もう一度お試しください。</string>
+
+    <string name="exchange_rate">為替レート</string>
+    <string name="exchange_rate_required">0より大きいレートを入力してください</string>
+    <string name="exchange_rate_loading">本日のレートを取得中…</string>
+    <string name="exchange_rate_fetched_from">%2$sに%1$sから取得しました。実際に適用されたレートに変更できます。</string>
+    <string name="exchange_rate_entered_by_you">手動で入力</string>
+    <string name="exchange_rate_received">振替先口座の受取額：%1$s</string>
+    <string name="exchange_rate_use_fetched">取得したレートを使う</string>
+    <string name="exchange_rate_fixed">この通貨ペアの固定レートです。実際に適用されたレートに変更できます。</string>
+    <string name="exchange_rate_use_fixed">固定レートを使う</string>
 </resources>

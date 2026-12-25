@@ -28,6 +28,10 @@ internal class AndroidExportText(private val context: Context) : ExportText {
             ExportLabel.ACCOUNT_TYPE -> R.string.account_type
             ExportLabel.TO_ACCOUNT -> R.string.to_account
             ExportLabel.AMOUNT -> R.string.amount
+            ExportLabel.CURRENCY -> R.string.currency
+            ExportLabel.RECEIVED_AMOUNT -> R.string.received_amount
+            ExportLabel.RECEIVED_CURRENCY -> R.string.received_currency
+            ExportLabel.EXCHANGE_RATE -> R.string.exchange_rate
             ExportLabel.NOTES -> R.string.notes
         },
     )

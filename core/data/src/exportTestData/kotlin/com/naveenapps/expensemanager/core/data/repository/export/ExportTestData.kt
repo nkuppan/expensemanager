@@ -5,6 +5,8 @@ import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.CategoryType
+import com.naveenapps.expensemanager.core.model.ExchangeRateSnapshot
+import com.naveenapps.expensemanager.core.model.ExchangeRateSource
 import com.naveenapps.expensemanager.core.model.StoredIcon
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
@@ -32,13 +34,14 @@ internal object ExportTestData {
         defaultKey = defaultKey,
     )
 
-    fun account(name: String, type: AccountType = AccountType.REGULAR) = Account(
+    fun account(name: String, type: AccountType = AccountType.REGULAR, currencyCode: String = "USD") = Account(
         id = "a-$name",
         name = name,
         type = type,
         storedIcon = StoredIcon(name = "", backgroundColor = ""),
         createdOn = NOW,
         updatedOn = NOW,
+        currencyCode = currencyCode,
     )
 
     fun transaction(
@@ -49,6 +52,7 @@ internal object ExportTestData {
         to: Account? = null,
         notes: String = "",
         createdOn: Instant = NOW,
+        rate: Double? = null,
     ) = Transaction(
         id = "t-${createdOn.toEpochMilliseconds()}-$notes",
         notes = notes,
@@ -63,6 +67,19 @@ internal object ExportTestData {
         category = category,
         fromAccount = from,
         toAccount = to,
+        fromCurrencyCode = from.currencyCode,
+        toCurrencyCode = (to ?: from).currencyCode,
+        rateSnapshot = rate?.let {
+            ExchangeRateSnapshot(
+                id = "r-$notes",
+                source = ExchangeRateSource.USER,
+                provider = null,
+                baseCode = from.currencyCode,
+                quoteCode = (to ?: from).currencyCode,
+                rate = it,
+                capturedAt = createdOn.toEpochMilliseconds(),
+            )
+        },
     )
 
     private val salary = category("Salary", CategoryType.INCOME)

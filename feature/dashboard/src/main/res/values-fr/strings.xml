@@ -142,4 +142,7 @@
     <string name="reminder_banner_body_with_time">Recevez un rappel quotidien à cette heure-là pour ne rien oublier.</string>
     <string name="reminder_banner_turn_on_at">Me le rappeler à %1$s</string>
     <string name="home_debts_title">Personnes et dettes</string>
+    <string name="converted_at_fixed_rates">Les montants dans d’autres devises sont convertis à vos taux fixes.</string>
+    <string name="currencies_not_converted">La conversion de devises est désactivée : chaque devise est totalisée séparément.</string>
+    <string name="converted_at_current_rates">Les montants dans d’autres devises sont convertis aux taux du jour, et non à ceux du jour de l’opération.</string>
 </resources>

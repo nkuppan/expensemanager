@@ -3,21 +3,27 @@ package com.naveenapps.expensemanager.core.data.di
 import com.naveenapps.expensemanager.core.data.repository.AccountRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.BudgetRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CategoryRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.CurrencyApiRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.CurrencyRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DateRangeFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.DebtRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.ExchangeRateRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.LegacyCurrencyCodeProviderImpl
 import com.naveenapps.expensemanager.core.data.repository.OnboardingRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.RecurringTransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ReminderTimeRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.SettingsRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionListFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionRepositoryImpl
+import com.naveenapps.expensemanager.core.database.LegacyCurrencyCodeProvider
 import com.naveenapps.expensemanager.core.repository.AccountRepository
 import com.naveenapps.expensemanager.core.repository.BudgetRepository
 import com.naveenapps.expensemanager.core.repository.CategoryRepository
+import com.naveenapps.expensemanager.core.repository.CurrencyApiRepository
 import com.naveenapps.expensemanager.core.repository.CurrencyRepository
 import com.naveenapps.expensemanager.core.repository.DateRangeFilterRepository
 import com.naveenapps.expensemanager.core.repository.DebtRepository
+import com.naveenapps.expensemanager.core.repository.ExchangeRateRepository
 import com.naveenapps.expensemanager.core.repository.OnboardingRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
@@ -95,6 +101,28 @@ val SharedRepositoryModule = module {
         CategoryRepositoryImpl(
             categoryDao = get(),
             dispatchers = get(),
+        )
+    }
+    single<CurrencyApiRepository> {
+        CurrencyApiRepositoryImpl(
+            dataStore = get(),
+            exchangeRateApi = get(),
+            exchangeRateDao = get(),
+            dispatchers = get(),
+        )
+    }
+    single<ExchangeRateRepository> {
+        ExchangeRateRepositoryImpl(
+            methodDataStore = get(),
+            staticExchangeRateDao = get(),
+            currencyApiRepository = get(),
+            dispatchers = get(),
+        )
+    }
+    single<LegacyCurrencyCodeProvider> {
+        LegacyCurrencyCodeProviderImpl(
+            currencyRepository = get(),
+            countryRepository = get(),
         )
     }
 }

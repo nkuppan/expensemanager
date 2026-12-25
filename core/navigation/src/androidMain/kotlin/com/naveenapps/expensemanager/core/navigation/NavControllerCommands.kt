@@ -64,6 +64,13 @@ private fun NavController.handleComposeNavigationCommand(navigationCommand: Navi
             navigate(navigationCommand.route)
         }
 
+        is NavigationCommand.ReplaceCurrent -> {
+            val current = currentDestination?.id
+            navigate(navigationCommand.route) {
+                if (current != null) popUpTo(current) { inclusive = true }
+            }
+        }
+
         is NavigationCommand.ResetBackStack -> {
             navigationCommand.routes.forEachIndexed { index, route ->
                 if (index == 0) {

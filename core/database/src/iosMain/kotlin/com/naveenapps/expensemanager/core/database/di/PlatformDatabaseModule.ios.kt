@@ -14,6 +14,6 @@ const val DATABASE_DIRECTORY_PROPERTY = "databaseDirectory"
 internal actual val platformDatabaseModule: Module = module {
     single {
         val directory: String? = getPropertyOrNull(DATABASE_DIRECTORY_PROPERTY)
-        if (directory != null) createExpenseManagerDatabase(directory) else createExpenseManagerDatabase()
+        if (directory != null) createExpenseManagerDatabase(get(), directory) else createExpenseManagerDatabase(get())
     } onClose { database -> database?.close() }
 }

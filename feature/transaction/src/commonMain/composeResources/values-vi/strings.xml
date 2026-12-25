@@ -132,4 +132,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Không thể lưu. Vui lòng thử lại.</string>
     <string name="error_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
+
+    <string name="exchange_rate">Tỷ giá</string>
+    <string name="exchange_rate_required">Nhập tỷ giá lớn hơn 0</string>
+    <string name="exchange_rate_loading">Đang lấy tỷ giá hôm nay…</string>
+    <string name="exchange_rate_fetched_from">Lấy từ %1$s lúc %2$s. Bạn có thể đổi thành tỷ giá thực tế bạn nhận được.</string>
+    <string name="exchange_rate_entered_by_you">Do bạn nhập</string>
+    <string name="exchange_rate_received">Tài khoản đích nhận được %1$s</string>
+    <string name="exchange_rate_use_fetched">Dùng tỷ giá đã lấy</string>
+    <string name="exchange_rate_fixed">Tỷ giá cố định của bạn cho cặp này. Bạn có thể đổi thành tỷ giá thực tế bạn nhận được.</string>
+    <string name="exchange_rate_use_fixed">Dùng tỷ giá cố định của bạn</string>
 </resources>

@@ -138,4 +138,7 @@
     <string name="reminder_banner_body_with_time">その時間に毎日リマインダーを受け取って、記録漏れを防ぎましょう。</string>
     <string name="reminder_banner_turn_on_at">%1$s に通知する</string>
     <string name="home_debts_title">貸し借り</string>
+    <string name="converted_at_fixed_rates">他の通貨の金額は、設定した固定レートで換算されます。</string>
+    <string name="currencies_not_converted">通貨換算がオフです。通貨ごとに個別に合計されます。</string>
+    <string name="converted_at_current_rates">他の通貨の金額は、取引日のレートではなく本日のレートで換算されます。</string>
 </resources>

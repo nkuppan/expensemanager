@@ -138,4 +138,7 @@
     <string name="reminder_banner_body_with_time">Nhận lời nhắc hằng ngày lúc đó để không bỏ sót khoản nào.</string>
     <string name="reminder_banner_turn_on_at">Nhắc tôi lúc %1$s</string>
     <string name="home_debts_title">Người và khoản nợ</string>
+    <string name="converted_at_fixed_rates">Số tiền bằng tiền tệ khác được quy đổi theo tỷ giá cố định của bạn.</string>
+    <string name="currencies_not_converted">Quy đổi tiền tệ đang tắt: mỗi loại tiền tệ được cộng riêng.</string>
+    <string name="converted_at_current_rates">Số tiền bằng tiền tệ khác được quy đổi theo tỷ giá hôm nay, không phải tỷ giá vào ngày phát sinh.</string>
 </resources>

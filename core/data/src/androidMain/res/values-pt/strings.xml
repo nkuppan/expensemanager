@@ -24,5 +24,8 @@
     <string name="dark">Escuro</string>
     <string name="set_by_battery_saver">Definido pela poupança de bateria</string>
     <string name="system_default">Padrão do sistema</string>
-
+    <string name="currency">Moeda</string>
+    <string name="received_amount">Valor recebido</string>
+    <string name="received_currency">Moeda recebida</string>
+    <string name="exchange_rate">Taxa de câmbio</string>
 </resources>

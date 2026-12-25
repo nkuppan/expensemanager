@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.shared
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.account.GetAllAccountsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.GetAllCategoryUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.AccountType
@@ -36,6 +37,7 @@ class SmokeData : KoinComponent {
     private val addAccountUseCase: AddAccountUseCase by inject()
     private val getAllAccountsUseCase: GetAllAccountsUseCase by inject()
     private val getAllCategoryUseCase: GetAllCategoryUseCase by inject()
+    private val getCurrencyUseCase: GetCurrencyUseCase by inject()
     private val addTransactionUseCase: AddTransactionUseCase by inject()
     private val transactionRepository: TransactionRepository by inject()
 
@@ -51,6 +53,7 @@ class SmokeData : KoinComponent {
             createdOn = now,
             updatedOn = now,
             amount = openingBalance,
+            currencyCode = getCurrencyUseCase().first().code,
         )
         addAccountUseCase(account).orThrow()
         return account.id
@@ -60,6 +63,7 @@ class SmokeData : KoinComponent {
     @Throws(Exception::class)
     suspend fun addExpense(accountId: String, amount: Double, note: String) {
         val category = getAllCategoryUseCase().first().first { it.type == CategoryType.EXPENSE }
+        val currencyCode = getAllAccountsUseCase().first().first { it.id == accountId }.currencyCode
         val now = Clock.System.now()
         val transaction = Transaction(
             id = Uuid.random().toString(),
@@ -72,6 +76,8 @@ class SmokeData : KoinComponent {
             type = TransactionType.EXPENSE,
             createdOn = now,
             updatedOn = now,
+            fromCurrencyCode = currencyCode,
+            toCurrencyCode = currencyCode,
         )
         addTransactionUseCase(transaction).orThrow()
     }

@@ -132,4 +132,14 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">无法保存，请重试。</string>
     <string name="error_delete_failed">无法删除，请重试。</string>
+
+    <string name="exchange_rate">汇率</string>
+    <string name="exchange_rate_required">请输入大于 0 的汇率</string>
+    <string name="exchange_rate_loading">正在获取今日汇率…</string>
+    <string name="exchange_rate_fetched_from">于 %2$s 从 %1$s 获取。你可以将其改为实际成交的汇率。</string>
+    <string name="exchange_rate_entered_by_you">由你输入</string>
+    <string name="exchange_rate_received">目标账户将收到 %1$s</string>
+    <string name="exchange_rate_use_fetched">使用获取的汇率</string>
+    <string name="exchange_rate_fixed">你为该货币对设置的固定汇率。你可以将其改为实际成交的汇率。</string>
+    <string name="exchange_rate_use_fixed">使用你的固定汇率</string>
 </resources>

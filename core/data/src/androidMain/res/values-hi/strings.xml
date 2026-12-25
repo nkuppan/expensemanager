@@ -24,5 +24,8 @@
     <string name="dark">डार्क</string>
     <string name="set_by_battery_saver">बैटरी सेवर द्वारा सेट किया गया</string>
     <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
-
+    <string name="currency">मुद्रा</string>
+    <string name="received_amount">प्राप्त राशि</string>
+    <string name="received_currency">प्राप्त मुद्रा</string>
+    <string name="exchange_rate">विनिमय दर</string>
 </resources>

@@ -29,4 +29,7 @@ abstract class AppComposeNavigator : Navigator() {
     abstract fun resetBackStackTo(routes: List<Any>)
 
     abstract fun popBackStack()
+
+    /** Closes the current screen and opens [route] in its place. */
+    abstract fun replaceCurrent(route: Any)
 }

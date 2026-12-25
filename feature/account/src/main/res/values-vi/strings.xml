@@ -55,4 +55,12 @@
     <string name="account_delete_last_title">Đây là tài khoản duy nhất của bạn</string>
     <string name="account_delete_last_message">Mỗi giao dịch cần một tài khoản. Hãy tạo một tài khoản khác trước, sau đó bạn có thể xóa tài khoản này.</string>
     <string name="search_accounts">Tìm tài khoản</string>
+    <string name="currency">Tiền tệ</string>
+    <string name="currency_not_set">Chưa đặt — chạm để chọn</string>
+    <string name="currency_error">Chọn tiền tệ cho tài khoản này trước khi lưu</string>
+    <string name="archive_account">Lưu trữ tài khoản</string>
+    <string name="fixed_details">Thông tin cố định</string>
+    <string name="fixed_details_hint">Không thể thay đổi tên, loại, tiền tệ và số dư của tài khoản sau khi tạo. Số dư chỉ thay đổi qua các giao dịch.</string>
+    <string name="archived_accounts">Đã lưu trữ</string>
+    <string name="unarchive">Bỏ lưu trữ</string>
 </resources>

@@ -46,6 +46,7 @@ class DatabaseRoundTripTest {
         sequence = 1,
         createdOn = created,
         updatedOn = updated,
+        currencyCode = "USD",
     )
     private val category = CategoryEntity(
         id = "category-1",
@@ -67,6 +68,8 @@ class DatabaseRoundTripTest {
         createdOn = created,
         updatedOn = updated,
         toAccountId = null,
+        fromCurrencyCode = "USD",
+        toCurrencyCode = "USD",
     )
 
     @AfterTest
@@ -82,7 +85,7 @@ class DatabaseRoundTripTest {
 
     @Test
     fun rowsReadBackUnchangedThroughTheDaos() = runTest {
-        val database = createExpenseManagerDatabase(directory)
+        val database = createExpenseManagerDatabase({ "USD" }, directory)
         try {
             database.insertSampleRows()
 
@@ -101,7 +104,7 @@ class DatabaseRoundTripTest {
 
     @Test
     fun aFlowQueryEmitsRowsInsertedAfterItStarted() = runTest {
-        val database = createExpenseManagerDatabase(directory)
+        val database = createExpenseManagerDatabase({ "USD" }, directory)
         try {
             val emptySeen = CompletableDeferred<Unit>()
             val firstWithRows = async {
@@ -120,7 +123,7 @@ class DatabaseRoundTripTest {
 
     @Test
     fun deletingAnAccountCascadesToItsTransactions() = runTest {
-        val database = createExpenseManagerDatabase(directory)
+        val database = createExpenseManagerDatabase({ "USD" }, directory)
         try {
             database.insertSampleRows()
 
@@ -135,13 +138,13 @@ class DatabaseRoundTripTest {
 
     @Test
     fun reopenedFileKeepsTheDataAtTheCurrentVersion() = runTest {
-        createExpenseManagerDatabase(directory).apply {
+        createExpenseManagerDatabase({ "USD" }, directory).apply {
             insertSampleRows()
             close()
         }
         assertTrue(NSFileManager.defaultManager.fileExistsAtPath("$directory/$DATABASE_NAME"))
 
-        val reopened = createExpenseManagerDatabase(directory)
+        val reopened = createExpenseManagerDatabase({ "USD" }, directory)
         try {
             assertEquals(transaction, reopened.transactionDao().findEntityById(transaction.id))
             val version = reopened.useReaderConnection { connection ->
