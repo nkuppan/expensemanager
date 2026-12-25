@@ -58,6 +58,7 @@ val SettingsViewModelModule = module {
             getCurrencyApiProfileUseCase = get(),
             getAllAccountsUseCase = get(),
             getCurrencyUseCase = get(),
+            numberFormatRepository = get(),
             appComposeNavigator = get(),
         )
     }

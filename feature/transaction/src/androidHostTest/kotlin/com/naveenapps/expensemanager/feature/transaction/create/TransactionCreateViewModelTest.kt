@@ -14,6 +14,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCu
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.GetCurrentExchangeRateUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.currencyapi.SuggestedRate
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
@@ -31,6 +32,7 @@ import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.ExchangeRateSource
 import com.naveenapps.expensemanager.core.model.FrequentTransaction
+import com.naveenapps.expensemanager.core.model.RateLookup
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.StoredIcon
@@ -69,6 +71,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.kotlin.any
 import org.mockito.kotlin.anyOrNull
+import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.clearInvocations
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
@@ -643,6 +646,38 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         assertThat(result.fromCurrencyCode).isEqualTo("USD")
         assertThat(result.toCurrencyCode).isEqualTo("USD")
         assertThat(result.rateSnapshot).isNull()
+    }
+
+    @Test
+    fun `a new cross currency transfer keeps the whole rate and never repeats`() = runTest {
+        whenever(getAllAccountsUseCase.invoke()).thenReturn(
+            flowOf(listOf(account("syp").copy(currencyCode = "SYP"), account("usd").copy(currencyCode = "USD"))),
+        )
+        whenever(getCurrentExchangeRateUseCase.invoke(any(), any(), any())).thenReturn(
+            SuggestedRate.Suggested(RateLookup.Available(rate = 0.00714, source = ExchangeRateSource.STATIC)),
+        )
+        whenever(formatAmountInCurrencyUseCase.invoke(any(), any())).thenReturn(Amount(0.0, "$0"))
+        whenever(numberFormatRepository.parseToDouble(any())).thenAnswer { it.getArgument<String>(0).toDoubleOrNull() }
+        whenever(addTransactionUseCase.invoke(any())).thenReturn(Resource.Success(true))
+        viewModel = createViewModel()
+        advanceUntilIdle()
+
+        viewModel.processAction(TransactionCreateAction.SetNumberPadValue("1500"))
+        viewModel.processAction(TransactionCreateAction.SelectRepeat(RecurringFrequency.MONTHLY))
+        viewModel.processAction(TransactionCreateAction.ChangeTransactionType(TransactionType.TRANSFER))
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.exchangeRate?.rateText).isEqualTo("0.00714")
+
+        viewModel.processAction(TransactionCreateAction.Save)
+        advanceUntilIdle()
+
+        val saved = argumentCaptor<Transaction>()
+        verify(addTransactionUseCase).invoke(saved.capture())
+        assertThat(saved.firstValue.rateSnapshot?.rate).isEqualTo(0.00714)
+        assertThat(saved.firstValue.rateSnapshot?.source).isEqualTo(ExchangeRateSource.STATIC)
+        verify(createRecurringTransactionUseCase, never()).invoke(any(), any(), any())
+        // Counted as a new transaction, not as an edit.
+        verify(feedbackRepository).setTransactionCreated(true)
     }
 
     @Test

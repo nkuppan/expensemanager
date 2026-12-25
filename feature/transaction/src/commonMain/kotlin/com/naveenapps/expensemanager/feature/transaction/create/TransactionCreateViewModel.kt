@@ -57,6 +57,7 @@ import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
 import com.naveenapps.expensemanager.core.repository.logFailure
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.formatRateForEditing
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.resources.Res
 import com.naveenapps.expensemanager.feature.transaction.resources.error_delete_failed
@@ -562,7 +563,9 @@ class TransactionCreateViewModel(
 
         // amountValue is smart-cast to Double after the null check above
         val transaction = buildTransactionFromState(currentState, amountValue)
-        val repeat = currentState.repeat
+        // A transfer between currencies needs each day's rate, so it can't repeat (the form hides the
+        // option, but one picked before the accounts changed is still in the state).
+        val repeat = currentState.repeat.takeIf { transaction.rateSnapshot == null }
         if (editingTransaction == null && repeat != null && isOnLaterDay(transaction.createdOn)) {
             planRecurringTransaction(transaction, repeat)
         } else {
@@ -669,8 +672,8 @@ class TransactionCreateViewModel(
                 // New or edited spending may have pushed a budget past 80% / 100%.
                 budgetAlertTrigger.checkBudgetsSoon()
                 discardSessionAttachments()
-                if (isNewTransaction && transaction.rateSnapshot == null) {
-                    _state.value.repeat?.let { frequency ->
+                if (isNewTransaction) {
+                    _state.value.repeat?.takeIf { transaction.rateSnapshot == null }?.let { frequency ->
                         createRecurringTransactionUseCase.invoke(transaction, frequency)
                         analyticsRepository.logEvent(
                             AnalyticsEvents.RECURRING_CREATED,
@@ -914,7 +917,7 @@ class TransactionCreateViewModel(
                 ExchangeRateInputState(
                     baseCode = fromCode,
                     quoteCode = toCode,
-                    rateText = numberFormatRepository.formatForEditing(stored.rate),
+                    rateText = numberFormatRepository.formatRateForEditing(stored.rate),
                     source = stored.source,
                     provider = stored.provider,
                     fetchedAt = stored.capturedAt,
@@ -954,7 +957,7 @@ class TransactionCreateViewModel(
                     is SuggestedRate.Suggested -> ExchangeRateInputState(
                         baseCode = fromCode,
                         quoteCode = toCode,
-                        rateText = numberFormatRepository.formatForEditing(suggestion.rate.rate),
+                        rateText = numberFormatRepository.formatRateForEditing(suggestion.rate.rate),
                         source = suggestion.rate.source,
                         provider = suggestion.rate.provider,
                         fetchedAt = suggestion.rate.capturedAt,
@@ -998,7 +1001,7 @@ class TransactionCreateViewModel(
     private fun useFetchedExchangeRate() {
         val input = _state.value.exchangeRate ?: return
         val fetched = input.fetchedRate ?: return
-        changeExchangeRate(numberFormatRepository.formatForEditing(fetched))
+        changeExchangeRate(numberFormatRepository.formatRateForEditing(fetched))
     }
 
     private fun setRateInput(input: ExchangeRateInputState) {
@@ -1018,7 +1021,11 @@ class TransactionCreateViewModel(
                 null
             }
             _state.update { state ->
-                state.copy(exchangeRate = state.exchangeRate?.copy(receivedAmount = received))
+                // The rate or the amount changed meanwhile: that change works out its own.
+                if (state.exchangeRate?.rateText != input.rateText || state.amount.value != current.amount.value) {
+                    return@update state
+                }
+                state.copy(exchangeRate = state.exchangeRate.copy(receivedAmount = received))
             }
         }
     }

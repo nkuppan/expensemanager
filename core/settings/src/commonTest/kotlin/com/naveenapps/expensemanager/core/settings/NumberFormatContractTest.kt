@@ -4,6 +4,7 @@ import com.naveenapps.expensemanager.core.settings.data.repository.LocaleNumberF
 import com.naveenapps.expensemanager.core.settings.data.repository.NumberFormatRepositoryImpl
 import com.naveenapps.expensemanager.core.settings.domain.model.NumberFormatType
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatSettingRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.formatRateForEditing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -63,6 +64,23 @@ class NumberFormatContractTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun exchangeRatesKeepEveryDigitInAllLocales() {
+        val rates = listOf(138.0, 1.0834, 0.1, 1.0 / 140, 0.000071, 13_875.5, 12_345_678.9)
+        locales.forEach { tag ->
+            NumberFormatType.entries.forEach { type ->
+                val repository = repository(tag, type)
+                rates.forEach { rate ->
+                    val edited = repository.formatRateForEditing(rate)
+                    assertEquals(rate, repository.parseToDouble(edited), "$tag/$type: '$edited'")
+                }
+            }
+        }
+        assertEquals("0.000071", repository("en-US").formatRateForEditing(0.000071))
+        assertEquals("138", repository("en-US").formatRateForEditing(138.0))
+        assertEquals("1,0834", repository("de-DE").formatRateForEditing(1.0834))
     }
 
     @Test

@@ -7,18 +7,14 @@ import com.naveenapps.expensemanager.core.repository.ExchangeRateApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.logging.HttpLoggingInterceptor
 import org.koin.dsl.module
 import retrofit2.Retrofit
 
 private const val PLACEHOLDER_BASE_URL = "https://expensemanager.invalid/"
 
 val NetworkModule = module {
-    single {
-        OkHttpClient.Builder()
-            .addInterceptor(HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC })
-            .build()
-    }
+    // No request logging: some providers take the user's API key in the URL.
+    single { OkHttpClient() }
     single {
         // Local, not a Koin definition: the app already has a shared Json, and a second one of the
         // same type would silently replace it.

@@ -20,7 +20,6 @@ dependencies {
     implementation(libs.retrofit.core)
     implementation(libs.retrofit.kotlin.serialization)
     implementation(libs.okhttp.core)
-    implementation(libs.okhttp.logging)
 
     testImplementation(project(":core:testing"))
 }

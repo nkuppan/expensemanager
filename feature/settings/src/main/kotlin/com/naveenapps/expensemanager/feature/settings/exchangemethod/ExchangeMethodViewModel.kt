@@ -12,6 +12,8 @@ import com.naveenapps.expensemanager.core.model.StaticExchangeRate
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
 import com.naveenapps.expensemanager.core.repository.ExchangeRateRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
+import com.naveenapps.expensemanager.core.settings.domain.repository.formatRateForEditing
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -26,6 +28,7 @@ class ExchangeMethodViewModel(
     getCurrencyApiProfileUseCase: GetCurrencyApiProfileUseCase,
     getAllAccountsUseCase: GetAllAccountsUseCase,
     getCurrencyUseCase: GetCurrencyUseCase,
+    private val numberFormatRepository: NumberFormatRepository,
     private val appComposeNavigator: AppComposeNavigator,
 ) : ViewModel() {
 
@@ -70,8 +73,8 @@ class ExchangeMethodViewModel(
                         original = rate,
                         baseCode = rate.baseCode,
                         quoteCode = rate.quoteCode,
-                        buyText = rate.buy.toRateText(),
-                        sellText = rate.sell.toRateText(),
+                        buyText = numberFormatRepository.formatRateForEditing(rate.buy),
+                        sellText = numberFormatRepository.formatRateForEditing(rate.sell),
                     )
                 } else {
                     StaticRateEditorState(
@@ -118,9 +121,7 @@ class ExchangeMethodViewModel(
     }
 
     /** Blank or unreadable text becomes 0, which the save validation rejects. */
-    private fun String.toRate(): Double = replace(",", "").trim().toDoubleOrNull() ?: 0.0
-
-    private fun Double.toRateText(): String = if (this == toLong().toDouble()) toLong().toString() else toString()
+    private fun String.toRate(): Double = numberFormatRepository.parseToDouble(this) ?: 0.0
 
     fun processAction(action: ExchangeMethodAction) {
         when (action) {
