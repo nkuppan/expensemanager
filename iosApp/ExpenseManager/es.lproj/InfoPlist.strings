@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "Haz una foto para una categoría, una cuenta o una transacción, o escanea un recibo.";
+"NSFaceIDUsageDescription" = "Desbloquea Expense Manager con Face ID cuando el bloqueo de la app está activado.";

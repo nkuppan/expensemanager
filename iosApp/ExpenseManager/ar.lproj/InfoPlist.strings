@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "التقط صورة لفئة أو حساب أو معاملة، أو امسح إيصالًا ضوئيًا.";
+"NSFaceIDUsageDescription" = "افتح قفل مدير المصروفات باستخدام Face ID عند تشغيل قفل التطبيق.";

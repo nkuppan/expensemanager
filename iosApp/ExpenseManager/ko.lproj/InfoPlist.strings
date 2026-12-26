@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "카테고리, 계좌 또는 거래의 사진을 찍거나 영수증을 스캔합니다.";
+"NSFaceIDUsageDescription" = "앱 잠금이 켜져 있으면 Face ID로 Expense Manager의 잠금을 해제합니다.";

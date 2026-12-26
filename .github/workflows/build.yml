@@ -222,6 +222,16 @@ jobs:
           :feature:onboarding:compileKotlinIosSimulatorArm64
           :feature:transaction:compileKotlinIosSimulatorArm64
 
+      - name: iOS app builds (simulator, no signing)
+        # OpenSpec change add-ios-app: the generated Xcode project builds the app, its pre-build
+        # step links the Shared framework.
+        run: |
+          brew install xcodegen
+          cd iosApp
+          xcodegen
+          xcodebuild -project ExpenseManager.xcodeproj -scheme ExpenseManager \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+
       - name: Upload test reports
         if: failure()
         uses: actions/upload-artifact@v4

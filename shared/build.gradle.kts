@@ -1,7 +1,7 @@
 plugins {
-    // Kotlin Multiplatform: Android + iOS (OpenSpec change add-ios-smoke-app).
+    // Kotlin Multiplatform: Android + iOS; the one framework the iOS app links (OpenSpec change add-ios-app).
     id("naveenapps.plugin.kmp.library")
-    // The shared transaction form in the smoke app (OpenSpec change make-transaction-form-multiplatform, D8).
+    // The shared Compose app (SharedScreens.app()).
     id("naveenapps.plugin.kmp.compose")
     // The iOS app's open-source licences: collects this framework's dependencies (OpenSpec change
     // add-ios-open-source-licences). Exported by hand when dependencies change:
@@ -43,7 +43,7 @@ kotlin {
             implementation(project(":core:model"))
         }
         // The iOS Koin graph over the shared data layer (OpenSpec change wire-koin-for-ios):
-        // SharedApp starts it, SmokeData is the Swift-facing facade.
+        // SharedApp starts it.
         // The iosMain accessor, not getByName: the default hierarchy creates iosMain after this block runs.
         iosMain.dependencies {
             implementation(project(":core:foundation"))
@@ -81,11 +81,13 @@ kotlin {
             implementation(project(":feature:theme"))
             implementation(project(":feature:reminder"))
             implementation(project(":feature:onboarding"))
+            implementation(project(":feature:export"))
         }
         iosTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
             // IosKoinGraphTest resolves the form's ViewModel with a SavedStateHandle.
             implementation(libs.compose.mp.lifecycle.viewmodelSavedstate)
+            implementation(libs.compose.mp.lifecycle.viewmodelCompose)
         }
     }
 }

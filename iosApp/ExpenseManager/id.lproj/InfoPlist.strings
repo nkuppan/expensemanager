@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "Ambil foto untuk kategori, akun, atau transaksi, atau pindai struk.";
+"NSFaceIDUsageDescription" = "Buka kunci Expense Manager dengan Face ID saat kunci aplikasi aktif.";

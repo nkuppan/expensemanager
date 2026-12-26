@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "किसी श्रेणी, खाते या लेन-देन के लिए फ़ोटो लें, या रसीद स्कैन करें।";
+"NSFaceIDUsageDescription" = "ऐप लॉक चालू होने पर Face ID से Expense Manager अनलॉक करें।";

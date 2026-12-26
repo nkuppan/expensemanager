@@ -11,6 +11,8 @@ import kotlinx.coroutines.SupervisorJob
 import okio.Path.Companion.toPath
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSURL
+import platform.Foundation.NSURLIsExcludedFromBackupKey
 import platform.Foundation.NSUserDomainMask
 
 /**
@@ -25,12 +27,33 @@ fun createDataStore(
     fileName: String,
     directory: String = defaultDataStoreDirectory(),
     scope: CoroutineScope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
+    excludeFromBackup: Boolean = false,
 ): DataStore<Preferences> {
     NSFileManager.defaultManager.createDirectoryAtPath(directory, withIntermediateDirectories = true, attributes = null, error = null)
+    if (excludeFromBackup) excludeDirectoryFromBackup(directory)
     return PreferenceDataStoreFactory.createWithPath(
         scope = scope,
         produceFile = { "$directory/$fileName.preferences_pb".toPath() },
     )
+}
+
+/**
+ * Keeps [directory] out of iCloud and computer backups, as Android's backup rules keep
+ * `expense_manager_device_local` out (OpenSpec change add-ios-app). The folder is marked, not the
+ * file: DataStore replaces the file on every write, which would drop a mark on the file itself.
+ */
+@OptIn(ExperimentalForeignApi::class)
+fun excludeDirectoryFromBackup(directory: String) {
+    NSURL.fileURLWithPath(directory, isDirectory = true)
+        .setResourceValue(true, forKey = NSURLIsExcludedFromBackupKey, error = null)
+}
+
+/** Whether [directory] is kept out of backups (see [excludeDirectoryFromBackup]). */
+@OptIn(ExperimentalForeignApi::class)
+fun isExcludedFromBackup(directory: String): Boolean {
+    val url = NSURL.fileURLWithPath(directory, isDirectory = true)
+    return url.resourceValuesForKeys(listOf(NSURLIsExcludedFromBackupKey), error = null)
+        ?.get(NSURLIsExcludedFromBackupKey) == true
 }
 
 /** `<Application Support>/datastore`. */

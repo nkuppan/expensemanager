@@ -33,6 +33,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDe
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.PreselectCountryCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.SaveCurrencyUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.export.ExportFileUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetAllDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeByTypeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
@@ -83,6 +84,7 @@ import com.naveenapps.expensemanager.core.repository.RecurringTransactionReposit
 import com.naveenapps.expensemanager.core.repository.RegionGuess
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
+import com.naveenapps.expensemanager.core.repository.ShareRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
@@ -231,7 +233,7 @@ class IosKoinGraphTest {
         SharedApp.stop()
         SharedApp.startIn(directory)
 
-        val summary = SmokeData().summary()
+        val summary = TestData().summary()
 
         assertEquals(11, summary.categoryCount)
         // Accounts are ordered by `sequence`, which the defaults leave equal: compare as a set.
@@ -243,12 +245,12 @@ class IosKoinGraphTest {
     @Test
     fun dataSurvivesARestart() = runBlocking {
         SharedApp.startIn(directory)
-        val accountId = SmokeData().addAccount("Wallet", 100.0)
-        SmokeData().addExpense(accountId, 25.0, "Coffee")
+        val accountId = TestData().addAccount("Wallet", 100.0)
+        TestData().addExpense(accountId, 25.0, "Coffee")
         SharedApp.stop()
 
         SharedApp.startIn(directory)
-        val summary = SmokeData().summary()
+        val summary = TestData().summary()
 
         val wallet = summary.accounts.single { it.id == accountId }
         assertEquals("Wallet", wallet.name)
@@ -262,7 +264,7 @@ class IosKoinGraphTest {
         SharedApp.startIn(directory)
         val koin = KoinPlatform.getKoin()
         koin.get<DateRangeFilterRepository>().setDateRangeFilterType(DateRangeType.THIS_MONTH)
-        val data = SmokeData()
+        val data = TestData()
         val accountId = data.addAccount("Wallet", 100.0)
         data.addExpense(accountId, 25.0, "This month")
         val transactions = koin.get<GetTransactionWithFilterUseCase>()
@@ -313,6 +315,9 @@ class IosKoinGraphTest {
     private companion object {
         val MUST_RESOLVE: List<KClass<*>> = listOf(
             AppCoroutineDispatchers::class,
+            // OpenSpec change add-ios-export.
+            ExportFileUseCase::class,
+            ShareRepository::class,
             NumberFormatRepository::class,
             AccountRepository::class,
             BudgetRepository::class,

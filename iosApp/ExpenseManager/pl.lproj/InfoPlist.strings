@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "Zrób zdjęcie do kategorii, konta lub transakcji albo zeskanuj paragon.";
+"NSFaceIDUsageDescription" = "Odblokuj Expense Manager za pomocą Face ID, gdy blokada aplikacji jest włączona.";

@@ -1,34 +1,67 @@
-# XcodeGen spec for the throwaway iOS smoke app (OpenSpec change add-ios-smoke-app, design D3).
+# XcodeGen spec for the iOS app (OpenSpec change add-ios-app; the project stays generated, D3).
 # Generate the project with `xcodegen` in this folder; the .xcodeproj is git-ignored.
-name: ExpenseManagerSmoke
+name: ExpenseManager
 options:
-  bundleIdPrefix: com.naveenapps.expensemanager
+  bundleIdPrefix: com.naveenapps
   deploymentTarget:
     iOS: "16.0"
 settings:
   base:
     SWIFT_VERSION: "5.0"
 targets:
-  ExpenseManagerSmoke:
+  ExpenseManager:
     type: application
     platform: iOS
     sources:
-      - ExpenseManagerSmoke
-    # A shared scheme, so `xcodebuild -scheme ExpenseManagerSmoke` works without opening Xcode first.
+      - ExpenseManager
+    # A shared scheme, so `xcodebuild -scheme ExpenseManager` works without opening Xcode first.
     scheme: {}
-    # The app's languages, so iOS offers them in Settings → the app → Language (per-app language;
-    # OpenSpec change add-ios-theme-and-language). Merged with the generated Info.plist keys.
+    # Merged with the generated Info.plist keys below.
     info:
-      path: ExpenseManagerSmoke/Info.plist
+      path: ExpenseManager/Info.plist
       properties:
+        CFBundleDisplayName: Expense Manager
         CFBundleDevelopmentRegion: en
+        # The app's languages, so iOS offers them in Settings → the app → Language (per-app
+        # language; OpenSpec change add-ios-theme-and-language).
         CFBundleLocalizations: [en, zh, es, id, pt, hi, ar, ru, fr, ja, vi, tr, de, ko, it, pl]
+        # Stamped from version.properties after the build writes Info.plist (see the script below).
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        # Compose runs at the display's full rate (120 Hz on ProMotion iPhones).
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # iPhone: portrait, as the Android app is used. iPad: every orientation, so the app can run
+        # in Split View and Slide Over.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Automatic backups (OpenSpec change add-ios-auto-backup): the background task, and the
+        # app's Documents/Backups folder shown in the Files app.
+        BGTaskSchedulerPermittedIdentifiers: [com.naveenapps.expensemanager.autobackup]
+        UIBackgroundModes: [processing]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        # Translated in <lang>.lproj/InfoPlist.strings (16 languages). The photo library needs no
+        # permission (PHPicker).
+        NSCameraUsageDescription: Take a photo for a category, an account or a transaction, or scan a receipt.
+        NSFaceIDUsageDescription: Unlock Expense Manager with Face ID when app lock is on.
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.naveenapps.expensemanager.smoke
+        PRODUCT_NAME: ExpenseManager
+        PRODUCT_BUNDLE_IDENTIFIER: com.naveenapps.expensemanager
+        # iPhone and iPad.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Placeholders: the "Stamp the version" script writes the real values from version.properties.
+        MARKETING_VERSION: "0.0.0"
+        CURRENT_PROJECT_VERSION: "0"
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: EM Smoke
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
         # Shared.framework is written here by :shared:embedAndSignAppleFrameworkForXcode.
         FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
         # A static framework doesn't carry its linker options: the app links the system SQLite that
@@ -50,3 +83,21 @@ targets:
           fi
           cd "$SRCROOT/.."
           ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+    postBuildScripts:
+      # One version for both stores (design D2): versionName from version.properties, and the
+      # build number the same as Android's versionCode (1.4.40 → 1004040, AppVersion.kt).
+      # Written into the built Info.plist after every other phase and before code signing.
+      - name: Stamp the version
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - "$(SRCROOT)/../version.properties"
+          - "$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)"
+        script: |
+          set -e
+          name="$(sed -n 's/^versionName=//p' "$SRCROOT/../version.properties" | tr -d '[:space:]')"
+          IFS=. read -r major minor patch <<< "$name"
+          code=$((major * 1000000 + minor * 1000 + patch))
+          plist="$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $name" "$plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $code" "$plist"
+          echo "Version $name ($code)"

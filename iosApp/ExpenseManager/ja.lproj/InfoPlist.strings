@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "カテゴリ、口座、取引の写真を撮影したり、レシートをスキャンしたりします。";
+"NSFaceIDUsageDescription" = "アプリロックがオンのとき、Face ID で Expense Manager のロックを解除します。";

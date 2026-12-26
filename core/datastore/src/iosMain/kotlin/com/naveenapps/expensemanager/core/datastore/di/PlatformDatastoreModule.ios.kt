@@ -34,10 +34,16 @@ internal actual val platformDatastoreModule: Module = module {
         )
     }
     single(DeviceLocalStore) {
+        // In its own folder, kept out of iCloud backup like Android's backup rules keep it out
+        // (OpenSpec change add-ios-app): <datastore>/device-local/expense_manager_device_local.
         createDataStore(
             fileName = DeviceLocalDataStore.FILE_NAME,
-            directory = getPropertyOrNull(DATASTORE_DIRECTORY_PROPERTY) ?: defaultDataStoreDirectory(),
+            directory = deviceLocalDirectory(getPropertyOrNull(DATASTORE_DIRECTORY_PROPERTY) ?: defaultDataStoreDirectory()),
             scope = get(DataStoreScope),
+            excludeFromBackup = true,
         )
     }
 }
+
+/** The device-local settings file's folder inside the settings folder [directory]. */
+fun deviceLocalDirectory(directory: String): String = "$directory/device-local"

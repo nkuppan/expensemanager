@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "Chụp ảnh cho danh mục, tài khoản hoặc giao dịch, hoặc quét hóa đơn.";
+"NSFaceIDUsageDescription" = "Mở khóa Expense Manager bằng Face ID khi khóa ứng dụng được bật.";

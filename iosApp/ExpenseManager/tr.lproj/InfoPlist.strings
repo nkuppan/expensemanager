@@ -1,0 +1,3 @@
+/* Camera permission (OpenSpec changes add-ios-photos, add-ios-receipt-scan). */
+"NSCameraUsageDescription" = "Bir kategori, hesap veya işlem için fotoğraf çekin ya da bir fişi tarayın.";
+"NSFaceIDUsageDescription" = "Uygulama kilidi açıkken Expense Manager kilidini Face ID ile açın.";
