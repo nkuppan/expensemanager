@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager
 
 import android.content.Intent
+import com.naveenapps.expensemanager.appshell.analytics.AppOpenTracker
 import com.naveenapps.expensemanager.core.notification.ACTION_OPEN_AUTO_BACKUP
 import com.naveenapps.expensemanager.core.notification.EXTRA_OPEN_SOURCE
 import com.naveenapps.expensemanager.core.notification.NotificationOpenSource
@@ -11,7 +12,7 @@ import com.naveenapps.expensemanager.widget.ACTION_OPEN_FROM_WIDGET
  * [EXTRA_OPEN_SOURCE] (weekly_summary, budget_alert, upcoming_payment, backup_failed).
  */
 object AppOpenSource {
-    const val LAUNCHER = "launcher"
+    const val LAUNCHER = AppOpenTracker.LAUNCHER
     const val REMINDER = "reminder"
     const val WIDGET = "widget"
     const val WIDGET_ADD = "widget_add"
@@ -19,10 +20,10 @@ object AppOpenSource {
     const val SHARE = "share"
 
     /** Back to an app already in memory with no new intent: Recents, or the launcher icon. */
-    const val RESUME = "resume"
+    const val RESUME = AppOpenTracker.RESUME
 
     /** The process was killed in the background and Android restored the app (usually Recents). */
-    const val RESTORED = "restored"
+    const val RESTORED = AppOpenTracker.RESTORED
 
     const val OTHER = "other"
 

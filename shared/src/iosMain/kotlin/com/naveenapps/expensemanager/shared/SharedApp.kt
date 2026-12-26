@@ -90,6 +90,8 @@ internal val iosAppModules: List<Module> = iosDataModules + listOf(
     },
     module {
         single { IosAutoBackupRunner(repository = get(), notifications = get(), analytics = get()) }
+        // app_opened (change add-ios-app-opened).
+        single { IosAppOpenTracker(analytics = get(), notifications = get()) }
         // The Auto backup screen's schedule: the background task request (change add-ios-auto-backup).
         single<AutoBackupScheduler> {
             object : AutoBackupScheduler {
@@ -162,6 +164,7 @@ object SharedApp {
         val koin = KoinPlatform.getKoin()
         koin.get<IosNotificationScheduler>().start()
         koin.get<IosAutoBackupRunner>().start()
+        koin.get<IosAppOpenTracker>().start()
     }
 
     /**
@@ -224,6 +227,7 @@ object SharedApp {
         val koin = KoinPlatform.getKoinOrNull() ?: return
         koin.get<IosNotificationScheduler>().stop()
         koin.get<IosAutoBackupRunner>().stop()
+        koin.get<IosAppOpenTracker>().stop()
         // The shared period query keeps reading for a few seconds after its last screen; stop it
         // before the database closes.
         runBlocking { koin.get<CoroutineScope>(TransactionSharingScope).coroutineContext.job.cancelAndJoin() }

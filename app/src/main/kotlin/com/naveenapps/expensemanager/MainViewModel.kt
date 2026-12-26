@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.appshell.analytics.AppOpenTracker
 import com.naveenapps.expensemanager.appshell.lock.AppLockState
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.theme.GetCurrentThemeUseCase
@@ -115,48 +116,23 @@ class MainViewModel(
 
     // region app_opened analytics
 
-    // Source of the intent that brought the app up, waiting for the next onResume to report it.
-    private var pendingOpenSource: String? = null
-
-    // One report per visit; survives rotation and theme or language changes, which recreate the
-    // Activity but aren't new opens. Reset when the app really goes to the background.
-    private var isOpenReported = false
-    private var stoppedAt: Long? = null
+    // The rule is shared with iOS (OpenSpec change add-ios-app-opened). One report per visit; it
+    // survives rotation and theme or language changes, which recreate the Activity but aren't opens.
+    private val appOpenTracker = AppOpenTracker()
 
     /** A launch or new intent (notification, widget, shortcut, share, launcher icon). */
-    fun onOpenIntent(source: String) {
-        pendingOpenSource = source
-        isOpenReported = false
-    }
+    fun onOpenIntent(source: String) = appOpenTracker.onOpenIntent(source)
 
     /** Activity.onStop when not just changing configuration. */
-    fun onStoppedForOpenTracking(now: Long) {
-        isOpenReported = false
-        stoppedAt = now
-    }
+    fun onStoppedForOpenTracking(now: Long) = appOpenTracker.onStopped(now)
 
-    /**
-     * Activity.onResume: the source to report as app_opened, or null when this isn't a new open.
-     * Coming back without a new intent counts only after [OPEN_GRACE_MS] away, so returning from
-     * the camera, scanner, file picker or share sheet isn't counted as opening the app again.
-     */
-    fun takeOpenSource(now: Long): String? {
-        if (isOpenReported) return null
-        isOpenReported = true
-        pendingOpenSource?.let {
-            pendingOpenSource = null
-            stoppedAt = null
-            return it
-        }
-        val leftAt = stoppedAt ?: return AppOpenSource.RESTORED
-        stoppedAt = null
-        return if (now - leftAt >= OPEN_GRACE_MS) AppOpenSource.RESUME else null
-    }
+    /** Activity.onResume: the source to report as app_opened, or null; see [AppOpenTracker.takeOpenSource]. */
+    fun takeOpenSource(now: Long): String? = appOpenTracker.takeOpenSource(now)
 
     // endregion
 
     companion object {
         const val RELOCK_TIMEOUT_MS = AppLockState.RELOCK_TIMEOUT_MS
-        const val OPEN_GRACE_MS = 30_000L
+        const val OPEN_GRACE_MS = AppOpenTracker.OPEN_GRACE_MS
     }
 }
