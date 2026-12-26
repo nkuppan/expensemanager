@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Unlock Expense Manager</string>
     <string name="app_lock_description">Verify your identity to continue</string>
-    <string name="app_lock_unlock">Unlock</string>
 
     <string name="shortcut_add_expense_short">Add expense</string>
     <string name="shortcut_add_expense_long">Add a new expense</string>

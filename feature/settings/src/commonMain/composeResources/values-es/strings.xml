@@ -46,6 +46,8 @@
     <string name="app_lock_message">Requiere datos biométricos o credenciales del dispositivo al abrir la app</string>
     <string name="block_screenshots">Bloquear capturas de pantalla</string>
     <string name="block_screenshots_message">Impide capturas y grabaciones de pantalla y oculta la app en apps recientes</string>
+    <string name="hide_in_app_switcher">Ocultar en el selector de apps</string>
+    <string name="hide_in_app_switcher_message">Difumina la app al cambiar de app para que los saldos sigan siendo privados</string>
     <string name="share_app">Compartir la app</string>
     <string name="share_app_message">Cuéntale a un amigo sobre Expense Manager</string>
     <string name="share_app_text">Uso Expense Manager para controlar mis gastos. Es gratis y mis datos se quedan en mi teléfono: %1$s</string>

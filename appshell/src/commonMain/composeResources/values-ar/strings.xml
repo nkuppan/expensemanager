@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">تفعيل التذكير اليومي</string>
     <string name="reminder_primer_not_now">ليس الآن</string>
     <string name="reminder_primer_footnote">يمكنك تغيير الوقت أو إيقاف التذكير في أي وقت من الإعدادات.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">مدير المصروفات</string>
+    <string name="app_lock_title">فتح قفل مدير المصروفات</string>
+    <string name="app_lock_description">تحقق من هويتك للمتابعة</string>
+    <string name="app_lock_unlock">فتح القفل</string>
 </resources>

@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">毎日のリマインダーをオンにする</string>
     <string name="reminder_primer_not_now">今はしない</string>
     <string name="reminder_primer_footnote">時刻の変更やオフはいつでも設定から行えます。</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Expense Manager のロックを解除</string>
+    <string name="app_lock_description">続行するには本人確認を行ってください</string>
+    <string name="app_lock_unlock">ロック解除</string>
 </resources>

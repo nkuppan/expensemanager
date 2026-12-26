@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">开启每日提醒</string>
     <string name="reminder_primer_not_now">暂不</string>
     <string name="reminder_primer_footnote">您可以随时在设置中更改时间或关闭提醒。</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">解锁 Expense Manager</string>
+    <string name="app_lock_description">验证身份以继续</string>
+    <string name="app_lock_unlock">解锁</string>
 </resources>

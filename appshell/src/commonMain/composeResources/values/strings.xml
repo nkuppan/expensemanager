@@ -4,8 +4,6 @@
     <string name="home_tab_analysis">Analysis</string>
     <string name="home_tab_transactions">Transaction</string>
     <string name="home_tab_categories">Categories</string>
-    <string name="not_available_yet_title">Not available yet</string>
-    <string name="not_available_yet_body">This screen comes to iPhone in a later version.</string>
 
     <!-- The reminder primer after the first saved transaction (moved from :app). -->
     <string name="reminder_primer_title">Never miss an expense</string>
@@ -13,4 +11,10 @@
     <string name="reminder_primer_turn_on">Turn on daily reminder</string>
     <string name="reminder_primer_not_now">Not now</string>
     <string name="reminder_primer_footnote">You can change the time or turn it off anytime in Settings.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Unlock Expense Manager</string>
+    <string name="app_lock_description">Verify your identity to continue</string>
+    <string name="app_lock_unlock">Unlock</string>
 </resources>

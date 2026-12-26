@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Mở khóa Expense Manager</string>
     <string name="app_lock_description">Xác minh danh tính của bạn để tiếp tục</string>
-    <string name="app_lock_unlock">Mở khóa</string>
 
     <string name="shortcut_add_expense_short">Thêm khoản chi</string>
     <string name="shortcut_add_expense_long">Thêm khoản chi mới</string>

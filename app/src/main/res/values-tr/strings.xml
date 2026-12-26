@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Expense Manager Kilidini Aç</string>
     <string name="app_lock_description">Devam etmek için kimliğinizi doğrulayın</string>
-    <string name="app_lock_unlock">Kilidi Aç</string>
 
     <string name="shortcut_add_expense_short">Harcama ekle</string>
     <string name="shortcut_add_expense_long">Yeni harcama ekle</string>

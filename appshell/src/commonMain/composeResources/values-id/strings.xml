@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">Aktifkan pengingat harian</string>
     <string name="reminder_primer_not_now">Nanti saja</string>
     <string name="reminder_primer_footnote">Anda dapat mengubah waktunya atau mematikannya kapan saja di Pengaturan.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Buka Kunci Expense Manager</string>
+    <string name="app_lock_description">Verifikasi identitas Anda untuk melanjutkan</string>
+    <string name="app_lock_unlock">Buka Kunci</string>
 </resources>

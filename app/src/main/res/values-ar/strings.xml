@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">فتح قفل مدير المصروفات</string>
     <string name="app_lock_description">تحقق من هويتك للمتابعة</string>
-    <string name="app_lock_unlock">فتح القفل</string>
 
     <string name="shortcut_add_expense_short">إضافة مصروف</string>
     <string name="shortcut_add_expense_long">إضافة مصروف جديد</string>

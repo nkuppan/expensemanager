@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.util.Log
 import android.view.WindowManager
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,13 +15,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -35,8 +30,8 @@ import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.appshell.lock.AppLockGate
 import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
-import com.naveenapps.expensemanager.core.designsystem.theme.ExpenseManagerTheme
 import com.naveenapps.expensemanager.core.designsystem.utils.shouldUseDarkTheme
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
@@ -47,7 +42,6 @@ import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceipt
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
-import com.naveenapps.expensemanager.ui.AppLockScreen
 import com.naveenapps.expensemanager.ui.MainScreen
 import com.naveenapps.expensemanager.widget.ACTION_OPEN_FROM_WIDGET
 import kotlinx.coroutines.flow.collectLatest
@@ -153,48 +147,35 @@ internal class MainActivity :
                 if (onBoardingStatus != null) {
                     val showLock = onBoardingStatus == true && isAppLockEnabled && !isAuthenticated
 
-                    // The lock is drawn *over* MainScreen rather than replacing it, so
-                    // re-locking after a trip to the background keeps the user's navigation
-                    // back stack and any half-filled form. While locked, the content
-                    // underneath is hidden from accessibility services and the lock's Surface
-                    // consumes all touches.
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .then(if (showLock) Modifier.clearAndSetSemantics { } else Modifier),
-                        ) {
-                            MainScreen(
-                                composeNavigator = appComposeNavigator,
-                                componentProvider = activityComponentProvider,
-                                isDarkTheme = isDarkTheme,
-                                landingScreen = if (onBoardingStatus == true) {
-                                    ExpenseManagerScreens.Home
-                                } else {
-                                    // Single first-run screen (Intro + Setup were merged).
-                                    ExpenseManagerScreens.Onboarding
-                                },
-                                // Behind the app lock this waits until the user unlocks.
-                                // Before onboarding there's nowhere sensible to add, so drop it.
-                                pendingQuickAdd = pendingQuickAdd && onBoardingStatus == true && !showLock,
-                                onQuickAddHandled = viewModel::onQuickAddHandled,
-                                // Same gating as quick add: after onboarding, and once unlocked.
-                                pendingOpenAutoBackup = pendingOpenAutoBackup && onBoardingStatus == true && !showLock,
-                                onOpenAutoBackupHandled = viewModel::onOpenAutoBackupHandled,
-                                // Same gating again: the receipt waits in its repository.
-                                pendingSharedReceipt = pendingSharedReceipt && onBoardingStatus == true && !showLock,
-                                onSharedReceiptHandled = viewModel::onSharedReceiptHandled,
-                            )
-                        }
-
-                        if (showLock) {
-                            ExpenseManagerTheme(isDarkTheme = isDarkTheme) {
-                                // Back must not reach the screens underneath the lock.
-                                BackHandler { finish() }
-                                LaunchedEffect(Unit) { showBiometricPrompt() }
-                                AppLockScreen(onUnlockClick = ::showBiometricPrompt)
-                            }
-                        }
+                    // The shared gate (OpenSpec change add-ios-app-lock): the lock is drawn over
+                    // MainScreen, so locking again keeps the back stack and any half-filled form.
+                    AppLockGate(
+                        isLocked = showLock,
+                        isDarkTheme = isDarkTheme,
+                        onUnlock = ::showBiometricPrompt,
+                        onBack = ::finish,
+                    ) {
+                        MainScreen(
+                            composeNavigator = appComposeNavigator,
+                            componentProvider = activityComponentProvider,
+                            isDarkTheme = isDarkTheme,
+                            landingScreen = if (onBoardingStatus == true) {
+                                ExpenseManagerScreens.Home
+                            } else {
+                                // Single first-run screen (Intro + Setup were merged).
+                                ExpenseManagerScreens.Onboarding
+                            },
+                            // Behind the app lock this waits until the user unlocks.
+                            // Before onboarding there's nowhere sensible to add, so drop it.
+                            pendingQuickAdd = pendingQuickAdd && onBoardingStatus == true && !showLock,
+                            onQuickAddHandled = viewModel::onQuickAddHandled,
+                            // Same gating as quick add: after onboarding, and once unlocked.
+                            pendingOpenAutoBackup = pendingOpenAutoBackup && onBoardingStatus == true && !showLock,
+                            onOpenAutoBackupHandled = viewModel::onOpenAutoBackupHandled,
+                            // Same gating again: the receipt waits in its repository.
+                            pendingSharedReceipt = pendingSharedReceipt && onBoardingStatus == true && !showLock,
+                            onSharedReceiptHandled = viewModel::onSharedReceiptHandled,
+                        )
                     }
                 }
             }

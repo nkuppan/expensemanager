@@ -46,6 +46,8 @@
     <string name="app_lock_message">طلب بصمة الإصبع أو بيانات اعتماد الجهاز عند فتح التطبيق</string>
     <string name="block_screenshots">منع لقطات الشاشة</string>
     <string name="block_screenshots_message">منع لقطات الشاشة وتسجيلها وإخفاء التطبيق في التطبيقات الأخيرة</string>
+    <string name="hide_in_app_switcher">إخفاء في مبدّل التطبيقات</string>
+    <string name="hide_in_app_switcher_message">تمويه التطبيق عند التبديل بين التطبيقات لتبقى الأرصدة خاصة</string>
     <string name="share_app">شارك التطبيق</string>
     <string name="share_app_message">أخبر صديقًا عن Expense Manager</string>
     <string name="share_app_text">أستخدم Expense Manager لتتبّع إنفاقي. إنه مجاني ويحفظ بياناتي على هاتفي: %1$s</string>

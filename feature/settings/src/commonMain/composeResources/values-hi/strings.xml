@@ -46,6 +46,8 @@
     <string name="app_lock_message">ऐप खोलते समय बायोमेट्रिक या डिवाइस क्रेडेंशियल की जरूरत रखें</string>
     <string name="block_screenshots">स्क्रीनशॉट रोकें</string>
     <string name="block_screenshots_message">स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग रोकें, और हाल के ऐप्स में ऐप छिपाएँ</string>
+    <string name="hide_in_app_switcher">ऐप स्विचर में छिपाएँ</string>
+    <string name="hide_in_app_switcher_message">ऐप बदलते समय ऐप को धुंधला करें, ताकि बैलेंस निजी रहें</string>
     <string name="share_app">ऐप शेयर करें</string>
     <string name="share_app_message">किसी दोस्त को Expense Manager के बारे में बताएँ</string>
     <string name="share_app_text">मैं अपने खर्च ट्रैक करने के लिए Expense Manager इस्तेमाल करता हूँ। यह मुफ़्त है और मेरा डेटा मेरे फ़ोन पर रहता है: %1$s</string>

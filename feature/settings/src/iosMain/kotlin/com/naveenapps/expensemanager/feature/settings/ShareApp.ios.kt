@@ -33,3 +33,5 @@ internal actual fun rememberOpenSystemLanguageSettings(): (() -> Unit)? = rememb
         }
     }
 }
+
+internal actual val canBlockScreenshots: Boolean = false

@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Expense Manager のロックを解除</string>
     <string name="app_lock_description">続行するには本人確認を行ってください</string>
-    <string name="app_lock_unlock">ロック解除</string>
 
     <string name="shortcut_add_expense_short">支出を追加</string>
     <string name="shortcut_add_expense_long">新しい支出を追加</string>

@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Déverrouiller Expense Manager</string>
     <string name="app_lock_description">Vérifiez votre identité pour continuer</string>
-    <string name="app_lock_unlock">Déverrouiller</string>
 
     <string name="shortcut_add_expense_short">Ajouter une dépense</string>
     <string name="shortcut_add_expense_long">Ajouter une nouvelle dépense</string>

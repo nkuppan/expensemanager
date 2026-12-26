@@ -46,6 +46,8 @@
     <string name="app_lock_message">Richiedi l'impronta digitale o le credenziali del dispositivo all'apertura dell'app</string>
     <string name="block_screenshots">Blocca screenshot</string>
     <string name="block_screenshots_message">Impedisci screenshot e registrazioni dello schermo e nascondi l'app nelle app recenti</string>
+    <string name="hide_in_app_switcher">Nascondi nel selettore app</string>
+    <string name="hide_in_app_switcher_message">Sfoca l’app quando cambi app, così i saldi restano privati</string>
     <string name="share_app">Condividi l'app</string>
     <string name="share_app_message">Parla di Expense Manager a un amico</string>
     <string name="share_app_text">Uso Expense Manager per tenere traccia delle spese. È gratis e i miei dati restano sul telefono: %1$s</string>

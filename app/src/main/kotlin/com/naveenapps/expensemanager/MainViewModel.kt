@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.naveenapps.expensemanager.appshell.lock.AppLockState
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.theme.GetCurrentThemeUseCase
 import com.naveenapps.expensemanager.core.model.Theme
@@ -35,8 +36,9 @@ class MainViewModel(
     private val _isScreenshotBlocked = MutableStateFlow(false)
     val isScreenshotBlocked = _isScreenshotBlocked.asStateFlow()
 
-    private val _isAuthenticated = MutableStateFlow(false)
-    val isAuthenticated = _isAuthenticated.asStateFlow()
+    // The unlock state and the re-lock rule are shared with iOS (OpenSpec change add-ios-app-lock).
+    private val appLockState = AppLockState()
+    val isAuthenticated = appLockState.isAuthenticated
 
     init {
         // Once per Activity launch (the ViewModel survives rotation, so no double count).
@@ -98,30 +100,17 @@ class MainViewModel(
     }
 
     fun onAuthenticationSuccess() {
-        _isAuthenticated.value = true
+        appLockState.onAuthenticated()
     }
-
-    // elapsedRealtime when the app last left the foreground while unlocked.
-    private var backgroundedAt: Long? = null
 
     /** Called from Activity.onStop (not for configuration changes). */
     fun onAppBackgrounded(now: Long) {
-        if (_isAuthenticated.value) {
-            backgroundedAt = now
-        }
+        appLockState.onBackgrounded(now)
     }
 
-    /**
-     * Called from Activity.onStart. Re-locks the app if it stayed in the background longer
-     * than [RELOCK_TIMEOUT_MS]. The short grace period keeps quick trips to the camera,
-     * gallery or file picker (attachments, backup, export) from asking to unlock again.
-     */
+    /** Called from Activity.onStart; see [AppLockState.onForegrounded]. */
     fun onAppForegrounded(now: Long) {
-        val leftAt = backgroundedAt ?: return
-        backgroundedAt = null
-        if (now - leftAt >= RELOCK_TIMEOUT_MS) {
-            _isAuthenticated.value = false
-        }
+        appLockState.onForegrounded(now)
     }
 
     // region app_opened analytics
@@ -167,7 +156,7 @@ class MainViewModel(
     // endregion
 
     companion object {
-        const val RELOCK_TIMEOUT_MS = 30_000L
+        const val RELOCK_TIMEOUT_MS = AppLockState.RELOCK_TIMEOUT_MS
         const val OPEN_GRACE_MS = 30_000L
     }
 }

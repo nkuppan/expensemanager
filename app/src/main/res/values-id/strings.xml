@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Buka Kunci Expense Manager</string>
     <string name="app_lock_description">Verifikasi identitas Anda untuk melanjutkan</string>
-    <string name="app_lock_unlock">Buka Kunci</string>
 
     <string name="shortcut_add_expense_short">Tambah pengeluaran</string>
     <string name="shortcut_add_expense_long">Tambah pengeluaran baru</string>

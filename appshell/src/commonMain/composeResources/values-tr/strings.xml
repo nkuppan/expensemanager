@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">Günlük hatırlatmayı aç</string>
     <string name="reminder_primer_not_now">Şimdi değil</string>
     <string name="reminder_primer_footnote">Saati istediğiniz zaman Ayarlar'dan değiştirebilir veya kapatabilirsiniz.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Expense Manager Kilidini Aç</string>
+    <string name="app_lock_description">Devam etmek için kimliğinizi doğrulayın</string>
+    <string name="app_lock_unlock">Kilidi Aç</string>
 </resources>

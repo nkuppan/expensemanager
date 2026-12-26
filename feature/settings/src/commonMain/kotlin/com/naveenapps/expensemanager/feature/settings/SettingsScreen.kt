@@ -75,6 +75,8 @@ import com.naveenapps.expensemanager.feature.settings.resources.demo_data_messag
 import com.naveenapps.expensemanager.feature.settings.resources.developer
 import com.naveenapps.expensemanager.feature.settings.resources.export
 import com.naveenapps.expensemanager.feature.settings.resources.general
+import com.naveenapps.expensemanager.feature.settings.resources.hide_in_app_switcher
+import com.naveenapps.expensemanager.feature.settings.resources.hide_in_app_switcher_message
 import com.naveenapps.expensemanager.feature.settings.resources.more
 import com.naveenapps.expensemanager.feature.settings.resources.preferences
 import com.naveenapps.expensemanager.feature.settings.resources.preferences_message
@@ -293,8 +295,10 @@ private fun SettingsScreenContent(
                 EmDivider()
                 EmSettingItem(
                     icon = Icons.Outlined.ScreenshotMonitor,
-                    title = stringResource(Res.string.block_screenshots),
-                    supporting = stringResource(Res.string.block_screenshots_message),
+                    title = stringResource(if (canBlockScreenshots) Res.string.block_screenshots else Res.string.hide_in_app_switcher),
+                    supporting = stringResource(
+                        if (canBlockScreenshots) Res.string.block_screenshots_message else Res.string.hide_in_app_switcher_message,
+                    ),
                     trailing = EmSettingTrailing.Toggle(state.isScreenshotBlocked, { onAction.invoke(SettingAction.ToggleScreenshotBlock) }),
                 )
             }

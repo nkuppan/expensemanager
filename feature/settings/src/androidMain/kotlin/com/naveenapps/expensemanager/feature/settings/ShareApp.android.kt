@@ -24,3 +24,5 @@ internal actual fun rememberShareApp(): () -> Unit {
 // AppCompat switches the language in the app (the language dialog).
 @Composable
 internal actual fun rememberOpenSystemLanguageSettings(): (() -> Unit)? = null
+
+internal actual val canBlockScreenshots: Boolean = true

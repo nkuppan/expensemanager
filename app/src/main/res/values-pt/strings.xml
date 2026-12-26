@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Desbloquear o Expense Manager</string>
     <string name="app_lock_description">Verifique a sua identidade para continuar</string>
-    <string name="app_lock_unlock">Desbloquear</string>
 
     <string name="shortcut_add_expense_short">Adicionar despesa</string>
     <string name="shortcut_add_expense_long">Adicionar nova despesa</string>

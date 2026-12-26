@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">Разблокировать Expense Manager</string>
     <string name="app_lock_description">Подтвердите личность, чтобы продолжить</string>
-    <string name="app_lock_unlock">Разблокировать</string>
 
     <string name="shortcut_add_expense_short">Добавить расход</string>
     <string name="shortcut_add_expense_long">Добавить новый расход</string>

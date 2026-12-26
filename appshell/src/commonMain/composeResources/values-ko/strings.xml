@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">매일 알림 켜기</string>
     <string name="reminder_primer_not_now">나중에</string>
     <string name="reminder_primer_footnote">설정에서 언제든지 시간을 변경하거나 알림을 끌 수 있어요.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Expense Manager 잠금 해제</string>
+    <string name="app_lock_description">계속하려면 본인 확인을 해주세요</string>
+    <string name="app_lock_unlock">잠금 해제</string>
 </resources>

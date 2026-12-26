@@ -38,7 +38,6 @@
 
     <string name="app_lock_title">解锁 Expense Manager</string>
     <string name="app_lock_description">验证身份以继续</string>
-    <string name="app_lock_unlock">解锁</string>
 
     <string name="shortcut_add_expense_short">添加支出</string>
     <string name="shortcut_add_expense_long">添加新支出</string>

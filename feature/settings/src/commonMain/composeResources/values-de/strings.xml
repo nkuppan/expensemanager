@@ -46,6 +46,8 @@
     <string name="app_lock_message">Biometrie oder Gerätezugangsdaten beim Öffnen der App verlangen</string>
     <string name="block_screenshots">Screenshots blockieren</string>
     <string name="block_screenshots_message">Screenshots und Bildschirmaufnahmen verhindern und die App in den letzten Apps ausblenden</string>
+    <string name="hide_in_app_switcher">Im App-Umschalter ausblenden</string>
+    <string name="hide_in_app_switcher_message">Die App beim Wechseln unscharf zeigen, damit Kontostände privat bleiben</string>
     <string name="share_app">App teilen</string>
     <string name="share_app_message">Erzähl einem Freund von Expense Manager</string>
     <string name="share_app_text">Ich erfasse meine Ausgaben mit Expense Manager. Kostenlos, und meine Daten bleiben auf dem Handy: %1$s</string>

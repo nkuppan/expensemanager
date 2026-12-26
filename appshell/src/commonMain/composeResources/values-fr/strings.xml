@@ -11,4 +11,10 @@
     <string name="reminder_primer_turn_on">Activer le rappel quotidien</string>
     <string name="reminder_primer_not_now">Plus tard</string>
     <string name="reminder_primer_footnote">Vous pouvez changer l'heure ou le désactiver à tout moment dans les Paramètres.</string>
+
+    <!-- The app lock (moved from :app, OpenSpec change add-ios-app-lock). -->
+    <string name="app_lock_app_name">Expense Manager</string>
+    <string name="app_lock_title">Déverrouiller Expense Manager</string>
+    <string name="app_lock_description">Vérifiez votre identité pour continuer</string>
+    <string name="app_lock_unlock">Déverrouiller</string>
 </resources>

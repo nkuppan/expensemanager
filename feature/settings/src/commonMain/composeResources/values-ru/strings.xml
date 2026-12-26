@@ -46,6 +46,8 @@
     <string name="app_lock_message">Требовать биометрию или учётные данные устройства при открытии приложения</string>
     <string name="block_screenshots">Запретить скриншоты</string>
     <string name="block_screenshots_message">Запретить скриншоты и запись экрана и скрывать приложение в недавних</string>
+    <string name="hide_in_app_switcher">Скрывать в переключателе приложений</string>
+    <string name="hide_in_app_switcher_message">Размывать приложение при переключении, чтобы балансы оставались скрытыми</string>
     <string name="share_app">Поделиться приложением</string>
     <string name="share_app_message">Расскажите другу об Expense Manager</string>
     <string name="share_app_text">Я веду учёт расходов в Expense Manager. Бесплатно, и данные остаются на телефоне: %1$s</string>
