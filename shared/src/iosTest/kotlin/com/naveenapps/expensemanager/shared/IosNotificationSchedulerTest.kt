@@ -45,11 +45,13 @@ class IosNotificationSchedulerTest {
             pending = plan
         }
 
-        override suspend fun showNow(id: String, content: NotificationContent) {
+        override suspend fun showNow(id: String, kind: String, content: NotificationContent) {
             shown += id to content
         }
 
-        override fun showWhileOpen() = Unit
+        override fun remove(id: String) = Unit
+
+        override fun showWhileOpen(onTap: (kind: String) -> Unit) = Unit
     }
 
     /** Every text is its key, so the test sees which one was used without Compose resources. */

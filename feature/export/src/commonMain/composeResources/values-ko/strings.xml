@@ -10,4 +10,21 @@
     <string name="select_account">계좌 선택</string>
 <string name="all">전체</string>
     <string name="today">오늘</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">내보낸 날짜</string>
+    <string name="export_label_total_transactions">총 거래 수</string>
+    <string name="export_label_total_income">총 수입</string>
+    <string name="export_label_total_expense">총 지출</string>
+    <string name="export_label_net_balance">순 잔액</string>
+    <string name="export_label_date">날짜</string>
+    <string name="export_label_time">시간</string>
+    <string name="export_label_transaction_type">거래 유형</string>
+    <string name="export_label_category">카테고리</string>
+    <string name="export_label_category_type">카테고리 유형</string>
+    <string name="export_label_from_account">출금 계좌</string>
+    <string name="export_label_account_type">계좌 유형</string>
+    <string name="export_label_to_account">입금 계좌</string>
+    <string name="export_label_amount">금액</string>
+    <string name="export_label_notes">메모</string>
 </resources>

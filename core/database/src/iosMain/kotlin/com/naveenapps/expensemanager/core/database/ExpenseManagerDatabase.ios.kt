@@ -21,8 +21,9 @@ fun createExpenseManagerDatabase(directory: String = defaultDatabaseDirectory())
     return Room.databaseBuilder<ExpenseManagerDatabase>(name = "$directory/$DATABASE_NAME").configure(NativeSQLiteDriver())
 }
 
+/** `<Application Support>/databases`, where the database lives unless a test picks a folder. */
 @OptIn(ExperimentalForeignApi::class)
-private fun defaultDatabaseDirectory(): String {
+fun defaultDatabaseDirectory(): String {
     val supportDirectory = NSFileManager.defaultManager.URLForDirectory(
         directory = NSApplicationSupportDirectory,
         inDomain = NSUserDomainMask,

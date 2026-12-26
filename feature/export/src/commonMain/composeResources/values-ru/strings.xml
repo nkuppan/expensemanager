@@ -10,4 +10,21 @@
     <string name="select_account">Выбрать счёт</string>
 <string name="all">Все</string>
     <string name="today">Сегодня</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">Дата экспорта</string>
+    <string name="export_label_total_transactions">Всего операций</string>
+    <string name="export_label_total_income">Общий доход</string>
+    <string name="export_label_total_expense">Общий расход</string>
+    <string name="export_label_net_balance">Чистый баланс</string>
+    <string name="export_label_date">Дата</string>
+    <string name="export_label_time">Время</string>
+    <string name="export_label_transaction_type">Тип операции</string>
+    <string name="export_label_category">Категория</string>
+    <string name="export_label_category_type">Тип категории</string>
+    <string name="export_label_from_account">Счёт списания</string>
+    <string name="export_label_account_type">Тип счёта</string>
+    <string name="export_label_to_account">Счёт зачисления</string>
+    <string name="export_label_amount">Сумма</string>
+    <string name="export_label_notes">Заметки</string>
 </resources>

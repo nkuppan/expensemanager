@@ -1,6 +1,5 @@
 package com.naveenapps.expensemanager.feature.settings.autobackup
 
-import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,8 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import com.naveenapps.expensemanager.core.designsystem.em.EmBottomSheet
@@ -50,16 +47,15 @@ import com.naveenapps.expensemanager.feature.settings.resources.no_backups_yet
 import com.naveenapps.expensemanager.feature.settings.resources.passphrase_label
 import com.naveenapps.expensemanager.feature.settings.resources.passphrase_mismatch
 import com.naveenapps.expensemanager.feature.settings.resources.passphrase_repeat_label
-import java.text.DateFormat
 import org.jetbrains.compose.resources.stringResource
 
-/** "Oct 27, 2026, 10:02 AM" in the user's locale. */
+/** "Oct 27, 2026, 10:02 AM" in the user's locale (platform date formats). */
 @Composable
-internal fun rememberBackupTimeFormatter(): (Long) -> String {
-    val locale = LocalConfiguration.current.locales[0]
-    val format = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale) }
-    return { millis -> format.format(millis) }
-}
+internal expect fun rememberBackupTimeFormatter(): (Long) -> String
+
+/** A file size as the platform shows it, e.g. "1.2 MB". */
+@Composable
+internal expect fun rememberFileSizeFormatter(): (Long) -> String
 
 /** A borderless rounded card, as used throughout the Backup and Restore pages. */
 @Composable
@@ -112,10 +108,10 @@ internal fun BackupFileRow(
     modifier: Modifier = Modifier,
     trailing: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
+    val formatSize = rememberFileSizeFormatter()
     val details = buildList {
         add(stringResource(if (backup.kind == BackupKind.AUTO) Res.string.backup_kind_auto else Res.string.backup_kind_manual))
-        add(Formatter.formatShortFileSize(context, backup.sizeBytes))
+        add(formatSize(backup.sizeBytes))
         if (backup.isInsideApp) add(stringResource(Res.string.backup_inside_app))
     }.joinToString(" · ")
     Row(

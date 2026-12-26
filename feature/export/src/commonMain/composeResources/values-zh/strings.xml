@@ -10,4 +10,21 @@
     <string name="select_account">选择账户</string>
     <string name="all">全部</string>
     <string name="today">今天</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">导出时间</string>
+    <string name="export_label_total_transactions">交易总数</string>
+    <string name="export_label_total_income">总收入</string>
+    <string name="export_label_total_expense">总支出</string>
+    <string name="export_label_net_balance">净余额</string>
+    <string name="export_label_date">日期</string>
+    <string name="export_label_time">时间</string>
+    <string name="export_label_transaction_type">交易类型</string>
+    <string name="export_label_category">分类</string>
+    <string name="export_label_category_type">分类类型</string>
+    <string name="export_label_from_account">转出账户</string>
+    <string name="export_label_account_type">账户类型</string>
+    <string name="export_label_to_account">转入账户</string>
+    <string name="export_label_amount">金额</string>
+    <string name="export_label_notes">备注</string>
 </resources>

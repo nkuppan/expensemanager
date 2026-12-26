@@ -1,14 +1,5 @@
 package com.naveenapps.expensemanager.feature.settings.autobackup
 
-import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.util.Log
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.IntentSenderRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,17 +25,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.gms.auth.api.identity.AuthorizationRequest
-import com.google.android.gms.auth.api.identity.Identity
-import com.google.android.gms.common.ConnectionResult
-import com.google.android.gms.common.GoogleApiAvailability
-import com.google.android.gms.common.api.Scope
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonSize
 import com.naveenapps.expensemanager.core.designsystem.em.EmButtonVariant
@@ -72,7 +56,6 @@ import com.naveenapps.expensemanager.core.model.AutoBackupFrequency
 import com.naveenapps.expensemanager.core.model.AutoBackupSettings
 import com.naveenapps.expensemanager.core.model.nextAutoBackupAt
 import com.naveenapps.expensemanager.core.repository.AutoBackupRepository
-import com.naveenapps.expensemanager.core.repository.CloudBackupRepository
 import com.naveenapps.expensemanager.feature.settings.resources.Res
 import com.naveenapps.expensemanager.feature.settings.resources.auto_backup
 import com.naveenapps.expensemanager.feature.settings.resources.auto_backup_daily
@@ -102,12 +85,38 @@ import com.naveenapps.expensemanager.feature.settings.resources.restore_setting_
 import com.naveenapps.expensemanager.feature.settings.resources.share_action
 import com.naveenapps.expensemanager.feature.settings.resources.share_backup
 import com.naveenapps.expensemanager.feature.settings.resources.share_backup_message
+import com.naveenapps.expensemanager.feature.settings.restore.rememberRestartApp
+import kotlin.time.Clock
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+/** The system folder picker (Android); null where backups have a fixed folder (iOS, design D2). */
+@Composable
+internal expect fun rememberBackupFolderPicker(onPicked: (treeUri: String?) -> Unit): (() -> Boolean)?
+
+/** Shares a backup file (Android: content URI and chooser; iOS: the share sheet). */
+@Composable
+internal expect fun rememberShareBackup(): (uri: String) -> Unit
+
+/** Asks Google for Drive access (Android); answers "no token" where there's no Drive (iOS). */
+@Composable
+internal expect fun rememberDriveTokenRequest(onAction: (AutoBackupAction) -> Unit): () -> Unit
+
+/** Drive's dialogs (Android); nothing on iOS (no cloud backup in v1, decided 25 Dec). */
+@Composable
+internal expect fun DriveDialogsSlot(state: AutoBackupState, formatTime: (Long) -> String, onAction: (AutoBackupAction) -> Unit)
+
+/** Drive's section of the Backup page when Drive is available (Android); nothing on iOS. */
+@Composable
+internal expect fun DriveSectionSlot(state: AutoBackupState, localAutoEnabled: Boolean, formatTime: (Long) -> String, onAction: (AutoBackupAction) -> Unit)
+
+/**
+ * The Backup page, shared since OpenSpec change add-ios-auto-backup: status and "Back up now",
+ * the folder (Android), automatic backups, recent backups with sharing, Drive (Android) and Restore.
+ */
 @Composable
 fun AutoBackupScreen(
     viewModel: AutoBackupViewModel = koinViewModel(),
@@ -115,67 +124,14 @@ fun AutoBackupScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { EmSnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val shareTitle = stringResource(Res.string.share_backup)
 
     // Registered from Compose so the result survives Activity recreation.
-    val folderLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocumentTree(),
-    ) { uri: Uri? ->
-        viewModel.processAction(AutoBackupAction.FolderSelected(uri?.toString()))
+    val pickFolder = rememberBackupFolderPicker { uri ->
+        viewModel.processAction(AutoBackupAction.FolderSelected(uri))
     }
-
-    // Google's answer to the Drive access dialog (shown only the first time).
-    val driveAuthLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.StartIntentSenderForResult(),
-    ) { result ->
-        val token = try {
-            Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(result.data).accessToken
-        } catch (e: Exception) {
-            Log.w(DRIVE_LOG_TAG, "Drive authorization result failed: ${e.javaClass.simpleName}: ${e.message}")
-            null
-        }
-        viewModel.processAction(AutoBackupAction.DriveTokenReceived(token))
-    }
-
-    // authorize() answers on a later main-thread message. By then this composition may be gone (the
-    // user left the page, the Activity was recreated) and its launcher unregistered, so the callbacks
-    // read the latest launcher and ViewModel, and a launch that finds none registered is dropped.
-    val currentDriveAuthLauncher by rememberUpdatedState(driveAuthLauncher)
-    val currentOnAction by rememberUpdatedState(viewModel::processAction)
-
-    fun requestDriveToken() {
-        // Without Google Play services (some Huawei and de-Googled phones) there is no Drive: answer
-        // "no token" at once, so a silent reconnect on opening the page ends quietly instead of
-        // calling an API that isn't there.
-        if (!context.isGoogleDriveAvailable()) {
-            currentOnAction(AutoBackupAction.DriveTokenReceived(null))
-            return
-        }
-        val request = AuthorizationRequest.builder()
-            .setRequestedScopes(listOf(Scope(CloudBackupRepository.DRIVE_APP_DATA_SCOPE)))
-            .build()
-        Identity.getAuthorizationClient(context).authorize(request)
-            .addOnSuccessListener { result ->
-                val pending = result.pendingIntent
-                if (result.hasResolution() && pending != null) {
-                    try {
-                        currentDriveAuthLauncher.launch(IntentSenderRequest.Builder(pending.intentSender).build())
-                    } catch (e: IllegalStateException) {
-                        // The launcher was unregistered: the page is already gone, nothing to resume.
-                        Log.w(DRIVE_LOG_TAG, "Drive authorization dialog skipped: ${e.message}")
-                        currentOnAction(AutoBackupAction.DriveTokenReceived(null))
-                    }
-                } else {
-                    currentOnAction(AutoBackupAction.DriveTokenReceived(result.accessToken))
-                }
-            }
-            .addOnFailureListener {
-                // Status 10 = DEVELOPER_ERROR: the OAuth client / SHA-1 / package name doesn't match this build.
-                Log.w(DRIVE_LOG_TAG, "Drive authorize() failed: ${it.javaClass.simpleName}: ${it.message}")
-                currentOnAction(AutoBackupAction.DriveTokenReceived(null))
-            }
-    }
+    val shareBackup = rememberShareBackup()
+    val requestDriveToken = rememberDriveTokenRequest(viewModel::processAction)
+    val restartApp = rememberRestartApp()
 
     fun showMessage(messageResId: StringResource) {
         coroutineScope.launch { snackbarHostState.showSnackbar(getString(messageResId)) }
@@ -183,55 +139,21 @@ fun AutoBackupScreen(
 
     ObserveAsEvents(viewModel.event) {
         when (it) {
-            AutoBackupEvent.PickFolder -> try {
-                folderLauncher.launch(null)
-            } catch (e: ActivityNotFoundException) {
-                showMessage(Res.string.no_file_picker)
-            }
-
-            is AutoBackupEvent.ShareFile -> context.shareBackup(Uri.parse(it.uri), shareTitle)
-
+            AutoBackupEvent.PickFolder -> if (pickFolder?.invoke() != true) showMessage(Res.string.no_file_picker)
+            is AutoBackupEvent.ShareFile -> shareBackup(it.uri)
             is AutoBackupEvent.ShowMessage -> showMessage(it.messageResId)
-
             AutoBackupEvent.RequestDriveToken -> requestDriveToken()
-
-            AutoBackupEvent.RestartApp -> context.restartApp()
+            AutoBackupEvent.RestartApp -> restartApp()
         }
     }
 
     AutoBackupContent(
         state = state,
+        canChooseFolder = pickFolder != null,
         onAction = viewModel::processAction,
         snackbarHostState = snackbarHostState,
     )
 }
-
-/** Cold restart so the staged restore is swapped in before the database is opened. */
-private fun Context.restartApp() {
-    val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return
-    startActivity(Intent.makeRestartActivityTask(launchIntent.component))
-    Runtime.getRuntime().exit(0)
-}
-
-private fun Context.isGoogleDriveAvailable(): Boolean = GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
-
-private fun Context.shareBackup(uri: Uri, title: String) {
-    val send = Intent(Intent.ACTION_SEND).apply {
-        type = BACKUP_MIME_TYPE
-        putExtra(Intent.EXTRA_STREAM, uri)
-        clipData = ClipData.newRawUri(null, uri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    try {
-        startActivity(Intent.createChooser(send, title))
-    } catch (_: ActivityNotFoundException) {
-        // Nothing can receive a file; ignore.
-    }
-}
-
-private const val DRIVE_LOG_TAG = "DriveBackup"
-
-private const val BACKUP_MIME_TYPE = "application/octet-stream"
 
 /** How many backups the Backup page lists; Restore lists them all. */
 private const val RECENT_BACKUPS = 10
@@ -239,6 +161,7 @@ private const val RECENT_BACKUPS = 10
 @Composable
 private fun AutoBackupContent(
     state: AutoBackupState,
+    canChooseFolder: Boolean,
     onAction: (AutoBackupAction) -> Unit,
     snackbarHostState: EmSnackbarHostState = remember { EmSnackbarHostState() },
 ) {
@@ -254,8 +177,7 @@ private fun AutoBackupContent(
     }
 
     val formatTime = rememberBackupTimeFormatter()
-    val isDriveAvailable = LocalContext.current.isGoogleDriveAvailable()
-    DriveDialogs(dialog = state.drive.dialog, formatTime = formatTime, onAction = onAction)
+    DriveDialogsSlot(state = state, formatTime = formatTime, onAction = onAction)
 
     EmScaffold(
         snackbarHostState = snackbarHostState,
@@ -285,7 +207,9 @@ private fun AutoBackupContent(
                 onBackupNow = { onAction(AutoBackupAction.BackupNow) },
             )
 
-            BackupFolderCard(settings = settings, onChange = { onAction(AutoBackupAction.ChooseFolder) })
+            if (canChooseFolder) {
+                BackupFolderCard(settings = settings, onChange = { onAction(AutoBackupAction.ChooseFolder) })
+            }
 
             AutoBackupCard(
                 settings = settings,
@@ -312,14 +236,7 @@ private fun AutoBackupContent(
                 }
             }
 
-            if (isDriveAvailable) {
-                DriveBackupSection(
-                    state = state.drive,
-                    localAutoEnabled = settings.isEnabled,
-                    formatTime = formatTime,
-                    onAction = onAction,
-                )
-            }
+            DriveSectionSlot(state = state, localAutoEnabled = settings.isEnabled, formatTime = formatTime, onAction = onAction)
 
             BackupCard {
                 EmSettingItem(
@@ -482,7 +399,7 @@ private fun AutoBackupCard(
                 onSelect = { onSelectFrequency(frequencies[it]) },
             )
             if (settings.isEnabled) {
-                val next = settings.nextAutoBackupAt(System.currentTimeMillis())
+                val next = settings.nextAutoBackupAt(Clock.System.now().toEpochMilliseconds())
                 EmText(
                     text = if (next != null) {
                         stringResource(Res.string.auto_backup_next, formatTime(next))

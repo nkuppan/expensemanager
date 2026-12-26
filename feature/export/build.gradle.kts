@@ -46,6 +46,10 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.core.ktx)
         }
+        getByName("androidHostTest").dependencies {
+            implementation(project(":core:testing"))
+            implementation(project.dependencies.platform(libs.androidx.compose.bom))
+        }
     }
 }
 

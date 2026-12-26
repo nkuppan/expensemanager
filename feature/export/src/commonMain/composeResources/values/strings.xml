@@ -10,4 +10,21 @@
     <string name="select_account">Select Account</string>
 <string name="all">All</string>
     <string name="today">Today</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">Exported On</string>
+    <string name="export_label_total_transactions">Total Transactions</string>
+    <string name="export_label_total_income">Total Income</string>
+    <string name="export_label_total_expense">Total Expense</string>
+    <string name="export_label_net_balance">Net Balance</string>
+    <string name="export_label_date">Date</string>
+    <string name="export_label_time">Time</string>
+    <string name="export_label_transaction_type">Transaction Type</string>
+    <string name="export_label_category">Category</string>
+    <string name="export_label_category_type">Category Type</string>
+    <string name="export_label_from_account">From Account</string>
+    <string name="export_label_account_type">Account Type</string>
+    <string name="export_label_to_account">To Account</string>
+    <string name="export_label_amount">Amount</string>
+    <string name="export_label_notes">Notes</string>
 </resources>

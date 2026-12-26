@@ -9,19 +9,18 @@ import com.naveenapps.expensemanager.core.designsystem.ui.utils.ImagePickerActio
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.rememberPlatformImagePicker
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.TransactionType
-import com.naveenapps.expensemanager.feature.transaction.create.receipt.rememberPlatformReceiptScanner
 import com.naveenapps.expensemanager.feature.transaction.resources.Res
 import com.naveenapps.expensemanager.feature.transaction.resources.attachments
 import com.naveenapps.expensemanager.feature.transaction.resources.save
 import com.naveenapps.expensemanager.feature.transaction.resources.scan_receipt
 import kotlin.test.Test
-import kotlin.test.assertNull
+import kotlin.test.assertNotNull
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The shared transaction form on the iOS simulator (OpenSpec change
- * make-transaction-form-multiplatform, task 4.2): it renders, and iOS offers neither receipt
- * scanning nor attachments, so the form hides both. Run with
+ * make-transaction-form-multiplatform, task 4.2): it renders, and it hides scanning and attachments
+ * when the platform offers neither. Run with
  * `./gradlew :feature:transaction:iosSimulatorArm64Test`.
  */
 @OptIn(ExperimentalTestApi::class)
@@ -88,15 +87,15 @@ class TransactionFormRenderTest {
     }
 
     @Test
-    fun iosHasNoReceiptScannerOrImagePicker() = runComposeUiTest {
-        var scanner: (() -> Unit)? = {}
-        var picker: ImagePickerActions? = ImagePickerActions({}, {})
+    fun theImagePickerIsOfferedOnIos() = runComposeUiTest {
+        // Photos on iOS (add-ios-photos). The scanner follows VNDocumentCameraViewController's
+        // isSupported (add-ios-receipt-scan), which the simulator reports as true, so it isn't
+        // asserted here.
+        var picker: ImagePickerActions? = null
         setContent {
-            scanner = rememberPlatformReceiptScanner(onScanned = {}, onPreparing = {}, onFailed = {})
             picker = rememberPlatformImagePicker(createCaptureUri = { "" }, onImagePicked = {})
         }
         waitForIdle()
-        assertNull(scanner)
-        assertNull(picker)
+        assertNotNull(picker)
     }
 }

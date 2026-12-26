@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.appshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
@@ -12,6 +13,8 @@ import com.naveenapps.expensemanager.feature.category.transaction.CategoryTransa
 import com.naveenapps.expensemanager.feature.dashboard.DashboardScreen
 import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateRoute
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
+import kotlinx.coroutines.launch
+import org.koin.mp.KoinPlatform
 
 /**
  * iOS's part of the shared app shell (OpenSpec change add-shared-app-shell, D7): the shared
@@ -21,11 +24,13 @@ import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScr
 object IosShell : PlatformShell {
 
     override fun NavGraphBuilder.platformDestinations(componentProvider: ActivityComponentProvider) {
-        // The form itself is shared; no App Store review prompt yet (Phase 4).
-        composable<ExpenseManagerScreens.TransactionCreate> { TransactionCreateRoute(onRequestReview = {}) }
-        composable<ExpenseManagerScreens.ExportScreen> { NotAvailableYetScreen() }
-        composable<ExpenseManagerScreens.AutoBackupScreen> { NotAvailableYetScreen() }
-        composable<ExpenseManagerScreens.RestoreScreen> { NotAvailableYetScreen() }
+        // The form itself is shared; the review prompt is the App Store's (add-ios-share-and-links).
+        composable<ExpenseManagerScreens.TransactionCreate> {
+            val scope = rememberCoroutineScope()
+            TransactionCreateRoute(
+                onRequestReview = { scope.launch { componentProvider.getShareRepository().requestInAppReview() } },
+            )
+        }
     }
 
     @Composable
@@ -45,22 +50,7 @@ object IosShell : PlatformShell {
     override fun rememberExitApp(): () -> Unit = remember { {} }
 }
 
-/** No share sheet, store page or links on iOS yet (Phase 4): every call does nothing. */
+/** iOS's share sheet, links and review prompt (`IosShareRepository`, change add-ios-share-and-links). */
 object IosComponentProvider : ActivityComponentProvider {
-    private val share = object : ShareRepository {
-        override fun sendEmail(filePath: String?) = Unit
-        override fun share(filePath: String?) = Unit
-        override fun print(filePath: String?) = Unit
-        override fun openRateUs() = Unit
-        override suspend fun requestInAppReview() = Unit
-        override fun openPrivacy() = Unit
-        override fun openTerms() = Unit
-        override fun openAboutUs() = Unit
-        override fun openGithub() = Unit
-        override fun openInstagram() = Unit
-        override fun openTwitter() = Unit
-        override fun openAppSettings() = Unit
-    }
-
-    override fun getShareRepository(): ShareRepository = share
+    override fun getShareRepository(): ShareRepository = KoinPlatform.getKoin().get()
 }

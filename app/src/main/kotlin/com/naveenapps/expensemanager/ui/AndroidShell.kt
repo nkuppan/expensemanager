@@ -14,9 +14,6 @@ import com.naveenapps.expensemanager.core.repository.ActivityComponentProvider
 import com.naveenapps.expensemanager.feature.analysis.AnalysisScreen
 import com.naveenapps.expensemanager.feature.category.transaction.CategoryTransactionTabScreen
 import com.naveenapps.expensemanager.feature.dashboard.DashboardScreen
-import com.naveenapps.expensemanager.feature.export.ExportScreen
-import com.naveenapps.expensemanager.feature.settings.autobackup.AutoBackupScreen
-import com.naveenapps.expensemanager.feature.settings.restore.RestoreScreen
 import com.naveenapps.expensemanager.feature.transaction.create.TransactionCreateScreen
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
 
@@ -29,15 +26,6 @@ object AndroidShell : PlatformShell {
     override fun NavGraphBuilder.platformDestinations(componentProvider: ActivityComponentProvider) {
         composable<ExpenseManagerScreens.TransactionCreate> {
             TransactionCreateScreen(shareRepository = componentProvider.getShareRepository())
-        }
-        composable<ExpenseManagerScreens.ExportScreen> {
-            ExportScreen()
-        }
-        composable<ExpenseManagerScreens.AutoBackupScreen> {
-            AutoBackupScreen()
-        }
-        composable<ExpenseManagerScreens.RestoreScreen> {
-            RestoreScreen()
         }
     }
 

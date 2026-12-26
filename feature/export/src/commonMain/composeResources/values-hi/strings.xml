@@ -10,4 +10,21 @@
     <string name="select_account">खाता चुनें</string>
 <string name="all">सभी</string>
     <string name="today">आज</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">एक्सपोर्ट किया गया</string>
+    <string name="export_label_total_transactions">कुल लेन-देन</string>
+    <string name="export_label_total_income">कुल आय</string>
+    <string name="export_label_total_expense">कुल खर्च</string>
+    <string name="export_label_net_balance">कुल शेष राशि</string>
+    <string name="export_label_date">तारीख</string>
+    <string name="export_label_time">समय</string>
+    <string name="export_label_transaction_type">लेन-देन का प्रकार</string>
+    <string name="export_label_category">श्रेणी</string>
+    <string name="export_label_category_type">श्रेणी का प्रकार</string>
+    <string name="export_label_from_account">किस खाते से</string>
+    <string name="export_label_account_type">खाते का प्रकार</string>
+    <string name="export_label_to_account">किस खाते में</string>
+    <string name="export_label_amount">राशि</string>
+    <string name="export_label_notes">नोट्स</string>
 </resources>

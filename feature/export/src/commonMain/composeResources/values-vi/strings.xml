@@ -10,4 +10,21 @@
     <string name="select_account">Chọn tài khoản</string>
 <string name="all">Tất cả</string>
     <string name="today">Hôm nay</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">Xuất vào</string>
+    <string name="export_label_total_transactions">Tổng số giao dịch</string>
+    <string name="export_label_total_income">Tổng thu nhập</string>
+    <string name="export_label_total_expense">Tổng chi tiêu</string>
+    <string name="export_label_net_balance">Số dư ròng</string>
+    <string name="export_label_date">Ngày</string>
+    <string name="export_label_time">Thời gian</string>
+    <string name="export_label_transaction_type">Loại giao dịch</string>
+    <string name="export_label_category">Danh mục</string>
+    <string name="export_label_category_type">Loại danh mục</string>
+    <string name="export_label_from_account">Từ tài khoản</string>
+    <string name="export_label_account_type">Loại tài khoản</string>
+    <string name="export_label_to_account">Đến tài khoản</string>
+    <string name="export_label_amount">Số tiền</string>
+    <string name="export_label_notes">Ghi chú</string>
 </resources>

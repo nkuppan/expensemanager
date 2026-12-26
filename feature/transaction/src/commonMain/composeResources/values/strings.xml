@@ -130,7 +130,7 @@
     <string name="amount_filter_at_least">%1$s or more</string>
     <string name="amount_filter_up_to">Up to %1$s</string>
     <string name="no_transactions_in_amount_range">No transactions in this amount range</string>
-    <string name="amount_filter_between">%1$s – %2$s</string>
+    <string name="amount_filter_between" translatable="false">%1$s – %2$s</string>
 
     <!-- Copies of core:common's, kept identical by TransactionStringsParityTest (OpenSpec change
          make-transaction-form-multiplatform, design D2). -->

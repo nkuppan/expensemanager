@@ -1,11 +1,5 @@
 package com.naveenapps.expensemanager.feature.settings.restore
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.naveenapps.expensemanager.core.designsystem.em.EmButton
@@ -72,6 +65,20 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+/**
+ * The platform's file picker for a backup (Android: "open document"; iOS: the Files picker, a copy
+ * of the picked file). The returned call opens it and is false when there is no picker app.
+ */
+@Composable
+internal expect fun rememberBackupFilePicker(onPicked: (location: String?) -> Unit): () -> Boolean
+
+/**
+ * Swaps a staged restore in (Android: a cold restart, so it happens before the database opens;
+ * iOS: the data layer restarts in process, OpenSpec change add-ios-backup-and-restore).
+ */
+@Composable
+internal expect fun rememberRestartApp(): () -> Unit
+
 @Composable
 fun RestoreScreen(
     viewModel: RestoreViewModel = koinViewModel(),
@@ -79,14 +86,12 @@ fun RestoreScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { EmSnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
-    val context = LocalContext.current
 
     // Registered from Compose so the result survives Activity recreation.
-    val fileLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument(),
-    ) { uri: Uri? ->
-        viewModel.processAction(RestoreAction.FileSelected(uri?.toString()))
+    val pickFile = rememberBackupFilePicker { location ->
+        viewModel.processAction(RestoreAction.FileSelected(location))
     }
+    val restartApp = rememberRestartApp()
 
     fun showMessage(messageResId: StringResource) {
         coroutineScope.launch { snackbarHostState.showSnackbar(getString(messageResId)) }
@@ -94,16 +99,9 @@ fun RestoreScreen(
 
     ObserveAsEvents(viewModel.event) {
         when (it) {
-            RestoreEvent.PickFile -> try {
-                // .aes files have no registered MIME type, so filtering would hide them.
-                fileLauncher.launch(arrayOf("*/*"))
-            } catch (e: ActivityNotFoundException) {
-                showMessage(Res.string.no_file_picker)
-            }
-
+            RestoreEvent.PickFile -> if (!pickFile()) showMessage(Res.string.no_file_picker)
             is RestoreEvent.ShowMessage -> showMessage(it.messageResId)
-
-            RestoreEvent.RestartApp -> context.restartApp()
+            RestoreEvent.RestartApp -> restartApp()
         }
     }
 
@@ -112,13 +110,6 @@ fun RestoreScreen(
         onAction = viewModel::processAction,
         snackbarHostState = snackbarHostState,
     )
-}
-
-/** Cold restart so the staged restore is swapped in before the database is opened. */
-private fun Context.restartApp() {
-    val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return
-    startActivity(Intent.makeRestartActivityTask(launchIntent.component))
-    Runtime.getRuntime().exit(0)
 }
 
 @Composable

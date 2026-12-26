@@ -10,4 +10,21 @@
     <string name="select_account">Seleziona conto</string>
 <string name="all">Tutti</string>
     <string name="today">Oggi</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">Esportato il</string>
+    <string name="export_label_total_transactions">Transazioni totali</string>
+    <string name="export_label_total_income">Entrate totali</string>
+    <string name="export_label_total_expense">Spese totali</string>
+    <string name="export_label_net_balance">Saldo netto</string>
+    <string name="export_label_date">Data</string>
+    <string name="export_label_time">Ora</string>
+    <string name="export_label_transaction_type">Tipo di transazione</string>
+    <string name="export_label_category">Categoria</string>
+    <string name="export_label_category_type">Tipo di categoria</string>
+    <string name="export_label_from_account">Dal conto</string>
+    <string name="export_label_account_type">Tipo di conto</string>
+    <string name="export_label_to_account">Al conto</string>
+    <string name="export_label_amount">Importo</string>
+    <string name="export_label_notes">Note</string>
 </resources>

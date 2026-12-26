@@ -10,10 +10,10 @@ data class ImagePickerActions(
 )
 
 /**
- * The platform's camera and gallery picker for shared screens, or null where there is none yet
- * (iOS v1, decided 14 Dec): shared components then hide their photo options. Android returns
- * [rememberImagePickerActions]' launchers (OpenSpec change
- * move-remaining-designsystem-components-to-common, design D6).
+ * The platform's camera and gallery picker for shared screens, or null where there is none (shared
+ * components then hide their photo options). Android returns [rememberImagePickerActions]'
+ * launchers (OpenSpec change move-remaining-designsystem-components-to-common, design D6); iOS
+ * PHPicker and the camera (change add-ios-photos).
  *
  * @param createCaptureUri destination for a full-resolution camera capture, as a string.
  * @param onImagePicked called with the picked or captured image's Uri string.

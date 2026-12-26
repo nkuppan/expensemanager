@@ -1,12 +1,15 @@
 package com.naveenapps.expensemanager.core.data.repository.backup
 
-import java.text.SimpleDateFormat
-import java.util.Locale
 import kotlin.time.Instant
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
 
 /**
- * Naming, recognition and retention for backups the app writes itself. Names carry a sortable timestamp (pinned to
- * Locale.US, since they're parsed back), and a prefix that manual backups
+ * Naming, recognition and retention for backups the app writes itself (shared since OpenSpec change
+ * add-ios-auto-backup). Names carry a sortable local-time timestamp (Western digits, since they're
+ * parsed back), and a prefix that manual backups
  * ("expense-manager-<timestamp>...") never start with, so pruning can't delete them.
  */
 internal object AutoBackupFiles {
@@ -17,14 +20,19 @@ internal object AutoBackupFiles {
     const val MANUAL_PREFIX = "expense-manager-"
     const val EXTENSION = "sqlite3.aes"
 
-    private const val TIMESTAMP_PATTERN = "yyyy-MM-dd-HHmmss"
     private val TIMESTAMP = Regex("""\d{4}-\d{2}-\d{2}-\d{6}""")
 
     fun fileName(date: Instant): String = "$PREFIX${stamp(date)}.$EXTENSION"
 
     fun manualFileName(date: Instant): String = "$MANUAL_PREFIX${stamp(date)}.$EXTENSION"
 
-    private fun stamp(date: Instant): String = SimpleDateFormat(TIMESTAMP_PATTERN, Locale.US).format(date.toEpochMilliseconds())
+    /** "yyyy-MM-dd-HHmmss" in the device's time zone, as Android's java.text formatter wrote it. */
+    private fun stamp(date: Instant, zone: TimeZone = TimeZone.currentSystemDefault()): String {
+        val time = date.toLocalDateTime(zone)
+        fun two(value: Int) = value.toString().padStart(2, '0')
+        return "${time.year.toString().padStart(4, '0')}-${two(time.month.ordinal + 1)}-${two(time.day)}-" +
+            "${two(time.hour)}${two(time.minute)}${two(time.second)}"
+    }
 
     /** What a backup's name says about it, or null for files the app didn't write. */
     fun parse(name: String): Parsed? {
@@ -33,14 +41,19 @@ internal object AutoBackupFiles {
             name.startsWith(MANUAL_PREFIX) && TIMESTAMP.matchesAt(name, MANUAL_PREFIX.length) -> false to MANUAL_PREFIX.length
             else -> return null
         }
-        val createdAt = runCatching {
-            SimpleDateFormat(TIMESTAMP_PATTERN, Locale.US).apply { isLenient = false }
-                .parse(name.substring(start, start + TIMESTAMP_LENGTH))?.time
-        }.getOrNull() ?: return null
+        val createdAt = parseStamp(name.substring(start, start + TIMESTAMP_LENGTH)) ?: return null
         return Parsed(isAuto = isAuto, createdAt = createdAt)
     }
 
     data class Parsed(val isAuto: Boolean, val createdAt: Long)
+
+    /** Epoch millis of a "yyyy-MM-dd-HHmmss" local time, or null when it isn't a real time (not lenient). */
+    private fun parseStamp(stamp: String, zone: TimeZone = TimeZone.currentSystemDefault()): Long? = runCatching {
+        val number = { from: Int, to: Int -> stamp.substring(from, to).toInt() }
+        LocalDateTime(number(0, 4), number(5, 7), number(8, 10), number(11, 13), number(13, 15), number(15, 17))
+            .toInstant(zone)
+            .toEpochMilliseconds()
+    }.getOrNull()
 
     /**
      * True for files this feature created. Only the prefix and timestamp are checked: some

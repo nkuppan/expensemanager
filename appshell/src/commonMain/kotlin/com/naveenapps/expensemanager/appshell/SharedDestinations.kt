@@ -24,10 +24,13 @@ import com.naveenapps.expensemanager.feature.dashboard.notifications.Notificatio
 import com.naveenapps.expensemanager.feature.debt.entry.DebtEntryScreen
 import com.naveenapps.expensemanager.feature.debt.list.DebtListScreen
 import com.naveenapps.expensemanager.feature.debt.person.DebtPersonScreen
+import com.naveenapps.expensemanager.feature.export.ExportScreen
 import com.naveenapps.expensemanager.feature.onboarding.flow.OnboardingFlowScreen
 import com.naveenapps.expensemanager.feature.reminder.ReminderScreen
 import com.naveenapps.expensemanager.feature.settings.SettingsScreen
 import com.naveenapps.expensemanager.feature.settings.advanced.AdvancedSettingsScreen
+import com.naveenapps.expensemanager.feature.settings.autobackup.AutoBackupScreen
+import com.naveenapps.expensemanager.feature.settings.restore.RestoreScreen
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditScreen
@@ -131,6 +134,15 @@ internal fun NavGraphBuilder.sharedDestinations(
     composable<ExpenseManagerScreens.Onboarding> {
         OnboardingFlowScreen(componentProvider.getShareRepository())
     }
+    composable<ExpenseManagerScreens.ExportScreen> {
+        ExportScreen()
+    }
+    composable<ExpenseManagerScreens.RestoreScreen> {
+        RestoreScreen()
+    }
+    composable<ExpenseManagerScreens.AutoBackupScreen> {
+        AutoBackupScreen()
+    }
 }
 
 /** Routes registered by [App] itself. */
@@ -163,12 +175,12 @@ val SHARED_ROUTES: List<KClass<out ExpenseManagerScreens>> = listOf(
     ExpenseManagerScreens.BudgetDetails::class,
     ExpenseManagerScreens.ReminderScreen::class,
     ExpenseManagerScreens.Onboarding::class,
+    ExpenseManagerScreens.ExportScreen::class,
+    ExpenseManagerScreens.RestoreScreen::class,
+    ExpenseManagerScreens.AutoBackupScreen::class,
 )
 
 /** Routes each [PlatformShell] registers: their screens are still platform code. */
 val PLATFORM_ROUTES: List<KClass<out ExpenseManagerScreens>> = listOf(
     ExpenseManagerScreens.TransactionCreate::class,
-    ExpenseManagerScreens.ExportScreen::class,
-    ExpenseManagerScreens.AutoBackupScreen::class,
-    ExpenseManagerScreens.RestoreScreen::class,
 )

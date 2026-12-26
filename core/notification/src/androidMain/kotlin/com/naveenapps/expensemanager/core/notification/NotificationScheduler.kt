@@ -48,12 +48,7 @@ const val DESTINATION_CLASS = "com.naveenapps.expensemanager.MainActivity"
  */
 const val EXTRA_OPEN_SOURCE = "open_source"
 
-object NotificationOpenSource {
-    const val WEEKLY_SUMMARY = "weekly_summary"
-    const val BUDGET_ALERT = "budget_alert"
-    const val UPCOMING = "upcoming_payment"
-    const val BACKUP_FAILED = "backup_failed"
-}
+// NotificationOpenSource: commonMain (NotificationTap.kt), shared with iOS.
 
 /** Launch action that opens Settings → Automatic backup (from the backup-failed notification). */
 const val ACTION_OPEN_AUTO_BACKUP = "com.naveenapps.expensemanager.OPEN_AUTO_BACKUP"

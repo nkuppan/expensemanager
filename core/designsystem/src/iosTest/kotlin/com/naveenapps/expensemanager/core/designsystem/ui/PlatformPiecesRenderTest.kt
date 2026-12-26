@@ -12,7 +12,7 @@ import com.naveenapps.expensemanager.core.designsystem.ui.components.AppTimePick
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.ImagePickerActions
 import com.naveenapps.expensemanager.core.designsystem.ui.utils.rememberPlatformImagePicker
 import kotlin.test.Test
-import kotlin.test.assertNull
+import kotlin.test.assertNotNull
 import kotlin.time.Instant
 import org.jetbrains.compose.resources.stringResource
 
@@ -63,12 +63,13 @@ class PlatformPiecesRenderTest {
     }
 
     @Test
-    fun noImagePickerOnIos() = runComposeUiTest {
-        var picker: ImagePickerActions? = ImagePickerActions({}, {})
+    fun theImagePickerIsOfferedOnIos() = runComposeUiTest {
+        // Photos on iOS since OpenSpec change add-ios-photos (shared screens show the options).
+        var picker: ImagePickerActions? = null
         setContent {
             picker = rememberPlatformImagePicker(createCaptureUri = { "" }, onImagePicked = {})
         }
         waitForIdle()
-        assertNull(picker)
+        assertNotNull(picker)
     }
 }

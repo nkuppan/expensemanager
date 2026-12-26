@@ -12,7 +12,8 @@ import platform.Foundation.timeIntervalSince1970
 /**
  * Install facts on iOS: the app's Documents folder is created at install and kept on update, so
  * its creation date is the install time; a fresh install is the first launch that finds no
- * marker in the user defaults. No crash reporting and no App Store review yet (parity step 5).
+ * marker in the user defaults. No crash reporting yet (change add-ios-firebase); the App Store
+ * review prompt is asked under the shared rule (change add-ios-share-and-links).
  */
 @OptIn(ExperimentalForeignApi::class)
 class IosAppInstallInfo : AppInstallInfo {
@@ -37,7 +38,7 @@ class IosAppInstallInfo : AppInstallInfo {
 
     override fun didCrashOnPreviousExecution(): Boolean = false
 
-    override val canAskForReview: Boolean = false
+    override val canAskForReview: Boolean = true
 
     private companion object {
         const val LAUNCHED_KEY = "em_launched_before"

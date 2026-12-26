@@ -43,6 +43,16 @@ fun categoryName(defaultKey: String?, name: String): String = defaultCategoryTit
 /** [categoryName] outside Compose (iOS's notifications), in the app's current language. */
 suspend fun categoryNameText(defaultKey: String?, name: String): String = defaultCategoryTitle(defaultKey)?.let { getString(it) } ?: name
 
+/** The keys of the built-in categories ([defaultCategoryTitle]). */
+private val DEFAULT_CATEGORY_KEYS = listOf(
+    "clothing", "entertainment", "food", "health", "leisure", "shopping", "transportation", "utilities", "salary", "gift", "coupons",
+)
+
+/** Every built-in category's name in the app's language, by key (iOS exports read them at once). */
+suspend fun defaultCategoryNames(): Map<String, String> = DEFAULT_CATEGORY_KEYS.associateWith { key ->
+    categoryNameText(key, key)
+}
+
 /** Same keys as core:common's `defaultCategoryTitleRes`; null for user-created categories and unknown keys. */
 private fun defaultCategoryTitle(defaultKey: String?): StringResource? = when (defaultKey) {
     "clothing" -> Res.string.category_clothing

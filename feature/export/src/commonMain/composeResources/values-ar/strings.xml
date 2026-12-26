@@ -10,4 +10,21 @@
     <string name="select_account">اختيار الحساب</string>
 <string name="all">الكل</string>
     <string name="today">اليوم</string>
+
+    <!-- The report's labels for iOS (copies of core:data's Android strings; ExportLabelsParityTest). -->
+    <string name="export_label_exported_on">تم التصدير في</string>
+    <string name="export_label_total_transactions">إجمالي المعاملات</string>
+    <string name="export_label_total_income">إجمالي الدخل</string>
+    <string name="export_label_total_expense">إجمالي المصروفات</string>
+    <string name="export_label_net_balance">صافي الرصيد</string>
+    <string name="export_label_date">التاريخ</string>
+    <string name="export_label_time">الوقت</string>
+    <string name="export_label_transaction_type">نوع المعاملة</string>
+    <string name="export_label_category">الفئة</string>
+    <string name="export_label_category_type">نوع الفئة</string>
+    <string name="export_label_from_account">من حساب</string>
+    <string name="export_label_account_type">نوع الحساب</string>
+    <string name="export_label_to_account">إلى حساب</string>
+    <string name="export_label_amount">المبلغ</string>
+    <string name="export_label_notes">الملاحظات</string>
 </resources>

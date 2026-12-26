@@ -29,10 +29,10 @@ object PendingDatabaseRestore {
     private val DATABASE_SUFFIXES = listOf("") + SIDECAR_SUFFIXES
 
     /** The oldest schema version the registered migrations can bring up to date. */
-    const val OLDEST_RESTORABLE_VERSION = 1
+    const val OLDEST_RESTORABLE_VERSION = RestoreRules.OLDEST_RESTORABLE_VERSION
 
     /** Tables every known schema version has (version 1 may lack `account`; see MIGRATION_1_2). */
-    private val REQUIRED_TABLES = setOf("category", "transaction")
+    private val REQUIRED_TABLES = RestoreRules.REQUIRED_TABLES
 
     /**
      * Returns the required tables missing from the SQLite file in [databaseBytes], or all of them

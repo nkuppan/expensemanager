@@ -26,6 +26,10 @@ import com.naveenapps.expensemanager.core.notification.plan.NotificationRules
 import com.naveenapps.expensemanager.core.notification.plan.NotificationText
 import com.naveenapps.expensemanager.core.notification.plan.PlannedNotification
 import com.naveenapps.expensemanager.core.notification.plan.UpcomingEntry
+import com.naveenapps.expensemanager.core.notification.resources.Res
+import com.naveenapps.expensemanager.core.notification.resources.auto_backup_failed_folder_body
+import com.naveenapps.expensemanager.core.notification.resources.auto_backup_failed_title
+import com.naveenapps.expensemanager.core.notification.resources.auto_backup_failed_write_body
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
 import com.naveenapps.expensemanager.core.repository.AnalyticsParams
 import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
@@ -47,6 +51,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
@@ -57,6 +64,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.getString
 import platform.Foundation.NSBundle
 import platform.Foundation.NSDateComponents
 import platform.Foundation.NSNotificationCenter
@@ -73,6 +81,7 @@ import platform.UserNotifications.UNNotificationPresentationOptionList
 import platform.UserNotifications.UNNotificationPresentationOptionSound
 import platform.UserNotifications.UNNotificationPresentationOptions
 import platform.UserNotifications.UNNotificationRequest
+import platform.UserNotifications.UNNotificationResponse
 import platform.UserNotifications.UNNotificationSound
 import platform.UserNotifications.UNTimeIntervalNotificationTrigger
 import platform.UserNotifications.UNUserNotificationCenter
@@ -115,6 +124,31 @@ class IosNotificationScheduler(
      */
     private var started = false
 
+    private val _taps = MutableStateFlow<NotificationTap?>(null)
+
+    /**
+     * The last tapped notification not handled yet (OpenSpec change add-ios-notification-taps);
+     * `SharedScreens.app()` opens quick add for the reminder once its `NavHost` is up, then calls
+     * [tapHandled]. Kept as state so a tap that launched the app isn't lost before the UI exists.
+     */
+    val taps: StateFlow<NotificationTap?> = _taps.asStateFlow()
+
+    fun tapHandled() {
+        _taps.value = null
+    }
+
+    private fun onTapped(kind: String) {
+        val tap = notificationTapFor(kind) ?: return
+        if (tap.opensQuickAdd) {
+            analyticsRepository.logEvent(AnalyticsEvents.REMINDER_OPENED, emptyMap())
+            analyticsRepository.logEvent(
+                AnalyticsEvents.QUICK_ADD_OPENED,
+                mapOf(AnalyticsParams.SOURCE to NotificationOpenSource.REMINDER),
+            )
+        }
+        _taps.value = tap
+    }
+
     private fun launchIfStarted(block: suspend () -> Unit) {
         if (started) scope.launch { block() }
     }
@@ -123,7 +157,7 @@ class IosNotificationScheduler(
     fun start() {
         if (started) return
         started = true
-        center.showWhileOpen()
+        center.showWhileOpen(onTap = ::onTapped)
         scope.launch {
             val created = runCatching { processRecurringTransactionsUseCase() }.getOrDefault(0)
             if (created > 0) {
@@ -260,7 +294,7 @@ class IosNotificationScheduler(
                     text,
                 )
                 feedbackRepository.addInsight(InsightKind.BUDGET_ALERT, content.title, content.body)
-                center.showNow("budget-${budget.id}", content)
+                center.showNow("budget-${budget.id}", BUDGET_ALERT_KIND, content)
                 feedbackRepository.markBudgetAlertSent(key)
                 if (threshold == NotificationRules.BUDGET_OVER_PERCENT) {
                     feedbackRepository.markBudgetAlertSent(
@@ -272,8 +306,24 @@ class IosNotificationScheduler(
             }
     }
 
+    /**
+     * "Automatic backup failed" (OpenSpec change add-ios-auto-backup), Android's texts; [folder]
+     * picks the folder message. Shown once per run of failures by the caller, as on Android.
+     */
+    suspend fun showAutoBackupFailed(folder: Boolean) {
+        val content = NotificationContent(
+            title = getString(Res.string.auto_backup_failed_title),
+            lines = listOf(getString(if (folder) Res.string.auto_backup_failed_folder_body else Res.string.auto_backup_failed_write_body)),
+        )
+        center.showNow(AUTO_BACKUP_FAILED_ID, AUTO_BACKUP_FAILED_KIND, content)
+    }
+
+    /** A backup worked again: the failure notification is out of date. */
+    fun cancelAutoBackupFailed() = center.remove(AUTO_BACKUP_FAILED_ID)
+
     private companion object {
         val PLAN_DEBOUNCE = 500.milliseconds
+        const val AUTO_BACKUP_FAILED_ID = "auto-backup-failed"
         val BUDGET_CHECK_DELAY = 5.seconds
     }
 }
@@ -285,9 +335,13 @@ interface NotificationCenter {
     /** Makes [plan] what's pending: same ids are replaced, ids of ours not in it are removed. */
     suspend fun replace(plan: List<PlannedNotification>)
 
-    suspend fun showNow(id: String, content: NotificationContent)
+    suspend fun showNow(id: String, kind: String, content: NotificationContent)
 
-    fun showWhileOpen()
+    /** Removes a delivered or pending notification. */
+    fun remove(id: String)
+
+    /** Shows banners while the app is open, and reports each tapped notification's kind. */
+    fun showWhileOpen(onTap: (kind: String) -> Unit)
 }
 
 class SystemNotificationCenter : NotificationCenter {
@@ -337,38 +391,61 @@ class SystemNotificationCenter : NotificationCenter {
         }
     }
 
-    override suspend fun showNow(id: String, content: NotificationContent) {
+    override suspend fun showNow(id: String, kind: String, content: NotificationContent) {
         if (!available) return
         val trigger = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(1.0, repeats = false)
         center.addNotificationRequest(
-            UNNotificationRequest.requestWithIdentifier(id, content("BUDGET_ALERT", content), trigger),
+            UNNotificationRequest.requestWithIdentifier(id, content(kind, content), trigger),
             withCompletionHandler = null,
         )
     }
 
-    override fun showWhileOpen() {
+    override fun remove(id: String) {
         if (!available) return
-        val presenter = ForegroundPresenter()
+        center.removePendingNotificationRequestsWithIdentifiers(listOf(id))
+        center.removeDeliveredNotificationsWithIdentifiers(listOf(id))
+    }
+
+    override fun showWhileOpen(onTap: (kind: String) -> Unit) {
+        if (!available) return
+        val presenter = ForegroundPresenter(onTap)
         delegate = presenter
         center.delegate = presenter
     }
 
-    private fun content(thread: String, content: NotificationContent) = UNMutableNotificationContent().apply {
+    private fun content(kind: String, content: NotificationContent) = UNMutableNotificationContent().apply {
         setTitle(content.title)
         setBody(listOf(content.body, content.summary).filter { it.isNotBlank() }.joinToString("\n"))
-        setThreadIdentifier(thread)
+        setThreadIdentifier(kind)
+        // What a tap does (notificationTapFor) is decided by the kind.
+        setUserInfo(mapOf<Any?, Any?>(KIND_KEY to kind))
         setSound(UNNotificationSound.defaultSound)
     }
 
     private companion object {
         val PLANNED_PREFIXES = listOf("reminder-", "weekly-", "upcoming-", "debt-")
+        const val KIND_KEY = "kind"
     }
 }
 
-/** Shows notifications as banners while the app is open too, like Android (decided 24 Dec). */
-private class ForegroundPresenter :
+/**
+ * Shows notifications as banners while the app is open too, like Android (decided 24 Dec), and
+ * passes a tapped notification's kind on (change add-ios-notification-taps).
+ */
+private class ForegroundPresenter(private val onTap: (kind: String) -> Unit) :
     NSObject(),
     UNUserNotificationCenterDelegateProtocol {
+
+    override fun userNotificationCenter(
+        center: UNUserNotificationCenter,
+        didReceiveNotificationResponse: UNNotificationResponse,
+        withCompletionHandler: () -> Unit,
+    ) {
+        val kind = didReceiveNotificationResponse.notification.request.content.userInfo["kind"] as? String
+        if (kind != null) onTap(kind)
+        withCompletionHandler()
+    }
+
     override fun userNotificationCenter(
         center: UNUserNotificationCenter,
         willPresentNotification: UNNotification,

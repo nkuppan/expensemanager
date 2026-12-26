@@ -30,6 +30,7 @@ kotlin {
             implementation(project(":feature:analysis"))
             implementation(project(":feature:reminder"))
             implementation(project(":feature:onboarding"))
+            implementation(project(":feature:export"))
             implementation(project(":feature:budget"))
             implementation(project(":feature:category"))
             implementation(project(":feature:currency"))
