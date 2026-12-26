@@ -1,7 +1,7 @@
 package com.naveenapps.expensemanager.core.data.di
 
-import com.naveenapps.expensemanager.core.data.repository.IosAnalyticsRepository
-import com.naveenapps.expensemanager.core.data.repository.IosFirebaseSettingsRepository
+import com.naveenapps.expensemanager.core.data.firebase.IosAnalyticsRepository
+import com.naveenapps.expensemanager.core.data.firebase.IosFirebaseSettingsRepository
 import com.naveenapps.expensemanager.core.data.repository.AppInstallInfo
 import com.naveenapps.expensemanager.core.data.repository.COUNTRIES_JSON
 import com.naveenapps.expensemanager.core.data.repository.CalendarWeeksRepositoryImpl
@@ -57,9 +57,11 @@ val IosRepositoryModule = module {
 
     // Placeholders until Phase 4 (OpenSpec change make-transaction-form-multiplatform, design D6),
     // so the shared transaction form resolves.
-    single<AnalyticsRepository> { IosAnalyticsRepository() }
-    single<AppInstallInfo> { IosAppInstallInfo() }
-    single<FirebaseSettingsRepository> { IosFirebaseSettingsRepository() }
+    // Firebase through the sinks `:shared` registers when the app has a GoogleService-Info.plist
+    // (OpenSpec change add-ios-firebase); none in tests, so nothing is sent.
+    single<AnalyticsRepository> { IosAnalyticsRepository(getOrNull()) }
+    single<AppInstallInfo> { IosAppInstallInfo(getOrNull()) }
+    single<FirebaseSettingsRepository> { IosFirebaseSettingsRepository(getOrNull()) }
     single<ShareRepository> { IosShareRepository(firebaseSettingsRepository = get()) }
     // The texts come from :shared (Compose resources), which registers the ExportTextSource.
     single<ExportRepository> { IosExportRepository(dispatchers = get(), textSource = get()) }

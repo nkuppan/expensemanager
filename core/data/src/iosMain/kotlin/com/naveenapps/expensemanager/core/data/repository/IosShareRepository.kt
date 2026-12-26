@@ -89,14 +89,3 @@ class IosShareRepository(
         while (true) top = top.presentedViewController ?: return top
     }
 }
-
-/** No Remote Config on iOS yet (change add-ios-firebase): the built-in links. */
-class IosFirebaseSettingsRepository : FirebaseSettingsRepository {
-    override fun getPrivacyURL() = AppLinks.PRIVACY_URL
-    override fun getTermsURL() = AppLinks.TERMS_URL
-    override fun getAboutUsURL() = AppLinks.ABOUT_US_URL
-    override fun getGithubURL() = AppLinks.GITHUB_URL
-    override fun getInstagramURL() = AppLinks.INSTAGRAM_URL
-    override fun getTwitterURL() = AppLinks.TWITTER_URL
-    override fun getFeedbackEmail() = AppLinks.FEEDBACK_EMAIL
-}

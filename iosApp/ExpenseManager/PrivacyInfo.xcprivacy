@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  App privacy manifest (OpenSpec change add-ios-app). No tracking and, until Firebase is added
-  (OpenSpec change add-ios-firebase, which adds its data types here), no data collected.
+  App privacy manifest (OpenSpec changes add-ios-app, add-ios-firebase). No tracking. Firebase
+  Analytics and Crashlytics collect, not linked to the user's identity: the app instance id
+  (Device ID), screens and feature use (Product Interaction), crash logs (Crash Data) and
+  diagnostics (Other Diagnostic Data). Never money: amounts, balances, budgets and free text are
+  dropped before analytics (AnalyticsPrivacy). The Firebase SDKs ship their own manifests for the
+  APIs they use.
   Required-reason APIs the app's own code uses:
   - file timestamps: backups list their files by modification date (C617.1: files in the app's container);
   - system boot time: the app lock's re-lock timer uses the system uptime (35F9.1: elapsed time in the app);
@@ -15,7 +19,18 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
 		</dict>
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>

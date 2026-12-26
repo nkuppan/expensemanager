@@ -8,6 +8,8 @@ struct ExpenseManagerApp: App {
     init() {
         // Starts the shared data layer (Koin, database, settings files), seeds the default
         // categories and accounts on the first launch, and the notification and backup services.
+        // Firebase first, when the app has its GoogleService-Info.plist (OpenSpec change add-ios-firebase).
+        SharedApp.shared.firebase = FirebaseBridgeImpl.configure()
         SharedApp.shared.start()
     }
 

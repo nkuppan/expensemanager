@@ -140,6 +140,12 @@ object SharedApp {
      */
     internal val generation = MutableStateFlow(0)
 
+    /**
+     * Firebase, set by the app before [start] when it has a GoogleService-Info.plist (OpenSpec
+     * change add-ios-firebase). Null: analytics, crash flags and Remote Config are off.
+     */
+    var firebase: FirebaseBridge? = null
+
     /** Starts Koin with the files under Application Support and seeds the default data once. */
     fun start() {
         startIn(directory = null)
@@ -194,7 +200,7 @@ object SharedApp {
                     ),
                 )
             }
-            modules(iosAppModules)
+            modules(iosAppModules + firebaseModule(firebase))
         }
         // Awaited, so the first screen already sees the default categories and accounts. It is
         // also the first read of a restored database: when it fails, the previous one comes back.

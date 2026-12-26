@@ -8,12 +8,26 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
+# Firebase Analytics, Crashlytics and Remote Config (OpenSpec change add-ios-firebase).
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 13.3.0
 targets:
   ExpenseManager:
     type: application
     platform: iOS
+    # GoogleService-Info.plist (Firebase) is picked up from this folder when present; it is not
+    # committed (CI writes it from a secret, as Android's google-services.json).
     sources:
       - ExpenseManager
+    dependencies:
+      - package: Firebase
+        product: FirebaseAnalytics
+      - package: Firebase
+        product: FirebaseCrashlytics
+      - package: Firebase
+        product: FirebaseRemoteConfig
     # A shared scheme, so `xcodebuild -scheme ExpenseManager` works without opening Xcode first.
     scheme: {}
     # Merged with the generated Info.plist keys below.
@@ -72,6 +86,10 @@ targets:
         # The Gradle step writes to shared/build, outside the sandbox.
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         CODE_SIGN_STYLE: Automatic
+      configs:
+        Release:
+          # Crashlytics needs the dSYM to symbolicate crashes.
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
     preBuildScripts:
       - name: Build the Shared Kotlin framework
         basedOnDependencyAnalysis: false
@@ -101,3 +119,18 @@ targets:
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $name" "$plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $code" "$plist"
           echo "Version $name ($code)"
+      # Crashlytics symbol upload (release builds with Firebase only).
+      - name: Upload Crashlytics symbols
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - "${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}"
+          - "${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}"
+          - "${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist"
+          - "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist"
+          - "$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)"
+        script: |
+          if [ "$CONFIGURATION" != "Release" ] || [ ! -f "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist" ]; then
+            echo "Skipping the Crashlytics upload (debug build or no GoogleService-Info.plist)"
+            exit 0
+          fi
+          "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"

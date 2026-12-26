@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.core.data.repository
 
+import com.naveenapps.expensemanager.core.data.firebase.CrashSink
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSDate
 import platform.Foundation.NSDocumentDirectory
@@ -12,11 +13,11 @@ import platform.Foundation.timeIntervalSince1970
 /**
  * Install facts on iOS: the app's Documents folder is created at install and kept on update, so
  * its creation date is the install time; a fresh install is the first launch that finds no
- * marker in the user defaults. No crash reporting yet (change add-ios-firebase); the App Store
- * review prompt is asked under the shared rule (change add-ios-share-and-links).
+ * marker in the user defaults. The crash flag comes from Crashlytics when Firebase is set up
+ * (change add-ios-firebase); the App Store review prompt is asked under the shared rule (change add-ios-share-and-links).
  */
 @OptIn(ExperimentalForeignApi::class)
-class IosAppInstallInfo : AppInstallInfo {
+class IosAppInstallInfo(private val crash: CrashSink? = null) : AppInstallInfo {
 
     private val freshInstall: Boolean by lazy {
         val defaults = NSUserDefaults.standardUserDefaults
@@ -36,7 +37,7 @@ class IosAppInstallInfo : AppInstallInfo {
 
     override fun isFreshInstall(): Boolean = freshInstall
 
-    override fun didCrashOnPreviousExecution(): Boolean = false
+    override fun didCrashOnPreviousExecution(): Boolean = runCatching { crash?.didCrashOnPreviousExecution() }.getOrNull() == true
 
     override val canAskForReview: Boolean = true
 

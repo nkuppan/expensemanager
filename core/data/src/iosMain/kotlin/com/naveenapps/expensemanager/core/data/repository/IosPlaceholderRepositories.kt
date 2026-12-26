@@ -1,6 +1,5 @@
 package com.naveenapps.expensemanager.core.data.repository
 
-import com.naveenapps.expensemanager.core.repository.AnalyticsRepository
 import com.naveenapps.expensemanager.core.repository.ContactRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceipt
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
@@ -11,19 +10,6 @@ import kotlinx.coroutines.flow.flowOf
 // so shared ViewModels resolve on iOS (OpenSpec change make-transaction-form-multiplatform, design
 // D6). They send nothing, ask for nothing and store nothing on disk. Phase 4 replaces each with the
 // real iOS service.
-
-/** No analytics on iOS yet: every event is dropped. */
-internal class IosAnalyticsRepository : AnalyticsRepository {
-    override fun trackAppOpenEvent() = Unit
-
-    override fun logEvent(eventName: String, params: Map<String, String>) = Unit
-
-    override fun setCurrentScreen(screenName: String) = Unit
-
-    override fun setUserProperties() = Unit
-
-    override fun setUserProperty(name: String, value: String?) = Unit
-}
 
 /** Nothing is shared into the app on iOS yet (no share extension). */
 internal class IosSharedReceiptRepository : SharedReceiptRepository {
