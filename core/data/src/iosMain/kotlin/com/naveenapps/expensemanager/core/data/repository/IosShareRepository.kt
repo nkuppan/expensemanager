@@ -2,14 +2,22 @@ package com.naveenapps.expensemanager.core.data.repository
 
 import com.naveenapps.expensemanager.core.repository.FirebaseSettingsRepository
 import com.naveenapps.expensemanager.core.repository.ShareRepository
+import kotlinx.cinterop.CValue
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.useContents
+import platform.CoreGraphics.CGRect
+import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSURL
 import platform.StoreKit.SKStoreReviewController
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.UIDevice
 import platform.UIKit.UIPrintInteractionController
+import platform.UIKit.UIUserInterfaceIdiomPad
 import platform.UIKit.UIViewController
 import platform.UIKit.UIWindowScene
+import platform.UIKit.popoverPresentationController
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 
@@ -19,6 +27,7 @@ import platform.darwin.dispatch_get_main_queue
  * page and the app's Settings page. Everything is presented on the main queue from the top-most
  * view controller.
  */
+@OptIn(ExperimentalForeignApi::class)
 class IosShareRepository(
     private val firebaseSettingsRepository: FirebaseSettingsRepository,
 ) : ShareRepository {
@@ -36,6 +45,12 @@ class IosShareRepository(
         onMain {
             val top = topViewController() ?: return@onMain
             val sheet = UIActivityViewController(activityItems = listOf(file), applicationActivities = null)
+            // iPad shows the sheet as a popover, which crashes without an anchor (OpenSpec change add-ios-app).
+            sheet.popoverPresentationController?.let { popover ->
+                popover.sourceView = top.view
+                popover.sourceRect = centreOf(top)
+                popover.permittedArrowDirections = 0uL
+            }
             top.presentViewController(sheet, animated = true, completion = null)
         }
     }
@@ -45,7 +60,13 @@ class IosShareRepository(
         onMain {
             val printer = UIPrintInteractionController.sharedPrintController
             printer.printingItem = file
-            printer.presentAnimated(true, completionHandler = null)
+            val top = topViewController()
+            if (UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad && top != null) {
+                // iPad: the print options are a popover from a point on the screen.
+                printer.presentFromRect(centreOf(top), inView = top.view, animated = true, completionHandler = null)
+            } else {
+                printer.presentAnimated(true, completionHandler = null)
+            }
         }
     }
 
@@ -83,6 +104,9 @@ class IosShareRepository(
     }
 
     private fun onMain(block: () -> Unit) = dispatch_async(dispatch_get_main_queue()) { block() }
+
+    /** A zero-size rect at the centre of [host]'s view: where iPad popovers point. */
+    private fun centreOf(host: UIViewController): CValue<CGRect> = host.view.bounds.useContents { CGRectMake(size.width / 2, size.height / 2, 0.0, 0.0) }
 
     private fun topViewController(): UIViewController? {
         var top = UIApplication.sharedApplication.keyWindow?.rootViewController ?: return null

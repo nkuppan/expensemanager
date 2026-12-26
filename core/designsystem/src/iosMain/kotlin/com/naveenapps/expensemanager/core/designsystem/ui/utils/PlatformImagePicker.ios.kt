@@ -13,7 +13,6 @@ import platform.PhotosUI.PHPickerFilter
 import platform.PhotosUI.PHPickerResult
 import platform.PhotosUI.PHPickerViewController
 import platform.PhotosUI.PHPickerViewControllerDelegateProtocol
-import platform.UIKit.UIApplication
 import platform.UIKit.UIImage
 import platform.UIKit.UIImageJPEGRepresentation
 import platform.UIKit.UIImagePickerController
@@ -21,7 +20,6 @@ import platform.UIKit.UIImagePickerControllerDelegateProtocol
 import platform.UIKit.UIImagePickerControllerOriginalImage
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationControllerDelegateProtocol
-import platform.UIKit.UIViewController
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
@@ -100,9 +98,4 @@ private class PickerDelegate(private val onPicked: (String) -> Unit) :
         if (!data.writeToFile(path, atomically = true)) return
         dispatch_async(dispatch_get_main_queue()) { onPicked(path) }
     }
-}
-
-private fun topViewController(): UIViewController? {
-    var top = UIApplication.sharedApplication.keyWindow?.rootViewController ?: return null
-    while (true) top = top.presentedViewController ?: return top
 }

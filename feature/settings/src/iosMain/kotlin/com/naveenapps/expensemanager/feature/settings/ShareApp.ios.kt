@@ -2,11 +2,11 @@ package com.naveenapps.expensemanager.feature.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.naveenapps.expensemanager.core.designsystem.ui.utils.presentShareSheet
 import com.naveenapps.expensemanager.feature.settings.resources.Res
 import com.naveenapps.expensemanager.feature.settings.resources.share_app_text
 import org.jetbrains.compose.resources.stringResource
 import platform.Foundation.NSURL
-import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
 
@@ -18,8 +18,7 @@ internal actual fun rememberShareApp(): () -> Unit {
     val message = stringResource(Res.string.share_app_text, STORE_LINK)
     return remember(message) {
         {
-            val controller = UIActivityViewController(activityItems = listOf(message), applicationActivities = null)
-            UIApplication.sharedApplication.keyWindow?.rootViewController?.presentViewController(controller, true, null)
+            presentShareSheet(listOf(message))
         }
     }
 }
