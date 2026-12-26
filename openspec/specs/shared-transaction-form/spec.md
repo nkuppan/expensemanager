@@ -59,3 +59,11 @@ NOT show a scan chip in the details card.
 #### Scenario: Scan icon on a new transaction
 - **WHEN** `TransactionFormRenderTest` renders a new expense with scanning available
 - **THEN** a node described "Scan receipt" exists, and none exists when scanning is unavailable
+
+### Requirement: Receipt scanning on iOS
+On iOS the transaction form SHALL offer receipt scanning with the document camera and Vision text
+recognition, and fill the form through the shared receipt parser.
+
+#### Scenario: Recorded Vision text parses
+- **WHEN** the iOS reader test feeds recorded Vision results of the sample receipts
+- **THEN** the parser returns the same amount, date and merchant as the Android samples

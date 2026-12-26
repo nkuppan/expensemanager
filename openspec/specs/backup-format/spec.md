@@ -59,3 +59,28 @@ staging a restore are platform code.
 #### Scenario: Same tests on both platforms
 - **WHEN** `./gradlew :core:data:allTests` runs on a Mac
 - **THEN** `BackupFormatTest` passes on the Android host and on `iosSimulatorArm64`
+
+### Requirement: Backup and restore on iOS
+On iOS the user SHALL be able to back up to a file picked in Files and restore from one, with the
+same format, encryption and folders as Android, so a backup made on either platform restores on
+the other.
+
+#### Scenario: Android backup restores on iOS
+- **WHEN** the iOS restore test restores each recorded Android fixture
+- **THEN** the rows and files equal the fixture's contents
+
+#### Scenario: Failed restore keeps the data
+- **WHEN** a corrupt backup is restored on iOS
+- **THEN** the restore reports an error and the previous database and files are unchanged
+
+### Requirement: Automatic backup on iOS
+On iOS an enabled automatic backup SHALL run when it is due, from a background processing task or
+else at launch or return to the foreground, write to the app's Files folder and keep the last 7.
+
+#### Scenario: Overdue at launch
+- **WHEN** a daily backup is enabled and the last one is 25 hours old and the app starts
+- **THEN** a new backup is written and the oldest beyond 7 is removed
+
+#### Scenario: Not due
+- **WHEN** the last daily backup is 2 hours old and the app starts
+- **THEN** no backup is written
