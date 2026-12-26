@@ -1,13 +1,14 @@
 package com.naveenapps.expensemanager.di
 
-import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.analytics.AndroidUserPropertiesPlatform
+import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 val AnalyticsModule = module {
     single {
         UserPropertiesTracker(
-            context = androidContext(),
+            platform = AndroidUserPropertiesPlatform(androidContext()),
             analyticsRepository = get(),
             feedbackRepository = get(),
             reminderTimeRepository = get(),

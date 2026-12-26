@@ -2,6 +2,7 @@ package com.naveenapps.expensemanager.analytics
 
 import androidx.appcompat.app.AppCompatDelegate
 import com.google.common.truth.Truth.assertThat
+import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
 import org.junit.Test
 
 class UserPropertiesBucketsTest {

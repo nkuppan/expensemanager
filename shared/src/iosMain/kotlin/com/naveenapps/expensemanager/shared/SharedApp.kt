@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.shared
 
+import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
 import com.naveenapps.expensemanager.appshell.di.AppShellViewModelModule
 import com.naveenapps.expensemanager.core.data.di.DispatcherModule
 import com.naveenapps.expensemanager.core.data.di.IosRepositoryModule
@@ -92,6 +93,20 @@ internal val iosAppModules: List<Module> = iosDataModules + listOf(
         single { IosAutoBackupRunner(repository = get(), notifications = get(), analytics = get()) }
         // app_opened (change add-ios-app-opened).
         single { IosAppOpenTracker(analytics = get(), notifications = get()) }
+        // User properties (change add-ios-user-properties).
+        single {
+            UserPropertiesTracker(
+                platform = IosUserPropertiesPlatform(),
+                analyticsRepository = get(),
+                feedbackRepository = get(),
+                reminderTimeRepository = get(),
+                budgetRepository = get(),
+                accountRepository = get(),
+                themeRepository = get(),
+                currencyRepository = get(),
+            )
+        }
+        single { IosUserPropertiesRunner(tracker = get()) }
         // The Auto backup screen's schedule: the background task request (change add-ios-auto-backup).
         single<AutoBackupScheduler> {
             object : AutoBackupScheduler {
@@ -165,6 +180,7 @@ object SharedApp {
         koin.get<IosNotificationScheduler>().start()
         koin.get<IosAutoBackupRunner>().start()
         koin.get<IosAppOpenTracker>().start()
+        koin.get<IosUserPropertiesRunner>().start()
     }
 
     /**
@@ -228,6 +244,7 @@ object SharedApp {
         koin.get<IosNotificationScheduler>().stop()
         koin.get<IosAutoBackupRunner>().stop()
         koin.get<IosAppOpenTracker>().stop()
+        koin.get<IosUserPropertiesRunner>().stop()
         // The shared period query keeps reading for a few seconds after its last screen; stop it
         // before the database closes.
         runBlocking { koin.get<CoroutineScope>(TransactionSharingScope).coroutineContext.job.cancelAndJoin() }

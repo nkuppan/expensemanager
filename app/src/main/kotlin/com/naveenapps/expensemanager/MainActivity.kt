@@ -29,7 +29,7 @@ import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
-import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
 import com.naveenapps.expensemanager.appshell.lock.AppLockGate
 import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.designsystem.utils.shouldUseDarkTheme

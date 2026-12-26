@@ -3,7 +3,7 @@ package com.naveenapps.expensemanager.initializer
 import android.content.Context
 import android.util.Log
 import androidx.startup.Initializer
-import com.naveenapps.expensemanager.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
 import com.naveenapps.expensemanager.core.common.utils.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.ProcessRecurringTransactionsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.locale.ApplyLocaleUseCase
