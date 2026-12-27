@@ -12,12 +12,26 @@ on:
         description: 'Commit to build (the released commit)'
         type: string
         required: true
+      runner:
+        description: 'GitHub-hosted macOS runner label'
+        type: string
+        default: 'macos-latest'
   workflow_dispatch:
     inputs:
       ref:
         description: 'Commit, tag or branch to build (default: the branch the run starts on)'
         type: string
         required: false
+      # GitHub's Apple Silicon runners are sometimes short ("not acquired … capacity
+      # constraints"); the Intel runner can build the same iPhone app and has more memory.
+      runner:
+        description: 'macOS runner'
+        type: choice
+        options:
+          - macos-latest
+          - macos-26-intel
+          - macos-15
+        default: 'macos-latest'
 
 concurrency:
   group: ${{ github.workflow }}
@@ -25,7 +39,7 @@ concurrency:
 
 jobs:
   upload-testflight:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
 
     # The Release Kotlin/Native framework (optimised) is the slow part.
     timeout-minutes: 90
