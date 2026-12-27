@@ -99,6 +99,9 @@ jobs:
           brew install xcodegen
           cd iosApp && xcodegen
 
+      # Signed for distribution: by default automatic signing archives with a development profile,
+      # which needs registered devices, and a CI runner has none ("No profiles … iOS App
+      # Development"). The distribution profile is created in the cloud with the API key.
       - name: Archive (Release)
         env:
           APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
@@ -110,6 +113,7 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$API_KEY_PATH" \
             -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
