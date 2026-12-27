@@ -13,10 +13,25 @@ struct ExpenseManagerApp: App {
         SharedApp.shared.start()
     }
 
+    /// The splash stays over the app until its first screen is drawn, as on Android.
+    @State private var isReady = false
+
     var body: some Scene {
         WindowGroup {
-            AppView()
+            ZStack {
+                AppView(onReady: {
+                    withAnimation(.easeInOut(duration: 0.35)) { isReady = true }
+                })
+                // Exactly the screen: sized to its content, Compose's lists would have nothing to
+                // scroll and spring back.
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .ignoresSafeArea()
+                if !isReady {
+                    // Fades while it grows a little, like an app opening on iOS; the green runs
+                    // past the screen's edges, so only the wallet is seen to grow.
+                    SplashView().transition(.opacity.combined(with: .scale(scale: 1.15)))
+                }
+            }
         }
     }
 }

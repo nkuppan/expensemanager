@@ -23,6 +23,8 @@ import com.naveenapps.expensemanager.core.notification.di.NotificationIosModule
 import com.naveenapps.expensemanager.core.repository.AppRestarter
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
 import com.naveenapps.expensemanager.core.settings.di.CoreSettingsModule
+import com.naveenapps.expensemanager.core.settings.display.DateTimeDisplaySettings
+import com.naveenapps.expensemanager.core.settings.domain.repository.DateTimeFormatSettingRepository
 import com.naveenapps.expensemanager.feature.about.di.AboutIosModule
 import com.naveenapps.expensemanager.feature.about.di.AboutSharedViewModelModule
 import com.naveenapps.expensemanager.feature.account.di.AccountViewModelModule
@@ -60,9 +62,8 @@ import org.koin.mp.KoinPlatform
 
 /**
  * The iOS Koin graph: the shared definitions of every data layer (OpenSpec change
- * wire-koin-for-ios, design D2/D7) and the repositories iOS implements itself. Use cases that
- * need a repository iOS doesn't have yet (locale, theme, export) are registered but don't resolve; IosKoinGraphTest
- * lists the ones that must.
+ * wire-koin-for-ios, design D2/D7) and the repositories iOS implements itself; IosKoinGraphTest
+ * checks that every use case resolves.
  */
 internal val iosDataModules: List<Module> = listOf(
     DispatcherModule,
@@ -126,9 +127,8 @@ internal val iosAppModules: List<Module> = iosDataModules + listOf(
     ExportViewModelModule,
     CountryViewModelModule,
     CurrencyViewModelModule,
-    // The shared app shell's screens (OpenSpec change add-shared-app-shell, D7). Some of their
-    // view models need repositories iOS doesn't have yet (theme, locale, export, …): opening those
-    // screens fails until Phase 4; IosKoinGraphTest pins the ones that resolve.
+    // The shared app shell's screens (OpenSpec change add-shared-app-shell, D7); IosKoinGraphTest
+    // checks that every view model and use case resolves on iOS.
     AppShellViewModelModule,
     AboutSharedViewModelModule,
     AboutIosModule,
@@ -165,9 +165,11 @@ object SharedApp {
 
     /** Starts Koin with the files under Application Support and seeds the default data once. */
     fun start() {
+        StartupTrace.mark("start")
         startIn(directory = null)
         startedForApp = true
         startPlatformServices()
+        StartupTrace.mark("platform_services_started")
     }
 
     /**
@@ -221,10 +223,19 @@ object SharedApp {
             }
             modules(iosAppModules + firebaseModule(firebase))
         }
+        StartupTrace.mark("koin_started")
         // Awaited, so the first screen already sees the default categories and accounts. It is
         // also the first read of a restored database: when it fails, the previous one comes back.
+        // The user's date and time formats, kept current as on Android (AppInitializer); the
+        // splash waits for the first read. Bound to the settings files' scope, which stop() cancels.
+        val koin = KoinPlatform.getKoin()
+        DateTimeDisplaySettings.bind(
+            formats = koin.get<DateTimeFormatSettingRepository>().getDateTimeFormat(),
+            scope = CoroutineScope(koin.get<CoroutineScope>(DataStoreScope).coroutineContext),
+        )
         try {
             runBlocking { KoinPlatform.getKoin().get<PreloadDefaultDataUseCase>().invoke() }
+            StartupTrace.mark("database_ready")
             if (restoring) IosDatabaseRestore.confirmRestored(databaseDirectory)
         } catch (e: Exception) {
             if (!restoring) throw e

@@ -37,6 +37,8 @@ internal class IosAppOpenTracker(
 
     fun start() {
         if (scope != null) return
+        // Once per launch, as Android's MainViewModel: Firebase's own "app_open" event.
+        analytics.trackAppOpenEvent()
         tracker.onOpenIntent(AppOpenTracker.LAUNCHER)
         val center = NSNotificationCenter.defaultCenter
         val queue = NSOperationQueue.mainQueue
