@@ -1,0 +1,121 @@
+name: App Store - Release to TestFlight
+
+# Builds the iOS app for the version in version.properties and uploads it to App Store Connect,
+# where it becomes available to TestFlight's internal testers (OpenSpec change
+# add-ios-release-workflow). It doesn't bump the version: both stores ship the same one, which
+# "Play Store - Release to Beta" bumps and then calls this workflow with the released commit.
+# Submitting for App Review stays a manual step in App Store Connect.
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit to build (the released commit)'
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Commit, tag or branch to build (default: the branch the run starts on)'
+        type: string
+        required: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  upload-testflight:
+    runs-on: macos-latest
+
+    # The Release Kotlin/Native framework (optimised) is the slow part.
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: Select the newest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Validate Gradle Wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-
+
+      - name: Version
+        id: version
+        run: |
+          name=$(grep '^versionName=' version.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "### Uploading $name to TestFlight" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up secrets
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+        run: |
+          # Firebase's config, as Android's google-services.json: never committed.
+          echo "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > iosApp/ExpenseManager/GoogleService-Info.plist
+          # The App Store Connect API key signs (cloud-managed certificates) and uploads.
+          mkdir -p "$RUNNER_TEMP/keys"
+          echo "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8"
+          echo "API_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          cd iosApp && xcodegen
+
+      - name: Archive (Release)
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+        run: |
+          xcodebuild archive \
+            -project iosApp/ExpenseManager.xcodeproj \
+            -scheme ExpenseManager \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$API_KEY_PATH" \
+            -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_API_ISSUER_ID"
+
+      - name: Upload to App Store Connect
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
+            -exportOptionsPlist iosApp/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$API_KEY_PATH" \
+            -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_API_ISSUER_ID"
+          echo "Uploaded ${{ steps.version.outputs.name }}; TestFlight shows it after processing (usually 10–30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key and the Firebase config
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys" iosApp/ExpenseManager/GoogleService-Info.plist

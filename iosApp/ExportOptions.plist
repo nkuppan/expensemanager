@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Export of the release archive straight to App Store Connect (TestFlight), used by
+     .github/workflows/app_store_release_to_testflight.yml (OpenSpec change add-ios-release-workflow). -->
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>upload</string>
+	<key>teamID</key>
+	<string>H88LAZ86JC</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<!-- The version and build number come from version.properties (the "Stamp the version" step). -->
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>testFlightInternalTestingOnly</key>
+	<false/>
+</dict>
+</plist>

@@ -135,3 +135,13 @@ jobs:
     with:
       version: ${{ needs.publish-play-store.outputs.version }}
     secrets: inherit
+
+  # The same version on iOS (OpenSpec change add-ios-release-workflow): built from the released
+  # commit and uploaded to TestFlight. Separate job, so it can be re-run on its own; a failure here
+  # doesn't undo the Android release.
+  ios-testflight:
+    needs: publish-play-store
+    uses: ./.github/workflows/app_store_release_to_testflight.yml
+    with:
+      ref: ${{ needs.publish-play-store.outputs.sha }}
+    secrets: inherit
