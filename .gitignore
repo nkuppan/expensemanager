@@ -121,4 +121,4 @@ iosApp/build-log.txt
 /.idea/xcode.xml
 
 # Firebase config for the iOS app (OpenSpec change add-ios-firebase): local file or a CI secret, never committed.
-iosApp/ExpenseManager/GoogleService-Info.plist
+iosApp/ExpenseManager/GoogleService-Info*.plist

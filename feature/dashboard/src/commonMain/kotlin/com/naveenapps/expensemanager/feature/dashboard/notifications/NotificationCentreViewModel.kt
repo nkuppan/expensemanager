@@ -57,7 +57,7 @@ class NotificationCentreViewModel(
             feedbackRepository.getInsights()
                 .onEach { insights ->
                     _state.update {
-                        it.copy(items = notificationItems(WHATS_NEW_RELEASES, insights, openedBefore, seenRelease))
+                        it.copy(items = notificationItems(if (showsReleaseNotes) WHATS_NEW_RELEASES else emptyList(), insights, openedBefore, seenRelease))
                     }
                 }
                 .launchIn(viewModelScope)

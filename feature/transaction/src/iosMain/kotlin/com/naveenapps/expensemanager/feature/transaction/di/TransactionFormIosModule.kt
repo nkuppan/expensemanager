@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.feature.transaction.di
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.ReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.create.receipt.VisionReceiptTextReader
 import com.naveenapps.expensemanager.feature.transaction.search.CategoryDisplayNames
+import com.naveenapps.expensemanager.feature.transaction.search.IosCategoryDisplayNames
 import org.koin.dsl.module
 
 /**
@@ -12,6 +13,6 @@ import org.koin.dsl.module
 val TransactionFormIosModule = module {
     // Apple's Vision, on the device (OpenSpec change add-ios-receipt-scan).
     factory<ReceiptTextReader> { VisionReceiptTextReader() }
-    // Search matches stored category names until iOS reads the app's language (Phase 4).
-    factory<CategoryDisplayNames> { CategoryDisplayNames.Stored }
+    // Search matches the category names as shown, in the app's language.
+    factory<CategoryDisplayNames> { IosCategoryDisplayNames() }
 }

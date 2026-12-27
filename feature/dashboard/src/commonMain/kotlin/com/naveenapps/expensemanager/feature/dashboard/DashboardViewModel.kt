@@ -43,6 +43,7 @@ import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.feature.budget.components.toBudgetProgress
 import com.naveenapps.expensemanager.feature.dashboard.notifications.LATEST_WHATS_NEW_VERSION
+import com.naveenapps.expensemanager.feature.dashboard.notifications.showsReleaseNotes
 import kotlin.time.Clock
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -124,7 +125,7 @@ class DashboardViewModel(
                 feedbackRepository.getInsights(),
                 feedbackRepository.getNotificationCentreOpenedAt(),
             ) { seenRelease, insights, openedAt ->
-                seenRelease != LATEST_WHATS_NEW_VERSION || insights.any { it.postedAt > openedAt }
+                (showsReleaseNotes && seenRelease != LATEST_WHATS_NEW_VERSION) || insights.any { it.postedAt > openedAt }
             }
                 .onEach { unread -> _state.update { it.copy(hasUnreadNotifications = unread) } }
                 .launchIn(viewModelScope)

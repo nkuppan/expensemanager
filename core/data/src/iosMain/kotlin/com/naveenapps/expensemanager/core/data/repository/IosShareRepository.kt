@@ -70,11 +70,13 @@ class IosShareRepository(
         }
     }
 
+    // The App Store's review page; until the listing exists, the website (an iOS app may not point
+    // to Google Play).
     override fun openRateUs() = open(
         if (AppLinks.APP_STORE_ID.isNotEmpty()) {
             "itms-apps://apps.apple.com/app/id${AppLinks.APP_STORE_ID}?action=write-review"
         } else {
-            AppLinks.PLAY_STORE_URL
+            AppLinks.ABOUT_US_URL
         },
     )
 

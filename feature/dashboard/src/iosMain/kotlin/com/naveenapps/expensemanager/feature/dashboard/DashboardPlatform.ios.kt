@@ -13,8 +13,11 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal actual fun rememberHomeWidget(): HomeWidget? = null
 
-/** Until the iOS app has an App Store page, the pitch carries the store's web link. */
-private const val STORE_LINK = "https://play.google.com/store/apps/details?id=com.naveenapps.expensemanager"
+/**
+ * The app's website, which links both stores: an iOS app may not point to Google Play (App Review).
+ * Switch to "https://apps.apple.com/app/id<APP_STORE_ID>" once the App Store listing exists.
+ */
+private const val STORE_LINK = "https://expensemanager.naveenapps.com"
 
 @Composable
 internal actual fun rememberShareApp(): () -> Boolean {

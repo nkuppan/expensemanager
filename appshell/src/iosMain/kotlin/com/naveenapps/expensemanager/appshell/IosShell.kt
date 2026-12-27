@@ -18,8 +18,7 @@ import org.koin.mp.KoinPlatform
 
 /**
  * iOS's part of the shared app shell (OpenSpec change add-shared-app-shell, D7): the shared
- * transaction form, and a "not available yet" screen for the routes and tabs that are still
- * Android code.
+ * transaction form with the App Store review prompt, and Home's tabs.
  */
 object IosShell : PlatformShell {
 

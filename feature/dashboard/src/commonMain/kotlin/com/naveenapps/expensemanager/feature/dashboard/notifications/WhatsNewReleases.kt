@@ -43,5 +43,11 @@ val WHATS_NEW_RELEASES: List<WhatsNewRelease> = listOf(
     WhatsNewRelease(version = "1.4.26", releasedOn = LocalDate(2026, 11, 7), items = Res.array.whats_new_1_4_26),
 )
 
+/**
+ * Whether this platform shows [WHATS_NEW_RELEASES]. The notes describe Android releases (widgets,
+ * Google Play), so the iOS app shows none until it has its own (OpenSpec change add-ios-release-fixes).
+ */
+internal expect val showsReleaseNotes: Boolean
+
 /** The newest notes; the bell's dot shows until this version has been opened. */
 val LATEST_WHATS_NEW_VERSION: String = WHATS_NEW_RELEASES.first().version
