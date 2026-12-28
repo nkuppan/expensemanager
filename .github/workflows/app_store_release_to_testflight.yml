@@ -102,6 +102,8 @@ jobs:
       # Signed for distribution: by default automatic signing archives with a development profile,
       # which needs registered devices, and a CI runner has none ("No profiles … iOS App
       # Development"). The distribution profile is created in the cloud with the API key.
+      # Command-line settings apply to every target, the Swift packages' resource bundles
+      # (Firebase_*) too, so the team is passed here as well: they don't get project.yml's.
       - name: Archive (Release)
         env:
           APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
@@ -114,6 +116,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
             CODE_SIGN_IDENTITY="Apple Distribution" \
+            DEVELOPMENT_TEAM=H88LAZ86JC \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$API_KEY_PATH" \
             -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
