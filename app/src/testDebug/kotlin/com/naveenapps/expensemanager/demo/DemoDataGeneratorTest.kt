@@ -1,6 +1,10 @@
 package com.naveenapps.expensemanager.demo
 
 import com.google.common.truth.Truth.assertThat
+import com.naveenapps.expensemanager.appshell.demo.DemoAccountId
+import com.naveenapps.expensemanager.appshell.demo.DemoCurrency
+import com.naveenapps.expensemanager.appshell.demo.DemoDataGenerator
+import com.naveenapps.expensemanager.appshell.demo.DemoPerson
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.TransactionType

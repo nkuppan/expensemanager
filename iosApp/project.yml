@@ -91,6 +91,9 @@ targets:
         # Naveen Apps' Apple developer team (not a secret: it is in every signed build).
         DEVELOPMENT_TEAM: H88LAZ86JC
       configs:
+        Debug:
+          # `#if DEBUG` in Swift (the demo data loader).
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
         Release:
           # Crashlytics needs the dSYM to symbolicate crashes.
           DEBUG_INFORMATION_FORMAT: dwarf-with-dsym

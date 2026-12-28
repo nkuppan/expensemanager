@@ -1,4 +1,4 @@
-package com.naveenapps.expensemanager.demo
+package com.naveenapps.expensemanager.appshell.demo
 
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.DebtEntryKind
@@ -140,7 +140,7 @@ object DemoDataGenerator {
             val monthStart = LocalDate(todayDate.year, todayDate.month, 1).minus(offset, DateTimeUnit.MONTH)
             val daysInMonth = monthStart.daysUntil(monthStart.plus(1, DateTimeUnit.MONTH))
             val isCurrentMonth = offset == 0
-            val lastDay = if (isCurrentMonth) todayDate.dayOfMonth else daysInMonth
+            val lastDay = if (isCurrentMonth) todayDate.day else daysInMonth
             val random = Random(seed * 31 + offset)
             transactions += month(monthStart, daysInMonth, lastDay, isCurrentMonth, offset, random, today, zone)
             val monthStartAt = monthStart.atStartOfDayIn(zone)
@@ -336,7 +336,7 @@ object DemoDataGenerator {
 
     private fun repeatKey(t: DemoTransaction) = "${t.categoryId}|${t.fromAccountId}|${t.amountUsd}|${t.repeat}"
 
-    private fun round2(v: Double) = Math.round(v * 100.0) / 100.0
+    private fun round2(v: Double) = roundHalfUp(v * 100.0) / 100.0
 }
 
 /** Converts the USD sample amounts into believable amounts in another currency. */
@@ -360,7 +360,10 @@ object DemoCurrency {
             fractionDigits == 0 -> 1.0
             else -> 0.01
         }
-        val rounded = Math.round(value / step) * step
-        return if (step < 1) Math.round(rounded * 100.0) / 100.0 else rounded
+        val rounded = roundHalfUp(value / step) * step
+        return if (step < 1) roundHalfUp(rounded * 100.0) / 100.0 else rounded
     }
 }
+
+/** Java's Math.round (half up), as a Double: the generator's numbers stay the same on every platform. */
+internal fun roundHalfUp(value: Double): Double = kotlin.math.floor(value + 0.5)

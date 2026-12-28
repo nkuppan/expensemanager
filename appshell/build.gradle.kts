@@ -22,6 +22,8 @@ kotlin {
             api(project(":core:repository"))
             implementation(project(":core:model"))
             implementation(project(":core:domain"))
+            // The demo data seeder empties the database first (debug builds only).
+            implementation(project(":core:database"))
             implementation(project(":core:designsystem"))
             implementation(project(":core:foundation"))
             implementation(project(":core:settings"))
@@ -47,6 +49,8 @@ kotlin {
         }
         getByName("androidMain").dependencies {
             implementation(libs.kotlinx.coroutines.android)
+            // The demo data seeder reads the in-app language (AppCompatDelegate).
+            implementation(libs.androidx.appcompat)
             implementation(project.dependencies.platform(libs.androidx.compose.bom))
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.koin.android)

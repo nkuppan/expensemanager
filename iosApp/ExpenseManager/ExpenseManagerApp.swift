@@ -10,6 +10,10 @@ struct ExpenseManagerApp: App {
         // categories and accounts on the first launch, and the notification and backup services.
         // Firebase first, when the app has its GoogleService-Info.plist (OpenSpec change add-ios-firebase).
         SharedApp.shared.firebase = FirebaseBridgeImpl.configure()
+        #if DEBUG
+        // Settings → Developer → "Load demo data", for App Store screenshots; never in App Store builds.
+        SharedApp.shared.demoDataEnabled = true
+        #endif
         SharedApp.shared.start()
     }
 

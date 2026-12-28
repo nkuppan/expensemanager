@@ -1,7 +1,6 @@
-package com.naveenapps.expensemanager.demo
+package com.naveenapps.expensemanager.appshell.demo
 
-import androidx.appcompat.app.AppCompatDelegate
-import com.naveenapps.expensemanager.core.database.ExpenseManagerDatabase
+import com.naveenapps.expensemanager.core.database.DatabaseEraser
 import com.naveenapps.expensemanager.core.domain.usecase.account.AddAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.budget.AddBudgetUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.category.AddCategoryUseCase
@@ -26,19 +25,19 @@ import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.toMilli
 import com.naveenapps.expensemanager.core.repository.FeedbackRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
-import java.util.Locale
-import java.util.UUID
 import kotlin.time.Clock
-import kotlinx.coroutines.Dispatchers
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withContext
-import org.koin.core.context.GlobalContext
+import org.koin.mp.KoinPlatform
 
 /**
  * DEBUG BUILDS ONLY. Replaces everything in the app with [DemoDataGenerator]'s sample data,
  * going through the normal use cases so balances, budgets and recurring rules behave exactly
- * as if a person had entered them.
+ * as if a person had entered them. Shared by Android and iOS debug builds (OpenSpec change
+ * add-ios-demo-data); the language and currency come from the platform (DemoPlatform.kt).
  */
+@OptIn(ExperimentalUuidApi::class)
 class DemoDataSeeder {
 
     data class Result(val transactions: Int, val currencyCode: String, val language: String)
@@ -48,21 +47,21 @@ class DemoDataSeeder {
      * @param language "de", "ja"…; null = the app's chosen language (or the device's).
      */
     suspend fun seed(currencyCode: String?, language: String?, months: Int): Result {
-        val koin = GlobalContext.get()
+        val koin = KoinPlatform.getKoin()
         val now = Clock.System.now()
 
         // 1. Start from an empty database (same tables a fresh install has).
-        withContext(Dispatchers.IO) { koin.get<ExpenseManagerDatabase>().clearAllTables() }
+        koin.get<DatabaseEraser>().eraseAll()
 
         // 2. Built-in categories, exactly like a first launch.
         val addCategory = koin.get<AddCategoryUseCase>()
         BASE_CATEGORY_LIST.forEach { addCategory(it.copy(createdOn = now, updatedOn = now)) }
 
         // 3. Currency.
-        val lang = (language ?: appLanguage()).lowercase(Locale.ROOT)
+        val lang = (language ?: demoAppLanguage()).lowercase()
         val currency = resolveCurrency(currencyCode)
         koin.get<SaveCurrencyUseCase>()(currency)
-        val fractionDigits = runCatching { java.util.Currency.getInstance(currency.code).defaultFractionDigits }.getOrDefault(2)
+        val fractionDigits = runCatching { currencyFractionDigits(currency.code) }.getOrNull() ?: 2
         fun money(usd: Double) = DemoCurrency.convert(usd, currency.code, fractionDigits.coerceAtLeast(0))
 
         // 4. Accounts, with names in the screenshot language.
@@ -89,7 +88,7 @@ class DemoDataSeeder {
         val createRecurring = koin.get<CreateRecurringTransactionUseCase>()
         plan.transactions.forEach { demo ->
             val transaction = Transaction(
-                id = UUID.randomUUID().toString(),
+                id = Uuid.random().toString(),
                 notes = "",
                 categoryId = demo.categoryId,
                 fromAccountId = demo.fromAccountId,
@@ -109,7 +108,7 @@ class DemoDataSeeder {
         plan.budgets.forEach { demo ->
             addBudget(
                 Budget(
-                    id = UUID.randomUUID().toString(),
+                    id = Uuid.random().toString(),
                     amount = money(demo.amountUsd),
                     selectedMonth = demo.month.toMonthAndYearKey(),
                     categories = demo.categoryIds,
@@ -146,7 +145,7 @@ class DemoDataSeeder {
         plan.planned.forEach { demo ->
             planRecurring(
                 transaction = Transaction(
-                    id = UUID.randomUUID().toString(),
+                    id = Uuid.random().toString(),
                     notes = DemoPlannedNotes.note(demo.note, lang),
                     categoryId = demo.categoryId,
                     fromAccountId = demo.fromAccountId,
@@ -170,21 +169,15 @@ class DemoDataSeeder {
         return Result(plan.transactions.size, currency.code, lang)
     }
 
-    private fun appLanguage(): String {
-        val appLocales = AppCompatDelegate.getApplicationLocales()
-        val locale = if (!appLocales.isEmpty) appLocales[0] else null
-        return (locale ?: Locale.getDefault()).language
-    }
-
     private suspend fun resolveCurrency(requested: String?): Currency {
-        val koin = GlobalContext.get()
+        val koin = KoinPlatform.getKoin()
         if (requested == null) {
             // Keep whatever the user picked in Settings → Currency (symbol position included).
             val current = koin.get<GetCurrencyUseCase>()().first()
             if (current.code.isNotBlank()) return current
         }
-        val code = requested?.uppercase(Locale.ROOT)
-            ?: runCatching { java.util.Currency.getInstance(Locale.getDefault()).currencyCode }.getOrNull()
+        val code = requested?.uppercase()
+            ?: runCatching { deviceCurrencyCode() }.getOrNull()
             ?: "USD"
         val countries = koin.get<GetCountriesUseCase>()()
         return countries.firstOrNull { it.currency.code.equals(code, ignoreCase = true) }?.currency

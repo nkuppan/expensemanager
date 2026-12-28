@@ -1,5 +1,6 @@
 package com.naveenapps.expensemanager.core.database.di
 
+import com.naveenapps.expensemanager.core.database.DatabaseEraser
 import com.naveenapps.expensemanager.core.database.ExpenseManagerDatabase
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -15,4 +16,5 @@ val DatabaseModule = module {
     single { get<ExpenseManagerDatabase>().budgetDao() }
     single { get<ExpenseManagerDatabase>().recurringTransactionDao() }
     single { get<ExpenseManagerDatabase>().debtDao() }
+    single<DatabaseEraser> { DatabaseEraser { get<ExpenseManagerDatabase>().clearAllTables() } }
 }

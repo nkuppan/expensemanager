@@ -3,20 +3,18 @@ package com.naveenapps.expensemanager.demo
 import android.content.Context
 import android.util.Log
 import androidx.startup.Initializer
+import com.naveenapps.expensemanager.appshell.demo.DemoDataRepositoryImpl
 import com.naveenapps.expensemanager.core.repository.DemoDataRepository
 import com.naveenapps.expensemanager.initializer.KoinInitializer
 import org.koin.core.context.loadKoinModules
 import org.koin.dsl.module
 
-/** DEBUG BUILDS ONLY — backs Settings → Developer → "Load demo data". */
-class DemoDataRepositoryImpl : DemoDataRepository {
-    override suspend fun loadDemoData(months: Int): Result<Int> = runCatching {
-        DemoDataSeeder().seed(currencyCode = null, language = null, months = months).transactions
-    }.onFailure { Log.e("DemoData", "Demo data failed", it) }
-}
-
+/**
+ * DEBUG BUILDS ONLY — backs Settings → Developer → "Load demo data". The generator and seeder are
+ * shared with iOS (`:appshell` demo package, OpenSpec change add-ios-demo-data).
+ */
 val DemoDataModule = module {
-    single<DemoDataRepository> { DemoDataRepositoryImpl() }
+    single<DemoDataRepository> { DemoDataRepositoryImpl(onError = { Log.e("DemoData", "Demo data failed", it) }) }
 }
 
 /**

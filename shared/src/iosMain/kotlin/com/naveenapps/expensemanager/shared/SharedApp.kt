@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.shared
 
 import com.naveenapps.expensemanager.appshell.analytics.UserPropertiesTracker
+import com.naveenapps.expensemanager.appshell.demo.DemoDataRepositoryImpl
 import com.naveenapps.expensemanager.appshell.di.AppShellViewModelModule
 import com.naveenapps.expensemanager.core.data.di.DispatcherModule
 import com.naveenapps.expensemanager.core.data.di.IosRepositoryModule
@@ -22,6 +23,7 @@ import com.naveenapps.expensemanager.core.notification.IosNotificationScheduler
 import com.naveenapps.expensemanager.core.notification.di.NotificationIosModule
 import com.naveenapps.expensemanager.core.repository.AppRestarter
 import com.naveenapps.expensemanager.core.repository.AutoBackupScheduler
+import com.naveenapps.expensemanager.core.repository.DemoDataRepository
 import com.naveenapps.expensemanager.core.settings.di.CoreSettingsModule
 import com.naveenapps.expensemanager.core.settings.display.DateTimeDisplaySettings
 import com.naveenapps.expensemanager.core.settings.domain.repository.DateTimeFormatSettingRepository
@@ -163,6 +165,12 @@ object SharedApp {
      */
     var firebase: FirebaseBridge? = null
 
+    /**
+     * Settings → Developer → "Load demo data" (OpenSpec change add-ios-demo-data). The app's Debug
+     * build sets it before [start] (`#if DEBUG`); App Store builds never do, so the option is hidden.
+     */
+    var demoDataEnabled: Boolean = false
+
     /** Starts Koin with the files under Application Support and seeds the default data once. */
     fun start() {
         StartupTrace.mark("start")
@@ -221,7 +229,7 @@ object SharedApp {
                     ),
                 )
             }
-            modules(iosAppModules + firebaseModule(firebase))
+            modules(iosAppModules + firebaseModule(firebase) + demoDataModule(demoDataEnabled))
         }
         StartupTrace.mark("koin_started")
         // Awaited, so the first screen already sees the default categories and accounts. It is
@@ -263,4 +271,9 @@ object SharedApp {
         // Closes the database too (its definition's onClose).
         stopKoin()
     }
+}
+
+/** The demo data loader, bound only when [enabled] (Debug builds); Settings hides it otherwise. */
+private fun demoDataModule(enabled: Boolean): Module = module {
+    if (enabled) single<DemoDataRepository> { DemoDataRepositoryImpl() }
 }
