@@ -99,15 +99,12 @@ jobs:
           brew install xcodegen
           cd iosApp && xcodegen
 
-      # Signed for distribution: by default automatic signing archives with a development profile,
-      # which needs registered devices, and a CI runner has none ("No profiles … iOS App
-      # Development"). The distribution profile is created in the cloud with the API key.
-      # Command-line settings apply to every target, the Swift packages' resource bundles
-      # (Firebase_*) too, so the team is passed here as well: they don't get project.yml's.
-      - name: Archive (Release)
-        env:
-          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
-          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+      # Built unsigned; the export below signs the app for the App Store with the cloud-managed
+      # distribution certificate (API key). Signing settings passed to `xcodebuild archive` apply
+      # to every target, and the Swift packages' resource bundles (Firebase_*, GoogleUtilities_*)
+      # are set to sign automatically for development, so forcing distribution there conflicts
+      # ("conflicting provisioning settings", "requires a development team").
+      - name: Archive (Release, unsigned)
         run: |
           xcodebuild archive \
             -project iosApp/ExpenseManager.xcodeproj \
@@ -115,14 +112,11 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
-            DEVELOPMENT_TEAM=H88LAZ86JC \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$API_KEY_PATH" \
-            -authenticationKeyID "$APP_STORE_CONNECT_API_KEY_ID" \
-            -authenticationKeyIssuerID "$APP_STORE_CONNECT_API_ISSUER_ID"
+            CODE_SIGNING_ALLOWED=NO
 
-      - name: Upload to App Store Connect
+      # Signs the app (distribution certificate and App Store profile, created in the cloud with
+      # the API key if missing) and uploads it.
+      - name: Sign and upload to App Store Connect
         env:
           APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
