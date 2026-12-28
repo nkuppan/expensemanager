@@ -81,6 +81,7 @@
     <string name="notification_see_less">收起</string>
     <string-array name="whats_new_1_4_41">
         <item>预算提醒重新显示你的预算名称，而不是“ThisMonth”这样的代码</item>
+        <item>修复了在应用最早期版本中创建的账户导致账户列表崩溃的问题</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>可隐藏首页上不用的部分：在“自定义首页”中点按某个部分旁的眼睛图标</item>

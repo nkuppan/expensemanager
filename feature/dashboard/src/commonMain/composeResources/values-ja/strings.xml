@@ -81,6 +81,7 @@
     <string name="notification_see_less">閉じる</string>
     <string-array name="whats_new_1_4_41">
         <item>予算アラートに「ThisMonth」のようなコードではなく、予算名が再び表示されるようになりました</item>
+        <item>アプリの最初期のバージョンで作成した口座で、口座一覧がクラッシュする問題を修正しました</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>使わないホームの項目を非表示にできます：「ホームをカスタマイズ」で項目の横にある目のアイコンをタップ</item>

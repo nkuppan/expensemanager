@@ -1,1 +1,2 @@
 • Os alertas de orçamento voltam a mostrar o nome do seu orçamento em vez de um código como “ThisMonth”
+• Corrigido um travamento na lista de contas para contas criadas nas primeiras versões do app

@@ -1,1 +1,2 @@
 • Gli avvisi del budget mostrano di nuovo il nome del tuo budget invece di un codice come «ThisMonth»
+• Risolto un arresto anomalo nell’elenco dei conti per i conti creati nelle primissime versioni dell’app

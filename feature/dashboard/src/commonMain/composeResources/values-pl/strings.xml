@@ -87,6 +87,7 @@
     <string name="notification_see_less">Pokaż mniej</string>
     <string-array name="whats_new_1_4_41">
         <item>Alerty budżetu znów pokazują nazwę budżetu zamiast kodu takiego jak „ThisMonth”</item>
+        <item>Naprawiono awarię listy kont dla kont utworzonych w najwcześniejszych wersjach aplikacji</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Ukryj nieużywane sekcje ekranu głównego: dotknij oka obok sekcji w Dostosuj ekran główny</item>

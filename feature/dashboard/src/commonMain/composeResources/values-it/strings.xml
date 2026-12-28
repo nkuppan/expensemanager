@@ -85,6 +85,7 @@
     <string name="notification_see_less">Mostra meno</string>
     <string-array name="whats_new_1_4_41">
         <item>Gli avvisi del budget mostrano di nuovo il nome del tuo budget invece di un codice come «ThisMonth»</item>
+        <item>Risolto un arresto anomalo nell’elenco dei conti per i conti creati nelle primissime versioni dell’app</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Nascondi le sezioni della home che non usi: tocca l’occhio accanto a una sezione in Personalizza la home</item>

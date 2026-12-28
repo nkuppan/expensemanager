@@ -1,1 +1,2 @@
 • Budget alerts show your budget’s name again, instead of a code like “ThisMonth”
+• Fixed a crash on the accounts list for accounts created in the app’s earliest versions

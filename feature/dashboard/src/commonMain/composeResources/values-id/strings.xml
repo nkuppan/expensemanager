@@ -81,6 +81,7 @@
     <string name="notification_see_less">Lihat lebih sedikit</string>
     <string-array name="whats_new_1_4_41">
         <item>Peringatan anggaran kembali menampilkan nama anggaran Anda, bukan kode seperti “ThisMonth”</item>
+        <item>Memperbaiki aplikasi tertutup di daftar akun untuk akun yang dibuat di versi awal aplikasi</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Sembunyikan bagian beranda yang tidak Anda gunakan: ketuk ikon mata di samping bagian di Sesuaikan dasbor</item>

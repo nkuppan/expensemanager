@@ -1,1 +1,2 @@
 • Bütçe uyarıları artık “ThisMonth” gibi bir kod yerine yeniden bütçenizin adını gösteriyor
+• Uygulamanın ilk sürümlerinde oluşturulan hesaplarda hesap listesinin çökmesi düzeltildi

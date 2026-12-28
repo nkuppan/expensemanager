@@ -1,1 +1,2 @@
 • Peringatan anggaran kembali menampilkan nama anggaran Anda, bukan kode seperti “ThisMonth”
+• Memperbaiki aplikasi tertutup di daftar akun untuk akun yang dibuat di versi awal aplikasi

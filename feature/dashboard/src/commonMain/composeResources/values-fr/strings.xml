@@ -85,6 +85,7 @@
     <string name="notification_see_less">Voir moins</string>
     <string-array name="whats_new_1_4_41">
         <item>Les alertes de budget affichent à nouveau le nom de votre budget au lieu d’un code comme « ThisMonth »</item>
+        <item>Correction d’un plantage de la liste des comptes pour les comptes créés dans les toutes premières versions de l’app</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Masquez les sections de l’accueil que vous n’utilisez pas : touchez l’œil à côté d’une section dans Personnaliser l’accueil</item>

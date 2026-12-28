@@ -91,6 +91,7 @@
     <string name="notification_see_less">عرض أقل</string>
     <string-array name="whats_new_1_4_41">
         <item>تعرض تنبيهات الميزانية اسم ميزانيتك مجددًا بدلًا من رمز مثل «ThisMonth»</item>
+        <item>إصلاح تعطل في قائمة الحسابات للحسابات التي أُنشئت في أقدم إصدارات التطبيق</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>أخفِ أقسام الشاشة الرئيسية التي لا تستخدمها: اضغط على رمز العين بجانب القسم في «تخصيص الشاشة الرئيسية»</item>

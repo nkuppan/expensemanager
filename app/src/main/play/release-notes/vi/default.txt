@@ -1,1 +1,2 @@
 • Cảnh báo ngân sách hiển thị lại tên ngân sách của bạn thay vì mã như “ThisMonth”
+• Đã sửa lỗi văng ứng dụng ở danh sách tài khoản với các tài khoản tạo trong những phiên bản đầu tiên

@@ -85,6 +85,7 @@
     <string name="notification_see_less">Ver menos</string>
     <string-array name="whats_new_1_4_41">
         <item>Las alertas de presupuesto vuelven a mostrar el nombre de tu presupuesto en lugar de un código como «ThisMonth»</item>
+        <item>Corregido un cierre inesperado en la lista de cuentas con cuentas creadas en las primeras versiones de la app</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Oculta las secciones de inicio que no usas: toca el ojo junto a una sección en Personalizar inicio</item>

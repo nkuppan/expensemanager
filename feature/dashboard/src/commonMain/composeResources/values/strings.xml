@@ -83,6 +83,7 @@
     <string name="notification_see_less">See less</string>
     <string-array name="whats_new_1_4_41">
         <item>Budget alerts show your budget’s name again, instead of a code like “ThisMonth”</item>
+        <item>Fixed a crash on the accounts list for accounts created in the app’s earliest versions</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Hide the Home sections you don’t use: tap the eye next to a section in Customise dashboard</item>

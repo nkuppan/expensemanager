@@ -81,6 +81,7 @@
     <string name="notification_see_less">간단히 보기</string>
     <string-array name="whats_new_1_4_41">
         <item>예산 알림에 “ThisMonth” 같은 코드 대신 예산 이름이 다시 표시됩니다</item>
+        <item>앱의 초기 버전에서 만든 계좌가 있을 때 계좌 목록에서 앱이 종료되던 문제를 수정했습니다</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>사용하지 않는 홈 화면 섹션을 숨길 수 있습니다: 홈 화면 편집에서 섹션 옆의 눈 아이콘을 누르세요</item>

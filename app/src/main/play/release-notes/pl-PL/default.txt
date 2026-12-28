@@ -1,1 +1,2 @@
 • Alerty budżetu znów pokazują nazwę budżetu zamiast kodu takiego jak „ThisMonth”
+• Naprawiono awarię listy kont dla kont utworzonych w najwcześniejszych wersjach aplikacji

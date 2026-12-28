@@ -81,6 +81,7 @@
     <string name="notification_see_less">Thu gọn</string>
     <string-array name="whats_new_1_4_41">
         <item>Cảnh báo ngân sách hiển thị lại tên ngân sách của bạn thay vì mã như “ThisMonth”</item>
+        <item>Đã sửa lỗi văng ứng dụng ở danh sách tài khoản với các tài khoản tạo trong những phiên bản đầu tiên</item>
     </string-array>
     <string-array name="whats_new_1_4_39">
         <item>Ẩn các mục trên trang chủ mà bạn không dùng: nhấn vào biểu tượng con mắt cạnh một mục trong Tùy chỉnh trang chủ</item>

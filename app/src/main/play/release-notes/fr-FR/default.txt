@@ -1,1 +1,2 @@
 • Les alertes de budget affichent à nouveau le nom de votre budget au lieu d’un code comme « ThisMonth »
+• Correction d’un plantage de la liste des comptes pour les comptes créés dans les toutes premières versions de l’app

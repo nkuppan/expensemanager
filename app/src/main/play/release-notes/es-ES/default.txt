@@ -1,1 +1,2 @@
 • Las alertas de presupuesto vuelven a mostrar el nombre de tu presupuesto en lugar de un código como «ThisMonth»
+• Corregido un cierre inesperado en la lista de cuentas con cuentas creadas en las primeras versiones de la app
