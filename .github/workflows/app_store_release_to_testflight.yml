@@ -94,6 +94,34 @@ jobs:
           echo "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/keys/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8"
           echo "API_KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${APP_STORE_CONNECT_API_KEY_ID}.p8" >> "$GITHUB_ENV"
 
+      # Fails early with a clear message when a secret has the wrong shape (values never printed):
+      # an "Auth error … No Accounts with App Store Connect Access" at export is otherwise all
+      # Xcode says. The key must be a Team key (Individual keys have no issuer id).
+      - name: Check the App Store Connect secrets
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+        run: |
+          ok=true
+          if ! [[ "$APP_STORE_CONNECT_API_KEY_ID" =~ ^[A-Z0-9]{10}$ ]]; then
+            echo "::error::APP_STORE_CONNECT_API_KEY_ID should be the 10-character Key ID (letters and digits) from the key's row."
+            ok=false
+          fi
+          if ! [[ "$APP_STORE_CONNECT_API_ISSUER_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+            echo "::error::APP_STORE_CONNECT_API_ISSUER_ID should be the Issuer ID shown above the Team Keys table (8-4-4-4-12 characters with dashes)."
+            ok=false
+          fi
+          if ! head -1 "$API_KEY_PATH" | grep -q -- "-----BEGIN PRIVATE KEY-----"; then
+            echo "::error::APP_STORE_CONNECT_API_KEY_BASE64 doesn't decode to a .p8 key: use base64 -i AuthKey_<KeyID>.p8 of the downloaded file."
+            ok=false
+          fi
+          if [ ! -s iosApp/ExpenseManager/GoogleService-Info.plist ] || ! plutil -lint iosApp/ExpenseManager/GoogleService-Info.plist > /dev/null; then
+            echo "::error::GOOGLE_SERVICE_INFO_PLIST_BASE64 doesn't decode to a valid plist."
+            ok=false
+          fi
+          $ok && echo "Secrets look right."
+          $ok
+
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
