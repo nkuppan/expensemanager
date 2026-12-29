@@ -132,12 +132,13 @@ jobs:
           brew install xcodegen
           cd iosApp && xcodegen
 
-      # Built unsigned; the export below signs the app for the App Store with the cloud-managed
-      # distribution certificate (API key). Signing settings passed to `xcodebuild archive` apply
-      # to every target, and the Swift packages' resource bundles (Firebase_*, GoogleUtilities_*)
-      # are set to sign automatically for development, so forcing distribution there conflicts
-      # ("conflicting provisioning settings", "requires a development team").
-      - name: Archive (Release, unsigned)
+      # Signed as Xcode's own Archive does: automatic signing with the development identity, no
+      # signing settings on the command line (they would apply to every target, the Swift
+      # packages' resource bundles too, and conflict there). The export below re-signs everything
+      # for the App Store. An unsigned archive doesn't work: the export then leaves Firebase's
+      # embedded frameworks unsigned and App Store Connect rejects the upload (error 90035).
+      # The development profile needs at least one device registered in the developer account.
+      - name: Archive (Release)
         run: |
           xcodebuild archive \
             -project iosApp/ExpenseManager.xcodeproj \
@@ -145,7 +146,10 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/ExpenseManager.xcarchive" \
-            CODE_SIGNING_ALLOWED=NO
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$API_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 
       # Signs the app (distribution certificate and App Store profile, created in the cloud with
       # the API key if missing) and uploads it.
