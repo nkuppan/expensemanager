@@ -1,2 +1,3 @@
-• Les alertes de budget affichent à nouveau le nom de votre budget au lieu d’un code comme « ThisMonth »
-• Correction d’un plantage de la liste des comptes pour les comptes créés dans les toutes premières versions de l’app
+• Nouveau : les étiquettes. Ajoutez « Voyage » ou « Bureau » à vos transactions pour les regrouper entre catégories
+• Filtrez par étiquette pour voir ses totaux dans l’accueil et l’analyse, ou recherchez-la dans vos transactions
+• Renommez ou supprimez les étiquettes dans les Paramètres. Les exports CSV et PDF les incluent aussi

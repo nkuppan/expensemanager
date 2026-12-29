@@ -133,4 +133,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
     <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
+    <string name="tags">Etiketler</string>
+    <string name="tag_add">Etiket ekle</string>
+    <string name="tag_create">“%1$s” oluştur</string>
+    <string name="tag_search_or_create">Etiket bul veya oluştur</string>
+    <string name="tags_not_repeated">Etiketler bu kayıtta kalır. Tekrarlanan kopyalarda bulunmaz.</string>
 </resources>

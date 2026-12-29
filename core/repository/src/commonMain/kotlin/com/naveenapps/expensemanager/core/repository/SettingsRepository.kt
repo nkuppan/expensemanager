@@ -20,6 +20,14 @@ interface SettingsRepository {
 
     suspend fun setCategories(categories: List<String>?): Resource<Boolean>
 
+    /**
+     * Ids of the tags picked in the filter; empty when not filtering by tag. May still hold a
+     * deleted tag, so read the filter through GetSelectedTagsUseCase.
+     */
+    fun getTags(): Flow<List<String>?>
+
+    suspend fun setTags(tags: List<String>?): Resource<Boolean>
+
     fun isPreloaded(): Flow<Boolean>
 
     suspend fun setPreloaded(preloaded: Boolean): Resource<Boolean>

@@ -19,6 +19,7 @@ import com.naveenapps.expensemanager.feature.language.di.LanguageViewModelModule
 import com.naveenapps.expensemanager.feature.onboarding.di.OnboardingViewModelModule
 import com.naveenapps.expensemanager.feature.reminder.di.ReminderViewModelModule
 import com.naveenapps.expensemanager.feature.settings.di.SettingsViewModelModule
+import com.naveenapps.expensemanager.feature.tag.di.TagViewModelModule
 import com.naveenapps.expensemanager.feature.theme.di.ThemeViewModelModule
 import com.naveenapps.expensemanager.feature.transaction.di.TransactionViewModelModule
 import org.koin.core.module.dsl.viewModel
@@ -48,6 +49,7 @@ val ViewModelModule = module {
         TransactionViewModelModule,
         OnboardingViewModelModule,
         SettingsViewModelModule,
+        TagViewModelModule,
         ThemeViewModelModule,
         LanguageViewModelModule,
         ExportViewModelModule,

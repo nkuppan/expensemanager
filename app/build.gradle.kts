@@ -222,6 +222,7 @@ dependencies {
     implementation(project(":feature:analysis"))
     implementation(project(":feature:budget"))
     implementation(project(":feature:debt"))
+    implementation(project(":feature:tag"))
     implementation(project(":feature:category"))
     implementation(project(":feature:dashboard"))
     // The shared app shell: App(), the NavHost and Home (OpenSpec change add-shared-app-shell).

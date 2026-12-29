@@ -27,4 +27,5 @@
     <string name="export_label_to_account">किस खाते में</string>
     <string name="export_label_amount">राशि</string>
     <string name="export_label_notes">नोट्स</string>
+    <string name="export_label_tags">टैग</string>
 </resources>

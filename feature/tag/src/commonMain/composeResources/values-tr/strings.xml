@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Etiketler</string>
+    <string name="tag_add">Etiket ekle</string>
+    <string name="tag_rename">Etiketi yeniden adlandır</string>
+    <string name="tag_name">Etiket adı</string>
+    <string name="tag_name_taken">Bu adda bir etiketiniz zaten var</string>
+    <string name="tag_delete">Sil: %1$s</string>
+    <string name="tag_delete_message">“%1$s” işlemlerinizden kaldırılacak. İşlemlerin kendisi kalır.</string>
+    <string name="tag_empty_title">Henüz etiket yok</string>
+    <string name="tag_empty_message">Bir gezi, proje veya kişi gibi, farklı kategorilerdeki işlemleri gruplamak için etiketleri kullanın.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d işlem</item>
+        <item quantity="other">%1$d işlem</item>
+    </plurals>
+    <string name="cancel">İptal</string>
+    <string name="save">Kaydet</string>
+    <string name="error_save_failed">Kaydedilemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_failed">Silinemedi. Lütfen tekrar deneyin.</string>
+</resources>

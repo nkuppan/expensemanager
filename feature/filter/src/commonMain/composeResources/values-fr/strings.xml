@@ -24,4 +24,5 @@
     <string name="date_range_this_month">Ce mois-ci</string>
     <string name="date_range_this_year">Cette année</string>
     <string name="date_range_all_time">Toute la période</string>
+    <string name="tags">Étiquettes</string>
 </resources>

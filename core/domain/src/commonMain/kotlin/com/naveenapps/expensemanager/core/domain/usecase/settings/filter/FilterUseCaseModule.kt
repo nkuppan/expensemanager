@@ -14,6 +14,8 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.dateran
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeForwardUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SaveDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SetDateRangesUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.UpdateSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.GetSelectedTransactionTypesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.UpdateSelectedTransactionTypesUseCase
 import org.koin.dsl.module
@@ -36,6 +38,15 @@ val FilterUseCaseModule = module {
         )
     }
     single { UpdateSelectedAccountUseCase(get()) }
+
+    // Tag use cases
+    single {
+        GetSelectedTagsUseCase(
+            settingsRepository = get(),
+            tagRepository = get(),
+        )
+    }
+    single { UpdateSelectedTagsUseCase(get()) }
 
     // Date range use cases
     single { GetAllDateRangeUseCase(get()) }

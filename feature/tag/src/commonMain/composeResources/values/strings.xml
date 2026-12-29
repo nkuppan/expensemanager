@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Tags</string>
+    <string name="tag_add">Add tag</string>
+    <string name="tag_rename">Rename tag</string>
+    <string name="tag_name">Tag name</string>
+    <string name="tag_name_taken">You already have a tag with this name</string>
+    <string name="tag_delete">Delete %1$s</string>
+    <string name="tag_delete_message">“%1$s” will be removed from your transactions. The transactions themselves stay.</string>
+    <string name="tag_empty_title">No tags yet</string>
+    <string name="tag_empty_message">Use tags to group transactions across categories, such as a trip, a project or a person.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d transaction</item>
+        <item quantity="other">%1$d transactions</item>
+    </plurals>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="error_save_failed">Couldn't save. Please try again.</string>
+    <string name="error_delete_failed">Couldn't delete. Please try again.</string>
+</resources>

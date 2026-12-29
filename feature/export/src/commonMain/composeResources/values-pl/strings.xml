@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Na konto</string>
     <string name="export_label_amount">Kwota</string>
     <string name="export_label_notes">Notatki</string>
+    <string name="export_label_tags">Tagi</string>
 </resources>

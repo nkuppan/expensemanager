@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Tags</string>
+    <string name="tag_add">Tag hinzufügen</string>
+    <string name="tag_rename">Tag umbenennen</string>
+    <string name="tag_name">Tag-Name</string>
+    <string name="tag_name_taken">Du hast bereits einen Tag mit diesem Namen</string>
+    <string name="tag_delete">%1$s löschen</string>
+    <string name="tag_delete_message">„%1$s“ wird von deinen Transaktionen entfernt. Die Transaktionen selbst bleiben erhalten.</string>
+    <string name="tag_empty_title">Noch keine Tags</string>
+    <string name="tag_empty_message">Mit Tags gruppierst du Transaktionen über Kategorien hinweg, z. B. für eine Reise, ein Projekt oder eine Person.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d Transaktion</item>
+        <item quantity="other">%1$d Transaktionen</item>
+    </plurals>
+    <string name="cancel">Abbrechen</string>
+    <string name="save">Speichern</string>
+    <string name="error_save_failed">Speichern fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="error_delete_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
+</resources>

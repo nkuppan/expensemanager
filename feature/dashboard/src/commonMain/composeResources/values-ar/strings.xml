@@ -89,6 +89,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">عرض المزيد (%1$d)</string>
     <string name="notification_see_less">عرض أقل</string>
+    <string-array name="whats_new_1_4_43">
+        <item>جديد: الوسوم. أضف وسومًا مثل «رحلة» أو «العمل» إلى المعاملات لتجميعها من فئات مختلفة</item>
+        <item>صفِّ حسب الوسم لرؤية إجمالياته في الرئيسية والتحليل، أو ابحث عنه في معاملاتك</item>
+        <item>أعد تسمية الوسوم أو احذفها من الإعدادات. وتظهر أيضًا في ملفات CSV وPDF المصدّرة</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>تعرض تنبيهات الميزانية اسم ميزانيتك مجددًا بدلًا من رمز مثل «ThisMonth»</item>
         <item>إصلاح تعطل في قائمة الحسابات للحسابات التي أُنشئت في أقدم إصدارات التطبيق</item>

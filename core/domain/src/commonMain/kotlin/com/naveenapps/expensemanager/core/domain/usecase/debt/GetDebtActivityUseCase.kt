@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.core.domain.usecase.debt
 
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.model.Account
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.DebtEntry
@@ -25,19 +26,21 @@ data class DebtActivityFilter(
     val accounts: List<String>,
     /** Null for all dates. */
     val range: LongRange?,
+    val tags: List<String> = emptyList(),
 )
 
 /**
  * Debt entries that moved money in an account, so the Transactions list can explain why an
  * account's balance changed ("Lent to Ravi · Cash"). They follow the same account filter and
- * period; they have no category or transaction type, so they're hidden while either of those
- * filters is on. Entries that didn't touch an account aren't listed (nothing to explain).
+ * period; they have no category, transaction type or tags, so they're hidden while one of
+ * those filters is on. Entries that didn't touch an account aren't listed (nothing to explain).
  */
 class GetDebtActivityUseCase(
     private val debtRepository: DebtRepository,
     private val accountRepository: AccountRepository,
     private val settingsRepository: SettingsRepository,
     private val getDateRangeUseCase: GetDateRangeUseCase,
+    private val getSelectedTagsUseCase: GetSelectedTagsUseCase,
 ) {
 
     /** [allTime]: ignore the selected period (search looks across all dates). */
@@ -52,11 +55,13 @@ class GetDebtActivityUseCase(
             settingsRepository.getCategories(),
             settingsRepository.getAccounts(),
             getDateRangeUseCase.invoke(),
-        ) { types, categories, accounts, dateRange ->
+            getSelectedTagsUseCase.invoke(),
+        ) { types, categories, accounts, dateRange, tags ->
             DebtActivityFilter(
                 transactionTypes = types.orEmpty(),
                 categories = categories.orEmpty(),
                 accounts = accounts.orEmpty(),
+                tags = tags.map { it.id },
                 range = if (allTime || dateRange.type == DateRangeType.ALL || dateRange.dateRanges.size < 2) {
                     null
                 } else {
@@ -77,7 +82,7 @@ class GetDebtActivityUseCase(
 
 /** Which entries the filters let through (pure, for tests). */
 fun filterDebtActivity(entries: List<DebtEntry>, filter: DebtActivityFilter): List<DebtEntry> {
-    if (filter.transactionTypes.isNotEmpty() || filter.categories.isNotEmpty()) return emptyList()
+    if (filter.transactionTypes.isNotEmpty() || filter.categories.isNotEmpty() || filter.tags.isNotEmpty()) return emptyList()
     return entries.filter { entry ->
         val accountId = entry.accountId ?: return@filter false
         (filter.accounts.isEmpty() || accountId in filter.accounts) &&

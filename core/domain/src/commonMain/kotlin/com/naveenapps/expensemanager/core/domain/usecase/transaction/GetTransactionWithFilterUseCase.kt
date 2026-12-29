@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.core.domain.usecase.transaction
 
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.model.DateRangeType
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
@@ -15,9 +16,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 
 class GetTransactionWithFilterUseCase(
@@ -25,6 +28,7 @@ class GetTransactionWithFilterUseCase(
     private val categoryRepository: CategoryRepository,
     private val settingsRepository: SettingsRepository,
     private val getDateRangeUseCase: GetDateRangeUseCase,
+    private val getSelectedTagsUseCase: GetSelectedTagsUseCase,
     private val transactionRepository: TransactionRepository,
     sharingScope: CoroutineScope,
 ) {
@@ -38,11 +42,7 @@ class GetTransactionWithFilterUseCase(
     private val selectedPeriod: SharedFlow<List<Transaction>?> = filterValues()
         .flatMapLatest { filter ->
             if (filter.dateRangeType == DateRangeType.ALL) {
-                transactionRepository.getAllFilteredTransaction(
-                    filter.accounts,
-                    filter.categories,
-                    filter.transactionTypes,
-                )
+                queryAllDates(filter)
             } else {
                 query(filter, filter.filterRange[0], filter.filterRange[1])
             }
@@ -57,21 +57,15 @@ class GetTransactionWithFilterUseCase(
     operator fun invoke(): Flow<List<Transaction>?> = selectedPeriod
 
     /**
-     * Same account / category / type filters as [invoke], but over all dates. Used by search, so
+     * Same account / category / type / tag filters as [invoke], but over all dates. Used by search, so
      * looking for "rent" finds every month's rent, not only the selected period's.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun allTime(): Flow<List<Transaction>?> = filterValues().flatMapLatest { filter ->
-        transactionRepository.getAllFilteredTransaction(
-            filter.accounts,
-            filter.categories,
-            filter.transactionTypes,
-        )
-    }
+    fun allTime(): Flow<List<Transaction>?> = filterValues().flatMapLatest { filter -> queryAllDates(filter) }
 
     /**
      * The selected period next to the one before it, with the same account / category / type
-     * filters. Emits null when there's nothing to compare (the "All" range, or a future period).
+     * / tag filters. Emits null when there's nothing to compare (the "All" range, or a future period).
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun withPreviousPeriod(
@@ -97,15 +91,32 @@ class GetTransactionWithFilterUseCase(
         filter.transactionTypes,
         start,
         end,
-    )
+    ).withTags(filter.tags)
 
-    /** The current filter selection (date range, accounts, categories, types). */
+    private fun queryAllDates(filter: FilterValue) = transactionRepository.getAllFilteredTransaction(
+        filter.accounts,
+        filter.categories,
+        filter.transactionTypes,
+    ).withTags(filter.tags)
+
+    // Transactions with at least one of the picked tags, as picking several accounts or categories
+    // widens the list too. Done here rather than in SQL because the rows already carry their tags,
+    // and "no tag filter" (nearly always) then costs nothing.
+    private fun Flow<List<Transaction>?>.withTags(tags: Set<String>): Flow<List<Transaction>?> = if (tags.isEmpty()) {
+        this
+    } else {
+        map { transactions -> transactions?.filter { transaction -> transaction.tags.any { it.id in tags } } }
+    }
+
+    /** The current filter selection (date range, accounts, categories, types, tags). */
     private fun filterValues(): Flow<FilterValue> = combine(
         settingsRepository.getTransactionTypes(),
         settingsRepository.getCategories(),
         settingsRepository.getAccounts(),
         getDateRangeUseCase.invoke(),
-    ) { selectedTransactionTypes, selectedCategories, selectedAccounts, dateRangeModel ->
+        // Ids only, so renaming a tag doesn't run every query again.
+        getSelectedTagsUseCase.invoke().map { tags -> tags.map { it.id }.toSet() }.distinctUntilChanged(),
+    ) { selectedTransactionTypes, selectedCategories, selectedAccounts, dateRangeModel, selectedTags ->
 
         val transactionTypes: List<Int> = if (selectedTransactionTypes.isNullOrEmpty()) {
             TransactionType.entries.map { it.ordinal }
@@ -131,6 +142,7 @@ class GetTransactionWithFilterUseCase(
             accounts,
             categories,
             transactionTypes,
+            selectedTags,
         )
     }
 }
@@ -147,4 +159,6 @@ data class FilterValue(
     val accounts: List<String>,
     val categories: List<String>,
     val transactionTypes: List<Int>,
+    /** Ids of the picked tags; empty when not filtering by tag. */
+    val tags: Set<String> = emptySet(),
 )

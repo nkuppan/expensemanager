@@ -9,11 +9,15 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.account.UpdateSelectedAccountUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.category.GetSelectedCategoriesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.category.UpdateSelectedCategoryUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.UpdateSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.GetSelectedTransactionTypesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.UpdateSelectedTransactionTypesUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.GetTagsUseCase
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Category
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.model.toAccountUiModel
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
@@ -37,6 +41,9 @@ class FilterTypeSelectionViewModel(
     private val updateSelectedTransactionTypesUseCase: UpdateSelectedTransactionTypesUseCase,
     private val updateSelectedCategoryUseCase: UpdateSelectedCategoryUseCase,
     private val updateSelectedAccountUseCase: UpdateSelectedAccountUseCase,
+    getTagsUseCase: GetTagsUseCase,
+    getSelectedTagsUseCase: GetSelectedTagsUseCase,
+    private val updateSelectedTagsUseCase: UpdateSelectedTagsUseCase,
     private val analyticsRepository: AnalyticsRepository,
 ) : ViewModel() {
 
@@ -74,6 +81,14 @@ class FilterTypeSelectionViewModel(
             _state.update { it.copy(selectedCategories = categories) }
         }.launchIn(viewModelScope)
 
+        getSelectedTagsUseCase.invoke().onEach { tags ->
+            _state.update { it.copy(selectedTags = tags) }
+        }.launchIn(viewModelScope)
+
+        getTagsUseCase.invoke().onEach { tags ->
+            _state.update { it.copy(tags = tags) }
+        }.launchIn(viewModelScope)
+
         getAllCategoryUseCase.invoke().onEach { categories ->
             _state.update { it.copy(categories = categories) }
         }.launchIn(viewModelScope)
@@ -107,15 +122,23 @@ class FilterTypeSelectionViewModel(
         }
     }
 
+    private fun setTag(tag: Tag) {
+        _state.update {
+            it.copy(selectedTags = it.selectedTags.addOrRemove(tag))
+        }
+    }
+
     private fun saveChanges() {
         viewModelScope.launch {
             val transactionTypes = state.value.selectedTransactionTypes
             val selectedAccount = state.value.selectedAccounts.map { it.id }
             val selectedCategories = state.value.selectedCategories.map { it.id }
+            val selectedTags = state.value.selectedTags.map { it.id }
 
             updateSelectedTransactionTypesUseCase(transactionTypes)
             updateSelectedAccountUseCase(selectedAccount)
             updateSelectedCategoryUseCase(selectedCategories)
+            updateSelectedTagsUseCase(selectedTags)
 
             // How many of each were picked (0 = not filtered by it); never which ones.
             analyticsRepository.logEvent(
@@ -126,6 +149,7 @@ class FilterTypeSelectionViewModel(
                         .ifEmpty { "all" },
                     AnalyticsParams.ACCOUNT_COUNT to selectedAccount.size.toString(),
                     AnalyticsParams.CATEGORY_COUNT to selectedCategories.size.toString(),
+                    AnalyticsParams.TAG_COUNT to selectedTags.size.toString(),
                 ),
             )
             _event.send(FilterTypeEvent.Saved)
@@ -136,6 +160,7 @@ class FilterTypeSelectionViewModel(
         when (action) {
             is FilterTypeAction.SelectAccount -> setAccount(action.account)
             is FilterTypeAction.SelectCategory -> setCategory(action.category)
+            is FilterTypeAction.SelectTag -> setTag(action.tag)
             is FilterTypeAction.SelectTransactionType -> setTransactionTypes(action.transactionType)
             FilterTypeAction.SaveChanges -> saveChanges()
             FilterTypeAction.ClearAll -> clearAllSelection()
@@ -148,6 +173,7 @@ class FilterTypeSelectionViewModel(
                 selectedCategories = emptyList(),
                 selectedAccounts = emptyList(),
                 selectedTransactionTypes = emptyList(),
+                selectedTags = emptyList(),
             )
         }
     }
@@ -181,4 +207,10 @@ fun List<Category>.addOrRemove(category: Category): List<Category> {
         finalList.add(category)
     }
     return finalList
+}
+
+fun List<Tag>.addOrRemove(tag: Tag): List<Tag> = if (fastAny { it.id == tag.id }) {
+    filter { it.id != tag.id }
+} else {
+    this + tag
 }

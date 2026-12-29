@@ -132,4 +132,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
     <string name="error_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
+    <string name="tags">Tag</string>
+    <string name="tag_add">Tambah tag</string>
+    <string name="tag_create">Buat “%1$s”</string>
+    <string name="tag_search_or_create">Cari atau buat tag</string>
+    <string name="tags_not_repeated">Tag hanya berlaku untuk entri ini. Salinan berulang tidak akan memilikinya.</string>
 </resources>

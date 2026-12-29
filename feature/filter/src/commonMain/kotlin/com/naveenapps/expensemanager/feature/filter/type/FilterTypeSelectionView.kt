@@ -53,6 +53,7 @@ import com.naveenapps.expensemanager.feature.filter.resources.clear_all
 import com.naveenapps.expensemanager.feature.filter.resources.filter_type_transfer
 import com.naveenapps.expensemanager.feature.filter.resources.filters
 import com.naveenapps.expensemanager.feature.filter.resources.filters_selected
+import com.naveenapps.expensemanager.feature.filter.resources.tags
 import com.naveenapps.expensemanager.feature.filter.resources.transaction_type
 import kotlin.time.Clock
 import org.jetbrains.compose.resources.painterResource
@@ -101,9 +102,7 @@ internal fun FilterSelectionView(
                 role = EmTextRole.SectionTitle,
             )
 
-            val totalSelected = state.selectedTransactionTypes.size +
-                state.selectedAccounts.size +
-                state.selectedCategories.size
+            val totalSelected = state.selectedCount
 
             if (totalSelected > 0) {
                 EmButton(
@@ -186,15 +185,35 @@ internal fun FilterSelectionView(
                 }
             }
 
+            // Tags — only once the user has some
+            if (state.tags.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(EmTheme.spacing.sm))
+
+                FilterSectionHeader(
+                    title = stringResource(FilterRes.string.tags),
+                    selectedCount = state.selectedTags.size,
+                )
+                FlowRow(
+                    modifier = Modifier.padding(horizontal = EmTheme.spacing.lg),
+                    horizontalArrangement = Arrangement.spacedBy(EmTheme.spacing.sm),
+                ) {
+                    state.tags.forEach { tag ->
+                        FilterChipView(
+                            selected = state.selectedTags.fastAny { it.id == tag.id },
+                            label = "#${tag.name}",
+                            onSelection = { onAction.invoke(FilterTypeAction.SelectTag(tag)) },
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(EmTheme.spacing.lg))
         }
 
         // Bottom action
         EmDivider()
 
-        val totalSelected = state.selectedTransactionTypes.size +
-            state.selectedAccounts.size +
-            state.selectedCategories.size
+        val totalSelected = state.selectedCount
 
         Row(
             modifier = Modifier

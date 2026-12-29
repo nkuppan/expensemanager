@@ -24,4 +24,5 @@
     <string name="date_range_this_month">Este mes</string>
     <string name="date_range_this_year">Este año</string>
     <string name="date_range_all_time">Todo el tiempo</string>
+    <string name="tags">Etiquetas</string>
 </resources>

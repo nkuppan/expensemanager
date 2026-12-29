@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">タグ</string>
+    <string name="tag_add">タグを追加</string>
+    <string name="tag_rename">タグ名を変更</string>
+    <string name="tag_name">タグ名</string>
+    <string name="tag_name_taken">同じ名前のタグがすでにあります</string>
+    <string name="tag_delete">%1$sを削除</string>
+    <string name="tag_delete_message">「%1$s」が取引から外されます。取引自体は残ります。</string>
+    <string name="tag_empty_title">タグはまだありません</string>
+    <string name="tag_empty_message">旅行、プロジェクト、人など、カテゴリをまたいで取引をまとめるにはタグを使います。</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="other">%1$d 件の取引</item>
+    </plurals>
+    <string name="cancel">キャンセル</string>
+    <string name="save">保存</string>
+    <string name="error_save_failed">保存できませんでした。もう一度お試しください。</string>
+    <string name="error_delete_failed">削除できませんでした。もう一度お試しください。</string>
+</resources>

@@ -79,6 +79,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">もっと見る (%1$d)</string>
     <string name="notification_see_less">閉じる</string>
+    <string-array name="whats_new_1_4_43">
+        <item>新機能：タグ。「旅行」「仕事」などのタグを付けて、カテゴリをまたいで取引をまとめられます</item>
+        <item>タグで絞り込むと、ホームと分析で合計を確認できます。取引の検索にも対応</item>
+        <item>タグの名前変更と削除は設定から。CSVとPDFのエクスポートにも含まれます</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>予算アラートに「ThisMonth」のようなコードではなく、予算名が再び表示されるようになりました</item>
         <item>アプリの最初期のバージョンで作成した口座で、口座一覧がクラッシュする問題を修正しました</item>

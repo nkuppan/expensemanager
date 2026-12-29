@@ -1,2 +1,3 @@
-• Budget alerts show your budget’s name again, instead of a code like “ThisMonth”
-• Fixed a crash on the accounts list for accounts created in the app’s earliest versions
+• New: tags. Add tags like “Goa trip” or “Office” to transactions to group them across categories
+• Filter by tag to see its totals on Home and in Analysis, or search for it in your transactions
+• Rename or delete tags in Settings. CSV and PDF exports include them too

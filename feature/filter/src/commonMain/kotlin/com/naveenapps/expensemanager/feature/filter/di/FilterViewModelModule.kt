@@ -19,6 +19,8 @@ val FilterViewModelModule = module {
             updateSelectedTransactionTypesUseCase = get(),
             updateSelectedCategoryUseCase = get(),
             updateSelectedAccountUseCase = get(),
+            getSelectedTagsUseCase = get(),
+            updateSelectedTagsUseCase = get(),
         )
     }
     viewModel {
@@ -39,6 +41,9 @@ val FilterViewModelModule = module {
             updateSelectedTransactionTypesUseCase = get(),
             updateSelectedCategoryUseCase = get(),
             updateSelectedAccountUseCase = get(),
+            getTagsUseCase = get(),
+            getSelectedTagsUseCase = get(),
+            updateSelectedTagsUseCase = get(),
             analyticsRepository = get(),
         )
     }

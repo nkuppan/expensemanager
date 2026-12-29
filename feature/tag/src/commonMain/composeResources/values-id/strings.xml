@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Tag</string>
+    <string name="tag_add">Tambah tag</string>
+    <string name="tag_rename">Ganti nama tag</string>
+    <string name="tag_name">Nama tag</string>
+    <string name="tag_name_taken">Anda sudah memiliki tag dengan nama ini</string>
+    <string name="tag_delete">Hapus %1$s</string>
+    <string name="tag_delete_message">“%1$s” akan dihapus dari transaksi Anda. Transaksinya tetap ada.</string>
+    <string name="tag_empty_title">Belum ada tag</string>
+    <string name="tag_empty_message">Gunakan tag untuk mengelompokkan transaksi lintas kategori, seperti perjalanan, proyek, atau orang.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="other">%1$d transaksi</item>
+    </plurals>
+    <string name="cancel">Batal</string>
+    <string name="save">Simpan</string>
+    <string name="error_save_failed">Tidak dapat menyimpan. Coba lagi.</string>
+    <string name="error_delete_failed">Tidak dapat menghapus. Coba lagi.</string>
+</resources>

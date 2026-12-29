@@ -182,6 +182,7 @@ internal fun CategoryDetailsContent(
                             notes = item.notes,
                             transactionType = item.transactionType,
                             isRecurring = item.isRecurring,
+                            tags = item.tags,
                             fromAccountName = item.fromAccountName,
                             fromAccountIcon = item.fromAccountIcon.name,
                             fromAccountColor = item.fromAccountIcon.backgroundColor,

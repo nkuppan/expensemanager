@@ -19,6 +19,5 @@
     <string name="total_income">Tổng thu nhập</string>
     <string name="total_expense">Tổng chi tiêu</string>
     <string name="net_balance">Số dư ròng</string>
-
-
+    <string name="tags">Thẻ</string>
 </resources>

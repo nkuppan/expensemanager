@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">टैग</string>
+    <string name="tag_add">टैग जोड़ें</string>
+    <string name="tag_rename">टैग का नाम बदलें</string>
+    <string name="tag_name">टैग का नाम</string>
+    <string name="tag_name_taken">इस नाम का टैग पहले से मौजूद है</string>
+    <string name="tag_delete">%1$s हटाएं</string>
+    <string name="tag_delete_message">“%1$s” आपके लेन-देन से हट जाएगा। लेन-देन बने रहेंगे।</string>
+    <string name="tag_empty_title">अभी कोई टैग नहीं</string>
+    <string name="tag_empty_message">अलग-अलग श्रेणियों के लेन-देन को एक साथ रखने के लिए टैग का उपयोग करें, जैसे कोई यात्रा, प्रोजेक्ट या व्यक्ति।</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d लेन-देन</item>
+        <item quantity="other">%1$d लेन-देन</item>
+    </plurals>
+    <string name="cancel">रद्द करें</string>
+    <string name="save">सेव करें</string>
+    <string name="error_save_failed">सेव नहीं हो सका। कृपया फिर से कोशिश करें।</string>
+    <string name="error_delete_failed">हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
+</resources>

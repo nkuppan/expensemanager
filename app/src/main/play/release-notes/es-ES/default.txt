@@ -1,2 +1,3 @@
-• Las alertas de presupuesto vuelven a mostrar el nombre de tu presupuesto en lugar de un código como «ThisMonth»
-• Corregido un cierre inesperado en la lista de cuentas con cuentas creadas en las primeras versiones de la app
+• Nuevo: etiquetas. Añade etiquetas como «Viaje» u «Oficina» para agrupar transacciones de distintas categorías
+• Filtra por etiqueta para ver sus totales en Inicio y Análisis, o búscala en tus transacciones
+• Cambia el nombre o elimina etiquetas en Ajustes. También aparecen en las exportaciones CSV y PDF

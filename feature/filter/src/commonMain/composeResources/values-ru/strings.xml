@@ -26,4 +26,5 @@
     <string name="date_range_this_month">Этот месяц</string>
     <string name="date_range_this_year">Этот год</string>
     <string name="date_range_all_time">Всё время</string>
+    <string name="tags">Метки</string>
 </resources>

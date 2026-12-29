@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Hedef Hesap</string>
     <string name="export_label_amount">Tutar</string>
     <string name="export_label_notes">Notlar</string>
+    <string name="export_label_tags">Etiketler</string>
 </resources>

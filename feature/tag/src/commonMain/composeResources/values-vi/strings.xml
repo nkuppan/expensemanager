@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Thẻ</string>
+    <string name="tag_add">Thêm thẻ</string>
+    <string name="tag_rename">Đổi tên thẻ</string>
+    <string name="tag_name">Tên thẻ</string>
+    <string name="tag_name_taken">Bạn đã có thẻ với tên này</string>
+    <string name="tag_delete">Xóa %1$s</string>
+    <string name="tag_delete_message">“%1$s” sẽ được gỡ khỏi các giao dịch của bạn. Các giao dịch vẫn được giữ lại.</string>
+    <string name="tag_empty_title">Chưa có thẻ nào</string>
+    <string name="tag_empty_message">Dùng thẻ để nhóm các giao dịch thuộc nhiều danh mục, chẳng hạn một chuyến đi, dự án hoặc một người.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="other">%1$d giao dịch</item>
+    </plurals>
+    <string name="cancel">Hủy</string>
+    <string name="save">Lưu</string>
+    <string name="error_save_failed">Không thể lưu. Vui lòng thử lại.</string>
+    <string name="error_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
+</resources>

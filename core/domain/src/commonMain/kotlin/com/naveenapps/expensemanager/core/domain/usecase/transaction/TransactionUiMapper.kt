@@ -24,4 +24,5 @@ fun Transaction.toTransactionUIModel(amount: Amount): TransactionUiItem = Transa
     toAccountIcon = this.toAccount?.storedIcon,
     categoryDefaultKey = this.category.defaultKey,
     isRecurring = this.isRecurringOccurrence,
+    tags = this.tags.map { it.name },
 )

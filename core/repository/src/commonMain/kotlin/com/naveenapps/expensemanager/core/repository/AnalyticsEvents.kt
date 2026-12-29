@@ -55,7 +55,7 @@ object AnalyticsEvents {
     /** Save tapped but refused (reason: same_account; a missing amount isn't reported). */
     const val TRANSACTION_SAVE_BLOCKED = "transaction_save_blocked"
 
-    /** Filters sheet applied (type list, account and category counts; never which ones). */
+    /** Filters sheet applied (type list, account, category and tag counts; never which ones). */
     const val FILTER_APPLIED = "filter_applied"
 
     /** Period picked in the date sheet (type: this_month, this_year, custom, ...). */
@@ -138,6 +138,11 @@ object AnalyticsEvents {
     const val BUDGET_EDITED = "budget_edited"
     const val BUDGET_DELETED = "budget_deleted"
 
+    // Tags (never their names). `source` of a new tag: form / tags_page.
+    const val TAG_CREATED = "tag_created"
+    const val TAG_RENAMED = "tag_renamed"
+    const val TAG_DELETED = "tag_deleted"
+
     // Debt ledger (never amounts or names). type: lent / borrowed / received / paid.
     const val DEBT_ENTRY_SAVED = "debt_entry_saved"
     const val DEBT_ENTRY_DELETED = "debt_entry_deleted"
@@ -197,6 +202,9 @@ object AnalyticsParams {
     const val COUNTRY = "country"
     const val ACCOUNT_COUNT = "account_count"
     const val CATEGORY_COUNT = "category_count"
+
+    /** Tags on a new transaction, or picked in the filter (0 = none). */
+    const val TAG_COUNT = "tag_count"
 
     /** Debt entry: "true" when it moved money in one of the user's accounts. */
     const val LINKED_ACCOUNT = "linked_account"

@@ -127,4 +127,6 @@
     <string name="time_format">Format waktu</string>
     <string name="time_format_12_hour">12 jam</string>
     <string name="time_format_24_hour">24 jam</string>
+    <string name="tags_setting">Tag</string>
+    <string name="tags_setting_message">Kelompokkan transaksi lintas kategori</string>
 </resources>

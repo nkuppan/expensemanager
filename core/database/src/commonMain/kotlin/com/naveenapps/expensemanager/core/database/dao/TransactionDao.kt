@@ -8,6 +8,7 @@ import androidx.room3.Transaction
 import androidx.room3.Update
 import com.naveenapps.expensemanager.core.database.entity.AccountEntity
 import com.naveenapps.expensemanager.core.database.entity.FrequentTransactionRow
+import com.naveenapps.expensemanager.core.database.entity.TagEntity
 import com.naveenapps.expensemanager.core.database.entity.TransactionAttachmentEntity
 import com.naveenapps.expensemanager.core.database.entity.TransactionEntity
 import com.naveenapps.expensemanager.core.database.entity.TransactionRelation
@@ -27,7 +28,7 @@ interface TransactionDao : BaseDao<TransactionEntity> {
     suspend fun findEntityById(id: String): TransactionEntity?
 
     // @Transaction is required here (not just on writes) because TransactionRelation embeds
-    // multiple @Relation fields (category, fromAccount, toAccount, attachments). Room fetches
+    // multiple @Relation fields (category, fromAccount, toAccount, attachments, tags). Room fetches
     // each relation via a separate sub-query and stitches the results back onto the parent rows
     // using a key->list map; without @Transaction that stitching isn't atomic with the main
     // query, so a concurrent write (e.g. attachments being deleted/reinserted on save) between
@@ -135,12 +136,36 @@ interface TransactionDao : BaseDao<TransactionEntity> {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTransactionAttachment(attachmentEntity: TransactionAttachmentEntity): Long
 
+    @Query(
+        """
+        SELECT tag.* FROM tag
+        INNER JOIN transaction_tag ON transaction_tag.tag_id = tag.id
+        WHERE transaction_tag.transaction_id = :transactionId
+        ORDER BY tag.name COLLATE NOCASE ASC
+        """,
+    )
+    suspend fun getTransactionTags(transactionId: String): List<TagEntity>
+
+    @Query("DELETE FROM transaction_tag WHERE transaction_id = :transactionId")
+    suspend fun removeTransactionTags(transactionId: String)
+
+    // Reads the ids back from `tag`, so a tag deleted meanwhile (a delete undone later, a form left
+    // open) is skipped instead of failing the whole save on its foreign key.
+    @Query(
+        """
+        INSERT OR IGNORE INTO transaction_tag (transaction_id, tag_id)
+        SELECT :transactionId, id FROM tag WHERE id IN(:tagIds)
+        """,
+    )
+    suspend fun insertTransactionTags(transactionId: String, tagIds: List<String>)
+
     @Transaction
     suspend fun insertTransaction(
         transactionEntity: TransactionEntity,
         amountToDetect: Double,
         isTransfer: Boolean,
         attachmentPaths: List<String> = emptyList(),
+        tagIds: List<String> = emptyList(),
     ): Long {
         val id = insert(transactionEntity)
         if (id != -1L) {
@@ -154,6 +179,7 @@ interface TransactionDao : BaseDao<TransactionEntity> {
                     ),
                 )
             }
+            insertTransactionTags(transactionEntity.id, tagIds)
             val accountEntity = findAccountById(transactionEntity.fromAccountId)
             if (accountEntity != null) {
                 updateAccount(
@@ -229,7 +255,7 @@ interface TransactionDao : BaseDao<TransactionEntity> {
 
     /**
      * Atomically updates a transaction: reverses the previously stored amount from the old
-     * account(s), writes the new row and attachments, then applies the new amount.
+     * account(s), writes the new row, attachments and tags, then applies the new amount.
      */
     @Transaction
     suspend fun updateTransaction(
@@ -237,6 +263,7 @@ interface TransactionDao : BaseDao<TransactionEntity> {
         amountToDetect: Double,
         isTransfer: Boolean,
         attachmentPaths: List<String> = emptyList(),
+        tagIds: List<String> = emptyList(),
     ) {
         removePreviousEnteredAmount(transactionEntity)
         update(transactionEntity)
@@ -252,6 +279,9 @@ interface TransactionDao : BaseDao<TransactionEntity> {
                 ),
             )
         }
+
+        removeTransactionTags(transactionEntity.id)
+        insertTransactionTags(transactionEntity.id, tagIds)
 
         val accountEntity = findAccountById(transactionEntity.fromAccountId)
         if (accountEntity != null) {

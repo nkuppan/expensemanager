@@ -133,4 +133,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">सेव नहीं हो सका। कृपया फिर से कोशिश करें।</string>
     <string name="error_delete_failed">हटाया नहीं जा सका। कृपया फिर से कोशिश करें।</string>
+    <string name="tags">टैग</string>
+    <string name="tag_add">टैग जोड़ें</string>
+    <string name="tag_create">“%1$s” बनाएं</string>
+    <string name="tag_search_or_create">टैग खोजें या बनाएं</string>
+    <string name="tags_not_repeated">टैग केवल इसी एंट्री पर रहेंगे। दोहराई गई प्रतियों में ये नहीं होंगे।</string>
 </resources>

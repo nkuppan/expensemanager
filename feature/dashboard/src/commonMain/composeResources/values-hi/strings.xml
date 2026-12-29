@@ -81,6 +81,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">और देखें (%1$d)</string>
     <string name="notification_see_less">कम देखें</string>
+    <string-array name="whats_new_1_4_43">
+        <item>नया: टैग। अलग-अलग श्रेणियों के लेन-देन को साथ रखने के लिए “गोवा ट्रिप” या “ऑफ़िस” जैसे टैग जोड़ें</item>
+        <item>होम और विश्लेषण में किसी टैग का कुल योग देखने के लिए उससे फ़िल्टर करें, या लेन-देन में उसे खोजें</item>
+        <item>सेटिंग्स में टैग का नाम बदलें या उन्हें हटाएं। CSV और PDF एक्सपोर्ट में भी टैग शामिल हैं</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>बजट अलर्ट में अब फिर से आपके बजट का नाम दिखता है, “ThisMonth” जैसा कोड नहीं</item>
         <item>ऐप के शुरुआती वर्ज़न में बनाए गए खातों से खातों की सूची में होने वाला क्रैश ठीक किया गया</item>

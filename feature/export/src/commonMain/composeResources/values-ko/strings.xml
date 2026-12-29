@@ -27,4 +27,5 @@
     <string name="export_label_to_account">입금 계좌</string>
     <string name="export_label_amount">금액</string>
     <string name="export_label_notes">메모</string>
+    <string name="export_label_tags">태그</string>
 </resources>

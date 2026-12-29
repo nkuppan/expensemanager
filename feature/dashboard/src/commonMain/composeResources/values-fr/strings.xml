@@ -83,6 +83,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Voir plus (%1$d)</string>
     <string name="notification_see_less">Voir moins</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Nouveau : les étiquettes. Ajoutez « Voyage » ou « Bureau » à vos transactions pour les regrouper entre catégories</item>
+        <item>Filtrez par étiquette pour voir ses totaux dans l’accueil et l’analyse, ou recherchez-la dans vos transactions</item>
+        <item>Renommez ou supprimez les étiquettes dans les Paramètres. Les exports CSV et PDF les incluent aussi</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Les alertes de budget affichent à nouveau le nom de votre budget au lieu d’un code comme « ThisMonth »</item>
         <item>Correction d’un plantage de la liste des comptes pour les comptes créés dans les toutes premières versions de l’app</item>

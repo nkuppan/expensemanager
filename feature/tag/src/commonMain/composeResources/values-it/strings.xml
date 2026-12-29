@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Etichette</string>
+    <string name="tag_add">Aggiungi etichetta</string>
+    <string name="tag_rename">Rinomina etichetta</string>
+    <string name="tag_name">Nome dell'etichetta</string>
+    <string name="tag_name_taken">Hai già un'etichetta con questo nome</string>
+    <string name="tag_delete">Elimina %1$s</string>
+    <string name="tag_delete_message">«%1$s» verrà rimossa dalle tue transazioni. Le transazioni restano.</string>
+    <string name="tag_empty_title">Ancora nessuna etichetta</string>
+    <string name="tag_empty_message">Usa le etichette per raggruppare transazioni di categorie diverse, come un viaggio, un progetto o una persona.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d transazione</item>
+        <item quantity="many">%1$d transazioni</item>
+        <item quantity="other">%1$d transazioni</item>
+    </plurals>
+    <string name="cancel">Annulla</string>
+    <string name="save">Salva</string>
+    <string name="error_save_failed">Impossibile salvare. Riprova.</string>
+    <string name="error_delete_failed">Impossibile eliminare. Riprova.</string>
+</resources>

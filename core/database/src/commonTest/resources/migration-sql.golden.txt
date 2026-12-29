@@ -179,3 +179,12 @@ CREATE INDEX IF NOT EXISTS `index_budget_account_relation_budget_id` ON `budget_
 ;;
 CREATE INDEX IF NOT EXISTS `index_budget_account_relation_account_id` ON `budget_account_relation` (`account_id`)
 ;;
+=== 13 -> 14
+CREATE TABLE IF NOT EXISTS `tag` (`id` TEXT NOT NULL, `name` TEXT NOT NULL, `created_on` INTEGER NOT NULL, `updated_on` INTEGER NOT NULL, PRIMARY KEY(`id`))
+;;
+CREATE TABLE IF NOT EXISTS `transaction_tag` (`transaction_id` TEXT NOT NULL, `tag_id` TEXT NOT NULL, PRIMARY KEY(`transaction_id`, `tag_id`), FOREIGN KEY(`transaction_id`) REFERENCES `transaction`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE, FOREIGN KEY(`tag_id`) REFERENCES `tag`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)
+;;
+CREATE INDEX IF NOT EXISTS `index_transaction_tag_transaction_id` ON `transaction_tag` (`transaction_id`)
+;;
+CREATE INDEX IF NOT EXISTS `index_transaction_tag_tag_id` ON `transaction_tag` (`tag_id`)
+;;

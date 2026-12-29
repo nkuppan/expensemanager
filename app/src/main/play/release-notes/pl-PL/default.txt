@@ -1,2 +1,3 @@
-• Alerty budżetu znów pokazują nazwę budżetu zamiast kodu takiego jak „ThisMonth”
-• Naprawiono awarię listy kont dla kont utworzonych w najwcześniejszych wersjach aplikacji
+• Nowość: tagi. Dodaj tagi takie jak „Wyjazd” lub „Biuro”, aby grupować transakcje z różnych kategorii
+• Filtruj po tagu, aby zobaczyć sumy na stronie głównej i w analizie, lub wyszukaj go w transakcjach
+• Zmieniaj nazwy i usuwaj tagi w Ustawieniach. Eksport CSV i PDF też je zawiera

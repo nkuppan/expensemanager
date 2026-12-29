@@ -81,6 +81,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mehr anzeigen (%1$d)</string>
     <string name="notification_see_less">Weniger anzeigen</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Neu: Tags. Gruppiere Transaktionen über Kategorien hinweg, z. B. mit „Urlaub“ oder „Büro“</item>
+        <item>Nach Tag filtern und die Summen unter „Start“ und „Analyse“ sehen, oder in den Transaktionen danach suchen</item>
+        <item>Tags in den Einstellungen umbenennen oder löschen. Auch CSV- und PDF-Exporte enthalten sie</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Budget-Hinweise zeigen wieder den Namen deines Budgets statt eines Codes wie „ThisMonth“</item>
         <item>Absturz in der Kontenliste bei Konten aus den ersten App-Versionen behoben</item>

@@ -134,4 +134,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Não foi possível guardar. Tente novamente.</string>
     <string name="error_delete_failed">Não foi possível eliminar. Tente novamente.</string>
+    <string name="tags">Etiquetas</string>
+    <string name="tag_add">Adicionar etiqueta</string>
+    <string name="tag_create">Criar “%1$s”</string>
+    <string name="tag_search_or_create">Encontrar ou criar uma etiqueta</string>
+    <string name="tags_not_repeated">As etiquetas ficam neste registo. As cópias repetidas não as terão.</string>
 </resources>

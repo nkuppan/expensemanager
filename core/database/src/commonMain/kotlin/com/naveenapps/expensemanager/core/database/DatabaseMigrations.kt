@@ -246,6 +246,34 @@ internal val MIGRATION_12_13 = object : Migration(12, 13) {
 }
 
 /**
+ * Adds transaction tags (OpenSpec change add-transaction-tags): `tag`, and `transaction_tag` linking
+ * tags to transactions. New tables only, so existing rows are untouched. Must match TagEntity and
+ * TransactionTagEntity exactly, indices included.
+ */
+internal val MIGRATION_13_14 = object : Migration(13, 14) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `tag` (" +
+                "`id` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`created_on` INTEGER NOT NULL, " +
+                "`updated_on` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `transaction_tag` (" +
+                "`transaction_id` TEXT NOT NULL, " +
+                "`tag_id` TEXT NOT NULL, " +
+                "PRIMARY KEY(`transaction_id`, `tag_id`), " +
+                "FOREIGN KEY(`transaction_id`) REFERENCES `transaction`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                "FOREIGN KEY(`tag_id`) REFERENCES `tag`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)",
+        )
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_transaction_tag_transaction_id` ON `transaction_tag` (`transaction_id`)")
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_transaction_tag_tag_id` ON `transaction_tag` (`tag_id`)")
+    }
+}
+
+/**
  * Every migration, oldest first. The database builder and the migration tests both use this list,
  * so a new migration can't be registered in one place and forgotten in the other.
  */
@@ -262,4 +290,5 @@ internal val ALL_MIGRATIONS = arrayOf(
     MIGRATION_10_11,
     MIGRATION_11_12,
     MIGRATION_12_13,
+    MIGRATION_13_14,
 )

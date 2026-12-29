@@ -85,6 +85,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Pokaż więcej (%1$d)</string>
     <string name="notification_see_less">Pokaż mniej</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Nowość: tagi. Dodaj tagi takie jak „Wyjazd” lub „Biuro”, aby grupować transakcje z różnych kategorii</item>
+        <item>Filtruj po tagu, aby zobaczyć sumy na stronie głównej i w analizie, lub wyszukaj go w transakcjach</item>
+        <item>Zmieniaj nazwy i usuwaj tagi w Ustawieniach. Eksport CSV i PDF też je zawiera</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Alerty budżetu znów pokazują nazwę budżetu zamiast kodu takiego jak „ThisMonth”</item>
         <item>Naprawiono awarię listy kont dla kont utworzonych w najwcześniejszych wersjach aplikacji</item>

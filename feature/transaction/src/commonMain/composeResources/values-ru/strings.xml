@@ -135,4 +135,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
     <string name="error_delete_failed">Не удалось удалить. Попробуйте ещё раз.</string>
+    <string name="tags">Метки</string>
+    <string name="tag_add">Добавить метку</string>
+    <string name="tag_create">Создать «%1$s»</string>
+    <string name="tag_search_or_create">Найти или создать метку</string>
+    <string name="tags_not_repeated">Метки останутся только у этой записи. В повторяющихся копиях их не будет.</string>
 </resources>

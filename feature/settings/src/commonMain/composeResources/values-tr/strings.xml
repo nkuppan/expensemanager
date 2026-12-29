@@ -127,4 +127,6 @@
     <string name="time_format">Saat biçimi</string>
     <string name="time_format_12_hour">12 saat</string>
     <string name="time_format_24_hour">24 saat</string>
+    <string name="tags_setting">Etiketler</string>
+    <string name="tags_setting_message">Farklı kategorilerdeki işlemleri gruplayın</string>
 </resources>

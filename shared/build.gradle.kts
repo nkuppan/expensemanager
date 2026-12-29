@@ -78,6 +78,7 @@ kotlin {
             implementation(project(":feature:filter"))
             implementation(project(":feature:language"))
             implementation(project(":feature:settings"))
+            implementation(project(":feature:tag"))
             implementation(project(":feature:theme"))
             implementation(project(":feature:reminder"))
             implementation(project(":feature:onboarding"))

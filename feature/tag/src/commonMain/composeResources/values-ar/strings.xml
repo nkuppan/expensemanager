@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">الوسوم</string>
+    <string name="tag_add">إضافة وسم</string>
+    <string name="tag_rename">إعادة تسمية الوسم</string>
+    <string name="tag_name">اسم الوسم</string>
+    <string name="tag_name_taken">لديك وسم بهذا الاسم بالفعل</string>
+    <string name="tag_delete">حذف %1$s</string>
+    <string name="tag_delete_message">ستتم إزالة «%1$s» من معاملاتك. تبقى المعاملات نفسها كما هي.</string>
+    <string name="tag_empty_title">لا توجد وسوم بعد</string>
+    <string name="tag_empty_message">استخدم الوسوم لتجميع المعاملات من فئات مختلفة، مثل رحلة أو مشروع أو شخص.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="zero">%1$d معاملة</item>
+        <item quantity="one">معاملة واحدة</item>
+        <item quantity="two">معاملتان</item>
+        <item quantity="few">%1$d معاملات</item>
+        <item quantity="many">%1$d معاملة</item>
+        <item quantity="other">%1$d معاملة</item>
+    </plurals>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="error_save_failed">تعذّر الحفظ. يُرجى المحاولة مرة أخرى.</string>
+    <string name="error_delete_failed">تعذّر الحذف. يُرجى المحاولة مرة أخرى.</string>
+</resources>

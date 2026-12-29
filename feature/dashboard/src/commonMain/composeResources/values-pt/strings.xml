@@ -83,6 +83,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Ver mais (%1$d)</string>
     <string name="notification_see_less">Ver menos</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Novidade: etiquetas. Adicione “Viagem” ou “Escritório” às transações para as agrupar entre categorias</item>
+        <item>Filtre por etiqueta para ver os totais no Início e na Análise, ou pesquise-a nas transações</item>
+        <item>Mude o nome ou elimine etiquetas nas Definições. As exportações CSV e PDF também as incluem</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Os alertas de orçamento voltam a mostrar o nome do seu orçamento em vez de um código como “ThisMonth”</item>
         <item>Corrigido um travamento na lista de contas para contas criadas nas primeiras versões do app</item>

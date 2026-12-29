@@ -28,4 +28,5 @@
     <string name="date_range_this_month">هذا الشهر</string>
     <string name="date_range_this_year">هذا العام</string>
     <string name="date_range_all_time">كل الوقت</string>
+    <string name="tags">الوسوم</string>
 </resources>

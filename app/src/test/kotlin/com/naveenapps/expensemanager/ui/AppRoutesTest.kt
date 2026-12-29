@@ -56,6 +56,7 @@ class AppRoutesTest {
         "BudgetDetails",
         "TransactionCreate",
         "RecurringTransactionEdit",
+        "TagList",
         "DebtList",
         "DebtPerson",
         "DebtEntry",

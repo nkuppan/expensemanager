@@ -8,6 +8,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.debt.DebtUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.recurring.RecurringUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.settings.SettingsUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.FilterUseCaseModule
+import com.naveenapps.expensemanager.core.domain.usecase.tag.TagUseCaseModule
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.TransactionUseCaseModule
 import org.koin.dsl.module
 
@@ -22,5 +23,6 @@ val UseCaseModule = module {
         RecurringUseCaseModule,
         FilterUseCaseModule,
         DebtUseCaseModule,
+        TagUseCaseModule,
     )
 }

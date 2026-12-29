@@ -33,4 +33,6 @@ data class TransactionUiItem(
      * the person's name. It moved money in an account but isn't spending or income.
      */
     val debtKind: DebtEntryKind? = null,
+    /** Names of the transaction's tags, by name. */
+    val tags: List<String> = emptyList(),
 )

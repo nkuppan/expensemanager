@@ -1,2 +1,3 @@
-• Bütçe uyarıları artık “ThisMonth” gibi bir kod yerine yeniden bütçenizin adını gösteriyor
-• Uygulamanın ilk sürümlerinde oluşturulan hesaplarda hesap listesinin çökmesi düzeltildi
+• Yeni: etiketler. Farklı kategorilerdeki işlemleri gruplamak için “Tatil” veya “Ofis” gibi etiketler ekleyin
+• Toplamlarını Ana Sayfa ve Analiz’de görmek için etikete göre filtreleyin veya işlemlerinizde arayın
+• Etiketleri Ayarlar’dan yeniden adlandırın veya silin. CSV ve PDF dışa aktarımlarında da yer alır

@@ -19,6 +19,5 @@
     <string name="total_income">Einnahmen gesamt</string>
     <string name="total_expense">Ausgaben gesamt</string>
     <string name="net_balance">Nettosaldo</string>
-
-
+    <string name="tags">Tags</string>
 </resources>

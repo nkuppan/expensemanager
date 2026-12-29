@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Zu Konto</string>
     <string name="export_label_amount">Betrag</string>
     <string name="export_label_notes">Notizen</string>
+    <string name="export_label_tags">Tags</string>
 </resources>

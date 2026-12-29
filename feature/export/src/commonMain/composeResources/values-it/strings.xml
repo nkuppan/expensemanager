@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Al conto</string>
     <string name="export_label_amount">Importo</string>
     <string name="export_label_notes">Note</string>
+    <string name="export_label_tags">Etichette</string>
 </resources>

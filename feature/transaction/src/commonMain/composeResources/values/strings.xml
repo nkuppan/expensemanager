@@ -136,4 +136,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Couldn't save. Please try again.</string>
     <string name="error_delete_failed">Couldn't delete. Please try again.</string>
+    <string name="tags">Tags</string>
+    <string name="tag_add">Add tag</string>
+    <string name="tag_create">Create “%1$s”</string>
+    <string name="tag_search_or_create">Find or create a tag</string>
+    <string name="tags_not_repeated">Tags stay on this entry. Repeated copies won't have them.</string>
 </resources>

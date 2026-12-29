@@ -11,6 +11,7 @@ import com.naveenapps.expensemanager.feature.dashboard.resources.whats_new_1_4_3
 import com.naveenapps.expensemanager.feature.dashboard.resources.whats_new_1_4_36
 import com.naveenapps.expensemanager.feature.dashboard.resources.whats_new_1_4_39
 import com.naveenapps.expensemanager.feature.dashboard.resources.whats_new_1_4_41
+import com.naveenapps.expensemanager.feature.dashboard.resources.whats_new_1_4_43
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.StringArrayResource
 
@@ -31,6 +32,7 @@ data class WhatsNewRelease(
  * so nobody gets a dot for nothing.
  */
 val WHATS_NEW_RELEASES: List<WhatsNewRelease> = listOf(
+    WhatsNewRelease(version = "1.4.43", releasedOn = LocalDate(2026, 12, 31), items = Res.array.whats_new_1_4_43),
     WhatsNewRelease(version = "1.4.41", releasedOn = LocalDate(2026, 12, 28), items = Res.array.whats_new_1_4_41),
     WhatsNewRelease(version = "1.4.39", releasedOn = LocalDate(2026, 12, 13), items = Res.array.whats_new_1_4_39),
     WhatsNewRelease(version = "1.4.36", releasedOn = LocalDate(2026, 12, 3), items = Res.array.whats_new_1_4_36),

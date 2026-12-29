@@ -40,6 +40,7 @@ internal class AddFormJourney(private val startedAt: Long) {
         const val FIELD_DATE = "date"
         const val FIELD_NOTES = "notes"
         const val FIELD_ATTACHMENT = "attachment"
+        const val FIELD_TAGS = "tags"
         const val FIELD_REPEAT = "repeat"
         const val FIELD_QUICK_PICK = "quick_pick"
         const val FIELD_RECEIPT = "receipt"

@@ -141,6 +141,8 @@ class SettingsViewModel(
 
             SettingAction.OpenDebts -> appComposeNavigator.navigate(ExpenseManagerScreens.DebtList)
 
+            SettingAction.OpenTags -> appComposeNavigator.navigate(ExpenseManagerScreens.TagList)
+
             SettingAction.OpenBackup -> appComposeNavigator.navigate(ExpenseManagerScreens.AutoBackupScreen)
 
             SettingAction.OpenNotification -> openNotificationScreen()

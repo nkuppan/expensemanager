@@ -5,6 +5,7 @@ import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.TransactionType
 import kotlin.time.Instant
@@ -53,6 +54,12 @@ data class TransactionCreateState(
     val isReadingReceipt: Boolean = false,
     /** Categories used before for the receipt's payee, most used first; shown as chips. */
     val suggestedCategories: List<Category> = emptyList(),
+    /** Every tag, for the tag sheet. */
+    val tags: List<Tag> = emptyList(),
+    val selectedTags: List<Tag> = emptyList(),
+    val showTagSelection: Boolean = false,
+    /** What's typed in the tag sheet: narrows the list, or names a new tag. */
+    val tagQuery: String = "",
 )
 
 enum class AccountSelection {

@@ -14,6 +14,7 @@ class ExportLabelsParityTest {
     private val names = listOf(
         "exported_on", "total_transactions", "total_income", "total_expense", "net_balance", "date", "time",
         "transaction_type", "category", "category_type", "from_account", "account_type", "to_account", "amount", "notes",
+        "tags",
     )
 
     private fun strings(file: File): Map<String, String> = Regex("""<string name="([a-z_]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)

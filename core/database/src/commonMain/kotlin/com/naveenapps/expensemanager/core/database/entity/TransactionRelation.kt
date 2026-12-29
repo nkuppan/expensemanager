@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.core.database.entity
 
 import androidx.room3.Embedded
+import androidx.room3.Junction
 import androidx.room3.Relation
 
 data class TransactionRelation(
@@ -25,4 +26,14 @@ data class TransactionRelation(
         entityColumns = ["transaction_id"],
     )
     val attachmentEntities: List<TransactionAttachmentEntity>,
+    @Relation(
+        parentColumns = ["id"],
+        entityColumns = ["id"],
+        associateBy = Junction(
+            value = TransactionTagEntity::class,
+            parentColumns = ["transaction_id"],
+            entityColumns = ["tag_id"],
+        ),
+    )
+    val tagEntities: List<TagEntity>,
 )

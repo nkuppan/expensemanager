@@ -43,6 +43,7 @@ import com.naveenapps.expensemanager.feature.language.di.LanguageViewModelModule
 import com.naveenapps.expensemanager.feature.onboarding.di.OnboardingViewModelModule
 import com.naveenapps.expensemanager.feature.reminder.di.ReminderViewModelModule
 import com.naveenapps.expensemanager.feature.settings.di.SettingsViewModelModule
+import com.naveenapps.expensemanager.feature.tag.di.TagViewModelModule
 import com.naveenapps.expensemanager.feature.theme.di.ThemeViewModelModule
 import com.naveenapps.expensemanager.feature.transaction.di.RecurringTransactionsViewModelModule
 import com.naveenapps.expensemanager.feature.transaction.di.TransactionFormIosModule
@@ -143,6 +144,7 @@ internal val iosAppModules: List<Module> = iosDataModules + listOf(
     FilterViewModelModule,
     LanguageViewModelModule,
     SettingsViewModelModule,
+    TagViewModelModule,
     ThemeViewModelModule,
 )
 

@@ -3,6 +3,7 @@ package com.naveenapps.expensemanager.feature.transaction.create
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TransactionType
 import kotlin.time.Instant
 
@@ -66,6 +67,17 @@ sealed class TransactionCreateAction {
     data class ViewAttachment(val index: Int) : TransactionCreateAction()
 
     data object CloseAttachmentViewer : TransactionCreateAction()
+
+    data object ShowTagSelection : TransactionCreateAction()
+
+    data object DismissTagSelection : TransactionCreateAction()
+
+    data class ChangeTagQuery(val query: String) : TransactionCreateAction()
+
+    /** Adds the tag typed in the sheet, creating it if it isn't one yet. */
+    data object SubmitTagQuery : TransactionCreateAction()
+
+    data class ToggleTag(val tag: Tag) : TransactionCreateAction()
 
     data class SelectRepeat(val frequency: RecurringFrequency?) : TransactionCreateAction()
 

@@ -424,7 +424,7 @@ internal fun resultsBucket(count: Int): String = when {
 }
 
 /**
- * Notes, category name, account names and the amount ([formattedAmount] as shown, e.g.
+ * Notes, category name, account names, tags and the amount ([formattedAmount] as shown, e.g.
  * "₹1,200.00", or the plain number, e.g. "1200"). A built-in category matches both by the name
  * shown ([displayName], e.g. its Hindi label) and by its stored English name.
  */
@@ -435,6 +435,8 @@ internal fun Transaction.matches(
 ): Boolean = matchesSearch(
     query,
     listOf(notes, category.name, displayName(category), fromAccount.name, toAccount?.name) +
+        // With and without the "#" the rows show.
+        tags.map { "#${it.name}" } +
         amountSearchFields(amount.amount, formattedAmount),
 )
 

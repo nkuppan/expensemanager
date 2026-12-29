@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Cuenta de destino</string>
     <string name="export_label_amount">Importe</string>
     <string name="export_label_notes">Notas</string>
+    <string name="export_label_tags">Etiquetas</string>
 </resources>

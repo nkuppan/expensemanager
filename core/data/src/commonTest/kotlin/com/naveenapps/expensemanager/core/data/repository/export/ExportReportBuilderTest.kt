@@ -4,6 +4,7 @@ import com.naveenapps.expensemanager.core.data.repository.export.ExportTestData.
 import com.naveenapps.expensemanager.core.model.AccountType
 import com.naveenapps.expensemanager.core.model.CategoryType
 import com.naveenapps.expensemanager.core.model.ExportFileType
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TransactionType
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -62,6 +63,23 @@ class ExportReportBuilderTest {
         assertEquals("Card", report.rows[2].cells[ExportColumns.TO_ACCOUNT])
         assertEquals(50.0, report.rows[2].signedAmount)
         assertTrue(report.rows.all { it.cells.size == ExportColumns.COUNT })
+    }
+
+    @Test
+    fun tagsAreTheLastColumnOnlyWhenATransactionHasSome() {
+        val food = ExportTestData.category("Food", CategoryType.EXPENSE)
+        val bank = ExportTestData.account("Bank")
+        val plain = ExportTestData.transaction(TransactionType.EXPENSE, 1.0, food, bank, notes = "plain")
+        val tagged = plain.copy(tags = listOf(Tag("1", "Goa trip", NOW, NOW), Tag("2", "Office", NOW, NOW)))
+
+        val without = builder.build(listOf(plain), NOW)
+        assertEquals(ExportColumns.COUNT, without.columns.size)
+        assertEquals(ExportColumns.COUNT, without.rows.single().cells.size)
+
+        val with = builder.build(listOf(plain, tagged), NOW)
+        assertEquals("TAGS", with.columns[ExportColumns.TAGS])
+        assertEquals(listOf("", "Goa trip, Office"), with.rows.map { it.cells[ExportColumns.TAGS] })
+        assertEquals("plain", with.rows[1].cells[ExportColumns.NOTES])
     }
 
     @Test

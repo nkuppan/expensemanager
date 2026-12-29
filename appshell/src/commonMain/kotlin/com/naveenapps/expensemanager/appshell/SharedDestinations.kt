@@ -31,6 +31,7 @@ import com.naveenapps.expensemanager.feature.settings.SettingsScreen
 import com.naveenapps.expensemanager.feature.settings.advanced.AdvancedSettingsScreen
 import com.naveenapps.expensemanager.feature.settings.autobackup.AutoBackupScreen
 import com.naveenapps.expensemanager.feature.settings.restore.RestoreScreen
+import com.naveenapps.expensemanager.feature.tag.TagListScreen
 import com.naveenapps.expensemanager.feature.transaction.list.TransactionListScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.RecurringTransactionsScreen
 import com.naveenapps.expensemanager.feature.transaction.recurring.edit.RecurringTransactionEditScreen
@@ -61,6 +62,9 @@ internal fun NavGraphBuilder.sharedDestinations(
     }
     composable<ExpenseManagerScreens.CategoryDetails> {
         CategoryDetailScreen()
+    }
+    composable<ExpenseManagerScreens.TagList> {
+        TagListScreen()
     }
     composable<ExpenseManagerScreens.DebtList> {
         DebtListScreen()
@@ -151,6 +155,7 @@ val SHARED_ROUTES: List<KClass<out ExpenseManagerScreens>> = listOf(
     ExpenseManagerScreens.CategoryList::class,
     ExpenseManagerScreens.CategoryCreate::class,
     ExpenseManagerScreens.CategoryDetails::class,
+    ExpenseManagerScreens.TagList::class,
     ExpenseManagerScreens.DebtList::class,
     ExpenseManagerScreens.DebtPerson::class,
     ExpenseManagerScreens.DebtEntry::class,

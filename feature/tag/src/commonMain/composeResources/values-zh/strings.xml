@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">标签</string>
+    <string name="tag_add">添加标签</string>
+    <string name="tag_rename">重命名标签</string>
+    <string name="tag_name">标签名称</string>
+    <string name="tag_name_taken">已有同名标签</string>
+    <string name="tag_delete">删除 %1$s</string>
+    <string name="tag_delete_message">将从你的交易中移除“%1$s”，交易本身会保留。</string>
+    <string name="tag_empty_title">还没有标签</string>
+    <string name="tag_empty_message">使用标签可以跨分类归集交易，例如一次旅行、一个项目或某个人。</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="other">%1$d 笔交易</item>
+    </plurals>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="error_save_failed">无法保存，请重试。</string>
+    <string name="error_delete_failed">无法删除，请重试。</string>
+</resources>

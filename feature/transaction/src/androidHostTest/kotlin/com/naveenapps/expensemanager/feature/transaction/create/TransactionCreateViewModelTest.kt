@@ -11,6 +11,8 @@ import com.naveenapps.expensemanager.core.domain.usecase.recurring.PlanRecurring
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.CreateTagUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.GetTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
@@ -30,6 +32,7 @@ import com.naveenapps.expensemanager.core.model.FrequentTransaction
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.StoredIcon
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
@@ -97,6 +100,10 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
     private val sharedReceiptRepository: SharedReceiptRepository = mock()
     private val receiptTextReader: ReceiptTextReader = mock()
     private val getPayeeSuggestionsUseCase: GetPayeeSuggestionsUseCase = mock()
+    private val getTagsUseCase: GetTagsUseCase = mock()
+    private val createTagUseCase: CreateTagUseCase = mock()
+
+    private val tags = MutableStateFlow(emptyList<Tag>())
 
     private lateinit var viewModel: TransactionCreateViewModel
 
@@ -143,6 +150,7 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         whenever(feedbackRepository.shouldShowFeedbackDialog()).thenReturn(flowOf(false))
         whenever(getFormattedAmountUseCase.invoke(any(), any())).thenReturn(Amount(0.0))
         whenever(getFrequentTransactionsUseCase.invoke(any())).thenReturn(flowOf(emptyList()))
+        whenever(getTagsUseCase.invoke()).thenReturn(tags)
         runBlocking {
             whenever(getPayeeSuggestionsUseCase.invoke(any(), anyOrNull())).thenReturn(PayeeSuggestions())
         }
@@ -175,6 +183,8 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         sharedReceiptRepository = sharedReceiptRepository,
         receiptTextReader = receiptTextReader,
         getPayeeSuggestionsUseCase = getPayeeSuggestionsUseCase,
+        getTagsUseCase = getTagsUseCase,
+        createTagUseCase = createTagUseCase,
     )
 
     // region helpers
@@ -358,6 +368,57 @@ class TransactionCreateViewModelTest : BaseCoroutineTest() {
         val result = viewModel.buildTransactionFromState(buildState(), amountValue = 100.0)
 
         assertThat(result.imagePath).isEmpty()
+    }
+
+    // endregion
+
+    // region tags
+
+    private fun tag(id: String, name: String = id) = Tag(
+        id = id,
+        name = name,
+        createdOn = Instant.fromEpochMilliseconds(0),
+        updatedOn = Instant.fromEpochMilliseconds(0),
+    )
+
+    @Test
+    fun `picked tags are saved with the transaction and count as an unsaved change`() = runTest {
+        viewModel.processAction(TransactionCreateAction.ToggleTag(tag("trip")))
+        viewModel.processAction(TransactionCreateAction.ToggleTag(tag("office")))
+        viewModel.processAction(TransactionCreateAction.ToggleTag(tag("trip")))
+
+        assertThat(viewModel.state.value.selectedTags.map { it.id }).containsExactly("office")
+        assertThat(viewModel.hasUnsavedChanges()).isTrue()
+        val result = viewModel.buildTransactionFromState(viewModel.state.value, amountValue = 100.0)
+        assertThat(result.tags.map { it.id }).containsExactly("office")
+    }
+
+    @Test
+    fun `a typed tag is created and picked`() = runTest {
+        whenever(createTagUseCase.invoke("Trip")).thenReturn(Resource.Success(tag("trip", "Trip")))
+
+        viewModel.processAction(TransactionCreateAction.ShowTagSelection)
+        viewModel.processAction(TransactionCreateAction.ChangeTagQuery("Trip"))
+        viewModel.processAction(TransactionCreateAction.SubmitTagQuery)
+        advanceUntilIdle()
+
+        val state = viewModel.state.value
+        assertThat(state.selectedTags.map { it.name }).containsExactly("Trip")
+        assertThat(state.tagQuery).isEmpty()
+        assertThat(state.showTagSelection).isTrue()
+    }
+
+    @Test
+    fun `picked tags follow a rename and drop out when deleted`() = runTest {
+        tags.value = listOf(tag("office"), tag("trip"))
+        advanceUntilIdle()
+        viewModel.processAction(TransactionCreateAction.ToggleTag(tag("office")))
+        viewModel.processAction(TransactionCreateAction.ToggleTag(tag("trip")))
+
+        tags.value = listOf(tag("trip", "Goa trip"))
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.selectedTags.map { it.name }).containsExactly("Goa trip")
     }
 
     // endregion

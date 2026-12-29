@@ -19,7 +19,5 @@
     <string name="total_income">Total Income</string>
     <string name="total_expense">Total Expense</string>
     <string name="net_balance">Net Balance</string>
-
-
-
+    <string name="tags">Tags</string>
 </resources>

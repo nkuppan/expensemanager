@@ -38,6 +38,14 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
         preferences[KEY_SELECTED_CATEGORIES]?.toList() ?: emptyList()
     }
 
+    suspend fun setTags(tags: List<String>?) = dataStore.edit { preferences ->
+        preferences[KEY_SELECTED_TAGS] = tags?.toSet() ?: emptySet()
+    }
+
+    fun getTags(): Flow<List<String>?> = dataStore.data.map { preferences ->
+        preferences[KEY_SELECTED_TAGS]?.toList() ?: emptyList()
+    }
+
     suspend fun setPreloaded(preload: Boolean) = dataStore.edit { preferences ->
         preferences[KEY_IS_PRELOAD] = preload
     }
@@ -145,6 +153,7 @@ class SettingsDataStore(private val dataStore: DataStore<Preferences>) {
 
         private val KEY_SELECTED_ACCOUNTS = stringSetPreferencesKey("selected_accounts")
         private val KEY_SELECTED_CATEGORIES = stringSetPreferencesKey("selected_categories")
+        private val KEY_SELECTED_TAGS = stringSetPreferencesKey("selected_tags")
         private val KEY_TRANSACTION_TYPES = stringSetPreferencesKey("transaction_types")
 
         private val KEY_DEFAULT_ACCOUNT = stringPreferencesKey("default_account")

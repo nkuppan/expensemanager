@@ -20,16 +20,22 @@ class ExportReport(
  */
 class ExportRow(val cells: List<String>, val signedAmount: Double)
 
+/**
+ * The table's columns. Tags come last and only when an exported transaction has one, so an export
+ * without tags is exactly what it was before tags existed.
+ */
 object ExportColumns {
+    /** Without tags. */
     const val COUNT = 10
     const val CATEGORY = 3
     const val FROM_ACCOUNT = 5
     const val TO_ACCOUNT = 7
     const val AMOUNT = 8
     const val NOTES = 9
+    const val TAGS = 10
 
     /** Text the user typed; the CSV guards it against formulas (see [toCsvSafeText]). */
-    val FREE_TEXT: Set<Int> = setOf(CATEGORY, FROM_ACCOUNT, TO_ACCOUNT, NOTES)
+    val FREE_TEXT: Set<Int> = setOf(CATEGORY, FROM_ACCOUNT, TO_ACCOUNT, NOTES, TAGS)
 }
 
 const val EXPORT_TITLE = "Expense Manager"
@@ -52,7 +58,8 @@ class ExportReportBuilder(private val text: ExportText) {
             text.label(ExportLabel.TOTAL_EXPENSE) to text.amount(totalExpense),
             text.label(ExportLabel.NET_BALANCE) to text.amount(totalIncome - totalExpense),
         )
-        val columns = listOf(
+        val hasTags = transactions.any { it.tags.isNotEmpty() }
+        val columns = listOfNotNull(
             ExportLabel.DATE,
             ExportLabel.TIME,
             ExportLabel.TRANSACTION_TYPE,
@@ -63,23 +70,24 @@ class ExportReportBuilder(private val text: ExportText) {
             ExportLabel.TO_ACCOUNT,
             ExportLabel.AMOUNT,
             ExportLabel.NOTES,
+            ExportLabel.TAGS.takeIf { hasTags },
         ).map(text::label)
 
         return ExportReport(
             title = EXPORT_TITLE,
             summary = summary,
             columns = columns,
-            rows = transactions.map(::row),
+            rows = transactions.map { row(it, hasTags) },
         )
     }
 
-    private fun row(transaction: Transaction): ExportRow {
+    private fun row(transaction: Transaction, hasTags: Boolean): ExportRow {
         val signedAmount = when (transaction.type) {
             TransactionType.EXPENSE -> -transaction.amount.amount
             else -> transaction.amount.amount
         }
         return ExportRow(
-            cells = listOf(
+            cells = listOfNotNull(
                 text.date(transaction.createdOn),
                 text.time(transaction.createdOn),
                 text.enumName(transaction.type),
@@ -90,6 +98,7 @@ class ExportReportBuilder(private val text: ExportText) {
                 transaction.toAccount?.name ?: "",
                 text.amount(signedAmount),
                 transaction.notes,
+                if (hasTags) transaction.tags.joinToString(", ") { it.name } else null,
             ),
             signedAmount = signedAmount,
         )

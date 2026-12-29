@@ -137,4 +137,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">تعذّر الحفظ. يُرجى المحاولة مرة أخرى.</string>
     <string name="error_delete_failed">تعذّر الحذف. يُرجى المحاولة مرة أخرى.</string>
+    <string name="tags">الوسوم</string>
+    <string name="tag_add">إضافة وسم</string>
+    <string name="tag_create">إنشاء «%1$s»</string>
+    <string name="tag_search_or_create">ابحث عن وسم أو أنشئ وسمًا</string>
+    <string name="tags_not_repeated">تبقى الوسوم على هذا القيد فقط، ولن تظهر في النسخ المتكررة.</string>
 </resources>

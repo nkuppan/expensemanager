@@ -155,18 +155,12 @@ internal fun FilterContentView(
             )
 
             // Filter button with subtle badge
-            val hasActiveFilters = filterState.selectedTransactionTypes.isNotEmpty() ||
-                filterState.selectedAccounts.isNotEmpty() ||
-                filterState.selectedCategories.isNotEmpty()
-
-            val count = filterState.selectedTransactionTypes.size +
-                filterState.selectedAccounts.size +
-                filterState.selectedCategories.size
+            val count = filterState.activeFilterCount
             EmIconButton(
                 icon = Icons.Rounded.FilterList,
                 contentDescription = stringResource(FilterRes.string.filters),
                 onClick = { onAction.invoke(FilterAction.ShowTypeFilter) },
-                badge = if (hasActiveFilters) EmBadge.Count(count) else null,
+                badge = if (count > 0) EmBadge.Count(count) else null,
             )
         }
 
@@ -184,9 +178,7 @@ fun TypeFilter(
     onAction: (FilterAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hasFilters = filterState.selectedTransactionTypes.isNotEmpty() ||
-        filterState.selectedAccounts.isNotEmpty() ||
-        filterState.selectedCategories.isNotEmpty()
+    val hasFilters = filterState.activeFilterCount > 0
 
     AnimatedVisibility(
         visible = hasFilters,
@@ -225,6 +217,14 @@ fun TypeFilter(
                     iconName = category.storedIcon.name,
                 ) {
                     onAction.invoke(FilterAction.RemoveCategory(category))
+                }
+            }
+            filterState.selectedTags.forEach { tag ->
+                InputChipView(
+                    label = "#${tag.name}",
+                    selected = true,
+                ) {
+                    onAction.invoke(FilterAction.RemoveTag(tag))
                 }
             }
         }

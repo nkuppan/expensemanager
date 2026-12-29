@@ -3,8 +3,10 @@ package com.naveenapps.expensemanager.feature.transaction.list
 import com.google.common.truth.Truth.assertThat
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Category
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.testing.FAKE_CATEGORY
 import com.naveenapps.expensemanager.core.testing.FAKE_EXPENSE_TRANSACTION
+import kotlin.time.Clock
 import org.junit.Test
 
 /**
@@ -63,5 +65,15 @@ class TransactionSearchTest {
     @Test
     fun aDifferentAmountDoesNotMatch() {
         assertThat(rent.matches("1300", formattedAmount = shown)).isFalse()
+    }
+
+    @Test
+    fun matchesATagWithOrWithoutTheHash() {
+        val now = Clock.System.now()
+        val tagged = rent.copy(tags = listOf(Tag(id = "1", name = "Goa trip", createdOn = now, updatedOn = now)))
+
+        assertThat(tagged.matches("goa")).isTrue()
+        assertThat(tagged.matches("#Goa")).isTrue()
+        assertThat(rent.matches("goa")).isFalse()
     }
 }

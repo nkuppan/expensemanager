@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.EditNotifications
 import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Payments
@@ -88,6 +89,8 @@ import com.naveenapps.expensemanager.feature.settings.resources.settings
 import com.naveenapps.expensemanager.feature.settings.resources.share_app
 import com.naveenapps.expensemanager.feature.settings.resources.share_app_text
 import com.naveenapps.expensemanager.feature.settings.resources.system_default
+import com.naveenapps.expensemanager.feature.settings.resources.tags_setting
+import com.naveenapps.expensemanager.feature.settings.resources.tags_setting_message
 import com.naveenapps.expensemanager.feature.settings.resources.theme
 import com.naveenapps.expensemanager.feature.settings.resources.time_format
 import com.naveenapps.expensemanager.feature.settings.resources.time_format_12_hour
@@ -280,6 +283,13 @@ private fun SettingsScreenContent(
                     title = stringResource(Res.string.debts_setting),
                     supporting = stringResource(Res.string.debts_setting_message),
                     onClick = { onAction.invoke(SettingAction.OpenDebts) },
+                )
+                EmDivider()
+                EmSettingItem(
+                    icon = Icons.Outlined.LocalOffer,
+                    title = stringResource(Res.string.tags_setting),
+                    supporting = stringResource(Res.string.tags_setting_message),
+                    onClick = { onAction.invoke(SettingAction.OpenTags) },
                 )
             }
         }

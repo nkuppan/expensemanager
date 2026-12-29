@@ -64,7 +64,8 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
         ops += PdfOp.Line(MARGIN, y, MARGIN + CONTENT_WIDTH, y)
         y += 10f
 
-        ops.columnHeaders(report.columns, y)
+        val widths = if (report.columns.size > ExportColumns.COUNT) COLUMN_WIDTHS_WITH_TAGS else COLUMN_WIDTHS
+        ops.columnHeaders(report.columns, widths, y)
         y += HEADER_ROW_HEIGHT
 
         var pageRowIndex = 0
@@ -73,11 +74,11 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
                 pages += PdfPage(ops)
                 ops = mutableListOf()
                 y = MARGIN
-                ops.columnHeaders(report.columns, y)
+                ops.columnHeaders(report.columns, widths, y)
                 y += HEADER_ROW_HEIGHT
                 pageRowIndex = 0
             }
-            ops.dataRow(row, pageRowIndex++, y)
+            ops.dataRow(row, widths, pageRowIndex++, y)
             y += ROW_HEIGHT
         }
 
@@ -85,16 +86,16 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
         return pages
     }
 
-    private fun MutableList<PdfOp>.columnHeaders(columns: List<String>, yTop: Float) {
+    private fun MutableList<PdfOp>.columnHeaders(columns: List<String>, widths: FloatArray, yTop: Float) {
         this += PdfOp.Rect(MARGIN, yTop, MARGIN + CONTENT_WIDTH, yTop + HEADER_ROW_HEIGHT, PdfFill.HEADER)
         var x = MARGIN + 4f
         columns.forEachIndexed { i, label ->
-            this += PdfOp.Text(clip(label, COLUMN_WIDTHS[i] - 6f, PdfStyle.HEADER_TEXT), x, yTop + 15f, PdfStyle.HEADER_TEXT)
-            x += COLUMN_WIDTHS[i]
+            this += PdfOp.Text(clip(label, widths[i] - 6f, PdfStyle.HEADER_TEXT), x, yTop + 15f, PdfStyle.HEADER_TEXT)
+            x += widths[i]
         }
     }
 
-    private fun MutableList<PdfOp>.dataRow(row: ExportRow, rowIndex: Int, yTop: Float) {
+    private fun MutableList<PdfOp>.dataRow(row: ExportRow, widths: FloatArray, rowIndex: Int, yTop: Float) {
         if (rowIndex % 2 == 1) {
             this += PdfOp.Rect(MARGIN, yTop, MARGIN + CONTENT_WIDTH, yTop + ROW_HEIGHT, PdfFill.ALT_ROW)
         }
@@ -105,8 +106,8 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
             } else {
                 PdfStyle.CELL
             }
-            this += PdfOp.Text(clip(cell, COLUMN_WIDTHS[i] - 6f, style), x, yTop + ROW_HEIGHT - 5f, style)
-            x += COLUMN_WIDTHS[i]
+            this += PdfOp.Text(clip(cell, widths[i] - 6f, style), x, yTop + ROW_HEIGHT - 5f, style)
+            x += widths[i]
         }
         this += PdfOp.Line(MARGIN, yTop + ROW_HEIGHT, MARGIN + CONTENT_WIDTH, yTop + ROW_HEIGHT)
     }
@@ -136,5 +137,11 @@ class PdfLayout(private val measure: PdfTextMeasurer) {
 
         /** The nine fixed columns, then notes taking the rest of the line. */
         val COLUMN_WIDTHS: FloatArray = FIXED_WIDTHS + floatArrayOf(CONTENT_WIDTH - FIXED_WIDTHS.sum())
+
+        private const val TAGS_WIDTH = 90f
+
+        /** With the tags column: it takes its width from the notes. */
+        val COLUMN_WIDTHS_WITH_TAGS: FloatArray =
+            FIXED_WIDTHS + floatArrayOf(CONTENT_WIDTH - FIXED_WIDTHS.sum() - TAGS_WIDTH, TAGS_WIDTH)
     }
 }

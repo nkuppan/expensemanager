@@ -1,2 +1,3 @@
-• Cảnh báo ngân sách hiển thị lại tên ngân sách của bạn thay vì mã như “ThisMonth”
-• Đã sửa lỗi văng ứng dụng ở danh sách tài khoản với các tài khoản tạo trong những phiên bản đầu tiên
+• Mới: thẻ. Thêm thẻ như “Du lịch” hoặc “Văn phòng” để nhóm giao dịch thuộc nhiều danh mục
+• Lọc theo thẻ để xem tổng ở Trang chủ và Phân tích, hoặc tìm thẻ trong giao dịch
+• Đổi tên hoặc xóa thẻ trong Cài đặt. Tệp xuất CSV và PDF cũng có thẻ

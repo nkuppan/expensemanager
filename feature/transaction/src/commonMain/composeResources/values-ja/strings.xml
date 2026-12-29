@@ -132,4 +132,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">保存できませんでした。もう一度お試しください。</string>
     <string name="error_delete_failed">削除できませんでした。もう一度お試しください。</string>
+    <string name="tags">タグ</string>
+    <string name="tag_add">タグを追加</string>
+    <string name="tag_create">「%1$s」を作成</string>
+    <string name="tag_search_or_create">タグを検索または作成</string>
+    <string name="tags_not_repeated">タグはこの記録にのみ付きます。繰り返しの記録には付きません。</string>
 </resources>

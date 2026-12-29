@@ -5,7 +5,7 @@ import kotlin.time.Instant
 
 /**
  * A logged expense, income or transfer. Immutable: the data layer attaches [category], the
- * accounts and [attachments] with copy(), so one instance can safely feed every screen from a
+ * accounts, [attachments] and [tags] with copy(), so one instance can safely feed every screen from a
  * shared stream (a screen changing it in place would have changed it for all of them).
  */
 data class Transaction(
@@ -37,6 +37,8 @@ data class Transaction(
     ),
     val toAccount: Account? = null,
     val attachments: List<String> = emptyList(),
+    /** By name. */
+    val tags: List<Tag> = emptyList(),
 )
 
 /**

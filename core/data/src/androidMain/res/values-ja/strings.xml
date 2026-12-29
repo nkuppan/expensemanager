@@ -19,6 +19,5 @@
     <string name="total_income">収入合計</string>
     <string name="total_expense">支出合計</string>
     <string name="net_balance">純残高</string>
-
-
+    <string name="tags">タグ</string>
 </resources>

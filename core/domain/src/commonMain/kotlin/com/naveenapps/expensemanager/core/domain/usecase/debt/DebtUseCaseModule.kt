@@ -7,5 +7,5 @@ val DebtUseCaseModule = module {
     single { GetDebtTotalsUseCase(get()) }
     single { SaveDebtEntryUseCase(get()) }
     single { SettleUpDebtUseCase(get()) }
-    single { GetDebtActivityUseCase(get(), get(), get(), get()) }
+    single { GetDebtActivityUseCase(get(), get(), get(), get(), get()) }
 }

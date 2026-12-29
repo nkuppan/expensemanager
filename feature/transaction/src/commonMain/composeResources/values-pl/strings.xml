@@ -135,4 +135,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Nie udało się zapisać. Spróbuj ponownie.</string>
     <string name="error_delete_failed">Nie udało się usunąć. Spróbuj ponownie.</string>
+    <string name="tags">Tagi</string>
+    <string name="tag_add">Dodaj tag</string>
+    <string name="tag_create">Utwórz „%1$s”</string>
+    <string name="tag_search_or_create">Znajdź lub utwórz tag</string>
+    <string name="tags_not_repeated">Tagi zostają przy tym wpisie. Powtarzane kopie nie będą ich miały.</string>
 </resources>

@@ -11,6 +11,7 @@ import com.naveenapps.expensemanager.core.data.repository.OnboardingRepositoryIm
 import com.naveenapps.expensemanager.core.data.repository.RecurringTransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.ReminderTimeRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.SettingsRepositoryImpl
+import com.naveenapps.expensemanager.core.data.repository.TagRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionListFilterRepositoryImpl
 import com.naveenapps.expensemanager.core.data.repository.TransactionRepositoryImpl
 import com.naveenapps.expensemanager.core.repository.AccountRepository
@@ -24,6 +25,7 @@ import com.naveenapps.expensemanager.core.repository.OnboardingRepository
 import com.naveenapps.expensemanager.core.repository.RecurringTransactionRepository
 import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
+import com.naveenapps.expensemanager.core.repository.TagRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import org.koin.dsl.module
@@ -94,6 +96,7 @@ val SharedRepositoryModule = module {
             dispatchers = get(),
         )
     }
+    single<TagRepository> { TagRepositoryImpl(tagDao = get(), dispatchers = get()) }
     single<CategoryRepository> {
         CategoryRepositoryImpl(
             categoryDao = get(),

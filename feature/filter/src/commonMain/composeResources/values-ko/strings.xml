@@ -23,4 +23,5 @@
     <string name="date_range_this_month">이번 달</string>
     <string name="date_range_this_year">올해</string>
     <string name="date_range_all_time">전체 기간</string>
+    <string name="tags">태그</string>
 </resources>

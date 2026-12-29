@@ -1,2 +1,3 @@
-• Gli avvisi del budget mostrano di nuovo il nome del tuo budget invece di un codice come «ThisMonth»
-• Risolto un arresto anomalo nell’elenco dei conti per i conti creati nelle primissime versioni dell’app
+• Novità: etichette. Aggiungi «Viaggio» o «Ufficio» alle transazioni per raggrupparle tra categorie diverse
+• Filtra per etichetta per vederne i totali in Home e Analisi, o cercala nelle transazioni
+• Rinomina o elimina le etichette nelle Impostazioni. Sono incluse anche nelle esportazioni CSV e PDF

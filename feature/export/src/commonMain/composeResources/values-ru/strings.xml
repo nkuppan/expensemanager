@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Счёт зачисления</string>
     <string name="export_label_amount">Сумма</string>
     <string name="export_label_notes">Заметки</string>
+    <string name="export_label_tags">Метки</string>
 </resources>

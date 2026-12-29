@@ -24,4 +24,5 @@
     <string name="date_range_this_month">इस महीने</string>
     <string name="date_range_this_year">इस साल</string>
     <string name="date_range_all_time">सभी समय</string>
+    <string name="tags">टैग</string>
 </resources>

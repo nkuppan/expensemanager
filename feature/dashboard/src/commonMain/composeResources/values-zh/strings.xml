@@ -79,6 +79,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">查看更多（%1$d）</string>
     <string name="notification_see_less">收起</string>
+    <string-array name="whats_new_1_4_43">
+        <item>新功能：标签。为交易添加“旅行”“办公”等标签，跨分类归集交易</item>
+        <item>按标签筛选，在首页和分析中查看合计，也可在交易中搜索标签</item>
+        <item>在设置中重命名或删除标签，CSV 和 PDF 导出也会包含标签</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>预算提醒重新显示你的预算名称，而不是“ThisMonth”这样的代码</item>
         <item>修复了在应用最早期版本中创建的账户导致账户列表崩溃的问题</item>

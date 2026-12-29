@@ -127,4 +127,6 @@
     <string name="time_format">Định dạng giờ</string>
     <string name="time_format_12_hour">12 giờ</string>
     <string name="time_format_24_hour">24 giờ</string>
+    <string name="tags_setting">Thẻ</string>
+    <string name="tags_setting_message">Nhóm giao dịch thuộc nhiều danh mục</string>
 </resources>

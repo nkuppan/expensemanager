@@ -24,4 +24,5 @@
     <string name="date_range_this_month">Bu Ay</string>
     <string name="date_range_this_year">Bu Yıl</string>
     <string name="date_range_all_time">Tüm zamanlar</string>
+    <string name="tags">Etiketler</string>
 </resources>

@@ -1,2 +1,3 @@
-• Budget-Hinweise zeigen wieder den Namen deines Budgets statt eines Codes wie „ThisMonth“
-• Absturz in der Kontenliste bei Konten aus den ersten App-Versionen behoben
+• Neu: Tags. Gruppiere Transaktionen über Kategorien hinweg, z. B. mit „Urlaub“ oder „Büro“
+• Nach Tag filtern und die Summen unter „Start“ und „Analyse“ sehen, oder in den Transaktionen danach suchen
+• Tags in den Einstellungen umbenennen oder löschen. Auch CSV- und PDF-Exporte enthalten sie

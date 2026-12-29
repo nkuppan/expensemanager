@@ -1,2 +1,3 @@
-• Peringatan anggaran kembali menampilkan nama anggaran Anda, bukan kode seperti “ThisMonth”
-• Memperbaiki aplikasi tertutup di daftar akun untuk akun yang dibuat di versi awal aplikasi
+• Baru: tag. Tambahkan tag seperti “Liburan” atau “Kantor” untuk mengelompokkan transaksi lintas kategori
+• Filter menurut tag untuk melihat totalnya di Beranda dan Analisis, atau cari di transaksi Anda
+• Ganti nama atau hapus tag di Pengaturan. Ekspor CSV dan PDF juga menyertakannya

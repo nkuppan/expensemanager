@@ -37,6 +37,8 @@ val TransactionFormViewModelModule = module {
             sharedReceiptRepository = get(),
             receiptTextReader = get(),
             getPayeeSuggestionsUseCase = get(),
+            getTagsUseCase = get(),
+            createTagUseCase = get(),
         )
     }
     viewModel { NumberPadViewModel() }

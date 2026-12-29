@@ -52,6 +52,13 @@ class CsvWriterTest {
     }
 
     @Test
+    fun tagsAreGuardedToo() {
+        val csv = CsvWriter.encode(report(cells("note") + "=trip, office")).decodeToString()
+
+        assertTrue(csv.endsWith(",\"note\",\"'=trip, office\"\n"))
+    }
+
+    @Test
     fun utf8WithoutBom() {
         val bytes = CsvWriter.encode(report(cells("Café ☕ قهوة")))
 

@@ -24,4 +24,5 @@
     <string name="date_range_this_month">Questo mese</string>
     <string name="date_range_this_year">Quest'anno</string>
     <string name="date_range_all_time">Sempre</string>
+    <string name="tags">Etichette</string>
 </resources>

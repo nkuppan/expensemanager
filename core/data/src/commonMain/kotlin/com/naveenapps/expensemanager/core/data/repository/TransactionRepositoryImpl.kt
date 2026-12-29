@@ -56,6 +56,7 @@ class TransactionRepositoryImpl(
                 },
                 transaction.type.isTransfer(),
                 transaction.attachments,
+                transaction.tags.map { it.id },
             )
             Resource.Success(response != -1L)
         } catch (exception: Exception) {
@@ -76,6 +77,7 @@ class TransactionRepositoryImpl(
                 },
                 transaction.type.isTransfer(),
                 transaction.attachments,
+                transaction.tags.map { it.id },
             )
             Resource.Success(true)
         } catch (exception: Exception) {
@@ -116,6 +118,7 @@ class TransactionRepositoryImpl(
             fromAccount = fromAccount,
             toAccount = relation.toAccountEntity?.toDomainModel(),
             attachments = relation.attachmentEntities.map { it.imagePath },
+            tags = relation.tagEntities.map { it.toDomainModel() }.sortedBy { it.name.lowercase() },
         )
     }
 
@@ -126,6 +129,7 @@ class TransactionRepositoryImpl(
             fromAccount = accountDao.findById(transaction.fromAccountId)?.toDomainModel() ?: transaction.fromAccount,
             toAccount = transaction.toAccountId?.let { accountDao.findById(it)?.toDomainModel() },
             attachments = transactionDao.getTransactionAttachments(transaction.id).map { it.imagePath },
+            tags = transactionDao.getTransactionTags(transaction.id).map { it.toDomainModel() },
         )
     }
 

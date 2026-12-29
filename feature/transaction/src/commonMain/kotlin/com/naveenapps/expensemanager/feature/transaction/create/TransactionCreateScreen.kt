@@ -267,6 +267,13 @@ internal fun TransactionCreateScreenContent(
         AccountSelectionView(state, onAction)
     } else if (state.showAttachmentPicker) {
         AttachmentPickerView(onAction, onCaptureRequested, onGalleryRequested)
+    } else if (state.showTagSelection) {
+        TagSelectionSheet(
+            tags = state.tags,
+            selectedTags = state.selectedTags,
+            query = state.tagQuery,
+            onAction = onAction,
+        )
     }
 
     state.viewingAttachmentIndex?.let { index ->
@@ -695,6 +702,16 @@ private fun TransactionCreateContent(
                 )
             }
         }
+
+        TagSection(
+            selectedTags = state.selectedTags,
+            repeats = state.repeat != null,
+            onAdd = {
+                focusManager.clearFocus(force = true)
+                onAction.invoke(TransactionCreateAction.ShowTagSelection)
+            },
+            onRemove = { onAction.invoke(TransactionCreateAction.ToggleTag(it)) },
+        )
 
         if (state.canAttach) {
             EmSection(title = stringResource(TransactionRes.string.attachments)) {

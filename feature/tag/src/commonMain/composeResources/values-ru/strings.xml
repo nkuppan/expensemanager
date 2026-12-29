@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tags">Метки</string>
+    <string name="tag_add">Добавить метку</string>
+    <string name="tag_rename">Переименовать метку</string>
+    <string name="tag_name">Название метки</string>
+    <string name="tag_name_taken">Метка с таким названием уже есть</string>
+    <string name="tag_delete">Удалить %1$s</string>
+    <string name="tag_delete_message">Метка «%1$s» будет убрана из ваших операций. Сами операции останутся.</string>
+    <string name="tag_empty_title">Меток пока нет</string>
+    <string name="tag_empty_message">Используйте метки, чтобы объединять операции из разных категорий: поездку, проект или человека.</string>
+    <plurals name="tag_transaction_count">
+        <item quantity="one">%1$d операция</item>
+        <item quantity="few">%1$d операции</item>
+        <item quantity="many">%1$d операций</item>
+        <item quantity="other">%1$d операции</item>
+    </plurals>
+    <string name="cancel">Отмена</string>
+    <string name="save">Сохранить</string>
+    <string name="error_save_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
+    <string name="error_delete_failed">Не удалось удалить. Попробуйте ещё раз.</string>
+</resources>

@@ -134,4 +134,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Impossibile salvare. Riprova.</string>
     <string name="error_delete_failed">Impossibile eliminare. Riprova.</string>
+    <string name="tags">Etichette</string>
+    <string name="tag_add">Aggiungi etichetta</string>
+    <string name="tag_create">Crea «%1$s»</string>
+    <string name="tag_search_or_create">Cerca o crea un'etichetta</string>
+    <string name="tags_not_repeated">Le etichette restano su questa voce. Le copie ripetute non le avranno.</string>
 </resources>

@@ -15,6 +15,8 @@ import com.naveenapps.expensemanager.core.domain.usecase.recurring.isOnLaterDay
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetDefaultCurrencyUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFormattedAmountUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.CreateTagUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.GetTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
@@ -33,6 +35,7 @@ import com.naveenapps.expensemanager.core.model.Currency
 import com.naveenapps.expensemanager.core.model.RecurringFrequency
 import com.naveenapps.expensemanager.core.model.Resource
 import com.naveenapps.expensemanager.core.model.StoredIcon
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TextFieldValue
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
@@ -41,6 +44,7 @@ import com.naveenapps.expensemanager.core.model.isExpense
 import com.naveenapps.expensemanager.core.model.isIncome
 import com.naveenapps.expensemanager.core.model.isTransfer
 import com.naveenapps.expensemanager.core.model.toAccountUiModel
+import com.naveenapps.expensemanager.core.model.toTagName
 import com.naveenapps.expensemanager.core.navigation.AppComposeNavigator
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerArgsNames
 import com.naveenapps.expensemanager.core.navigation.ExpenseManagerScreens
@@ -103,6 +107,8 @@ class TransactionCreateViewModel(
     private val sharedReceiptRepository: SharedReceiptRepository,
     private val receiptTextReader: ReceiptTextReader,
     private val getPayeeSuggestionsUseCase: GetPayeeSuggestionsUseCase,
+    getTagsUseCase: GetTagsUseCase,
+    private val createTagUseCase: CreateTagUseCase,
 ) : ViewModel() {
 
     private val sessionCreatedAttachmentPaths = mutableListOf<String>()
@@ -205,6 +211,7 @@ class TransactionCreateViewModel(
         loadTransactionWhenReady(savedStateHandle)
         openCalculatorIfEnabled(savedStateHandle)
         observeQuickPicks(savedStateHandle, getAllCategoryUseCase)
+        observeTags(getTagsUseCase)
         if (fromShare) applySharedReceipt()
         if (journey != null) {
             viewModelScope.launch { savesBeforeVisit = feedbackRepository.getTransactionCreatedCount().first() }
@@ -467,6 +474,23 @@ class TransactionCreateViewModel(
         }.launchIn(viewModelScope)
     }
 
+    // Keeps the picked tags in step with the Tags page: renamed ones get their new name and deleted
+    // ones drop out. A tag this list hasn't had yet (just created here) stays picked.
+    private fun observeTags(getTagsUseCase: GetTagsUseCase) {
+        getTagsUseCase.invoke().onEach { tags ->
+            _state.update { current ->
+                val byId = tags.associateBy { it.id }
+                val knownIds = current.tags.map { it.id }.toSet()
+                current.copy(
+                    tags = tags,
+                    selectedTags = current.selectedTags.mapNotNull { tag ->
+                        byId[tag.id] ?: tag.takeIf { it.id !in knownIds }
+                    },
+                )
+            }
+        }.launchIn(viewModelScope)
+    }
+
     private fun loadTransactionWhenReady(savedStateHandle: SavedStateHandle) {
         val transactionId = savedStateHandle.get<String>(ExpenseManagerArgsNames.ID) ?: return
         viewModelScope.launch {
@@ -521,6 +545,7 @@ class TransactionCreateViewModel(
                         canScanReceipt = false,
                         recurringRuleId = recurringRuleId,
                         attachments = transaction.attachments,
+                        selectedTags = transaction.tags,
                     )
                 }
             }
@@ -578,11 +603,13 @@ class TransactionCreateViewModel(
         createdOn = state.dateTime,
         updatedOn = Clock.System.now(),
         attachments = state.attachments,
+        tags = state.selectedTags,
     )
 
     // A repeating entry dated on a later day is planned, not logged: only the rule is saved, and
     // the first entry is added automatically on that day, so balances and budgets don't move
-    // early. Attachments belong to a logged transaction, so any picked here are discarded.
+    // early. Attachments and tags belong to a logged transaction, so any picked here are discarded
+    // (the form says so for tags, see TagSection).
     private fun planRecurringTransaction(transaction: Transaction, frequency: RecurringFrequency) {
         viewModelScope.launch {
             runCatching { planRecurringTransactionUseCase.invoke(transaction, frequency) }
@@ -685,6 +712,7 @@ class TransactionCreateViewModel(
                 AnalyticsParams.TRANSACTION_COUNT to count.toString(),
                 AnalyticsParams.HAS_NOTES to transaction.notes.isNotBlank().toString(),
                 AnalyticsParams.HAS_ATTACHMENT to transaction.attachments.isNotEmpty().toString(),
+                AnalyticsParams.TAG_COUNT to transaction.tags.size.toString(),
                 AnalyticsParams.SOURCE to when {
                     usedQuickPick -> SOURCE_QUICK_PICK
                     else -> receiptSource?.analyticsSource ?: SOURCE_MANUAL
@@ -799,6 +827,7 @@ class TransactionCreateViewModel(
             ?: return amount > 0.0 ||
                 state.notes.value.isNotBlank() ||
                 state.attachments.isNotEmpty() ||
+                state.selectedTags.isNotEmpty() ||
                 state.repeat != initialRepeat
 
         // Round-trip the stored amount through the edit formatter so precision beyond the
@@ -817,12 +846,63 @@ class TransactionCreateViewModel(
             state.selectedCategory.id != original.category.id ||
             state.selectedFromAccount.id != original.fromAccount.id ||
             toAccountChanged ||
-            state.attachments != original.attachments
+            state.attachments != original.attachments ||
+            state.selectedTags.map { it.id }.toSet() != original.tags.map { it.id }.toSet()
     }
 
     private fun discardSessionAttachments() {
         sessionCreatedAttachmentPaths.forEach { imageStorageRepository.deleteTransactionAttachment(it) }
         sessionCreatedAttachmentPaths.clear()
+    }
+
+    // endregion
+
+    // region Tags
+
+    private fun toggleTag(tag: Tag) {
+        journey?.touch(AddFormJourney.FIELD_TAGS)
+        _state.update { current ->
+            val isSelected = current.selectedTags.any { it.id == tag.id }
+            current.copy(
+                selectedTags = if (isSelected) {
+                    current.selectedTags.filter { it.id != tag.id }
+                } else {
+                    current.selectedTags + tag
+                },
+            )
+        }
+    }
+
+    // Typing an existing tag's name and pressing Done picks that tag; CreateTagUseCase returns it.
+    private fun submitTagQuery() {
+        val query = _state.value.tagQuery
+        if (query.toTagName().isEmpty()) return
+        val isNew = _state.value.tags.newTagName(query) != null
+        viewModelScope.launch {
+            when (val result = createTagUseCase.invoke(query)) {
+                is Resource.Success -> {
+                    journey?.touch(AddFormJourney.FIELD_TAGS)
+                    _state.update { current ->
+                        current.copy(
+                            tagQuery = "",
+                            selectedTags = current.selectedTags.filter { it.id != result.data.id } + result.data,
+                        )
+                    }
+                    if (isNew) {
+                        analyticsRepository.logEvent(
+                            AnalyticsEvents.TAG_CREATED,
+                            mapOf(AnalyticsParams.SOURCE to TAG_SOURCE_FORM),
+                        )
+                    }
+                }
+
+                is Resource.Error -> {
+                    analyticsRepository.logFailure(FAILED_TAG, result.exception)
+                    _state.update { it.copy(showTagSelection = false) }
+                    _event.send(TransactionCreateEvent.ShowMessage(Res.string.error_save_failed))
+                }
+            }
+        }
     }
 
     // endregion
@@ -1039,6 +1119,18 @@ class TransactionCreateViewModel(
                 it.copy(viewingAttachmentIndex = null)
             }
 
+            TransactionCreateAction.ShowTagSelection -> _state.update {
+                it.copy(showTagSelection = true, tagQuery = "")
+            }
+
+            TransactionCreateAction.DismissTagSelection -> _state.update { it.copy(showTagSelection = false) }
+
+            is TransactionCreateAction.ChangeTagQuery -> _state.update { it.copy(tagQuery = action.query) }
+
+            TransactionCreateAction.SubmitTagQuery -> submitTagQuery()
+
+            is TransactionCreateAction.ToggleTag -> toggleTag(action.tag)
+
             is TransactionCreateAction.ApplyQuickPick -> applyQuickPick(action.pick)
 
             TransactionCreateAction.ReceiptScanRequested -> onReceiptScanRequested()
@@ -1077,6 +1169,8 @@ class TransactionCreateViewModel(
         private const val FAILED_SAVE = "transaction_save"
         private const val FAILED_PLAN = "transaction_plan"
         private const val FAILED_DELETE = "transaction_delete"
+        private const val FAILED_TAG = "tag_save"
+        private const val TAG_SOURCE_FORM = "form"
         private const val BLOCKED_SAME_ACCOUNT = "same_account"
         private const val OPENED_FROM_SHARE = "share"
         private const val OPENED_FOR_PLANNING = "planning"

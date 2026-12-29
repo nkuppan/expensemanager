@@ -27,4 +27,5 @@
     <string name="export_label_to_account">Ke Akun</string>
     <string name="export_label_amount">Jumlah</string>
     <string name="export_label_notes">Catatan</string>
+    <string name="export_label_tags">Tag</string>
 </resources>

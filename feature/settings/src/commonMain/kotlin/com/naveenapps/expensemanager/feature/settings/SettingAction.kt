@@ -34,6 +34,8 @@ sealed class SettingAction {
 
     data object OpenDebts : SettingAction()
 
+    data object OpenTags : SettingAction()
+
     /** Backup & restore: the backup screen, which also links to restoring. */
     data object OpenBackup : SettingAction()
 

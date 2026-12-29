@@ -413,6 +413,7 @@ internal fun BiggestExpensesSection(
                     notes = transaction.notes,
                     transactionType = transaction.transactionType,
                     isRecurring = transaction.isRecurring,
+                    tags = transaction.tags,
                     fromAccountName = transaction.fromAccountName,
                     fromAccountIcon = transaction.fromAccountIcon.name,
                     fromAccountColor = transaction.fromAccountIcon.backgroundColor,

@@ -9,12 +9,15 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.categor
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeBackwardUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeForwardUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.UpdateSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.GetSelectedTransactionTypesUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.transactiontype.UpdateSelectedTransactionTypesUseCase
 import com.naveenapps.expensemanager.core.model.AccountUiModel
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Category
 import com.naveenapps.expensemanager.core.model.DateRangeType
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.model.toAccountUiModel
 import com.naveenapps.expensemanager.core.repository.AnalyticsEvents
@@ -39,6 +42,8 @@ class FilterViewModel(
     private val updateSelectedTransactionTypesUseCase: UpdateSelectedTransactionTypesUseCase,
     private val updateSelectedCategoryUseCase: UpdateSelectedCategoryUseCase,
     private val updateSelectedAccountUseCase: UpdateSelectedAccountUseCase,
+    getSelectedTagsUseCase: GetSelectedTagsUseCase,
+    private val updateSelectedTagsUseCase: UpdateSelectedTagsUseCase,
 ) : ViewModel() {
 
     private val _filterState = MutableStateFlow(
@@ -79,6 +84,10 @@ class FilterViewModel(
             _filterState.update {
                 it.copy(selectedCategories = categories)
             }
+        }.launchIn(viewModelScope)
+
+        getSelectedTagsUseCase.invoke().onEach { tags ->
+            _filterState.update { it.copy(selectedTags = tags) }
         }.launchIn(viewModelScope)
 
         getDateRangeUseCase.invoke().onEach {
@@ -154,6 +163,14 @@ class FilterViewModel(
         }
     }
 
+    private fun removeTag(tag: Tag) {
+        viewModelScope.launch {
+            updateSelectedTagsUseCase.invoke(
+                _filterState.value.selectedTags.map { it.id } - tag.id,
+            )
+        }
+    }
+
     /** The < / > arrows next to the period: which way, and in which kind of period. */
     private fun logPeriodMoved(direction: String) {
         analyticsRepository.logEvent(
@@ -180,6 +197,8 @@ class FilterViewModel(
             is FilterAction.RemoveAccount -> removeAccount(action.account)
 
             is FilterAction.RemoveCategory -> removeCategory(action.category)
+
+            is FilterAction.RemoveTag -> removeTag(action.tag)
 
             is FilterAction.RemoveTransactionType -> removeTransaction(action.transactionType)
 

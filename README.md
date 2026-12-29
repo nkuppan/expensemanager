@@ -71,7 +71,8 @@ It is also a reference project for modern Android development: a multi-module Cl
 - Add a category, notes, date/time and **receipt photo attachments** to every entry
 - **Recurring transactions** for bills, rent and salary — daily, weekly, monthly or yearly
 - **Multiple accounts** — cash, bank, savings, credit cards (with available-limit tracking) and more, with drag-to-reorder
-- Search and filter by account, type or date range
+- **Tags** to group entries across categories, such as a trip or a project
+- Search and filter by account, type, tag or date range
 - Optional built-in **calculator** for the amount field (Settings → Advanced)
 
 ### 📊 Insights & statistics
@@ -189,7 +190,7 @@ expensemanager/
 │   └── testing/         # Test fixtures
 ├── feature/             # account, analysis, budget, category, country, currency,
 │                        # dashboard, export, filter, language, onboarding,
-│                        # reminder, settings, theme, transaction, about
+│                        # reminder, settings, tag, theme, transaction, about
 ├── macrobenchmark/      # Startup benchmarks & baseline profile generation
 └── docs/                # Documentation and screenshots
 ```

@@ -85,6 +85,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Показать ещё (%1$d)</string>
     <string name="notification_see_less">Свернуть</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Новое: метки. Добавляйте метки вроде «Отпуск» или «Работа», чтобы объединять операции из разных категорий</item>
+        <item>Фильтруйте по метке, чтобы видеть её итоги на главной и в анализе, или ищите её в операциях</item>
+        <item>Переименовывайте и удаляйте метки в настройках. Они есть и в экспорте CSV и PDF</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Уведомления о бюджете снова показывают название бюджета, а не код вроде «ThisMonth»</item>
         <item>Исправлен сбой в списке счетов для счетов, созданных в самых первых версиях приложения</item>

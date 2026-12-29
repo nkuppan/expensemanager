@@ -36,6 +36,13 @@ class SettingsRepositoryImpl(
         return@withContext Resource.Success(true)
     }
 
+    override fun getTags(): Flow<List<String>?> = dataStore.getTags()
+
+    override suspend fun setTags(tags: List<String>?): Resource<Boolean> = withContext(dispatchers.io) {
+        dataStore.setTags(tags)
+        return@withContext Resource.Success(true)
+    }
+
     override fun isPreloaded(): Flow<Boolean> = dataStore.isPreloaded()
 
     override suspend fun setPreloaded(preloaded: Boolean): Resource<Boolean> = withContext(dispatchers.io) {

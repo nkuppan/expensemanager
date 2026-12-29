@@ -39,6 +39,7 @@ kotlin {
             implementation(project(":feature:dashboard"))
             implementation(project(":feature:debt"))
             implementation(project(":feature:settings"))
+            implementation(project(":feature:tag"))
             implementation(project(":feature:transaction"))
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.compose.mp.lifecycle.runtimeCompose)

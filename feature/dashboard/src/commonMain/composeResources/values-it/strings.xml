@@ -83,6 +83,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Mostra altro (%1$d)</string>
     <string name="notification_see_less">Mostra meno</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Novità: etichette. Aggiungi «Viaggio» o «Ufficio» alle transazioni per raggrupparle tra categorie diverse</item>
+        <item>Filtra per etichetta per vederne i totali in Home e Analisi, o cercala nelle transazioni</item>
+        <item>Rinomina o elimina le etichette nelle Impostazioni. Sono incluse anche nelle esportazioni CSV e PDF</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Gli avvisi del budget mostrano di nuovo il nome del tuo budget invece di un codice come «ThisMonth»</item>
         <item>Risolto un arresto anomalo nell’elenco dei conti per i conti creati nelle primissime versioni dell’app</item>

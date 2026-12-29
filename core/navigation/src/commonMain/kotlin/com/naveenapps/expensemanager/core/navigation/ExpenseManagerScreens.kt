@@ -106,6 +106,10 @@ sealed class ExpenseManagerScreens {
     @Serializable
     data class RecurringTransactionEdit(val id: String) : ExpenseManagerScreens()
 
+    /** The user's transaction tags: add, rename, delete. */
+    @Serializable
+    data object TagList : ExpenseManagerScreens()
+
     /** People & debts: everyone the user lent to or borrowed from, with open balances. */
     @Serializable
     data object DebtList : ExpenseManagerScreens()

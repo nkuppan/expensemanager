@@ -42,11 +42,18 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.dateran
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.MoveDateRangeForwardUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SaveDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.SetDateRangesUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.GetSelectedTagsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.tag.UpdateSelectedTagsUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.GetPreloadStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.PreloadDefaultDataUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.SetOnboardingStatusUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.onboarding.SetPreloadStatusUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.CreateTagUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.DeleteTagUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.GetTagUsageUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.GetTagsUseCase
+import com.naveenapps.expensemanager.core.domain.usecase.tag.RenameTagUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.AddTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.DeleteTransactionUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.transaction.FindTransactionByIdUseCase
@@ -86,6 +93,7 @@ import com.naveenapps.expensemanager.core.repository.ReminderTimeRepository
 import com.naveenapps.expensemanager.core.repository.SettingsRepository
 import com.naveenapps.expensemanager.core.repository.ShareRepository
 import com.naveenapps.expensemanager.core.repository.SharedReceiptRepository
+import com.naveenapps.expensemanager.core.repository.TagRepository
 import com.naveenapps.expensemanager.core.repository.TransactionListFilterRepository
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
 import com.naveenapps.expensemanager.core.settings.domain.repository.NumberFormatRepository
@@ -387,6 +395,15 @@ class IosKoinGraphTest {
             GetBudgetsUseCase::class,
             GetBudgetDetailUseCase::class,
             GetDebtActivityUseCase::class,
+            // Transaction tags (add-transaction-tags).
+            TagRepository::class,
+            GetTagsUseCase::class,
+            GetTagUsageUseCase::class,
+            CreateTagUseCase::class,
+            RenameTagUseCase::class,
+            DeleteTagUseCase::class,
+            GetSelectedTagsUseCase::class,
+            UpdateSelectedTagsUseCase::class,
             // The repositories iOS implements itself (add-ios-platform-repositories).
             CountryRepository::class,
             CalendarWeeksRepository::class,

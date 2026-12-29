@@ -89,6 +89,8 @@ fun TransactionItem(
     onDelete: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     isRecurring: Boolean = false,
+    /** Tag names, shown as "#Trip  #Office" on one line; nothing is drawn without tags. */
+    tags: List<String> = emptyList(),
 ) {
     val isTransfer = toAccountName?.isNotBlank() == true
 
@@ -256,6 +258,19 @@ fun TransactionItem(
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
+                }
+
+                // ── Tags (if any) ──
+                if (tags.isNotEmpty()) {
+                    Spacer(Modifier.height(EmTheme.spacing.xxs))
+                    EmText(
+                        text = tags.joinToString("  ") { "#$it" },
+                        modifier = Modifier.fillMaxWidth(),
+                        role = EmTextRole.Supporting,
+                        color = EmTextColor.Primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
 

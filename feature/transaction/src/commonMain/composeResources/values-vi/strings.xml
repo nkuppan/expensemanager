@@ -132,4 +132,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Không thể lưu. Vui lòng thử lại.</string>
     <string name="error_delete_failed">Không thể xóa. Vui lòng thử lại.</string>
+    <string name="tags">Thẻ</string>
+    <string name="tag_add">Thêm thẻ</string>
+    <string name="tag_create">Tạo “%1$s”</string>
+    <string name="tag_search_or_create">Tìm hoặc tạo thẻ</string>
+    <string name="tags_not_repeated">Thẻ chỉ áp dụng cho mục này. Các bản lặp lại sẽ không có thẻ.</string>
 </resources>

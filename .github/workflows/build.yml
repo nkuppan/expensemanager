@@ -219,6 +219,7 @@ jobs:
           :feature:debt:compileKotlinIosSimulatorArm64
           :feature:dashboard:compileKotlinIosSimulatorArm64
           :feature:settings:compileKotlinIosSimulatorArm64
+          :feature:tag:compileKotlinIosSimulatorArm64
           :feature:onboarding:compileKotlinIosSimulatorArm64
           :feature:transaction:compileKotlinIosSimulatorArm64
 

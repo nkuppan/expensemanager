@@ -81,6 +81,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Daha fazla göster (%1$d)</string>
     <string name="notification_see_less">Daha az göster</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Yeni: etiketler. Farklı kategorilerdeki işlemleri gruplamak için “Tatil” veya “Ofis” gibi etiketler ekleyin</item>
+        <item>Toplamlarını Ana Sayfa ve Analiz’de görmek için etikete göre filtreleyin veya işlemlerinizde arayın</item>
+        <item>Etiketleri Ayarlar’dan yeniden adlandırın veya silin. CSV ve PDF dışa aktarımlarında da yer alır</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Bütçe uyarıları artık “ThisMonth” gibi bir kod yerine yeniden bütçenizin adını gösteriyor</item>
         <item>Uygulamanın ilk sürümlerinde oluşturulan hesaplarda hesap listesinin çökmesi düzeltildi</item>

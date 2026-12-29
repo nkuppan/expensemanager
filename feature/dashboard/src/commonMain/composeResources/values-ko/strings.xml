@@ -79,6 +79,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">더 보기 (%1$d)</string>
     <string name="notification_see_less">간단히 보기</string>
+    <string-array name="whats_new_1_4_43">
+        <item>새 기능: 태그. “여행”, “회사” 같은 태그를 추가해 여러 카테고리의 거래를 묶어 보세요</item>
+        <item>태그로 필터링해 홈과 분석에서 합계를 확인하거나 거래에서 태그를 검색하세요</item>
+        <item>설정에서 태그 이름을 바꾸거나 삭제하세요. CSV 및 PDF 내보내기에도 포함됩니다</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>예산 알림에 “ThisMonth” 같은 코드 대신 예산 이름이 다시 표시됩니다</item>
         <item>앱의 초기 버전에서 만든 계좌가 있을 때 계좌 목록에서 앱이 종료되던 문제를 수정했습니다</item>

@@ -133,4 +133,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">Speichern fehlgeschlagen. Bitte versuche es erneut.</string>
     <string name="error_delete_failed">Löschen fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="tags">Tags</string>
+    <string name="tag_add">Tag hinzufügen</string>
+    <string name="tag_create">„%1$s“ erstellen</string>
+    <string name="tag_search_or_create">Tag suchen oder erstellen</string>
+    <string name="tags_not_repeated">Tags gelten nur für diesen Eintrag. Wiederholte Kopien erhalten sie nicht.</string>
 </resources>

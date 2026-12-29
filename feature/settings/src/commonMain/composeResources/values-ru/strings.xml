@@ -127,4 +127,6 @@
     <string name="time_format">Формат времени</string>
     <string name="time_format_12_hour">12-часовой</string>
     <string name="time_format_24_hour">24-часовой</string>
+    <string name="tags_setting">Метки</string>
+    <string name="tags_setting_message">Объединяйте операции из разных категорий</string>
 </resources>

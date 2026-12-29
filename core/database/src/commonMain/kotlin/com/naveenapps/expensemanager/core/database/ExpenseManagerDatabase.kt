@@ -10,6 +10,7 @@ import com.naveenapps.expensemanager.core.database.dao.BudgetDao
 import com.naveenapps.expensemanager.core.database.dao.CategoryDao
 import com.naveenapps.expensemanager.core.database.dao.DebtDao
 import com.naveenapps.expensemanager.core.database.dao.RecurringTransactionDao
+import com.naveenapps.expensemanager.core.database.dao.TagDao
 import com.naveenapps.expensemanager.core.database.dao.TransactionDao
 import com.naveenapps.expensemanager.core.database.entity.AccountEntity
 import com.naveenapps.expensemanager.core.database.entity.BudgetAccountEntity
@@ -19,8 +20,10 @@ import com.naveenapps.expensemanager.core.database.entity.CategoryEntity
 import com.naveenapps.expensemanager.core.database.entity.DebtEntryEntity
 import com.naveenapps.expensemanager.core.database.entity.DebtPersonEntity
 import com.naveenapps.expensemanager.core.database.entity.RecurringTransactionEntity
+import com.naveenapps.expensemanager.core.database.entity.TagEntity
 import com.naveenapps.expensemanager.core.database.entity.TransactionAttachmentEntity
 import com.naveenapps.expensemanager.core.database.entity.TransactionEntity
+import com.naveenapps.expensemanager.core.database.entity.TransactionTagEntity
 import com.naveenapps.expensemanager.core.database.utils.AccountTypeConverter
 import com.naveenapps.expensemanager.core.database.utils.CategoryTypeConverter
 import com.naveenapps.expensemanager.core.database.utils.DateConverter
@@ -34,7 +37,7 @@ import com.naveenapps.expensemanager.core.database.utils.TransactionTypeConverte
  */
 
 const val DATABASE_NAME = "expense_manager_database.db"
-const val DATABASE_VERSION = 13
+const val DATABASE_VERSION = 14
 
 @Database(
     entities = [
@@ -48,6 +51,8 @@ const val DATABASE_VERSION = 13
         RecurringTransactionEntity::class,
         DebtPersonEntity::class,
         DebtEntryEntity::class,
+        TagEntity::class,
+        TransactionTagEntity::class,
     ],
     version = DATABASE_VERSION,
     exportSchema = true,
@@ -72,6 +77,8 @@ abstract class ExpenseManagerDatabase : RoomDatabase() {
     abstract fun recurringTransactionDao(): RecurringTransactionDao
 
     abstract fun debtDao(): DebtDao
+
+    abstract fun tagDao(): TagDao
 }
 
 /**

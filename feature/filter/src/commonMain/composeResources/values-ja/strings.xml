@@ -23,4 +23,5 @@
     <string name="date_range_this_month">今月</string>
     <string name="date_range_this_year">今年</string>
     <string name="date_range_all_time">全期間</string>
+    <string name="tags">タグ</string>
 </resources>

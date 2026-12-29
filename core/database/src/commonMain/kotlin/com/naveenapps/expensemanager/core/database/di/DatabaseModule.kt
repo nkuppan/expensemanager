@@ -16,5 +16,6 @@ val DatabaseModule = module {
     single { get<ExpenseManagerDatabase>().budgetDao() }
     single { get<ExpenseManagerDatabase>().recurringTransactionDao() }
     single { get<ExpenseManagerDatabase>().debtDao() }
+    single { get<ExpenseManagerDatabase>().tagDao() }
     single<DatabaseEraser> { DatabaseEraser { get<ExpenseManagerDatabase>().clearAllTables() } }
 }

@@ -132,4 +132,9 @@
          make-transaction-form-multiplatform, design D2). -->
     <string name="error_save_failed">无法保存，请重试。</string>
     <string name="error_delete_failed">无法删除，请重试。</string>
+    <string name="tags">标签</string>
+    <string name="tag_add">添加标签</string>
+    <string name="tag_create">创建“%1$s”</string>
+    <string name="tag_search_or_create">查找或创建标签</string>
+    <string name="tags_not_repeated">标签仅用于此条记录，重复生成的记录不会带有标签。</string>
 </resources>

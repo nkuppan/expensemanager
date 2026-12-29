@@ -17,6 +17,7 @@ import com.naveenapps.expensemanager.feature.export.resources.export_label_expor
 import com.naveenapps.expensemanager.feature.export.resources.export_label_from_account
 import com.naveenapps.expensemanager.feature.export.resources.export_label_net_balance
 import com.naveenapps.expensemanager.feature.export.resources.export_label_notes
+import com.naveenapps.expensemanager.feature.export.resources.export_label_tags
 import com.naveenapps.expensemanager.feature.export.resources.export_label_time
 import com.naveenapps.expensemanager.feature.export.resources.export_label_to_account
 import com.naveenapps.expensemanager.feature.export.resources.export_label_total_expense
@@ -63,6 +64,7 @@ internal class IosExportTextSource : ExportTextSource {
         ExportLabel.TO_ACCOUNT -> Res.string.export_label_to_account
         ExportLabel.AMOUNT -> Res.string.export_label_amount
         ExportLabel.NOTES -> Res.string.export_label_notes
+        ExportLabel.TAGS -> Res.string.export_label_tags
     }
 }
 

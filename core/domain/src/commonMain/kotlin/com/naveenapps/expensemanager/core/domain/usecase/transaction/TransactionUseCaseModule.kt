@@ -98,6 +98,7 @@ val TransactionUseCaseModule = module {
             categoryRepository = get(),
             settingsRepository = get(),
             getDateRangeUseCase = get(),
+            getSelectedTagsUseCase = get(),
             transactionRepository = get(),
             sharingScope = get(TransactionSharingScope),
         )

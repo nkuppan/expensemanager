@@ -45,9 +45,10 @@ class DebtActivityFilterTest {
     }
 
     @Test
-    fun hiddenWhileFilteringByCategoryOrType() {
+    fun hiddenWhileFilteringByCategoryTypeOrTag() {
         assertThat(filterDebtActivity(entries, noFilter.copy(categories = listOf("food")))).isEmpty()
         assertThat(filterDebtActivity(entries, noFilter.copy(transactionTypes = listOf(TransactionType.EXPENSE))))
             .isEmpty()
+        assertThat(filterDebtActivity(entries, noFilter.copy(tags = listOf("trip")))).isEmpty()
     }
 }

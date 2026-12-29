@@ -1,6 +1,7 @@
 package com.naveenapps.expensemanager.core.data.repository.export
 
 import com.naveenapps.expensemanager.core.data.repository.export.ExportTestData.NOW
+import com.naveenapps.expensemanager.core.model.Tag
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -41,6 +42,20 @@ class PdfLayoutTest {
     fun columnsAddUpToTheContentWidth() {
         assertEquals(PdfLayout.CONTENT_WIDTH, PdfLayout.COLUMN_WIDTHS.sum())
         assertEquals(220f, PdfLayout.COLUMN_WIDTHS.last())
+    }
+
+    @Test
+    fun tagsTakeTheirColumnFromTheNotes() {
+        assertEquals(PdfLayout.CONTENT_WIDTH, PdfLayout.COLUMN_WIDTHS_WITH_TAGS.sum())
+        assertEquals(PdfLayout.COLUMN_WIDTHS.take(9), PdfLayout.COLUMN_WIDTHS_WITH_TAGS.take(9))
+
+        val tagged = ExportTestData.many(2).map { it.copy(tags = listOf(Tag("1", "Trip", NOW, NOW))) }
+        val texts = layout.layout(ExportReportBuilder(FakeExportText()).build(tagged, NOW))
+            .single().ops.filterIsInstance<PdfOp.Text>()
+
+        assertEquals(ExportColumns.COUNT + 1, texts.count { it.style == PdfStyle.HEADER_TEXT })
+        assertEquals("Trip", texts.last().text)
+        assertEquals(PdfLayout.MARGIN + 4f + PdfLayout.CONTENT_WIDTH - 90f, texts.last().x)
     }
 
     @Test

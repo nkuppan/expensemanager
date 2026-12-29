@@ -20,6 +20,9 @@ enum class ExportLabel {
     TO_ACCOUNT,
     AMOUNT,
     NOTES,
+
+    /** Only when an exported transaction has tags. */
+    TAGS,
 }
 
 /**

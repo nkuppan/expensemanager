@@ -79,6 +79,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">Lihat lainnya (%1$d)</string>
     <string name="notification_see_less">Lihat lebih sedikit</string>
+    <string-array name="whats_new_1_4_43">
+        <item>Baru: tag. Tambahkan tag seperti “Liburan” atau “Kantor” untuk mengelompokkan transaksi lintas kategori</item>
+        <item>Filter menurut tag untuk melihat totalnya di Beranda dan Analisis, atau cari di transaksi Anda</item>
+        <item>Ganti nama atau hapus tag di Pengaturan. Ekspor CSV dan PDF juga menyertakannya</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Peringatan anggaran kembali menampilkan nama anggaran Anda, bukan kode seperti “ThisMonth”</item>
         <item>Memperbaiki aplikasi tertutup di daftar akun untuk akun yang dibuat di versi awal aplikasi</item>

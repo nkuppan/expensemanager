@@ -81,6 +81,11 @@
     <!-- Expand / collapse a release's highlights; %1$d = how many more. -->
     <string name="notification_see_more">See more (%1$d)</string>
     <string name="notification_see_less">See less</string>
+    <string-array name="whats_new_1_4_43">
+        <item>New: tags. Add tags like “Goa trip” or “Office” to transactions to group them across categories</item>
+        <item>Filter by tag to see its totals on Home and in Analysis, or search for it in your transactions</item>
+        <item>Rename or delete tags in Settings. CSV and PDF exports include them too</item>
+    </string-array>
     <string-array name="whats_new_1_4_41">
         <item>Budget alerts show your budget’s name again, instead of a code like “ThisMonth”</item>
         <item>Fixed a crash on the accounts list for accounts created in the app’s earliest versions</item>

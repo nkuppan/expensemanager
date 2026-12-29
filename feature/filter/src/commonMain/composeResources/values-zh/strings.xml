@@ -23,4 +23,5 @@
     <string name="date_range_this_month">本月</string>
     <string name="date_range_this_year">本年</string>
     <string name="date_range_all_time">所有时间</string>
+    <string name="tags">标签</string>
 </resources>

@@ -14,6 +14,7 @@ import com.naveenapps.expensemanager.core.database.dao.TransactionDao
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.Resource
+import com.naveenapps.expensemanager.core.model.Tag
 import com.naveenapps.expensemanager.core.model.Transaction
 import com.naveenapps.expensemanager.core.model.TransactionType
 import com.naveenapps.expensemanager.core.repository.TransactionRepository
@@ -27,6 +28,7 @@ import com.naveenapps.expensemanager.core.testing.FAKE_SECOND_CATEGORY
 import com.naveenapps.expensemanager.core.testing.FAKE_TRANSFER_TRANSACTION
 import kotlin.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -283,6 +285,57 @@ class TransactionRepositoryImplTest : BaseCoroutineTest() {
             Truth.assertThat(frequent.first().amount).isEqualTo(20.0)
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun tagsAreSavedChangedAndReadBackWithTheTransaction() = runTest {
+        setupBasicAppData()
+        val trip = addTag("trip")
+        val office = addTag("office")
+        insertTransactionAndAssert(FAKE_EXPENSE_TRANSACTION.copy(tags = listOf(trip, office)))
+        Truth.assertThat(savedTagNames()).containsExactly("office", "trip").inOrder()
+
+        updateTransactionAndAssert(FAKE_EXPENSE_TRANSACTION.copy(tags = listOf(trip)))
+        Truth.assertThat(savedTagNames()).containsExactly("trip")
+
+        updateTransactionAndAssert(FAKE_EXPENSE_TRANSACTION)
+        Truth.assertThat(savedTagNames()).isEmpty()
+    }
+
+    @Test
+    fun aTagDeletedMeanwhileDoesNotFailTheSave() = runTest {
+        setupBasicAppData()
+        val trip = addTag("trip")
+        val office = addTag("office")
+        database.tagDao().deleteById("trip")
+
+        insertTransactionAndAssert(FAKE_EXPENSE_TRANSACTION.copy(tags = listOf(trip, office)))
+
+        Truth.assertThat(savedTagNames()).containsExactly("office")
+    }
+
+    @Test
+    fun deletingATagKeepsItsTransactions() = runTest {
+        setupBasicAppData()
+        insertTransactionAndAssert(FAKE_EXPENSE_TRANSACTION.copy(tags = listOf(addTag("trip"))))
+
+        database.tagDao().deleteById("trip")
+
+        Truth.assertThat(savedTagNames()).isEmpty()
+    }
+
+    private suspend fun addTag(name: String): Tag {
+        val tag = Tag(id = name, name = name, createdOn = Instant.fromEpochMilliseconds(0), updatedOn = Instant.fromEpochMilliseconds(0))
+        database.tagDao().insertOrFind(tag.toEntityModel())
+        return tag
+    }
+
+    /** The one saved transaction's tags, read both ways the app reads them. */
+    private suspend fun savedTagNames(): List<String> {
+        val listed = transactionRepository.getAllTransaction().first().orEmpty().single().tags.map { it.name }
+        val found = (transactionRepository.findTransactionById(FAKE_EXPENSE_TRANSACTION.id) as Resource.Success).data.tags.map { it.name }
+        Truth.assertThat(found).isEqualTo(listed)
+        return listed
     }
 
     private suspend fun setupBasicAppData() {
