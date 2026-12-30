@@ -5,6 +5,7 @@ import com.naveenapps.expensemanager.core.domain.usecase.settings.currency.GetFo
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetDateRangeUseCase
 import com.naveenapps.expensemanager.core.domain.usecase.settings.filter.daterange.GetTransactionGroupTypeUseCase
 import com.naveenapps.expensemanager.core.foundation.AppCoroutineDispatchers
+import com.naveenapps.expensemanager.core.foundation.startOfDayMillis
 import com.naveenapps.expensemanager.core.foundation.toLocalDateIn
 import com.naveenapps.expensemanager.core.model.Amount
 import com.naveenapps.expensemanager.core.model.DateRangeType
@@ -13,6 +14,7 @@ import com.naveenapps.expensemanager.core.model.TransactionUiItem
 import com.naveenapps.expensemanager.core.model.isExpense
 import com.naveenapps.expensemanager.core.model.isIncome
 import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
@@ -85,13 +87,16 @@ class GetChartDataUseCase(
             // For ALL: extend one year before the earliest transaction and one year after
             // the latest, so the chart shows an empty bucket on each side for visual context.
             // For other ranges: clamp only the start (keeps empty trailing buckets visible
-            // for ranges the user explicitly selected).
+            // for ranges the user explicitly selected), and to the beginning of the earliest
+            // transaction's group bucket, not to its raw timestamp — a raw timestamp after
+            // the range end (e.g. a midday transaction on a day whose bound is midnight)
+            // would make the loop below run zero times and emit an empty chart.
             val effectiveFromMs = if (isAllTime) {
                 kotlin.time.Instant.fromEpochMilliseconds(earliestTransactionMs)
                     .minus(1, DateTimeUnit.YEAR, TimeZone.UTC)
                     .toEpochMilliseconds()
             } else {
-                maxOf(ranges[0], earliestTransactionMs)
+                maxOf(ranges[0], earliestTransactionMs.toBucketStart(groupType))
             }
             val effectiveToMs = if (isAllTime) {
                 kotlin.time.Instant.fromEpochMilliseconds(latestTransactionMs)
@@ -166,6 +171,9 @@ class GetChartDataUseCase(
         GroupType.MONTH -> fromDate.plus(1, DateTimeUnit.MONTH, TimeZone.UTC)
         GroupType.DATE -> fromDate.plus(1, DateTimeUnit.DAY, TimeZone.UTC)
     }
+
+    /** First instant of the group bucket a timestamp falls into, in the device time zone. */
+    private fun Long.toBucketStart(groupType: GroupType): Long = chartBucketStart(groupType, Instant.fromEpochMilliseconds(this)).startOfDayMillis()
 
     companion object {
         // Caps the chart series length. A daily chart over 500 days is already hard to
